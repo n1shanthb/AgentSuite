@@ -1,4 +1,4 @@
-# Nalvis
+# AgentSuite
 
 **Single-tenant, multi-product agentic automation** for engineering and ops teams.
 
@@ -6,7 +6,7 @@ Ingest a company knowledge graph → split into product workspaces → run speci
 
 This is an **operations console**, not a chatbot. Agents are specialized executors; claims without machine-checkable evidence do not pass.
 
-> Authority contract: [`AUTHORITY.md`](AUTHORITY.md) · Deep dives: [`docs/FEATURES.md`](docs/FEATURES.md) · [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) · [`docs/SETUP.md`](docs/SETUP.md)
+>  Deep dives: [`docs/FEATURES.md`](docs/FEATURES.md) · [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) · [`docs/SETUP.md`](docs/SETUP.md)
 
 ---
 
@@ -363,7 +363,6 @@ Full env catalog, OAuth, webhooks, and troubleshooting: [`docs/SETUP.md`](docs/S
 
 | Doc | Description |
 |-----|-------------|
-| [`AUTHORITY.md`](AUTHORITY.md) | Authoritative scope + architecture contract |
 | [`docs/SETUP.md`](docs/SETUP.md) | Prerequisites, infra, env, local runbook |
 | [`docs/FEATURES.md`](docs/FEATURES.md) | Agents, jobs, governance, inbound, console |
 | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | Planes, reliability patterns, scaling |
