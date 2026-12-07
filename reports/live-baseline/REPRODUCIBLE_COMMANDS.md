@@ -42,4 +42,13 @@ python -u scripts/live_baseline/build_benchmark_manifest.py
 ```
 
 Outputs: `reports/live-baseline/evidence/hardened/` · `METRICS_HARDENED.json` · `benchmark/manifest.json` · `BENCHMARK_READINESS.md`  
-Tag: `agentsuite-live-baseline-v1.1` (preserves `v1`).
+Tags: `agentsuite-live-baseline-v1.1`, `agentsuite-live-baseline-v1.2` (preserves `v1`).
+
+## W05 minimal re-test (approved 2 GH + 1 mail)
+
+```powershell
+# fault worker must be running with LIVE_FAULT_ENABLED=1
+python -u scripts/live_baseline/run_fault_w05_retest.py
+```
+
+See `evidence/hardened/W05_RETEST_r99.md`.
