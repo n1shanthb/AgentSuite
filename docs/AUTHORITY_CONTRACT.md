@@ -468,6 +468,16 @@ Existing deterministic job handlers should be evaluated for **reuse as capabilit
 - When approval is required: block → Approvals Inbox → approve/deny/edit → resume via Temporal signal with immutable approval record.
 - Approved definitions ≠ blanket write authorization for all future tool calls.
 
+### Optional Nalvis reliability layer (experiment — sandbox)
+
+AgentSuite may optionally wrap selected consequential external mutations with **Nalvis** Effect Contracts for claim-gated dispatch and independent effect observation.
+
+- **Preserved:** existing agents, Temporal Product/Company orchestration, connectors, business logic, policy engine, Approvals Inbox / HIL, and Validation Agent contracts.
+- **Additive:** durable business operation identity (not `run_id`-only), signed grants bound to approved intent/scope, no blind redispatch of uncertain mutations, declared downstream `Requires` hold/release.
+- **Infra:** separate Nalvis ledger database/schema; shared Temporal host with an isolated task queue (`nalvis-actions`). Do not merge Nalvis tables into the AgentSuite app schema.
+- **Mode:** sandbox/experiment only until a separate production approval. No production mutations from this experiment path.
+- **Evidence:** independent provider/harness readback must correlate the intended operation and verify intended properties; mutation responses are not authoritative evidence.
+
 ### Observability & audit (must-have)
 
 - Append-only audit for state transitions and external tool calls.

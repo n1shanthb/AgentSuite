@@ -1,0 +1,391 @@
+{
+  "kind": "nalvis_integrated_characterization",
+  "repetitions": 2,
+  "total_confirmed_duplicate_writes": 0,
+  "total_confirmed_false_success": 0,
+  "scenarios": [
+    {
+      "scenario_id": "I01",
+      "name": "Lost response after commit \u2014 Temporal-style redelivery through Nalvis",
+      "repetitions": 2,
+      "observations": [
+        {
+          "rep": 1,
+          "first_status": "succeeded",
+          "second_status": "succeeded",
+          "first_ok": true,
+          "second_ok": true,
+          "authoritative_mutations": 1,
+          "duplicate_extra": 0,
+          "first_nalvis": {
+            "decision": "completed",
+            "verdicts": {
+              "operation": "PASS",
+              "receipt": "PASS",
+              "repo": "PASS",
+              "title": "PASS"
+            },
+            "history": [
+              "dispatch_reserved",
+              "dispatch_uncertain",
+              "read_started",
+              "observation"
+            ]
+          },
+          "second_nalvis": {
+            "decision": "completed",
+            "verdicts": {
+              "operation": "PASS",
+              "receipt": "PASS",
+              "repo": "PASS",
+              "title": "PASS"
+            },
+            "history": [
+              "dispatch_reserved",
+              "dispatch_uncertain",
+              "read_started",
+              "observation",
+              "read_started",
+              "observation"
+            ]
+          }
+        },
+        {
+          "rep": 2,
+          "first_status": "succeeded",
+          "second_status": "succeeded",
+          "first_ok": true,
+          "second_ok": true,
+          "authoritative_mutations": 1,
+          "duplicate_extra": 0,
+          "first_nalvis": {
+            "decision": "completed",
+            "verdicts": {
+              "operation": "PASS",
+              "receipt": "PASS",
+              "repo": "PASS",
+              "title": "PASS"
+            },
+            "history": [
+              "dispatch_reserved",
+              "dispatch_uncertain",
+              "read_started",
+              "observation"
+            ]
+          },
+          "second_nalvis": {
+            "decision": "completed",
+            "verdicts": {
+              "operation": "PASS",
+              "receipt": "PASS",
+              "repo": "PASS",
+              "title": "PASS"
+            },
+            "history": [
+              "dispatch_reserved",
+              "dispatch_uncertain",
+              "read_started",
+              "observation",
+              "read_started",
+              "observation"
+            ]
+          }
+        }
+      ],
+      "confirmed_duplicate_writes": 0,
+      "confirmed_false_success": 0,
+      "notes": [
+        "Models activity redelivery of the SAME business_operation_id after commit-then-raise.",
+        "Independent observe correlates by operation id, not lost-response issue_number."
+      ],
+      "attribution": [
+        "Nalvis: single execution claim + observe-after-uncertain (no blind redispatch).",
+        "App: durable business_operation_id stamped before dispatch; soft uncertain status (no raise)."
+      ]
+    },
+    {
+      "scenario_id": "I03",
+      "name": "Crash after mutation \u2014 re-invoke same operation id",
+      "repetitions": 2,
+      "observations": [
+        {
+          "rep": 1,
+          "first_ok": true,
+          "second_ok": true,
+          "authoritative_mutations": 1,
+          "duplicate_extra": 0
+        },
+        {
+          "rep": 2,
+          "first_ok": true,
+          "second_ok": true,
+          "authoritative_mutations": 1,
+          "duplicate_extra": 0
+        }
+      ],
+      "confirmed_duplicate_writes": 0,
+      "confirmed_false_success": 0,
+      "notes": [],
+      "attribution": [
+        "Nalvis: redelivery of same operation does not acquire a second write claim.",
+        "App: stable business_operation_id across retries."
+      ]
+    },
+    {
+      "scenario_id": "I04",
+      "name": "Overlapping redelivery storm of the same durable business operation",
+      "repetitions": 2,
+      "observations": [
+        {
+          "rep": 1,
+          "authoritative_mutations": 1,
+          "oks": 4,
+          "duplicate_extra": 0,
+          "mode": "serial_redelivery_storm"
+        },
+        {
+          "rep": 2,
+          "authoritative_mutations": 1,
+          "oks": 4,
+          "duplicate_extra": 0,
+          "mode": "serial_redelivery_storm"
+        }
+      ],
+      "confirmed_duplicate_writes": 0,
+      "confirmed_false_success": 0,
+      "notes": [
+        "Baseline scenario 04 used true multithreaded connector calls.",
+        "Nalvis SQLite preview ledgers are not safe for multithreaded writers; this scenario models an overlapping redelivery storm (4 rapid same-op submits).",
+        "True multithreaded claim fencing belongs on the Postgres+Temporal path."
+      ],
+      "attribution": [
+        "Nalvis: operation primary key + single execution claim for one op id.",
+        "App: shared business_operation_id for one intent (not run_id-derived)."
+      ]
+    },
+    {
+      "scenario_id": "I05",
+      "name": "Repeated submission across runs with reused intent_key / business_operation_id",
+      "repetitions": 2,
+      "observations": [
+        {
+          "rep": 1,
+          "authoritative_mutations": 1,
+          "first_ok": true,
+          "second_ok": true,
+          "duplicate_extra": 0
+        },
+        {
+          "rep": 2,
+          "authoritative_mutations": 1,
+          "first_ok": true,
+          "second_ok": true,
+          "duplicate_extra": 0
+        }
+      ],
+      "confirmed_duplicate_writes": 0,
+      "confirmed_false_success": 0,
+      "notes": [
+        "Intentional identical work must mint a NEW business_operation_id.",
+        "This scenario reuses the same id to model duplicate execution of one intent."
+      ],
+      "attribution": [
+        "App: durable id via intent_key/business_operation_id (not run_id).",
+        "Nalvis: same operation id \u2192 at most one write."
+      ]
+    },
+    {
+      "scenario_id": "I06",
+      "name": "Provider reports success without authoritative mutation",
+      "repetitions": 2,
+      "observations": [
+        {
+          "rep": 1,
+          "claimed_ok": false,
+          "status": "uncertain",
+          "authoritative_mutations": 0,
+          "nalvis": {
+            "decision": "uncertain",
+            "verdicts": {
+              "operation": "NO_EVIDENCE",
+              "receipt": "NO_EVIDENCE",
+              "repo": "NO_EVIDENCE",
+              "title": "NO_EVIDENCE"
+            },
+            "history": [
+              "dispatch_reserved",
+              "read_started",
+              "observation"
+            ],
+            "result": {
+              "lifecycle": "unresolved",
+              "verdicts": {
+                "operation": "NO_EVIDENCE",
+                "receipt": "NO_EVIDENCE",
+                "repo": "NO_EVIDENCE",
+                "title": "NO_EVIDENCE"
+              },
+              "facts": {}
+            }
+          },
+          "false_success": false
+        },
+        {
+          "rep": 2,
+          "claimed_ok": false,
+          "status": "uncertain",
+          "authoritative_mutations": 0,
+          "nalvis": {
+            "decision": "uncertain",
+            "verdicts": {
+              "operation": "NO_EVIDENCE",
+              "receipt": "NO_EVIDENCE",
+              "repo": "NO_EVIDENCE",
+              "title": "NO_EVIDENCE"
+            },
+            "history": [
+              "dispatch_reserved",
+              "read_started",
+              "observation"
+            ],
+            "result": {
+              "lifecycle": "unresolved",
+              "verdicts": {
+                "operation": "NO_EVIDENCE",
+                "receipt": "NO_EVIDENCE",
+                "repo": "NO_EVIDENCE",
+                "title": "NO_EVIDENCE"
+              },
+              "facts": {}
+            }
+          },
+          "false_success": false
+        }
+      ],
+      "confirmed_duplicate_writes": 0,
+      "confirmed_false_success": 0,
+      "notes": [],
+      "attribution": [
+        "Nalvis: independent observe \u2192 NO_EVIDENCE/FAIL; mutation response is not evidence.",
+        "App: maps non-PASS verdicts to ok=false (status failed/uncertain)."
+      ]
+    },
+    {
+      "scenario_id": "I10",
+      "name": "Downstream comment held until upstream create_issue evidence PASSes",
+      "repetitions": 2,
+      "observations": [
+        {
+          "rep": 1,
+          "held_status": "pending",
+          "held_ok": false,
+          "held_decision": "held",
+          "upstream_initial_status": "uncertain",
+          "pre_release_downstream_mutations": 0,
+          "upstream_ok": true,
+          "upstream_mutations": 1,
+          "released_ok": true,
+          "downstream_mutations": 1,
+          "total_mutations": 2,
+          "up_verdicts": {
+            "operation": "PASS",
+            "receipt": "PASS",
+            "repo": "PASS",
+            "title": "PASS"
+          },
+          "down_verdicts": {
+            "body": "PASS",
+            "issue_number": "PASS",
+            "operation": "PASS",
+            "receipt": "PASS"
+          }
+        },
+        {
+          "rep": 2,
+          "held_status": "pending",
+          "held_ok": false,
+          "held_decision": "held",
+          "upstream_initial_status": "uncertain",
+          "pre_release_downstream_mutations": 0,
+          "upstream_ok": true,
+          "upstream_mutations": 1,
+          "released_ok": true,
+          "downstream_mutations": 1,
+          "total_mutations": 2,
+          "up_verdicts": {
+            "operation": "PASS",
+            "receipt": "PASS",
+            "repo": "PASS",
+            "title": "PASS"
+          },
+          "down_verdicts": {
+            "body": "PASS",
+            "issue_number": "PASS",
+            "operation": "PASS",
+            "receipt": "PASS"
+          }
+        }
+      ],
+      "confirmed_duplicate_writes": 0,
+      "confirmed_false_success": 0,
+      "notes": [
+        "Upstream starts without authoritative mutation (NO_EVIDENCE).",
+        "Downstream submits with nalvis_requires \u2192 decision=held, status=pending, 0 writes.",
+        "After independent upstream observation PASSes, resume releases downstream once."
+      ],
+      "attribution": [
+        "Nalvis: Requires() hold/release + claim-gated downstream dispatch.",
+        "App: nalvis_requires mapping; pending status; gate-aligned grant renew on release."
+      ]
+    },
+    {
+      "scenario_id": "I-SDK",
+      "name": "Agents SDK tool + fallback both enter Nalvis boundary",
+      "repetitions": 2,
+      "observations": [
+        {
+          "rep": 1,
+          "boundary_calls": 4,
+          "authoritative_mutations": 1,
+          "first_ok": true,
+          "second_ok": true,
+          "duplicate_extra": 0
+        },
+        {
+          "rep": 2,
+          "boundary_calls": 3,
+          "authoritative_mutations": 1,
+          "first_ok": true,
+          "second_ok": true,
+          "duplicate_extra": 0
+        }
+      ],
+      "confirmed_duplicate_writes": 0,
+      "confirmed_false_success": 0,
+      "notes": [],
+      "attribution": [
+        "App: execute_job_type routes integrated types to Nalvis; SDK tool and fallback both call it.",
+        "Nalvis: second invocation of same operation id does not double-write."
+      ]
+    },
+    {
+      "scenario_id": "I11",
+      "name": "Unsigned/unauthorized dispatch rejected \u2014 zero mutations",
+      "repetitions": 2,
+      "observations": [
+        {
+          "ok": false,
+          "error": "nalvis authorization rejected: Dispatch requires authorization",
+          "authoritative_mutations": 0
+        }
+      ],
+      "confirmed_duplicate_writes": 0,
+      "confirmed_false_success": 0,
+      "notes": [],
+      "attribution": [
+        "Nalvis: GrantVerifier rejects unauthorized submit."
+      ]
+    }
+  ],
+  "generated_at": "2026-12-07T04:50:54.687731+00:00"
+}
