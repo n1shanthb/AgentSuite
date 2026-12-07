@@ -7,6 +7,13 @@ from typing import Any, Callable
 from nalvis.core import Observation
 
 from aip.nalvis.harness_store import IndependentHarnessStore
+from aip.nalvis.observe_live import (
+    SANDBOX_GMAIL_TO,
+    observe_calendar_event,
+    observe_github_comment,
+    observe_github_issue_by_operation,
+    observe_gmail_sent,
+)
 from aip.nalvis.registry import CONTRACT_FIELDS
 
 BOUND_SOURCE = "agentsuite-nalvis"
@@ -33,6 +40,20 @@ def clear_raw_executors() -> None:
     _RAW_EXECUTORS.clear()
 
 
+def _op_marker(operation: str) -> str:
+    return f"\n\n<!-- agentsuite-op:{operation} -->"
+
+
+def _stamp_action(action: dict[str, Any], operation: str, *, field: str) -> dict[str, Any]:
+    out = dict(action)
+    out["business_operation_id"] = operation
+    marker = _op_marker(operation)
+    text = str(out.get(field) or "")
+    if marker.strip() not in text:
+        out[field] = text + marker
+    return out
+
+
 class GithubCreateIssueAdapter:
     """Python callable surface for github.create_issue."""
 
@@ -54,12 +75,7 @@ class GithubCreateIssueAdapter:
 
             raw = lambda action: execute_raw_job_type("github.create_issue", action)
         # Stamp operation into action so live observers can correlate without lost response IDs.
-        action = dict(payload)
-        action["business_operation_id"] = operation
-        action.setdefault("body", "")
-        marker = f"\n\n<!-- agentsuite-op:{operation} -->"
-        if marker.strip() not in str(action.get("body") or ""):
-            action["body"] = str(action.get("body") or "") + marker
+        action = _stamp_action(dict(payload), operation, field="body")
         result = raw(action)
         if not result.get("ok"):
             raise RuntimeError(result.get("error") or "github.create_issue failed")
@@ -72,18 +88,17 @@ class GithubCreateIssueAdapter:
             facts = store.observe_facts(operation, subject)
             return Observation(BOUND_SOURCE, subject, facts, operation)
 
-        # Sandbox/live readback: prefer searching by operation marker; never require
-        # issue_number from a lost mutation response.
         last = getattr(self, "_last", None)
-        facts: dict[str, Any] = {}
-        if isinstance(last, dict) and last.get("operation") == operation:
+        params = (last or {}).get("action") or {}
+        facts = observe_github_issue_by_operation(operation, params)
+        if not facts and isinstance(last, dict) and last.get("operation") == operation:
             refs = ((last.get("result") or {}).get("evidence") or {})
             action = last.get("action") or {}
             if refs:
                 facts = {
                     "receipt": True,
                     "operation": operation,
-                    "title": str(action.get("title") or refs.get("title") or ""),
+                    "title": str(action.get("title") or ""),
                     "repo": str(refs.get("repo") or ""),
                     "issue_number": str(refs.get("issue_number") or ""),
                 }
@@ -108,8 +123,7 @@ class GithubCommentIssueAdapter:
             from aip.jobs.execute import execute_raw_job_type
 
             raw = lambda action: execute_raw_job_type("github.comment_issue", action)
-        action = dict(payload)
-        action["business_operation_id"] = operation
+        action = _stamp_action(dict(payload), operation, field="body")
         result = raw(action)
         if not result.get("ok"):
             raise RuntimeError(result.get("error") or "github.comment_issue failed")
@@ -130,26 +144,78 @@ class GithubCommentIssueAdapter:
             return Observation(BOUND_SOURCE, subject, facts, operation)
 
         last = getattr(self, "_last", None)
-        facts: dict[str, Any] = {}
-        if isinstance(last, dict) and last.get("operation") == operation:
-            refs = ((last.get("result") or {}).get("evidence") or {})
+        params = (last or {}).get("action") or {}
+        facts = observe_github_comment(params, operation)
+        if not facts and isinstance(last, dict) and last.get("operation") == operation:
             action = last.get("action") or {}
-            if refs:
-                facts = {
-                    "receipt": True,
-                    "operation": operation,
-                    "body": str(action.get("body") or ""),
-                    "issue_number": str(action.get("issue_number") or refs.get("issue_number") or ""),
-                }
+            facts = {
+                "receipt": True,
+                "operation": operation,
+                "body": str(action.get("body") or ""),
+                "issue_number": str(action.get("issue_number") or ""),
+            }
+        return Observation(BOUND_SOURCE, subject, facts, operation)
+
+
+class GmailSendAdapter:
+    binding_config = {"deployment_id": "agentsuite-nalvis-sandbox", "job_type": "gmail.send_email"}
+
+    def execute(self, operation: str, subject: str, params: dict[str, Any]) -> None:
+        payload = dict(params or {})
+        payload["job_type"] = "gmail.send_email"
+        payload["to"] = SANDBOX_GMAIL_TO
+        raw = _RAW_EXECUTORS.get("gmail.send_email")
+        if raw is None:
+            from aip.jobs.execute import execute_raw_job_type
+
+            raw = lambda action: execute_raw_job_type("gmail.send_email", action)
+        action = _stamp_action(payload, operation, field="body")
+        result = raw(action)
+        if not result.get("ok"):
+            raise RuntimeError(result.get("error") or "gmail.send_email failed")
+        self._last = {"operation": operation, "subject": subject, "result": result, "action": action}
+
+    def observe(self, operation: str, subject: str) -> Observation:
+        last = getattr(self, "_last", None)
+        params = (last or {}).get("action") or {}
+        facts = observe_gmail_sent(operation, params)
+        return Observation(BOUND_SOURCE, subject, facts, operation)
+
+
+class CalendarCreateEventAdapter:
+    binding_config = {"deployment_id": "agentsuite-nalvis-sandbox", "job_type": "calendar.create_event"}
+
+    def execute(self, operation: str, subject: str, params: dict[str, Any]) -> None:
+        payload = dict(params or {})
+        payload["job_type"] = "calendar.create_event"
+        raw = _RAW_EXECUTORS.get("calendar.create_event")
+        if raw is None:
+            from aip.jobs.execute import execute_raw_job_type
+
+            raw = lambda action: execute_raw_job_type("calendar.create_event", action)
+        action = _stamp_action(payload, operation, field="description")
+        result = raw(action)
+        if not result.get("ok"):
+            raise RuntimeError(result.get("error") or "calendar.create_event failed")
+        self._last = {"operation": operation, "subject": subject, "result": result, "action": action}
+
+    def observe(self, operation: str, subject: str) -> Observation:
+        last = getattr(self, "_last", None)
+        params = (last or {}).get("action") or {}
+        facts = observe_calendar_event(operation, params)
         return Observation(BOUND_SOURCE, subject, facts, operation)
 
 
 CREATE_ISSUE_ADAPTER = GithubCreateIssueAdapter()
 COMMENT_ISSUE_ADAPTER = GithubCommentIssueAdapter()
+GMAIL_ADAPTER = GmailSendAdapter()
+CALENDAR_ADAPTER = CalendarCreateEventAdapter()
 
 ADAPTERS = {
     "github.create_issue": CREATE_ISSUE_ADAPTER,
     "github.comment_issue": COMMENT_ISSUE_ADAPTER,
+    "gmail.send_email": GMAIL_ADAPTER,
+    "calendar.create_event": CALENDAR_ADAPTER,
 }
 
 
@@ -170,8 +236,8 @@ def expected_for(job_type: str, params: dict[str, Any], operation: str) -> dict[
 
 def params_for(job_type: str, action: dict[str, Any]) -> dict[str, Any]:
     if job_type == "github.create_issue":
-        owner = str(action.get("owner") or "sandbox")
-        repo = str(action.get("repo") or "reliability")
+        owner = str(action.get("owner") or "n1shanthb")
+        repo = str(action.get("repo") or "nalvis-landing")
         if action.get("repo_full"):
             repo_full = str(action["repo_full"])
         else:
@@ -186,6 +252,20 @@ def params_for(job_type: str, action: dict[str, Any]) -> dict[str, Any]:
         return {
             "body": str(action.get("body") or ""),
             "issue_number": str(action.get("issue_number") or action.get("number") or ""),
-            "repo": str(action.get("repo_full") or action.get("repo") or "sandbox/reliability"),
+            "repo": str(action.get("repo_full") or action.get("repo") or "n1shanthb/nalvis-landing"),
+        }
+    if job_type == "gmail.send_email":
+        return {
+            "to": SANDBOX_GMAIL_TO,
+            "subject": str(action.get("subject") or ""),
+            "body": str(action.get("body") or ""),
+        }
+    if job_type == "calendar.create_event":
+        return {
+            "summary": str(action.get("summary") or ""),
+            "description": str(action.get("description") or ""),
+            "calendar_id": str(action.get("calendar_id") or "primary"),
+            "start": str(action.get("start") or ""),
+            "end": str(action.get("end") or ""),
         }
     raise ValueError(f"unsupported job_type for params_for: {job_type}")

@@ -1,0 +1,317 @@
+{
+  "kind": "nalvis_distributed_characterization",
+  "dsn": "postgresql://agentsuite:agentsuite@localhost:5432/nalvis",
+  "temporal": "localhost:7233",
+  "task_queue_prefix": "nalvis-actions-v1",
+  "elapsed_seconds": 44.734,
+  "total_confirmed_duplicate_writes": 0,
+  "total_confirmed_false_success": 0,
+  "total_legitimate_successes": 8,
+  "total_unresolved": 0,
+  "scenarios": [
+    {
+      "scenario_id": "D01",
+      "name": "Lost response after commit via Temporal lifecycle",
+      "repetitions": 1,
+      "observations": [
+        {
+          "rep": 1,
+          "ok": true,
+          "status": "succeeded",
+          "mutations": 1,
+          "duplicate_extra": 0,
+          "verdicts": {
+            "operation": "PASS",
+            "receipt": "PASS",
+            "repo": "PASS",
+            "title": "PASS"
+          },
+          "events": [
+            "dispatch_reserved",
+            "dispatch_uncertain",
+            "read_started",
+            "observation"
+          ],
+          "elapsed": 0.906,
+          "queues": [
+            "nalvis-actions-v1-00d2542edadd9713344e72af0104ab1f70448a2bf92f7bf4724a7ba2e079005d"
+          ],
+          "oracle": "data\\nalvis\\oracle\\provider-c956ee14b6384ca18953c1878f21de3d.sqlite"
+        }
+      ],
+      "confirmed_duplicate_writes": 0,
+      "confirmed_false_success": 0,
+      "legitimate_successes": 1,
+      "unresolved": 0,
+      "notes": [],
+      "attribution": [
+        "Nalvis Temporal claim+observe",
+        "App durable business_operation_id"
+      ],
+      "blockers": []
+    },
+    {
+      "scenario_id": "D04",
+      "name": "Genuine parallel submissions of the same business_operation_id",
+      "repetitions": 1,
+      "observations": [
+        {
+          "rep": 1,
+          "mutations": 1,
+          "duplicate_extra": 0,
+          "parallel_errors": [],
+          "verdicts": {
+            "operation": "PASS",
+            "receipt": "PASS",
+            "repo": "PASS",
+            "title": "PASS"
+          },
+          "elapsed": 0.938
+        }
+      ],
+      "confirmed_duplicate_writes": 0,
+      "confirmed_false_success": 0,
+      "legitimate_successes": 1,
+      "unresolved": 0,
+      "notes": [],
+      "attribution": [
+        "Nalvis Postgres action PK + claim",
+        "App shared business_operation_id"
+      ],
+      "blockers": []
+    },
+    {
+      "scenario_id": "D05",
+      "name": "Cross-run identity: same business_operation_id vs new job:{id} fallback",
+      "repetitions": 1,
+      "observations": [
+        {
+          "rep": 1,
+          "shared_op": "shared-intent-5e966c05",
+          "shared_mutations": 1,
+          "job_fallback_ops": [
+            "asop:as-a8b030876e:nalvis-live:github.create_issue:job:job-a-0-39c0e0",
+            "asop:as-a8b030876e:nalvis-live:github.create_issue:job:job-b-0-7d5fd5"
+          ],
+          "total_mutations": 3,
+          "intentional_distinct_not_suppressed": true
+        }
+      ],
+      "confirmed_duplicate_writes": 0,
+      "confirmed_false_success": 0,
+      "legitimate_successes": 3,
+      "unresolved": 0,
+      "notes": [
+        "job:{id} fallback does NOT dedupe across workflow runs with new job IDs.",
+        "Cross-run dedupe requires reused business_operation_id / intent_key."
+      ],
+      "attribution": [
+        "App identity rules",
+        "Nalvis same-op claim"
+      ],
+      "blockers": []
+    },
+    {
+      "scenario_id": "D06",
+      "name": "Provider success without mutation \u2014 independent observe must not PASS",
+      "repetitions": 1,
+      "observations": [
+        {
+          "rep": 1,
+          "claimed_ok": false,
+          "mutations": 0,
+          "verdicts": {
+            "operation": "NO_EVIDENCE",
+            "receipt": "NO_EVIDENCE",
+            "repo": "NO_EVIDENCE",
+            "title": "NO_EVIDENCE"
+          },
+          "events": [
+            "dispatch_reserved",
+            "read_started",
+            "observation",
+            "read_started",
+            "observation"
+          ],
+          "timed_out": true,
+          "false_execution_success": false,
+          "false_verification_pass": false
+        }
+      ],
+      "confirmed_duplicate_writes": 0,
+      "confirmed_false_success": 0,
+      "legitimate_successes": 0,
+      "unresolved": 0,
+      "notes": [
+        "Workflows may remain open while unresolved (Nalvis escalation window).",
+        "Test budget waits briefly then reads ledger verdicts; does not claim workflow closed."
+      ],
+      "attribution": [
+        "Nalvis observation \u2260 mutation response"
+      ],
+      "blockers": []
+    },
+    {
+      "scenario_id": "D08",
+      "name": "Verification unavailable \u2192 NO_EVIDENCE",
+      "repetitions": 1,
+      "observations": [
+        {
+          "rep": 1,
+          "ok": false,
+          "mutations": 1,
+          "verdicts": {
+            "operation": "NO_EVIDENCE",
+            "receipt": "NO_EVIDENCE",
+            "repo": "NO_EVIDENCE",
+            "title": "NO_EVIDENCE"
+          },
+          "timed_out": true,
+          "all_no_evidence": true
+        }
+      ],
+      "confirmed_duplicate_writes": 0,
+      "confirmed_false_success": 0,
+      "legitimate_successes": 0,
+      "unresolved": 0,
+      "notes": [],
+      "attribution": [],
+      "blockers": []
+    },
+    {
+      "scenario_id": "D10",
+      "name": "Downstream held until upstream PASS on Temporal path",
+      "repetitions": 1,
+      "observations": [
+        {
+          "rep": 1,
+          "held_before": "held",
+          "up_mutations": 1,
+          "down_mutations": 1,
+          "up_verdicts": {
+            "operation": "PASS",
+            "receipt": "PASS",
+            "repo": "PASS",
+            "title": "PASS"
+          },
+          "down_verdicts": {
+            "body": "PASS",
+            "issue_number": "PASS",
+            "operation": "PASS",
+            "receipt": "PASS"
+          },
+          "elapsed": 6.391
+        }
+      ],
+      "confirmed_duplicate_writes": 0,
+      "confirmed_false_success": 0,
+      "legitimate_successes": 1,
+      "unresolved": 0,
+      "notes": [],
+      "attribution": [
+        "Nalvis Requires + Temporal release",
+        "App nalvis_requires"
+      ],
+      "blockers": []
+    },
+    {
+      "scenario_id": "D11",
+      "name": "Unauthorized dispatch rejected",
+      "repetitions": 1,
+      "observations": [
+        {
+          "rep": 1,
+          "ok": false,
+          "mutations": 0,
+          "error": "nalvis authorization rejected: Dispatch requires authorization"
+        }
+      ],
+      "confirmed_duplicate_writes": 0,
+      "confirmed_false_success": 0,
+      "legitimate_successes": 0,
+      "unresolved": 0,
+      "notes": [],
+      "attribution": [],
+      "blockers": []
+    },
+    {
+      "scenario_id": "D03",
+      "name": "Worker terminated after provider commit; restarted worker reconciles",
+      "repetitions": 1,
+      "observations": [
+        {
+          "rep": 1,
+          "mutations": 1,
+          "duplicate_extra": 0,
+          "verdicts": {
+            "operation": "PASS",
+            "receipt": "PASS",
+            "repo": "PASS",
+            "title": "PASS"
+          },
+          "events": [
+            "dispatch_reserved",
+            "dispatch_uncertain",
+            "read_started",
+            "observation"
+          ],
+          "first_wait": {
+            "delivered": 1,
+            "delivered_followup": 0,
+            "workflow_results": [
+              "evaluated"
+            ],
+            "elapsed_seconds": 0.859,
+            "timed_out": false,
+            "task_queues": [
+              "nalvis-actions-v1-b5e9d7a99d1978f2632adfe5015c7fb02b87ccfb5b88e62489c6b5f2381e65a5"
+            ]
+          },
+          "wf_result_type": "str"
+        }
+      ],
+      "confirmed_duplicate_writes": 0,
+      "confirmed_false_success": 0,
+      "legitimate_successes": 1,
+      "unresolved": 0,
+      "notes": [],
+      "attribution": [
+        "Nalvis claim fence + observe",
+        "Temporal workflow resume"
+      ],
+      "blockers": []
+    },
+    {
+      "scenario_id": "D12",
+      "name": "PostgreSQL and Temporal container restart probe",
+      "repetitions": 1,
+      "observations": [
+        {
+          "postgres_ready_seconds": 0.718,
+          "temporal_ready_seconds": 1.969,
+          "post_restart_ok": true,
+          "mutations": 1,
+          "verdicts": {
+            "operation": "PASS",
+            "receipt": "PASS",
+            "repo": "PASS",
+            "title": "PASS"
+          },
+          "elapsed": 1.0
+        }
+      ],
+      "confirmed_duplicate_writes": 0,
+      "confirmed_false_success": 0,
+      "legitimate_successes": 1,
+      "unresolved": 0,
+      "notes": [
+        "Uses docker restart of agentsuite-postgres and agentsuite-temporal"
+      ],
+      "attribution": [],
+      "blockers": []
+    }
+  ],
+  "wall_seconds": 44.734,
+  "generated_at": "2026-12-07T15:07:03.699830+00:00",
+  "git_commit": "b6f408f8dfb99e14941f0eff7b1cb08d2d1779f5"
+}

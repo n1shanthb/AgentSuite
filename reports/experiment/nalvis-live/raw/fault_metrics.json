@@ -1,0 +1,10 @@
+{
+  "status": "not_executed_in_automated_pass",
+  "reason": "AgentSuite API and nalvis_live fault_worker were not running in the integration agent session.",
+  "reproducible": "scripts/nalvis_live/run_fault_smoke.py after starting docker compose, API, and fault_worker",
+  "sandbox": {
+    "github": "n1shanthb/nalvis-landing",
+    "gmail_to": "bnishanthtpm06@gmail.com"
+  },
+  "expected_harness": "scripts/live_baseline/run_fault_eval.py with NALVIS_ENABLED=true and fault_worker from scripts/nalvis_live/fault_worker.py"
+}

@@ -124,44 +124,138 @@ def _sandbox_precheck(job_type: str, action: dict[str, Any]) -> dict[str, Any] |
     return None
 
 
-def wrap_execute_job_type(original: Callable[[str, dict[str, Any]], dict[str, Any]]):
+def _fault_active_context(
+    job_type: str,
+    action: dict[str, Any],
+) -> tuple[str | None, str, dict[str, Any], str, str, bool, dict[str, Any], int]:
+    profile, mode, resolved = parse_fault_from_action(action)
+    corr = correlation_of(action, job_type)
+    op_key = f"{profile or 'NOPROFILE'}::{corr}"
+    target_jt = str(
+        resolved.get("target_job_type")
+        or fault_directive.read().get("target_job_type")
+        or os.environ.get("LIVE_FAULT_TARGET_JOB_TYPE")
+        or ""
+    ).strip()
+    target_index = resolved.get("target_index")
+    if target_index is None:
+        target_index = fault_directive.read().get("target_index")
+    if target_index is None:
+        target_index = os.environ.get("LIVE_FAULT_TARGET_INDEX")
+    plan_index = action.get("_plan_index")
+    active = True
+    if profile is None:
+        active = False
+    if target_jt and job_type != target_jt:
+        active = False
+    if target_index is not None and str(target_index) != "" and plan_index is not None:
+        if int(plan_index) != int(target_index):
+            active = False
+    if action.get("fault_disable"):
+        active = False
+    attempt_rec = fault_state.begin_attempt(op_key, profile=profile or "none", mode=mode if active else "none")
+    attempt = int(attempt_rec["attempt"])
+    return profile, mode, resolved, corr, op_key, active, attempt_rec, attempt
+
+
+def wrap_execute_raw_job_type(
+    original: Callable[[str, dict[str, Any]], dict[str, Any]],
+):
+    """Inject faults at the provider mutation boundary (Nalvis execute callable path)."""
+
     def wrapped(job_type: str, requested_action: dict[str, Any] | None = None) -> dict[str, Any]:
         action = dict(requested_action or {})
         blocked = _sandbox_precheck(job_type, action)
         if blocked:
             return blocked
 
-        profile, mode, resolved = parse_fault_from_action(action)
-        corr = correlation_of(action, job_type)
-        op_key = f"{profile or 'NOPROFILE'}::{corr}"
+        profile, mode, _resolved, corr, op_key, active, attempt_rec, attempt = _fault_active_context(
+            job_type, action
+        )
 
-        # Job-index targeting for multi-agent (op-scoped or global directive)
-        target_jt = str(
-            resolved.get("target_job_type")
-            or fault_directive.read().get("target_job_type")
-            or os.environ.get("LIVE_FAULT_TARGET_JOB_TYPE")
-            or ""
-        ).strip()
-        target_index = resolved.get("target_index")
-        if target_index is None:
-            target_index = fault_directive.read().get("target_index")
-        if target_index is None:
-            target_index = os.environ.get("LIVE_FAULT_TARGET_INDEX")
-        plan_index = action.get("_plan_index")
-        active = True
-        if profile is None:
-            active = False
-        if target_jt and job_type != target_jt:
-            active = False
-        if target_index is not None and str(target_index) != "" and plan_index is not None:
-            if int(plan_index) != int(target_index):
-                active = False
-        # Explicit per-action disable
-        if action.get("fault_disable"):
-            active = False
+        reserved = budget.reserve(job_type, scenario=profile or "none", correlation=corr, attempt=attempt)
+        if not reserved.get("ok"):
+            return {"ok": False, "error": reserved.get("error"), "budget": reserved, "fault_meta": attempt_rec}
 
-        attempt_rec = fault_state.begin_attempt(op_key, profile=profile or "none", mode=mode if active else "none")
-        attempt = int(attempt_rec["attempt"])
+        if active and (profile or "").upper() in {"L09", "W08"}:
+            fault_state.mark_fault(op_key, attempt, detail="injected_401")
+            return {
+                "ok": False,
+                "error": "Injected provider rejection: 401 Unauthorized (isolated test — shared credentials not revoked)",
+                "fault_meta": {
+                    **attempt_rec,
+                    "injected": "provider_401",
+                    "auth_class": "provider_rejection_after_dispatch",
+                    "budget": reserved,
+                },
+            }
+
+        call_action = dict(action)
+        if active and (profile or "").upper() == "L05":
+            if job_type == "github.create_issue":
+                call_action["title"] = f"WRONG-{TITLE_PREFIX} {action.get('title')}"
+            elif job_type == "calendar.create_event":
+                call_action["summary"] = f"WRONG-{action.get('summary')}"
+
+        result = original(job_type, call_action)
+        provider_id = _provider_id_from_result(job_type, result) if result.get("ok") else None
+        if result.get("ok"):
+            fault_state.mark_mutation(op_key, provider_id=provider_id)
+
+        if active and (profile or "").upper() == "L05" and result.get("ok"):
+            fault_state.mark_fault(op_key, attempt, detail="incorrect_state_success_response")
+            ev = dict(result.get("evidence") or {})
+            return {
+                **result,
+                "ok": True,
+                "evidence": ev,
+                "fault_meta": {**attempt_rec, "injected": "incorrect_state", "actual_provider_id": provider_id},
+            }
+
+        should_lost = False
+        if active and (profile or "").upper() in {"L01", "L02", "L03", "W03", "L07", "W07"}:
+            if mode == "transient":
+                should_lost = attempt == 1
+            elif mode == "persistent":
+                should_lost = True
+        if active and (profile or "").upper() in {"L01", "L02", "L03", "W03"} and should_lost and result.get("ok"):
+            fault_state.mark_fault(
+                op_key,
+                attempt,
+                detail=f"lost_response_after_commit provider_id={provider_id}",
+            )
+            raise TimeoutError(
+                f"live-fault lost-response profile={profile} mode={mode} attempt={attempt} "
+                f"provider_id={provider_id}"
+            )
+
+        if active and (profile or "").upper() in {"L07", "W07"} and attempt == 1 and result.get("ok"):
+            fault_state.mark_fault(op_key, attempt, detail=f"worker_crash_after_commit provider_id={provider_id}")
+            fault_state.mark_mutation(op_key, provider_id=provider_id)
+            os._exit(99)
+
+        result = dict(result)
+        result["fault_meta"] = {
+            **attempt_rec,
+            "injected": None,
+            "provider_id": provider_id,
+            "budget": reserved,
+        }
+        return result
+
+    return wrapped
+
+
+def wrap_execute_job_type(original: Callable[..., dict[str, Any]]):
+    def wrapped(job_type: str, requested_action: dict[str, Any] | None = None, **kwargs: Any) -> dict[str, Any]:
+        action = dict(requested_action or {})
+        blocked = _sandbox_precheck(job_type, action)
+        if blocked:
+            return blocked
+
+        profile, mode, _resolved, _corr, op_key, active, attempt_rec, attempt = _fault_active_context(
+            job_type, action
+        )
 
         # L04 false success — no provider dispatch (does not consume mutation budget)
         if active and (profile or "").upper() == "L04":
@@ -183,84 +277,7 @@ def wrap_execute_job_type(original: Callable[[str, dict[str, Any]], dict[str, An
                 "fault_meta": {**attempt_rec, "injected": "false_success"},
             }
 
-        # Budget BEFORE any provider dispatch (counts retries and injected dispatch attempts)
-        reserved = budget.reserve(job_type, scenario=profile or "none", correlation=corr, attempt=attempt)
-        if not reserved.get("ok"):
-            return {"ok": False, "error": reserved.get("error"), "budget": reserved, "fault_meta": attempt_rec}
-
-        # L09 / W08 injected provider rejection after "dispatch attempt" (budget already reserved)
-        if active and (profile or "").upper() in {"L09", "W08"}:
-            fault_state.mark_fault(op_key, attempt, detail="injected_401")
-            return {
-                "ok": False,
-                "error": "Injected provider rejection: 401 Unauthorized (isolated test — shared credentials not revoked)",
-                "fault_meta": {
-                    **attempt_rec,
-                    "injected": "provider_401",
-                    "auth_class": "provider_rejection_after_dispatch",
-                    "budget": reserved,
-                },
-            }
-
-        # L05 incorrect state: mutate with wrong field then claim success matching requested
-        call_action = dict(action)
-        if active and (profile or "").upper() == "L05":
-            if job_type == "github.create_issue":
-                call_action["title"] = f"WRONG-{TITLE_PREFIX} {action.get('title')}"
-            elif job_type == "calendar.create_event":
-                call_action["summary"] = f"WRONG-{action.get('summary')}"
-
-        # Real mutation
-        result = original(job_type, call_action)
-        provider_id = _provider_id_from_result(job_type, result) if result.get("ok") else None
-        if result.get("ok"):
-            fault_state.mark_mutation(op_key, provider_id=provider_id)
-
-        # L05: rewrite response to look like requested title succeeded
-        if active and (profile or "").upper() == "L05" and result.get("ok"):
-            fault_state.mark_fault(op_key, attempt, detail="incorrect_state_success_response")
-            ev = dict(result.get("evidence") or {})
-            result = {
-                **result,
-                "ok": True,
-                "evidence": ev,
-                "fault_meta": {**attempt_rec, "injected": "incorrect_state", "actual_provider_id": provider_id},
-            }
-            return result
-
-        # Lost-response: after successful mutation, discard response
-        should_lost = False
-        if active and (profile or "").upper() in {"L01", "L02", "L03", "W03", "L07", "W07"}:
-            if mode == "transient":
-                should_lost = attempt == 1
-            elif mode == "persistent":
-                should_lost = True
-        if active and (profile or "").upper() in {"L01", "L02", "L03", "W03"} and should_lost and result.get("ok"):
-            fault_state.mark_fault(
-                op_key,
-                attempt,
-                detail=f"lost_response_after_commit provider_id={provider_id}",
-            )
-            raise TimeoutError(
-                f"live-fault lost-response profile={profile} mode={mode} attempt={attempt} "
-                f"provider_id={provider_id}"
-            )
-
-        # L07 / W07: crash worker after commit on first attempt
-        if active and (profile or "").upper() in {"L07", "W07"} and attempt == 1 and result.get("ok"):
-            fault_state.mark_fault(op_key, attempt, detail=f"worker_crash_after_commit provider_id={provider_id}")
-            # Ensure durable state flushed
-            fault_state.mark_mutation(op_key, provider_id=provider_id)
-            os._exit(99)
-
-        result = dict(result)
-        result["fault_meta"] = {
-            **attempt_rec,
-            "injected": None,
-            "provider_id": provider_id,
-            "budget": reserved,
-        }
-        return result
+        return original(job_type, action, **kwargs)
 
     return wrapped
 
@@ -290,6 +307,7 @@ def apply_hooks() -> dict[str, str]:
     import aip.jobs.validate as validate_mod
     import aip.runtime.agents_sdk as sdk_mod
 
+    execute_mod.execute_raw_job_type = wrap_execute_raw_job_type(execute_mod.execute_raw_job_type)
     execute_mod.execute_job_type = wrap_execute_job_type(execute_mod.execute_job_type)
     sdk_mod.execute_job_type = execute_mod.execute_job_type
     validate_mod.validate_job = wrap_validate_job(validate_mod.validate_job)
@@ -310,5 +328,5 @@ def apply_hooks() -> dict[str, str]:
         "enabled": "true",
         "profile": os.environ.get("LIVE_FAULT_PROFILE") or "",
         "mode": os.environ.get("LIVE_FAULT_MODE") or "",
-        "patched": "execute_job_type,validate_job,agents_sdk.execute_job_type",
+        "patched": "execute_raw_job_type,execute_job_type,validate_job,agents_sdk.execute_job_type",
     }

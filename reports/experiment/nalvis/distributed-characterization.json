@@ -3,43 +3,19 @@
   "dsn": "postgresql://agentsuite:agentsuite@localhost:5432/nalvis",
   "temporal": "localhost:7233",
   "task_queue_prefix": "nalvis-actions-v1",
-  "elapsed_seconds": 158.703,
+  "elapsed_seconds": 44.734,
   "total_confirmed_duplicate_writes": 0,
   "total_confirmed_false_success": 0,
-  "total_legitimate_successes": 30,
+  "total_legitimate_successes": 8,
   "total_unresolved": 0,
   "scenarios": [
     {
       "scenario_id": "D01",
       "name": "Lost response after commit via Temporal lifecycle",
-      "repetitions": 5,
+      "repetitions": 1,
       "observations": [
         {
           "rep": 1,
-          "ok": true,
-          "status": "succeeded",
-          "mutations": 1,
-          "duplicate_extra": 0,
-          "verdicts": {
-            "operation": "PASS",
-            "receipt": "PASS",
-            "repo": "PASS",
-            "title": "PASS"
-          },
-          "events": [
-            "dispatch_reserved",
-            "dispatch_uncertain",
-            "read_started",
-            "observation"
-          ],
-          "elapsed": 0.938,
-          "queues": [
-            "nalvis-actions-v1-f70544a133f36cac649edbd879e8068ca2dbcd4a9752bdd91e0083a0938af02f"
-          ],
-          "oracle": "data\\nalvis\\oracle\\provider-69082f4d8a894e87aff28f3ffd7ff056.sqlite"
-        },
-        {
-          "rep": 2,
           "ok": true,
           "status": "succeeded",
           "mutations": 1,
@@ -58,86 +34,14 @@
           ],
           "elapsed": 0.906,
           "queues": [
-            "nalvis-actions-v1-8bd649afd85892f3323e4fbaa1220f4a8a65fd38deece990c06604e5804d1b84"
+            "nalvis-actions-v1-00d2542edadd9713344e72af0104ab1f70448a2bf92f7bf4724a7ba2e079005d"
           ],
-          "oracle": "data\\nalvis\\oracle\\provider-e87dbab30fcf4d8ca9cc647a5094b60a.sqlite"
-        },
-        {
-          "rep": 3,
-          "ok": true,
-          "status": "succeeded",
-          "mutations": 1,
-          "duplicate_extra": 0,
-          "verdicts": {
-            "operation": "PASS",
-            "receipt": "PASS",
-            "repo": "PASS",
-            "title": "PASS"
-          },
-          "events": [
-            "dispatch_reserved",
-            "dispatch_uncertain",
-            "read_started",
-            "observation"
-          ],
-          "elapsed": 0.953,
-          "queues": [
-            "nalvis-actions-v1-345ecad69ab284237e19c16fe749f7779da0e89d61a2eba9466205a73b3d4137"
-          ],
-          "oracle": "data\\nalvis\\oracle\\provider-f6a6462e29ca48409d1a0870a0816acf.sqlite"
-        },
-        {
-          "rep": 4,
-          "ok": true,
-          "status": "succeeded",
-          "mutations": 1,
-          "duplicate_extra": 0,
-          "verdicts": {
-            "operation": "PASS",
-            "receipt": "PASS",
-            "repo": "PASS",
-            "title": "PASS"
-          },
-          "events": [
-            "dispatch_reserved",
-            "dispatch_uncertain",
-            "read_started",
-            "observation"
-          ],
-          "elapsed": 0.937,
-          "queues": [
-            "nalvis-actions-v1-b93b69185781b4d4aa608f68e2bf8023f16bf7fe472cdfdbf974a5add8c79402"
-          ],
-          "oracle": "data\\nalvis\\oracle\\provider-18bafe230cf3428c870715a354b2c153.sqlite"
-        },
-        {
-          "rep": 5,
-          "ok": true,
-          "status": "succeeded",
-          "mutations": 1,
-          "duplicate_extra": 0,
-          "verdicts": {
-            "operation": "PASS",
-            "receipt": "PASS",
-            "repo": "PASS",
-            "title": "PASS"
-          },
-          "events": [
-            "dispatch_reserved",
-            "dispatch_uncertain",
-            "read_started",
-            "observation"
-          ],
-          "elapsed": 0.844,
-          "queues": [
-            "nalvis-actions-v1-2f675f281ff76dfb4fe160d39d1cc5163505dbcbd4cfbf037892843794a3f053"
-          ],
-          "oracle": "data\\nalvis\\oracle\\provider-b1d2d98c6ef146d2a953d172c22a8b41.sqlite"
+          "oracle": "data\\nalvis\\oracle\\provider-c956ee14b6384ca18953c1878f21de3d.sqlite"
         }
       ],
       "confirmed_duplicate_writes": 0,
       "confirmed_false_success": 0,
-      "legitimate_successes": 5,
+      "legitimate_successes": 1,
       "unresolved": 0,
       "notes": [],
       "attribution": [
@@ -149,63 +53,25 @@
     {
       "scenario_id": "D04",
       "name": "Genuine parallel submissions of the same business_operation_id",
-      "repetitions": 3,
+      "repetitions": 1,
       "observations": [
         {
           "rep": 1,
           "mutations": 1,
           "duplicate_extra": 0,
-          "parallel_errors": [
-            "SerializationFailure: could not serialize access due to concurrent update",
-            "SerializationFailure: could not serialize access due to concurrent update",
-            "SerializationFailure: could not serialize access due to concurrent update"
-          ],
+          "parallel_errors": [],
           "verdicts": {
             "operation": "PASS",
             "receipt": "PASS",
             "repo": "PASS",
             "title": "PASS"
           },
-          "elapsed": 0.953
-        },
-        {
-          "rep": 2,
-          "mutations": 1,
-          "duplicate_extra": 0,
-          "parallel_errors": [
-            "SerializationFailure: could not serialize access due to concurrent update",
-            "SerializationFailure: could not serialize access due to concurrent update",
-            "SerializationFailure: could not serialize access due to concurrent update"
-          ],
-          "verdicts": {
-            "operation": "PASS",
-            "receipt": "PASS",
-            "repo": "PASS",
-            "title": "PASS"
-          },
-          "elapsed": 0.844
-        },
-        {
-          "rep": 3,
-          "mutations": 1,
-          "duplicate_extra": 0,
-          "parallel_errors": [
-            "SerializationFailure: could not serialize access due to concurrent update",
-            "SerializationFailure: could not serialize access due to concurrent update",
-            "SerializationFailure: could not serialize access due to concurrent update"
-          ],
-          "verdicts": {
-            "operation": "PASS",
-            "receipt": "PASS",
-            "repo": "PASS",
-            "title": "PASS"
-          },
-          "elapsed": 0.859
+          "elapsed": 0.938
         }
       ],
       "confirmed_duplicate_writes": 0,
       "confirmed_false_success": 0,
-      "legitimate_successes": 3,
+      "legitimate_successes": 1,
       "unresolved": 0,
       "notes": [],
       "attribution": [
@@ -217,59 +83,15 @@
     {
       "scenario_id": "D05",
       "name": "Cross-run identity: same business_operation_id vs new job:{id} fallback",
-      "repetitions": 5,
+      "repetitions": 1,
       "observations": [
         {
           "rep": 1,
-          "shared_op": "shared-intent-b6124b2d",
+          "shared_op": "shared-intent-5e966c05",
           "shared_mutations": 1,
           "job_fallback_ops": [
-            "asop:as-92d772ebb2:experiment:github.create_issue:job:job-a-0-00b2a9",
-            "asop:as-92d772ebb2:experiment:github.create_issue:job:job-b-0-e34487"
-          ],
-          "total_mutations": 3,
-          "intentional_distinct_not_suppressed": true
-        },
-        {
-          "rep": 2,
-          "shared_op": "shared-intent-04ce55b3",
-          "shared_mutations": 1,
-          "job_fallback_ops": [
-            "asop:as-884474e4db:experiment:github.create_issue:job:job-a-1-ae8c7f",
-            "asop:as-884474e4db:experiment:github.create_issue:job:job-b-1-ee3d14"
-          ],
-          "total_mutations": 3,
-          "intentional_distinct_not_suppressed": true
-        },
-        {
-          "rep": 3,
-          "shared_op": "shared-intent-97887a6d",
-          "shared_mutations": 1,
-          "job_fallback_ops": [
-            "asop:as-400ac8ddf3:experiment:github.create_issue:job:job-a-2-d2948c",
-            "asop:as-400ac8ddf3:experiment:github.create_issue:job:job-b-2-988456"
-          ],
-          "total_mutations": 3,
-          "intentional_distinct_not_suppressed": true
-        },
-        {
-          "rep": 4,
-          "shared_op": "shared-intent-982cf394",
-          "shared_mutations": 1,
-          "job_fallback_ops": [
-            "asop:as-d769992e84:experiment:github.create_issue:job:job-a-3-5e8f24",
-            "asop:as-d769992e84:experiment:github.create_issue:job:job-b-3-e2e206"
-          ],
-          "total_mutations": 3,
-          "intentional_distinct_not_suppressed": true
-        },
-        {
-          "rep": 5,
-          "shared_op": "shared-intent-f646c7af",
-          "shared_mutations": 1,
-          "job_fallback_ops": [
-            "asop:as-3e066b793b:experiment:github.create_issue:job:job-a-4-e4cf8c",
-            "asop:as-3e066b793b:experiment:github.create_issue:job:job-b-4-7a1d93"
+            "asop:as-a8b030876e:nalvis-live:github.create_issue:job:job-a-0-39c0e0",
+            "asop:as-a8b030876e:nalvis-live:github.create_issue:job:job-b-0-7d5fd5"
           ],
           "total_mutations": 3,
           "intentional_distinct_not_suppressed": true
@@ -277,7 +99,7 @@
       ],
       "confirmed_duplicate_writes": 0,
       "confirmed_false_success": 0,
-      "legitimate_successes": 15,
+      "legitimate_successes": 3,
       "unresolved": 0,
       "notes": [
         "job:{id} fallback does NOT dedupe across workflow runs with new job IDs.",
@@ -292,98 +114,10 @@
     {
       "scenario_id": "D06",
       "name": "Provider success without mutation \u2014 independent observe must not PASS",
-      "repetitions": 5,
+      "repetitions": 1,
       "observations": [
         {
           "rep": 1,
-          "claimed_ok": false,
-          "mutations": 0,
-          "verdicts": {
-            "operation": "NO_EVIDENCE",
-            "receipt": "NO_EVIDENCE",
-            "repo": "NO_EVIDENCE",
-            "title": "NO_EVIDENCE"
-          },
-          "events": [
-            "dispatch_reserved",
-            "read_started",
-            "observation",
-            "read_started",
-            "observation",
-            "read_started",
-            "observation"
-          ],
-          "timed_out": true,
-          "false_execution_success": false,
-          "false_verification_pass": false
-        },
-        {
-          "rep": 2,
-          "claimed_ok": false,
-          "mutations": 0,
-          "verdicts": {
-            "operation": "NO_EVIDENCE",
-            "receipt": "NO_EVIDENCE",
-            "repo": "NO_EVIDENCE",
-            "title": "NO_EVIDENCE"
-          },
-          "events": [
-            "dispatch_reserved",
-            "read_started",
-            "observation",
-            "read_started",
-            "observation",
-            "read_started",
-            "observation"
-          ],
-          "timed_out": true,
-          "false_execution_success": false,
-          "false_verification_pass": false
-        },
-        {
-          "rep": 3,
-          "claimed_ok": false,
-          "mutations": 0,
-          "verdicts": {
-            "operation": "NO_EVIDENCE",
-            "receipt": "NO_EVIDENCE",
-            "repo": "NO_EVIDENCE",
-            "title": "NO_EVIDENCE"
-          },
-          "events": [
-            "dispatch_reserved",
-            "read_started",
-            "observation",
-            "read_started",
-            "observation"
-          ],
-          "timed_out": true,
-          "false_execution_success": false,
-          "false_verification_pass": false
-        },
-        {
-          "rep": 4,
-          "claimed_ok": false,
-          "mutations": 0,
-          "verdicts": {
-            "operation": "NO_EVIDENCE",
-            "receipt": "NO_EVIDENCE",
-            "repo": "NO_EVIDENCE",
-            "title": "NO_EVIDENCE"
-          },
-          "events": [
-            "dispatch_reserved",
-            "read_started",
-            "observation",
-            "read_started",
-            "observation"
-          ],
-          "timed_out": true,
-          "false_execution_success": false,
-          "false_verification_pass": false
-        },
-        {
-          "rep": 5,
           "claimed_ok": false,
           "mutations": 0,
           "verdicts": {
@@ -420,36 +154,10 @@
     {
       "scenario_id": "D08",
       "name": "Verification unavailable \u2192 NO_EVIDENCE",
-      "repetitions": 3,
+      "repetitions": 1,
       "observations": [
         {
           "rep": 1,
-          "ok": false,
-          "mutations": 1,
-          "verdicts": {
-            "operation": "NO_EVIDENCE",
-            "receipt": "NO_EVIDENCE",
-            "repo": "NO_EVIDENCE",
-            "title": "NO_EVIDENCE"
-          },
-          "timed_out": true,
-          "all_no_evidence": true
-        },
-        {
-          "rep": 2,
-          "ok": false,
-          "mutations": 1,
-          "verdicts": {
-            "operation": "NO_EVIDENCE",
-            "receipt": "NO_EVIDENCE",
-            "repo": "NO_EVIDENCE",
-            "title": "NO_EVIDENCE"
-          },
-          "timed_out": true,
-          "all_no_evidence": true
-        },
-        {
-          "rep": 3,
           "ok": false,
           "mutations": 1,
           "verdicts": {
@@ -473,7 +181,7 @@
     {
       "scenario_id": "D10",
       "name": "Downstream held until upstream PASS on Temporal path",
-      "repetitions": 3,
+      "repetitions": 1,
       "observations": [
         {
           "rep": 1,
@@ -492,50 +200,12 @@
             "operation": "PASS",
             "receipt": "PASS"
           },
-          "elapsed": 6.234
-        },
-        {
-          "rep": 2,
-          "held_before": "held",
-          "up_mutations": 1,
-          "down_mutations": 1,
-          "up_verdicts": {
-            "operation": "PASS",
-            "receipt": "PASS",
-            "repo": "PASS",
-            "title": "PASS"
-          },
-          "down_verdicts": {
-            "body": "PASS",
-            "issue_number": "PASS",
-            "operation": "PASS",
-            "receipt": "PASS"
-          },
-          "elapsed": 6.359
-        },
-        {
-          "rep": 3,
-          "held_before": "held",
-          "up_mutations": 1,
-          "down_mutations": 1,
-          "up_verdicts": {
-            "operation": "PASS",
-            "receipt": "PASS",
-            "repo": "PASS",
-            "title": "PASS"
-          },
-          "down_verdicts": {
-            "body": "PASS",
-            "issue_number": "PASS",
-            "operation": "PASS",
-            "receipt": "PASS"
-          },
-          "elapsed": 6.282
+          "elapsed": 6.391
         }
       ],
       "confirmed_duplicate_writes": 0,
       "confirmed_false_success": 0,
-      "legitimate_successes": 3,
+      "legitimate_successes": 1,
       "unresolved": 0,
       "notes": [],
       "attribution": [
@@ -547,22 +217,10 @@
     {
       "scenario_id": "D11",
       "name": "Unauthorized dispatch rejected",
-      "repetitions": 3,
+      "repetitions": 1,
       "observations": [
         {
           "rep": 1,
-          "ok": false,
-          "mutations": 0,
-          "error": "nalvis authorization rejected: Dispatch requires authorization"
-        },
-        {
-          "rep": 2,
-          "ok": false,
-          "mutations": 0,
-          "error": "nalvis authorization rejected: Dispatch requires authorization"
-        },
-        {
-          "rep": 3,
           "ok": false,
           "mutations": 0,
           "error": "nalvis authorization rejected: Dispatch requires authorization"
@@ -579,7 +237,7 @@
     {
       "scenario_id": "D03",
       "name": "Worker terminated after provider commit; restarted worker reconciles",
-      "repetitions": 3,
+      "repetitions": 1,
       "observations": [
         {
           "rep": 1,
@@ -603,70 +261,10 @@
             "workflow_results": [
               "evaluated"
             ],
-            "elapsed_seconds": 1.11,
+            "elapsed_seconds": 0.859,
             "timed_out": false,
             "task_queues": [
-              "nalvis-actions-v1-bf4ac77c6b8971ed58afe6b1b9fd30a8c5c4438c2b81aef0f31bce2a05c025bd"
-            ]
-          },
-          "wf_result_type": "str"
-        },
-        {
-          "rep": 2,
-          "mutations": 1,
-          "duplicate_extra": 0,
-          "verdicts": {
-            "operation": "PASS",
-            "receipt": "PASS",
-            "repo": "PASS",
-            "title": "PASS"
-          },
-          "events": [
-            "dispatch_reserved",
-            "dispatch_uncertain",
-            "read_started",
-            "observation"
-          ],
-          "first_wait": {
-            "delivered": 1,
-            "delivered_followup": 0,
-            "workflow_results": [
-              "evaluated"
-            ],
-            "elapsed_seconds": 0.875,
-            "timed_out": false,
-            "task_queues": [
-              "nalvis-actions-v1-fc1c0fa27a8ef51f3d24c273095974393f426d97ec1ade8e21f291ad51f855f0"
-            ]
-          },
-          "wf_result_type": "str"
-        },
-        {
-          "rep": 3,
-          "mutations": 1,
-          "duplicate_extra": 0,
-          "verdicts": {
-            "operation": "PASS",
-            "receipt": "PASS",
-            "repo": "PASS",
-            "title": "PASS"
-          },
-          "events": [
-            "dispatch_reserved",
-            "dispatch_uncertain",
-            "read_started",
-            "observation"
-          ],
-          "first_wait": {
-            "delivered": 1,
-            "delivered_followup": 0,
-            "workflow_results": [
-              "evaluated"
-            ],
-            "elapsed_seconds": 0.891,
-            "timed_out": false,
-            "task_queues": [
-              "nalvis-actions-v1-fd10f48cf4d9119e90239a4f0dec546edf3df01c92b731517047f6b56efac0a5"
+              "nalvis-actions-v1-b5e9d7a99d1978f2632adfe5015c7fb02b87ccfb5b88e62489c6b5f2381e65a5"
             ]
           },
           "wf_result_type": "str"
@@ -674,7 +272,7 @@
       ],
       "confirmed_duplicate_writes": 0,
       "confirmed_false_success": 0,
-      "legitimate_successes": 3,
+      "legitimate_successes": 1,
       "unresolved": 0,
       "notes": [],
       "attribution": [
@@ -689,8 +287,8 @@
       "repetitions": 1,
       "observations": [
         {
-          "postgres_ready_seconds": 0.719,
-          "temporal_ready_seconds": 4.39,
+          "postgres_ready_seconds": 0.718,
+          "temporal_ready_seconds": 1.969,
           "post_restart_ok": true,
           "mutations": 1,
           "verdicts": {
@@ -699,7 +297,7 @@
             "repo": "PASS",
             "title": "PASS"
           },
-          "elapsed": 0.969
+          "elapsed": 1.0
         }
       ],
       "confirmed_duplicate_writes": 0,
@@ -713,7 +311,7 @@
       "blockers": []
     }
   ],
-  "wall_seconds": 158.703,
-  "generated_at": "2026-12-07T05:39:44.593680+00:00",
-  "git_commit": "8cc69cdf70d69c41b077345973144894a2d87e25"
+  "wall_seconds": 44.734,
+  "generated_at": "2026-12-07T15:07:03.699830+00:00",
+  "git_commit": "b6f408f8dfb99e14941f0eff7b1cb08d2d1779f5"
 }

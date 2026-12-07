@@ -22,7 +22,7 @@ class NalvisSettings(BaseSettings):
     # sandbox | off — production mutations are never enabled by this experiment.
     nalvis_mode: str = "sandbox"
     nalvis_tenant: str = "agentsuite-sandbox"
-    nalvis_environment: str = "experiment"
+    nalvis_environment: str = "nalvis-live"
     # local SQLite ledger (CI / characterization) or postgres (shared Temporal path)
     nalvis_backend: str = "sqlite"  # sqlite | postgres
     nalvis_sqlite_path: str = "data/nalvis/ledger.sqlite"
@@ -34,7 +34,10 @@ class NalvisSettings(BaseSettings):
     nalvis_signing_key_path: str = "data/nalvis/experiment-signing.key"
     nalvis_grant_ttl_seconds: int = Field(default=600, ge=30, le=86400)
     # Comma-separated job types initially integrated (pilot expands incrementally).
-    nalvis_job_types: str = "github.create_issue,github.comment_issue"
+    nalvis_job_types: str = (
+        "github.create_issue,github.comment_issue,gmail.send_email,calendar.create_event"
+    )
+    nalvis_wait_timeout_seconds: int = Field(default=120, ge=10, le=600)
 
 
 nalvis_settings = NalvisSettings()

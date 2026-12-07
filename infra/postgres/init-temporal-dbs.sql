@@ -3,3 +3,6 @@ CREATE DATABASE temporal;
 CREATE DATABASE temporal_visibility;
 GRANT ALL PRIVILEGES ON DATABASE temporal TO agentsuite;
 GRANT ALL PRIVILEGES ON DATABASE temporal_visibility TO agentsuite;
+-- Isolated Nalvis ledger (never the app DB schema).
+CREATE DATABASE nalvis;
+GRANT ALL PRIVILEGES ON DATABASE nalvis TO agentsuite;

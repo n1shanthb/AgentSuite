@@ -98,7 +98,6 @@ def execute_via_nalvis(
             "nalvis": {"skipped": True, "reason": "hil_denied"},
         }
 
-    runtime = get_runtime()
     action, operation = ensure_business_operation_id(
         requested_action or {},
         tenant=nalvis_settings.nalvis_tenant,
@@ -114,6 +113,18 @@ def execute_via_nalvis(
     subj = subject or str(action.get("subject") or action.get("repo") or params.get("repo") or "sandbox")
     requires = _requires_from_action(action)
 
+    if nalvis_settings.nalvis_backend == "postgres":
+        from aip.nalvis.live_cluster import run_distributed_sync
+
+        dist = run_distributed_sync(
+            job_type,
+            action,
+            job_id=job_id,
+            timeout=float(nalvis_settings.nalvis_wait_timeout_seconds),
+        )
+        return _map_distributed_result(job_type, action, operation, params, expected, dist)
+
+    runtime = get_runtime()
     args = (operation, version, subj, params, expected)
     # Authorization bound to approved intent + scope (request_for digest).
     request = runtime.request_for(*args, requires=requires)
@@ -268,3 +279,100 @@ def execute_via_nalvis(
 def _public_result(result: dict[str, Any]) -> dict[str, Any]:
     keep = ("decision", "lifecycle", "verdicts", "facts", "entry_classification")
     return {k: result.get(k) for k in keep if k in result}
+
+
+def _evidence_refs_from_facts(
+    job_type: str,
+    facts: dict[str, Any],
+    params: dict[str, Any],
+    operation: str,
+) -> dict[str, Any]:
+    refs: dict[str, Any] = {"business_operation_id": operation}
+    if job_type == "github.create_issue":
+        repo = str(facts.get("repo") or params.get("repo") or "n1shanthb/nalvis-landing")
+        num = str(facts.get("issue_number") or "")
+        refs.update(
+            {
+                "repo": repo,
+                "issue_number": num,
+                "issue_url": f"https://github.com/{repo}/issues/{num}" if num else "",
+            }
+        )
+    elif job_type == "github.comment_issue":
+        refs.update(
+            {
+                "issue_number": str(facts.get("issue_number") or params.get("issue_number") or ""),
+                "body": str(facts.get("body") or params.get("body") or ""),
+            }
+        )
+    elif job_type == "gmail.send_email":
+        refs.update(
+            {
+                "message_id": str(facts.get("message_id") or ""),
+                "thread_id": str(facts.get("message_id") or ""),
+                "to": str(facts.get("to") or params.get("to") or ""),
+            }
+        )
+    elif job_type == "calendar.create_event":
+        refs.update(
+            {
+                "event_id": str(facts.get("event_id") or ""),
+                "calendar_id": str(facts.get("calendar_id") or "primary"),
+                "html_link": "",
+            }
+        )
+    return refs
+
+
+def _map_distributed_result(
+    job_type: str,
+    action: dict[str, Any],
+    operation: str,
+    params: dict[str, Any],
+    expected: dict[str, Any],
+    dist: dict[str, Any],
+) -> dict[str, Any]:
+    ev = dict(dist.get("nalvis") or {})
+    verdicts = dict(ev.get("verdicts") or {})
+    facts = dict(ev.get("facts") or {})
+    history = list(ev.get("events") or [])
+    uncertain = "dispatch_uncertain" in history
+    all_pass = bool(dist.get("ok")) and bool(verdicts) and all(v == "PASS" for v in verdicts.values())
+    if dist.get("nalvis", {}).get("decision") == "held":
+        return {
+            "ok": False,
+            "error": "nalvis dependency held — upstream evidence not satisfied",
+            "status": "pending",
+            "business_operation_id": operation,
+            "nalvis": {"decision": "held", "verdicts": verdicts, "history": history},
+        }
+    if all_pass:
+        refs = _evidence_refs_from_facts(job_type, facts, params, operation)
+        return {
+            "ok": True,
+            "status": "succeeded",
+            "business_operation_id": operation,
+            "evidence": {
+                "jobType": job_type,
+                "job_type": job_type,
+                "refs": {str(k): v for k, v in refs.items()},
+                "collectedAt": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+            },
+            "nalvis": {"decision": "completed", "verdicts": verdicts, "history": history, "wait": dist.get("wait")},
+            "_via": "nalvis_distributed",
+        }
+    if uncertain:
+        return {
+            "ok": False,
+            "error": "nalvis uncertain outcome — reconcile required",
+            "status": "uncertain",
+            "business_operation_id": operation,
+            "nalvis": {"decision": "uncertain", "verdicts": verdicts, "history": history, "wait": dist.get("wait")},
+        }
+    return {
+        "ok": False,
+        "error": f"nalvis lifecycle failed status={dist.get('status')}",
+        "status": str(dist.get("status") or "failed"),
+        "business_operation_id": operation,
+        "nalvis": {"verdicts": verdicts, "history": history, "wait": dist.get("wait")},
+    }
