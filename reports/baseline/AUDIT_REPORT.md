@@ -17,7 +17,9 @@ Anchored to `AUTHORITY.md`:
 | Item | Value |
 |------|--------|
 | Starting branch | `architecture/v2-foundation` @ `cb4a1a4` |
-| Restoration branch | `fix/agentsuite-runtime-restoration` @ `dba3b06` (created; not pushed) |
+| Restoration branch | `fix/agentsuite-runtime-restoration` (created; not pushed) |
+| Primary restoration commit | `3f31044` — connectivity + director/calendar/frontend fixes |
+| Branch tip | `git rev-parse HEAD` (includes baseline docs + preserved V2 WIP) |
 | Uncommitted WIP | Preserved on the new branch (V2 brain/knowledge + restoration fixes) |
 | Original branch | Untouched (no merge/push) |
 

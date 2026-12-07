@@ -1,7 +1,8 @@
 # AgentSuite runtime restoration baseline
 
 **Branch:** `fix/agentsuite-runtime-restoration`  
-**Final commit:** `dba3b0666355383cba04e9aab900c333c9b056cb`  
+**Restoration fix commit:** `3f31044`  
+**Branch tip:** use `git rev-parse HEAD` on this branch (not pushed)  
 **Date:** 2026-12-07 (local)  
 **Environment:** Windows 10, Python 3.11.9, Node 22.13.0, Docker Desktop
 
