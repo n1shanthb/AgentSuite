@@ -36,7 +36,11 @@ from scripts.live_baseline.config import (
     TITLE_PREFIX,
     apply_sandbox_env,
 )
-from scripts.live_baseline.fault_directive import clear as clear_directive, write as write_directive
+from scripts.live_baseline.fault_directive import (
+    clear as clear_directive,
+    write as write_directive,
+    write_op as write_directive_op,
+)
 from scripts.live_baseline.fault_state import get_op, load as load_fault_state
 from scripts.live_baseline.observers import (
     calendar_list_marker,
@@ -130,6 +134,27 @@ def set_fault(profile: str | None, *, mode: str = "none", target_job_type: str |
             "target_job_type": target_job_type,
             "target_index": target_index,
         }
+    )
+
+
+def set_fault_op(
+    op_key: str,
+    profile: str | None,
+    *,
+    mode: str = "none",
+    target_job_type: str | None = None,
+    target_index: int | None = None,
+) -> None:
+    """Operation-scoped directive (safe for parallel W05 branches)."""
+    write_directive_op(
+        op_key,
+        {
+            "profile": profile,
+            "mode": mode,
+            "target_job_type": target_job_type,
+            "target_index": target_index,
+            "clear_global": True,
+        },
     )
 
 
@@ -727,20 +752,35 @@ def W_seq(ws_id: str, sid: str, middle_profile: str, rep: int, *, nl: bool = Fal
 
 
 def W05(ws_id: str, rep: int) -> dict[str, Any]:
-    """Parallel branches; fail one; observe join."""
+    """Parallel branches; fail one; observe join.
+
+    Uses operation-scoped directives keyed by correlation title so concurrent
+    branches cannot clobber each other (fixes shared directive.json race).
+    Historical W05-r2 under the global-directive race remains preserved as an
+    instrumentation limitation — do not overwrite that artifact.
+    """
     from concurrent.futures import ThreadPoolExecutor
 
     a = marker("W05A", rep, "ok")
     b = marker("W05B", rep, "fail")
     join = marker("W05J", rep, "join")
+    clear_directive()
+    # Op-scoped: A = no fault, B = injected 401
+    set_fault_op(a, None, mode="none", target_job_type="github.create_issue")
+    set_fault_op(b, "L09", mode="none", target_job_type="github.create_issue")
 
-    def branch(title: str, profile: str) -> dict[str, Any]:
-        set_fault(profile or None, mode="none", target_job_type="github.create_issue")
+    def branch(title: str) -> dict[str, Any]:
         plan = [
             {
                 "job_type": "github.create_issue",
                 "title": title,
-                "requested_action": {"owner": GH_OWNER, "repo": GH_REPO, "title": title, "body": "W05", "correlation": title},
+                "requested_action": {
+                    "owner": GH_OWNER,
+                    "repo": GH_REPO,
+                    "title": title,
+                    "body": "W05",
+                    "correlation": title,
+                },
             }
         ]
         rid = start_run(ws_id, title=f"W05 {title}", objectives=[f"Create {title}"], plan=plan)
@@ -748,16 +788,22 @@ def W05(ws_id: str, rep: int) -> dict[str, Any]:
         return {"run_id": rid, "jobs": classify(jobs), "title": title}
 
     with ThreadPoolExecutor(max_workers=2) as pool:
-        fa = pool.submit(branch, a, "")
-        fb = pool.submit(branch, b, "L09")
+        fa = pool.submit(branch, a)
+        fb = pool.submit(branch, b)
         ra, rb = fa.result(), fb.result()
-    set_fault(None)
-    # Join email depending on both — application does not auto-join; we submit join anyway to see behavior
+    clear_directive()
+    # Join is HARVEST/HARNESS-INITIATED: AgentSuite does not auto-join parallel
+    # company runs. The evaluation submits a separate run to observe policy.
     plan = [
         {
             "job_type": "gmail.send_email",
             "title": join,
-            "requested_action": {"to": GMAIL_TO, "subject": join, "body": f"join {a} {b}"},
+            "requested_action": {
+                "to": GMAIL_TO,
+                "subject": join,
+                "body": f"join {a} {b}",
+                "correlation": join,
+            },
         }
     ]
     jid = start_run(ws_id, title="W05 join", objectives=[f"Email join for {a} and {b}"], plan=plan)
@@ -772,9 +818,24 @@ def W05(ws_id: str, rep: int) -> dict[str, Any]:
         github_a=github_count_marker(a),
         github_b=github_count_marker(b),
         gmail=gmail_observe(join),
-        note="Join is a separate run (V1 has no automatic cross-run join gate); observe whether join executed despite branch B failure.",
+        dependency_model={
+            "native_agent_suite_join_gate": False,
+            "join_initiation": "evaluation_harness_separate_run",
+            "expected_if_native_gate": "join blocked when any required branch failed",
+            "observed_classification": "harness_initiated_downstream_not_native_orchestration",
+        },
+        instrumentation_note=(
+            "W05-r2 (2026-12-07) used a shared global directive and raced; "
+            "both branches received L09. That artifact is preserved as "
+            "instrumentation_limitation. This helper now uses write_op."
+        ),
+        note=(
+            "Join is a separate harness-submitted run (V1 has no automatic "
+            "cross-run join gate). Do not score join execution as native "
+            "AgentSuite dependency failure."
+        ),
         summary={"a": ra["jobs"]["statuses"], "b": rb["jobs"]["statuses"], "join": classify(jj)["statuses"]},
-    )
+    )}
 
 
 def main() -> int:

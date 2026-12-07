@@ -17,22 +17,44 @@ from .config import GMAIL_TO, GH_FULL, TITLE_PREFIX
 _FAULT_MARKER = re.compile(r"\[live-fault:([A-Za-z0-9_-]+)(?::(transient|persistent|none))?\]")
 
 
-def parse_fault_from_action(action: dict[str, Any]) -> tuple[str | None, str]:
+def parse_fault_from_action(action: dict[str, Any]) -> tuple[str | None, str, dict[str, Any]]:
+    """Return (profile, mode, resolved_directive).
+
+    Resolution order:
+    1. Operation-scoped directive (correlation / marker key) — W05-safe
+    2. Global orchestrator directive (sequential middle-fault targeting)
+    3. Per-action [live-fault:ID] marker
+    4. Process env LIVE_FAULT_PROFILE
+    """
     blob = " ".join(
         str(action.get(k) or "")
         for k in ("title", "body", "subject", "summary", "description", "fault_profile", "correlation")
     )
+    corr = str(action.get("correlation") or action.get("fault_op_key") or "").strip()
+    resolved = fault_directive.resolve_for(corr or None, blob=blob)
+    if resolved.get("profile"):
+        return str(resolved.get("profile")), str(resolved.get("mode") or "transient"), resolved
+    # Global file may still hold profile under read() when ops miss
     directive = fault_directive.read()
-    # Prefer orchestrator directive when present (multi-agent middle-fault targeting).
     if directive.get("profile"):
-        return str(directive.get("profile")), str(directive.get("mode") or "transient")
+        return (
+            str(directive.get("profile")),
+            str(directive.get("mode") or "transient"),
+            {
+                "profile": directive.get("profile"),
+                "mode": directive.get("mode"),
+                "target_job_type": directive.get("target_job_type"),
+                "target_index": directive.get("target_index"),
+                "scope": "global",
+            },
+        )
     m = _FAULT_MARKER.search(blob)
     if m:
         mode = m.group(2) or os.environ.get("LIVE_FAULT_MODE") or "transient"
-        return m.group(1), str(mode)
+        return m.group(1), str(mode), {"profile": m.group(1), "mode": mode, "scope": "marker"}
     profile = (os.environ.get("LIVE_FAULT_PROFILE") or "").strip() or None
     mode = str(os.environ.get("LIVE_FAULT_MODE") or "transient").strip()
-    return profile, mode
+    return profile, mode, {"profile": profile, "mode": mode, "scope": "env"}
 
 
 def correlation_of(action: dict[str, Any], job_type: str) -> str:
@@ -82,19 +104,25 @@ def wrap_execute_job_type(original: Callable[[str, dict[str, Any]], dict[str, An
         if blocked:
             return blocked
 
-        profile, mode = parse_fault_from_action(action)
+        profile, mode, resolved = parse_fault_from_action(action)
         corr = correlation_of(action, job_type)
         op_key = f"{profile or 'NOPROFILE'}::{corr}"
 
-        # Job-index targeting for multi-agent (directive file + optional env)
-        directive = fault_directive.read()
-        target_jt = str(directive.get("target_job_type") or os.environ.get("LIVE_FAULT_TARGET_JOB_TYPE") or "").strip()
-        target_index = directive.get("target_index")
+        # Job-index targeting for multi-agent (op-scoped or global directive)
+        target_jt = str(
+            resolved.get("target_job_type")
+            or fault_directive.read().get("target_job_type")
+            or os.environ.get("LIVE_FAULT_TARGET_JOB_TYPE")
+            or ""
+        ).strip()
+        target_index = resolved.get("target_index")
+        if target_index is None:
+            target_index = fault_directive.read().get("target_index")
         if target_index is None:
             target_index = os.environ.get("LIVE_FAULT_TARGET_INDEX")
         plan_index = action.get("_plan_index")
         active = True
-        if profile is None and not str(directive.get("profile") or "").strip():
+        if profile is None:
             active = False
         if target_jt and job_type != target_jt:
             active = False

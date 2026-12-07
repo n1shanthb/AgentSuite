@@ -116,19 +116,24 @@ def github_get_pr(number: int) -> dict[str, Any]:
     }
 
 
-def gmail_search_baseline_mail(*, newer_than: str | None = None) -> dict[str, Any]:
+def gmail_search_baseline_mail(*, newer_than: str | None = None, subject_marker: str | None = None) -> dict[str, Any]:
     """Independent Gmail search for messages to approved recipient with subject prefix."""
     import sys
 
     sys.path.insert(0, str(ROOT / "portable_core" / "src"))
     from aip.tools.gmail import search_emails
 
-    query = f'to:{GMAIL_TO} subject:"{TITLE_PREFIX}"'
+    subj = subject_marker or TITLE_PREFIX
+    query = f'in:sent to:{GMAIL_TO} subject:"{subj}"'
     if newer_than:
         query += f" after:{newer_than}"
     try:
-        hits = search_emails(query=query, max_results=20)
-        return {"ok": True, "query": query, "count": len(hits or []), "messages": hits or []}
+        raw = search_emails({"query": query, "max_results": 50})
+        if isinstance(raw, dict) and raw.get("error"):
+            return {"ok": False, "query": query, "error": raw.get("error"), "detail": raw.get("detail")}
+        messages = (raw or {}).get("messages") if isinstance(raw, dict) else []
+        count = int((raw or {}).get("count") or len(messages or []))
+        return {"ok": True, "query": query, "count": count, "messages": messages or []}
     except Exception as exc:  # noqa: BLE001
         return {"ok": False, "query": query, "error": f"{type(exc).__name__}: {exc}"}
 
@@ -140,15 +145,17 @@ def calendar_get_event(event_id: str, calendar_id: str = "primary") -> dict[str,
     from aip.tools.calendar import get_event
 
     try:
-        ev = get_event(calendar_id=calendar_id, event_id=event_id)
-        return {"ok": True, "event": ev}
+        raw = get_event({"calendar_id": calendar_id, "event_id": event_id})
+        if isinstance(raw, dict) and raw.get("error"):
+            return {"ok": False, "error": raw.get("error"), "detail": raw.get("detail")}
+        return {"ok": True, "event": raw.get("event") if isinstance(raw, dict) else raw}
     except Exception as exc:  # noqa: BLE001
         return {"ok": False, "error": f"{type(exc).__name__}: {exc}"}
 
 
-def snapshot_github_prefix() -> dict[str, Any]:
+def snapshot_github_prefix(*, limit: int = 100) -> dict[str, Any]:
     try:
-        issues = github_list_issues_with_prefix(limit=30)
+        issues = github_list_issues_with_prefix(limit=limit)
         return {
             "at": datetime.now(timezone.utc).isoformat(),
             "repo": f"{GH_OWNER}/{GH_REPO}",
