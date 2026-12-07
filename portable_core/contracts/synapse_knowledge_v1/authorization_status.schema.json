@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "agentsuite.synapse.knowledge.v1/authorization_status.schema.json",
+  "title": "AuthorizationStatus",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contract_version",
+    "synapse_tenant_id",
+    "principal_id",
+    "allowed",
+    "observed_at",
+    "knowledge_scope_version_ids"
+  ],
+  "properties": {
+    "contract_version": { "const": "agentsuite.synapse.knowledge.v1" },
+    "synapse_tenant_id": { "type": "string", "minLength": 1 },
+    "principal_id": { "type": "string", "minLength": 1 },
+    "allowed": { "type": "boolean" },
+    "observed_at": { "type": "string", "format": "date-time" },
+    "knowledge_scope_version_ids": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "deny_reason": { "type": ["string", "null"] }
+  }
+}

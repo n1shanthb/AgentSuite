@@ -1,6 +1,9 @@
-"""Agent specialization catalog + synthesis proposals (meaning layer).
+"""LEGACY V1: Agent specialization catalog + synthesis proposals.
 
-Catalog entries are Authority specializations — not scenario if-trees.
+**Legacy-only.** Authority V2 forbids treating SPECIALIZATION_CATALOG as the
+complete agent universe. Prefer ``aip.architecture.LegacyCatalogAgentSynthesizer``
+when explicitly selecting V1 compatibility.
+
 Without an LLM key, proposals are inventory-grounded catalog instantiations
 (system present + scopes exist → specialization templates for that system).
 """

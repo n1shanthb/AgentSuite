@@ -1,4 +1,9 @@
-"""Deterministic auditor — groundedness gate for agent proposals."""
+"""Deterministic auditor — groundedness gate for agent proposals.
+
+Used by legacy catalog synthesis and remains valid for groundedness checks.
+V2 Organizational Brain will need its own/extended auditors; do not assume
+this module restores SPECIALIZATION_CATALOG tools for non-catalog identities.
+"""
 
 from __future__ import annotations
 

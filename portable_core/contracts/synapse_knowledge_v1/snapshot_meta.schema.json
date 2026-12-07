@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "agentsuite.synapse.knowledge.v1/snapshot_meta.schema.json",
+  "title": "KnowledgeSnapshotMeta",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contract_version",
+    "snapshot_id",
+    "sequence",
+    "created_at",
+    "synapse_tenant_id",
+    "ontology_version",
+    "schema_version",
+    "fact_scope",
+    "acl_policy",
+    "export_principal_id",
+    "knowledge_scope_version_ids",
+    "content_hash",
+    "hash_alg",
+    "entity_count",
+    "fact_count",
+    "byte_size",
+    "validation_passed"
+  ],
+  "properties": {
+    "contract_version": { "const": "agentsuite.synapse.knowledge.v1" },
+    "snapshot_id": { "type": "string", "minLength": 1 },
+    "sequence": { "type": "integer", "minimum": 0 },
+    "created_at": { "type": "string", "format": "date-time" },
+    "synapse_tenant_id": { "type": "string", "minLength": 1 },
+    "agentsuite_company_id_hint": { "type": ["string", "null"] },
+    "ontology_version": { "type": "string", "minLength": 1 },
+    "schema_version": { "type": "string", "minLength": 1 },
+    "fact_scope": { "enum": ["active", "all"] },
+    "acl_policy": { "enum": ["strict", "balanced", "permissive"] },
+    "export_principal_id": { "type": "string", "minLength": 1 },
+    "knowledge_scope_version_ids": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "content_hash": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "hash_alg": { "const": "sha256" },
+    "entity_count": { "type": "integer", "minimum": 0 },
+    "fact_count": { "type": "integer", "minimum": 0 },
+    "byte_size": { "type": "integer", "minimum": 0 },
+    "validation_passed": { "const": true }
+  }
+}

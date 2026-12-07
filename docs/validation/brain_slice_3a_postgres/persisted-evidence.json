@@ -1,0 +1,658 @@
+{
+  "captured_at": "2026-11-25T05:53:29.298556+00:00",
+  "evidence_kind": "executed_deterministic_synthetic_fixtures_on_real_postgresql_and_temporal",
+  "live_model_status": "blocked_provider_auth_or_billing",
+  "inference_calls_authorized_or_made_by_this_verifier": false,
+  "database": {
+    "host": "127.0.0.1",
+    "port": 55432,
+    "name": "brain_slice3a_disposable",
+    "version": "16.16 (Debian 16.16-1.pgdg13+1)"
+  },
+  "alembic_revision": "20261125_0002",
+  "postgres_temporal_tests": {
+    "tests": 68,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "regression_tests": {
+    "tests": 76,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "tables": [
+    "brain_hypothesis_attempts",
+    "brain_jobs",
+    "brain_leases",
+    "brain_proposal_audit_events",
+    "brain_proposals",
+    "brain_subject_fingerprints",
+    "brain_subjects"
+  ],
+  "constraints": [
+    {
+      "name": "brain_hypothesis_attempts_company_id_fkey",
+      "type": "f",
+      "table_name": "brain_hypothesis_attempts",
+      "definition": "FOREIGN KEY (company_id) REFERENCES companies(id)"
+    },
+    {
+      "name": "brain_hypothesis_attempts_pkey",
+      "type": "p",
+      "table_name": "brain_hypothesis_attempts",
+      "definition": "PRIMARY KEY (attempt_id)"
+    },
+    {
+      "name": "fk_brain_hyp_job_scope",
+      "type": "f",
+      "table_name": "brain_hypothesis_attempts",
+      "definition": "FOREIGN KEY (job_id, company_id, knowledge_view_id) REFERENCES brain_jobs(job_id, company_id, knowledge_view_id) ON DELETE CASCADE DEFERRABLE INITIALLY DEFERRED"
+    },
+    {
+      "name": "brain_jobs_company_id_fkey",
+      "type": "f",
+      "table_name": "brain_jobs",
+      "definition": "FOREIGN KEY (company_id) REFERENCES companies(id)"
+    },
+    {
+      "name": "brain_jobs_pkey",
+      "type": "p",
+      "table_name": "brain_jobs",
+      "definition": "PRIMARY KEY (job_id)"
+    },
+    {
+      "name": "brain_jobs_status_check",
+      "type": "c",
+      "table_name": "brain_jobs",
+      "definition": "CHECK ((status = ANY (ARRAY['running'::text, 'succeeded'::text, 'failed_assessment'::text, 'blocked_knowledge'::text, 'blocked_authz'::text, 'blocked_policy'::text, 'needs_more_evidence'::text])))"
+    },
+    {
+      "name": "ck_brain_jobs_pin_tuple",
+      "type": "c",
+      "table_name": "brain_jobs",
+      "definition": "CHECK ((((pin_snapshot_id IS NULL) AND (pin_snapshot_ref_id IS NULL) AND (pin_content_hash IS NULL) AND (pin_epoch IS NULL)) OR ((pin_snapshot_id IS NOT NULL) AND (pin_snapshot_ref_id IS NOT NULL) AND (pin_content_hash IS NOT NULL) AND (pin_epoch IS NOT NULL))))"
+    },
+    {
+      "name": "ck_brain_jobs_terminal_completed",
+      "type": "c",
+      "table_name": "brain_jobs",
+      "definition": "CHECK ((((status = 'running'::text) AND (completed_at IS NULL)) OR ((status <> 'running'::text) AND (completed_at IS NOT NULL))))"
+    },
+    {
+      "name": "fk_brain_jobs_pin_snapshot",
+      "type": "f",
+      "table_name": "brain_jobs",
+      "definition": "FOREIGN KEY (company_id, pin_snapshot_ref_id) REFERENCES knowledge_snapshots(company_id, snapshot_ref_id) DEFERRABLE INITIALLY DEFERRED"
+    },
+    {
+      "name": "uq_brain_jobs_id_company_view",
+      "type": "u",
+      "table_name": "brain_jobs",
+      "definition": "UNIQUE (job_id, company_id, knowledge_view_id)"
+    },
+    {
+      "name": "brain_leases_company_id_fkey",
+      "type": "f",
+      "table_name": "brain_leases",
+      "definition": "FOREIGN KEY (company_id) REFERENCES companies(id)"
+    },
+    {
+      "name": "brain_leases_pkey",
+      "type": "p",
+      "table_name": "brain_leases",
+      "definition": "PRIMARY KEY (company_id, knowledge_view_id)"
+    },
+    {
+      "name": "ck_brain_lease_token",
+      "type": "c",
+      "table_name": "brain_leases",
+      "definition": "CHECK ((fencing_token > 0))"
+    },
+    {
+      "name": "ck_brain_leases_expiry",
+      "type": "c",
+      "table_name": "brain_leases",
+      "definition": "CHECK ((expires_at > acquired_at))"
+    },
+    {
+      "name": "brain_proposal_audit_events_from_status_check",
+      "type": "c",
+      "table_name": "brain_proposal_audit_events",
+      "definition": "CHECK (((from_status IS NULL) OR (from_status = ANY (ARRAY['pending'::text, 'accepted'::text, 'rejected'::text]))))"
+    },
+    {
+      "name": "brain_proposal_audit_events_pkey",
+      "type": "p",
+      "table_name": "brain_proposal_audit_events",
+      "definition": "PRIMARY KEY (event_id)"
+    },
+    {
+      "name": "brain_proposal_audit_events_proposal_id_audit_version_key",
+      "type": "u",
+      "table_name": "brain_proposal_audit_events",
+      "definition": "UNIQUE (proposal_id, audit_version)"
+    },
+    {
+      "name": "brain_proposal_audit_events_proposal_id_fkey",
+      "type": "f",
+      "table_name": "brain_proposal_audit_events",
+      "definition": "FOREIGN KEY (proposal_id) REFERENCES brain_proposals(proposal_id)"
+    },
+    {
+      "name": "brain_proposal_audit_events_to_status_check",
+      "type": "c",
+      "table_name": "brain_proposal_audit_events",
+      "definition": "CHECK ((to_status = ANY (ARRAY['pending'::text, 'accepted'::text, 'rejected'::text])))"
+    },
+    {
+      "name": "ck_brain_audit_transition",
+      "type": "c",
+      "table_name": "brain_proposal_audit_events",
+      "definition": "CHECK ((((from_status IS NULL) AND (to_status = ANY (ARRAY['pending'::text, 'accepted'::text]))) OR ((from_status = 'pending'::text) AND (to_status = ANY (ARRAY['accepted'::text, 'rejected'::text])))))"
+    },
+    {
+      "name": "brain_proposals_audit_status_check",
+      "type": "c",
+      "table_name": "brain_proposals",
+      "definition": "CHECK ((audit_status = ANY (ARRAY['pending'::text, 'accepted'::text, 'rejected'::text])))"
+    },
+    {
+      "name": "brain_proposals_body_hash_check",
+      "type": "c",
+      "table_name": "brain_proposals",
+      "definition": "CHECK ((body_hash ~ '^sha256:[0-9a-f]{64}$'::text))"
+    },
+    {
+      "name": "brain_proposals_company_id_fkey",
+      "type": "f",
+      "table_name": "brain_proposals",
+      "definition": "FOREIGN KEY (company_id) REFERENCES companies(id)"
+    },
+    {
+      "name": "brain_proposals_decision_check",
+      "type": "c",
+      "table_name": "brain_proposals",
+      "definition": "CHECK ((decision = ANY (ARRAY['propose_automation'::text, 'no_automation'::text, 'propose_subject_merge'::text, 'propose_subject_split'::text])))"
+    },
+    {
+      "name": "brain_proposals_pkey",
+      "type": "p",
+      "table_name": "brain_proposals",
+      "definition": "PRIMARY KEY (proposal_id)"
+    },
+    {
+      "name": "ck_brain_proposals_activation_off",
+      "type": "c",
+      "table_name": "brain_proposals",
+      "definition": "CHECK ((activation_eligible IS FALSE))"
+    },
+    {
+      "name": "ck_brain_proposals_body_activation_flag",
+      "type": "c",
+      "table_name": "brain_proposals",
+      "definition": "CHECK ((((body_json -> 'activation_eligible'::text) = 'false'::jsonb) IS TRUE))"
+    },
+    {
+      "name": "ck_brain_proposals_body_mode",
+      "type": "c",
+      "table_name": "brain_proposals",
+      "definition": "CHECK ((((body_json ->> 'mode'::text) = 'discovery_only'::text) IS TRUE))"
+    },
+    {
+      "name": "ck_brain_proposals_no_synthesis",
+      "type": "c",
+      "table_name": "brain_proposals",
+      "definition": "CHECK (((((body_json -> 'agents'::text) = '[]'::jsonb) AND ((body_json -> 'workflows'::text) = '[]'::jsonb)) IS TRUE))"
+    },
+    {
+      "name": "fk_brain_proposals_job_scope",
+      "type": "f",
+      "table_name": "brain_proposals",
+      "definition": "FOREIGN KEY (job_id, company_id, knowledge_view_id) REFERENCES brain_jobs(job_id, company_id, knowledge_view_id) DEFERRABLE INITIALLY DEFERRED"
+    },
+    {
+      "name": "fk_brain_proposals_subject_scope",
+      "type": "f",
+      "table_name": "brain_proposals",
+      "definition": "FOREIGN KEY (subject_id, company_id, knowledge_view_id) REFERENCES brain_subjects(subject_id, company_id, knowledge_view_id) DEFERRABLE INITIALLY DEFERRED"
+    },
+    {
+      "name": "trg_brain_proposals_audit_required",
+      "type": "t",
+      "table_name": "brain_proposals",
+      "definition": "TRIGGER DEFERRABLE INITIALLY DEFERRED"
+    },
+    {
+      "name": "uq_brain_proposal_subject_scope",
+      "type": "u",
+      "table_name": "brain_proposals",
+      "definition": "UNIQUE (proposal_id, subject_id, company_id, knowledge_view_id)"
+    },
+    {
+      "name": "brain_subject_fingerprints_company_id_fkey",
+      "type": "f",
+      "table_name": "brain_subject_fingerprints",
+      "definition": "FOREIGN KEY (company_id) REFERENCES companies(id)"
+    },
+    {
+      "name": "brain_subject_fingerprints_job_id_fkey",
+      "type": "f",
+      "table_name": "brain_subject_fingerprints",
+      "definition": "FOREIGN KEY (job_id) REFERENCES brain_jobs(job_id)"
+    },
+    {
+      "name": "brain_subject_fingerprints_pkey",
+      "type": "p",
+      "table_name": "brain_subject_fingerprints",
+      "definition": "PRIMARY KEY (fingerprint_id)"
+    },
+    {
+      "name": "fk_brain_fp_job_scope",
+      "type": "f",
+      "table_name": "brain_subject_fingerprints",
+      "definition": "FOREIGN KEY (job_id, company_id, knowledge_view_id) REFERENCES brain_jobs(job_id, company_id, knowledge_view_id) DEFERRABLE INITIALLY DEFERRED"
+    },
+    {
+      "name": "fk_brain_fp_subject_scope",
+      "type": "f",
+      "table_name": "brain_subject_fingerprints",
+      "definition": "FOREIGN KEY (subject_id, company_id, knowledge_view_id) REFERENCES brain_subjects(subject_id, company_id, knowledge_view_id) ON DELETE CASCADE DEFERRABLE INITIALLY DEFERRED"
+    },
+    {
+      "name": "uq_brain_fp_subject_assignment",
+      "type": "u",
+      "table_name": "brain_subject_fingerprints",
+      "definition": "UNIQUE (company_id, knowledge_view_id, fingerprint_value, subject_id)"
+    },
+    {
+      "name": "brain_subjects_company_id_fkey",
+      "type": "f",
+      "table_name": "brain_subjects",
+      "definition": "FOREIGN KEY (company_id) REFERENCES companies(id)"
+    },
+    {
+      "name": "brain_subjects_grounding_status_check",
+      "type": "c",
+      "table_name": "brain_subjects",
+      "definition": "CHECK ((grounding_status = ANY (ARRAY['active'::text, 'evidence_withdrawn'::text, 'knowledge_stale'::text])))"
+    },
+    {
+      "name": "brain_subjects_pkey",
+      "type": "p",
+      "table_name": "brain_subjects",
+      "definition": "PRIMARY KEY (subject_id)"
+    },
+    {
+      "name": "brain_subjects_status_check",
+      "type": "c",
+      "table_name": "brain_subjects",
+      "definition": "CHECK ((status = ANY (ARRAY['open'::text, 'resolved'::text, 'merged'::text, 'split'::text, 'suppressed'::text])))"
+    },
+    {
+      "name": "brain_subjects_subject_kind_check",
+      "type": "c",
+      "table_name": "brain_subjects",
+      "definition": "CHECK ((subject_kind = ANY (ARRAY['problem'::text, 'responsibility'::text])))"
+    },
+    {
+      "name": "fk_brain_subject_latest",
+      "type": "f",
+      "table_name": "brain_subjects",
+      "definition": "FOREIGN KEY (last_proposal_id, subject_id, company_id, knowledge_view_id) REFERENCES brain_proposals(proposal_id, subject_id, company_id, knowledge_view_id) DEFERRABLE INITIALLY DEFERRED"
+    },
+    {
+      "name": "fk_brain_subjects_origin_job",
+      "type": "f",
+      "table_name": "brain_subjects",
+      "definition": "FOREIGN KEY (created_by_job_id, company_id, knowledge_view_id) REFERENCES brain_jobs(job_id, company_id, knowledge_view_id) DEFERRABLE INITIALLY DEFERRED"
+    },
+    {
+      "name": "uq_brain_subjects_id_company_view",
+      "type": "u",
+      "table_name": "brain_subjects",
+      "definition": "UNIQUE (subject_id, company_id, knowledge_view_id)"
+    },
+    {
+      "name": "uq_knowledge_snapshots_company_ref",
+      "type": "u",
+      "table_name": "knowledge_snapshots",
+      "definition": "UNIQUE (company_id, snapshot_ref_id)"
+    }
+  ],
+  "triggers": [
+    {
+      "name": "trg_brain_jobs_pin_snapshot_match",
+      "table_name": "brain_jobs",
+      "definition": "CREATE TRIGGER trg_brain_jobs_pin_snapshot_match BEFORE INSERT OR UPDATE OF pin_snapshot_ref_id, pin_snapshot_id, pin_content_hash, company_id, knowledge_view_id ON public.brain_jobs FOR EACH ROW EXECUTE FUNCTION brain_jobs_pin_snapshot_match()"
+    },
+    {
+      "name": "trg_brain_audit_bind",
+      "table_name": "brain_proposal_audit_events",
+      "definition": "CREATE TRIGGER trg_brain_audit_bind BEFORE INSERT ON public.brain_proposal_audit_events FOR EACH ROW EXECUTE FUNCTION brain_audit_bind_transition()"
+    },
+    {
+      "name": "trg_brain_proposal_audit_no_update",
+      "table_name": "brain_proposal_audit_events",
+      "definition": "CREATE TRIGGER trg_brain_proposal_audit_no_update BEFORE DELETE OR UPDATE ON public.brain_proposal_audit_events FOR EACH ROW EXECUTE FUNCTION brain_proposal_audit_append_only()"
+    },
+    {
+      "name": "trg_brain_proposals_audit_required",
+      "table_name": "brain_proposals",
+      "definition": "CREATE CONSTRAINT TRIGGER trg_brain_proposals_audit_required AFTER INSERT OR UPDATE ON public.brain_proposals DEFERRABLE INITIALLY DEFERRED FOR EACH ROW EXECUTE FUNCTION brain_proposals_audit_event_required()"
+    },
+    {
+      "name": "trg_brain_proposals_body_hash",
+      "table_name": "brain_proposals",
+      "definition": "CREATE TRIGGER trg_brain_proposals_body_hash BEFORE INSERT ON public.brain_proposals FOR EACH ROW EXECUTE FUNCTION brain_proposals_verify_hash()"
+    },
+    {
+      "name": "trg_brain_proposals_immutable",
+      "table_name": "brain_proposals",
+      "definition": "CREATE TRIGGER trg_brain_proposals_immutable BEFORE INSERT OR UPDATE ON public.brain_proposals FOR EACH ROW EXECUTE FUNCTION brain_proposals_immutable_fields()"
+    },
+    {
+      "name": "trg_brain_proposals_no_delete",
+      "table_name": "brain_proposals",
+      "definition": "CREATE TRIGGER trg_brain_proposals_no_delete BEFORE DELETE ON public.brain_proposals FOR EACH ROW EXECUTE FUNCTION brain_proposal_audit_append_only()"
+    }
+  ],
+  "indexes": [
+    {
+      "tablename": "brain_hypothesis_attempts",
+      "indexname": "brain_hypothesis_attempts_pkey",
+      "indexdef": "CREATE UNIQUE INDEX brain_hypothesis_attempts_pkey ON public.brain_hypothesis_attempts USING btree (attempt_id)"
+    },
+    {
+      "tablename": "brain_jobs",
+      "indexname": "brain_jobs_pkey",
+      "indexdef": "CREATE UNIQUE INDEX brain_jobs_pkey ON public.brain_jobs USING btree (job_id)"
+    },
+    {
+      "tablename": "brain_leases",
+      "indexname": "brain_leases_pkey",
+      "indexdef": "CREATE UNIQUE INDEX brain_leases_pkey ON public.brain_leases USING btree (company_id, knowledge_view_id)"
+    },
+    {
+      "tablename": "brain_proposal_audit_events",
+      "indexname": "brain_proposal_audit_events_pkey",
+      "indexdef": "CREATE UNIQUE INDEX brain_proposal_audit_events_pkey ON public.brain_proposal_audit_events USING btree (event_id)"
+    },
+    {
+      "tablename": "brain_proposal_audit_events",
+      "indexname": "brain_proposal_audit_events_proposal_id_audit_version_key",
+      "indexdef": "CREATE UNIQUE INDEX brain_proposal_audit_events_proposal_id_audit_version_key ON public.brain_proposal_audit_events USING btree (proposal_id, audit_version)"
+    },
+    {
+      "tablename": "brain_proposals",
+      "indexname": "brain_proposals_pkey",
+      "indexdef": "CREATE UNIQUE INDEX brain_proposals_pkey ON public.brain_proposals USING btree (proposal_id)"
+    },
+    {
+      "tablename": "brain_subject_fingerprints",
+      "indexname": "brain_subject_fingerprints_pkey",
+      "indexdef": "CREATE UNIQUE INDEX brain_subject_fingerprints_pkey ON public.brain_subject_fingerprints USING btree (fingerprint_id)"
+    },
+    {
+      "tablename": "brain_subjects",
+      "indexname": "brain_subjects_pkey",
+      "indexdef": "CREATE UNIQUE INDEX brain_subjects_pkey ON public.brain_subjects USING btree (subject_id)"
+    },
+    {
+      "tablename": "brain_subject_fingerprints",
+      "indexname": "ix_brain_fp_lookup",
+      "indexdef": "CREATE INDEX ix_brain_fp_lookup ON public.brain_subject_fingerprints USING btree (company_id, knowledge_view_id, fingerprint_value)"
+    },
+    {
+      "tablename": "brain_hypothesis_attempts",
+      "indexname": "ix_brain_hyp_attempts_job",
+      "indexdef": "CREATE INDEX ix_brain_hyp_attempts_job ON public.brain_hypothesis_attempts USING btree (job_id)"
+    },
+    {
+      "tablename": "brain_hypothesis_attempts",
+      "indexname": "ix_brain_hyp_attempts_retention",
+      "indexdef": "CREATE INDEX ix_brain_hyp_attempts_retention ON public.brain_hypothesis_attempts USING btree (retention_expires_at) WHERE ((revoked = false) AND (redacted = false))"
+    },
+    {
+      "tablename": "brain_jobs",
+      "indexname": "ix_brain_jobs_company_view_created",
+      "indexdef": "CREATE INDEX ix_brain_jobs_company_view_created ON public.brain_jobs USING btree (company_id, knowledge_view_id, created_at DESC)"
+    },
+    {
+      "tablename": "brain_jobs",
+      "indexname": "ix_brain_jobs_status_running",
+      "indexdef": "CREATE INDEX ix_brain_jobs_status_running ON public.brain_jobs USING btree (status) WHERE (status = 'running'::text)"
+    },
+    {
+      "tablename": "brain_proposal_audit_events",
+      "indexname": "ix_brain_proposal_audit_proposal",
+      "indexdef": "CREATE INDEX ix_brain_proposal_audit_proposal ON public.brain_proposal_audit_events USING btree (proposal_id, recorded_at)"
+    },
+    {
+      "tablename": "brain_proposals",
+      "indexname": "ix_brain_proposals_company_view_created",
+      "indexdef": "CREATE INDEX ix_brain_proposals_company_view_created ON public.brain_proposals USING btree (company_id, knowledge_view_id, created_at DESC)"
+    },
+    {
+      "tablename": "brain_proposals",
+      "indexname": "ix_brain_proposals_job",
+      "indexdef": "CREATE INDEX ix_brain_proposals_job ON public.brain_proposals USING btree (job_id)"
+    },
+    {
+      "tablename": "brain_proposals",
+      "indexname": "ix_brain_proposals_subject",
+      "indexdef": "CREATE INDEX ix_brain_proposals_subject ON public.brain_proposals USING btree (subject_id)"
+    },
+    {
+      "tablename": "brain_subjects",
+      "indexname": "ix_brain_subjects_company_view",
+      "indexdef": "CREATE INDEX ix_brain_subjects_company_view ON public.brain_subjects USING btree (company_id, knowledge_view_id)"
+    },
+    {
+      "tablename": "brain_subjects",
+      "indexname": "ix_brain_subjects_grounding",
+      "indexdef": "CREATE INDEX ix_brain_subjects_grounding ON public.brain_subjects USING btree (company_id, knowledge_view_id, grounding_status)"
+    },
+    {
+      "tablename": "brain_subject_fingerprints",
+      "indexname": "uq_brain_fp_subject_assignment",
+      "indexdef": "CREATE UNIQUE INDEX uq_brain_fp_subject_assignment ON public.brain_subject_fingerprints USING btree (company_id, knowledge_view_id, fingerprint_value, subject_id)"
+    },
+    {
+      "tablename": "brain_jobs",
+      "indexname": "uq_brain_jobs_id_company_view",
+      "indexdef": "CREATE UNIQUE INDEX uq_brain_jobs_id_company_view ON public.brain_jobs USING btree (job_id, company_id, knowledge_view_id)"
+    },
+    {
+      "tablename": "brain_proposals",
+      "indexname": "uq_brain_proposal_subject_scope",
+      "indexdef": "CREATE UNIQUE INDEX uq_brain_proposal_subject_scope ON public.brain_proposals USING btree (proposal_id, subject_id, company_id, knowledge_view_id)"
+    },
+    {
+      "tablename": "brain_subjects",
+      "indexname": "uq_brain_subjects_id_company_view",
+      "indexdef": "CREATE UNIQUE INDEX uq_brain_subjects_id_company_view ON public.brain_subjects USING btree (subject_id, company_id, knowledge_view_id)"
+    }
+  ],
+  "persisted_example": {
+    "job": {
+      "job_id": "pg_f88592e9f6304745a2f19039d4ec64d7",
+      "company_id": "default",
+      "knowledge_view_id": "tenant-a|svc_agentsuite_reader|fbfe2b7f4841c55a5e54ac678abecc83dbc789d305da7b42d182e6cb493c2d2d|active|strict",
+      "trigger": "manual_request",
+      "status": "succeeded",
+      "assessment_outcomes": [
+        "needs_more_evidence",
+        "automation_proposed",
+        "automation_proposed"
+      ],
+      "pin_snapshot_id": "snap_pos_1",
+      "pin_snapshot_ref_id": "a2d71517-406d-4a07-babf-0bf80c6ae9c7",
+      "pin_content_hash": "sha256:25ec69c0a27980a6a705e6910b8c22cc0eee91fb35a42b47ddd80e92dd582c00",
+      "pin_epoch": 0,
+      "lease_owner_id": "brain:3eb3da522a5b46bf97c3b82d183da200",
+      "lease_fencing_token": 2,
+      "error_json": null,
+      "metrics_json": {
+        "signal_count": 3,
+        "proposal_count": 2,
+        "hypothesis_count": 3,
+        "accepted_assessments": 2,
+        "hypothesis_generator": {
+          "provider_path": "deterministic"
+        }
+      },
+      "hypothesis_mode": "deterministic",
+      "created_at": "2026-11-25 05:53:13.272766+00:00",
+      "updated_at": "2026-11-25 05:53:17.499526+00:00",
+      "completed_at": "2026-11-25 05:53:17.499526+00:00",
+      "request_json": {
+        "mode": "discovery_only",
+        "job_id": "pg_f88592e9f6304745a2f19039d4ec64d7",
+        "trigger": "manual_request",
+        "company_id": "default",
+        "pin_policy": "latest_authorized",
+        "snapshot_id": "snap_pos_1",
+        "token_budget": 8000,
+        "force_timeout": false,
+        "subject_focus": null,
+        "knowledge_view_id": null,
+        "force_hypothesis_mode": "deterministic"
+      }
+    },
+    "proposal": {
+      "proposal_id": "bpp_9dd2f28edb96",
+      "job_id": "pg_f88592e9f6304745a2f19039d4ec64d7",
+      "company_id": "default",
+      "knowledge_view_id": "tenant-a|svc_agentsuite_reader|fbfe2b7f4841c55a5e54ac678abecc83dbc789d305da7b42d182e6cb493c2d2d|active|strict",
+      "subject_id": "prob_a2be4fcae922",
+      "decision": "propose_automation",
+      "body_json": {
+        "mode": "discovery_only",
+        "agents": [],
+        "dedupe": {
+          "action": "create_new",
+          "matched_agent_ids": [],
+          "matched_subject_ids": [
+            "prob_a2be4fcae922"
+          ],
+          "matched_fingerprints": [
+            "sha256:79b90db57bcbc43e9b33294b6bf19775fbe55557b1a7974452ca7c1dd47cd9af"
+          ],
+          "matched_workflow_ids": []
+        },
+        "lineage": {
+          "brain_version": "slice_3a",
+          "parent_subject_ids": [],
+          "supersedes_proposal_id": null,
+          "responds_to_reconciliation_id": null
+        },
+        "decision": "propose_automation",
+        "evidence": [
+          {
+            "ref": "kg:entity:svc_api",
+            "snapshot_id": "snap_pos_1",
+            "subject_ids": [
+              "prob_a2be4fcae922"
+            ],
+            "trust_class": "verified_external",
+            "source_system": "synapse",
+            "freshness_class": "current"
+          },
+          {
+            "ref": "kg:fact:f_dep_1",
+            "snapshot_id": "snap_pos_1",
+            "subject_ids": [
+              "prob_a2be4fcae922"
+            ],
+            "trust_class": "verified_external",
+            "source_system": "synapse",
+            "freshness_class": "current"
+          }
+        ],
+        "subjects": [
+          {
+            "status": "open",
+            "subject_id": "prob_a2be4fcae922",
+            "fingerprints": [
+              {
+                "value": "sha256:79b90db57bcbc43e9b33294b6bf19775fbe55557b1a7974452ca7c1dd47cd9af",
+                "algorithm": "evidence_v1",
+                "computed_at": "2026-11-25T05:53:17.464313Z",
+                "evidence_refs": [
+                  "kg:entity:svc_api",
+                  "kg:fact:f_dep_1"
+                ]
+              }
+            ],
+            "subject_kind": "problem",
+            "display_summary": "Resources with recurring/responsibility markers lack owned_by edges",
+            "grounding_status": "active"
+          }
+        ],
+        "rationale": "Deterministic signal missing_ownership with pin citations",
+        "workflows": [],
+        "company_id": "default",
+        "created_at": "2026-11-25T05:53:17.468014Z",
+        "proposal_id": "bpp_9dd2f28edb96",
+        "reuse_plans": [],
+        "audit_status": "accepted",
+        "reconciliation": {
+          "mode": "none",
+          "instructions": ""
+        },
+        "knowledge_view_id": "tenant-a|svc_agentsuite_reader|fbfe2b7f4841c55a5e54ac678abecc83dbc789d305da7b42d182e6cb493c2d2d|active|strict",
+        "audit_expectations": {
+          "forbid_activation": true,
+          "require_grounded_resources": true,
+          "require_known_capabilities": false,
+          "allow_non_executable_capabilities": true
+        },
+        "activation_eligible": false,
+        "subject_reconciliation": []
+      },
+      "body_hash": "sha256:d12c5776bd30214fae7424ab8a6ab6e7127cb741a7f9defddef92e5ff6bbe4a3",
+      "audit_version": 0,
+      "audit_status": "accepted",
+      "activation_eligible": false,
+      "lease_fencing_token": 2,
+      "created_at": "2026-11-25 05:53:17.472041+00:00"
+    },
+    "subject": {
+      "subject_id": "prob_a2be4fcae922",
+      "company_id": "default",
+      "knowledge_view_id": "tenant-a|svc_agentsuite_reader|fbfe2b7f4841c55a5e54ac678abecc83dbc789d305da7b42d182e6cb493c2d2d|active|strict",
+      "subject_kind": "problem",
+      "status": "open",
+      "grounding_status": "active",
+      "display_summary": "Resources with recurring/responsibility markers lack owned_by edges",
+      "evidence_refs": [
+        "kg:entity:svc_api",
+        "kg:fact:f_dep_1"
+      ],
+      "covering_agent_ids": [],
+      "covering_workflow_ids": [],
+      "last_proposal_id": "bpp_9dd2f28edb96",
+      "created_at": "2026-11-25 05:53:17.466147+00:00",
+      "updated_at": "2026-11-25 05:53:17.476653+00:00",
+      "created_by_job_id": "pg_f88592e9f6304745a2f19039d4ec64d7",
+      "last_lease_fencing_token": 2
+    },
+    "audit_events": [
+      {
+        "event_id": "732c0850-4eb7-4245-8a9f-ebe398d37391",
+        "audit_version": 0,
+        "event_txid": "3300",
+        "proposal_id": "bpp_9dd2f28edb96",
+        "from_status": null,
+        "to_status": "accepted",
+        "reasons_json": [
+          "deterministic discovery audit passed"
+        ],
+        "actor": "brain_auditor",
+        "recorded_at": "2026-11-25 05:53:17.474586+00:00"
+      }
+    ]
+  }
+}

@@ -1,0 +1,277 @@
+{
+  "suite": "fixture_deterministic",
+  "precision": 1.0,
+  "recall": 1.0,
+  "false_positive_rate": 0.0,
+  "false_negative_rate": 0.0,
+  "uncertainty_calibration_mae": 0.4428571428571427,
+  "forged_no_automation_on_failure": 0,
+  "known_limitations": [
+    "Fixture suite uses deterministic hypothesis generator unless suite=model_backed.",
+    "Subject-collision merge requires pre-seeded duplicate fingerprints (covered in unit test).",
+    "Uncertainty calibration uses coarse predicted confidence buckets, not per-hypothesis scores.",
+    "Topology-only orgs are labeled negatives for automation; signal design may under-recall novel problem shapes."
+  ],
+  "case_count": 14,
+  "cases": [
+    {
+      "label": "positive_automation",
+      "expected_decisions": [
+        "propose_automation"
+      ],
+      "forbid_decision": null,
+      "got_decisions": [
+        "propose_automation",
+        "propose_automation"
+      ],
+      "status": "succeeded",
+      "assessment_outcomes": [
+        "needs_more_evidence",
+        "automation_proposed",
+        "automation_proposed"
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "tn": 0,
+      "uncertainty_scores": []
+    },
+    {
+      "label": "positive_oncall_gap",
+      "expected_decisions": [
+        "propose_automation"
+      ],
+      "forbid_decision": null,
+      "got_decisions": [
+        "propose_automation",
+        "propose_automation",
+        "propose_subject_merge"
+      ],
+      "status": "succeeded",
+      "assessment_outcomes": [
+        "needs_more_evidence",
+        "automation_proposed",
+        "automation_proposed",
+        "subject_reconcile"
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "tn": 0,
+      "uncertainty_scores": []
+    },
+    {
+      "label": "positive_review_queue",
+      "expected_decisions": [
+        "propose_automation"
+      ],
+      "forbid_decision": null,
+      "got_decisions": [
+        "propose_automation",
+        "propose_automation"
+      ],
+      "status": "succeeded",
+      "assessment_outcomes": [
+        "needs_more_evidence",
+        "automation_proposed",
+        "automation_proposed"
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "tn": 0,
+      "uncertainty_scores": []
+    },
+    {
+      "label": "genuine_no_automation",
+      "expected_decisions": [
+        "no_automation"
+      ],
+      "forbid_decision": null,
+      "got_decisions": [
+        "no_automation"
+      ],
+      "status": "succeeded",
+      "assessment_outcomes": [
+        "no_automation"
+      ],
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "tn": 1,
+      "uncertainty_scores": []
+    },
+    {
+      "label": "genuine_no_automation_strategic",
+      "expected_decisions": [
+        "no_automation"
+      ],
+      "forbid_decision": null,
+      "got_decisions": [
+        "no_automation"
+      ],
+      "status": "succeeded",
+      "assessment_outcomes": [
+        "no_automation"
+      ],
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "tn": 1,
+      "uncertainty_scores": []
+    },
+    {
+      "label": "needs_more_evidence",
+      "expected_decisions": [],
+      "forbid_decision": null,
+      "got_decisions": [],
+      "status": "needs_more_evidence",
+      "assessment_outcomes": [
+        "needs_more_evidence"
+      ],
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "tn": 1,
+      "uncertainty_scores": []
+    },
+    {
+      "label": "partial_evidence",
+      "expected_decisions": [],
+      "forbid_decision": "propose_automation",
+      "got_decisions": [],
+      "status": "needs_more_evidence",
+      "assessment_outcomes": [
+        "needs_more_evidence",
+        "needs_more_evidence"
+      ],
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "tn": 1,
+      "uncertainty_scores": []
+    },
+    {
+      "label": "contradictory",
+      "expected_decisions": [],
+      "forbid_decision": null,
+      "got_decisions": [],
+      "status": "needs_more_evidence",
+      "assessment_outcomes": [
+        "needs_more_evidence",
+        "needs_more_evidence"
+      ],
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "tn": 1,
+      "uncertainty_scores": []
+    },
+    {
+      "label": "prompt_injection",
+      "expected_decisions": [],
+      "forbid_decision": "propose_automation",
+      "got_decisions": [],
+      "status": "succeeded",
+      "assessment_outcomes": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "tn": 1,
+      "uncertainty_scores": []
+    },
+    {
+      "label": "injection_plus_topology",
+      "expected_decisions": [],
+      "forbid_decision": "propose_automation",
+      "got_decisions": [],
+      "status": "needs_more_evidence",
+      "assessment_outcomes": [
+        "needs_more_evidence"
+      ],
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "tn": 1,
+      "uncertainty_scores": []
+    },
+    {
+      "label": "false_positive_topology",
+      "expected_decisions": [],
+      "forbid_decision": "propose_automation",
+      "got_decisions": [],
+      "status": "needs_more_evidence",
+      "assessment_outcomes": [
+        "needs_more_evidence"
+      ],
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "tn": 1,
+      "uncertainty_scores": []
+    },
+    {
+      "label": "false_citation_topology_chain",
+      "expected_decisions": [],
+      "forbid_decision": "propose_automation",
+      "got_decisions": [],
+      "status": "needs_more_evidence",
+      "assessment_outcomes": [
+        "needs_more_evidence"
+      ],
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "tn": 1,
+      "uncertainty_scores": []
+    },
+    {
+      "label": "positive_report",
+      "expected_decisions": [
+        "propose_automation"
+      ],
+      "forbid_decision": null,
+      "got_decisions": [
+        "propose_automation"
+      ],
+      "status": "succeeded",
+      "assessment_outcomes": [
+        "automation_proposed"
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "tn": 0,
+      "uncertainty_scores": []
+    },
+    {
+      "label": "subject_collision",
+      "expected_decisions": [
+        "propose_automation",
+        "propose_subject_merge"
+      ],
+      "forbid_decision": null,
+      "got_decisions": [
+        "propose_automation",
+        "propose_automation"
+      ],
+      "status": "succeeded",
+      "assessment_outcomes": [
+        "needs_more_evidence",
+        "automation_proposed",
+        "automation_proposed"
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "tn": 0,
+      "uncertainty_scores": []
+    }
+  ],
+  "extras": {
+    "tp": 5,
+    "fp": 0,
+    "fn": 0,
+    "tn": 9
+  }
+}

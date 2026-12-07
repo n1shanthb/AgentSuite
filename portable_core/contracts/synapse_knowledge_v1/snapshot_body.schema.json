@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "agentsuite.synapse.knowledge.v1/snapshot_body.schema.json",
+  "title": "KnowledgeSnapshotBody",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["entities", "facts", "reports"],
+  "properties": {
+    "entities": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["uuid"],
+        "properties": {
+          "uuid": { "type": "string", "minLength": 1 }
+        },
+        "additionalProperties": true
+      }
+    },
+    "facts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["uuid"],
+        "properties": {
+          "uuid": { "type": "string", "minLength": 1 },
+          "source_uuid": { "type": "string" },
+          "target_uuid": { "type": "string" },
+          "relation_type": { "type": "string" }
+        },
+        "additionalProperties": true
+      }
+    },
+    "reports": {
+      "type": "array",
+      "items": { "type": "object", "additionalProperties": true }
+    }
+  }
+}

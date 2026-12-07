@@ -1,0 +1,13 @@
+{
+  "suite": "model_backed",
+  "timestamp": "2026-11-18T08:44:32.239198Z",
+  "model": "openai/gpt-4o-mini",
+  "live_flag": true,
+  "llm_configured": true,
+  "cases": [],
+  "status": "blocked_provider_auth",
+  "preflight_models_status": 200,
+  "preflight_chat_status": "fail",
+  "preflight_chat_error": "Error code: 401 - {'error': {'message': 'User not found.', 'code': 401}}",
+  "error": "Authenticated /models succeeded or was probed, but chat/completions failed. Refusing to fabricate model-backed success; not falling back to deterministic."
+}

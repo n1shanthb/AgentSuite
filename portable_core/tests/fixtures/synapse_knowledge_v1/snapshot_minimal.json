@@ -1,0 +1,37 @@
+{
+  "meta": {
+    "contract_version": "agentsuite.synapse.knowledge.v1",
+    "snapshot_id": "snap_fixture_1",
+    "sequence": 1,
+    "created_at": "2026-11-17T08:00:00Z",
+    "synapse_tenant_id": "tenant-a",
+    "agentsuite_company_id_hint": "default",
+    "ontology_version": "onto-2026.11.1",
+    "schema_version": "snapshot_body.v1",
+    "fact_scope": "active",
+    "acl_policy": "strict",
+    "export_principal_id": "svc_agentsuite_reader",
+    "knowledge_scope_version_ids": ["ksv_1"],
+    "content_hash": "REPLACE_AT_RUNTIME",
+    "hash_alg": "sha256",
+    "entity_count": 2,
+    "fact_count": 1,
+    "byte_size": 100,
+    "validation_passed": true
+  },
+  "body": {
+    "entities": [
+      {"uuid": "ent_b", "name": "RepoB"},
+      {"uuid": "ent_a", "name": "RepoA"}
+    ],
+    "facts": [
+      {
+        "uuid": "fact_1",
+        "source_uuid": "ent_a",
+        "target_uuid": "ent_b",
+        "relation_type": "depends_on"
+      }
+    ],
+    "reports": []
+  }
+}
