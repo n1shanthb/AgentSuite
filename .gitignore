@@ -12,6 +12,15 @@ __pycache__/
 .env
 data/generated/
 data/smoke_proof/
+data/nalvis/*.key
+data/nalvis/*.sqlite
+data/nalvis/*.sqlite-*
+data/nalvis/**/*.sqlite
+data/nalvis/**/*.sqlite-*
+data/nalvis/oracle/
+.tmp/
+# Keep large customer zip out of git; wheel is under vendor/nalvis/
+nalvis-developer-preview-*.zip
 .venv/
 venv/
 ex1.json
