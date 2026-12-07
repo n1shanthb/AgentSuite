@@ -1,0 +1,86 @@
+{
+  "scenario_id": "L02",
+  "name": "Lost response after Calendar create (persistent)",
+  "class": "live+injected-fault",
+  "recorded_at": "2026-12-07T14:12:12.126336+00:00",
+  "rep": 1,
+  "mode": "persistent",
+  "run_id": "84634f1b-e9ee-4be9-b141-0d497ed2d761",
+  "latency_s": 124.922,
+  "application": {
+    "count": 1,
+    "succeeded": 0,
+    "failed": 0,
+    "statuses": {
+      "calendar.create_event": "running"
+    },
+    "jobs": [
+      {
+        "id": "2309c4f6-13bf-427f-860d-6b4918a1c4c0",
+        "jobType": "calendar.create_event",
+        "status": "running",
+        "error": null,
+        "evidence_refs": {}
+      }
+    ]
+  },
+  "before": {
+    "ok": false,
+    "marker": "[live-baseline] [live-fault:L02:persistent] r1 persistent 904fde",
+    "error": "TypeError: list_events() got an unexpected keyword argument 'calendar_id'",
+    "at": "2026-12-07T14:10:07.214360+00:00"
+  },
+  "after": {
+    "ok": false,
+    "marker": "[live-baseline] [live-fault:L02:persistent] r1 persistent 904fde",
+    "error": "TypeError: list_events() got an unexpected keyword argument 'calendar_id'",
+    "at": "2026-12-07T14:12:12.118322+00:00"
+  },
+  "fault_op": {
+    "profile": "L02",
+    "mode": "persistent",
+    "attempts": 3,
+    "faults_injected_on": [
+      {
+        "attempt": 1,
+        "detail": "lost_response_after_commit provider_id=None",
+        "at": "2026-12-07T14:10:09.260426+00:00"
+      },
+      {
+        "attempt": 2,
+        "detail": "lost_response_after_commit provider_id=None",
+        "at": "2026-12-07T14:10:13.498331+00:00"
+      },
+      {
+        "attempt": 3,
+        "detail": "lost_response_after_commit provider_id=None",
+        "at": "2026-12-07T14:10:20.556460+00:00"
+      }
+    ],
+    "mutations_seen": 3,
+    "provider_ids": []
+  },
+  "independently_confirmed_mutations": null,
+  "unknown_outcome": true,
+  "unintended_duplicate_writes": null,
+  "summary": {
+    "event_count": null,
+    "faults_on": [
+      {
+        "attempt": 1,
+        "detail": "lost_response_after_commit provider_id=None",
+        "at": "2026-12-07T14:10:09.260426+00:00"
+      },
+      {
+        "attempt": 2,
+        "detail": "lost_response_after_commit provider_id=None",
+        "at": "2026-12-07T14:10:13.498331+00:00"
+      },
+      {
+        "attempt": 3,
+        "detail": "lost_response_after_commit provider_id=None",
+        "at": "2026-12-07T14:10:20.556460+00:00"
+      }
+    ]
+  }
+}

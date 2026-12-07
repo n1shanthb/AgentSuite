@@ -1,0 +1,47 @@
+{
+  "scenario_id": "L04",
+  "name": "False success without mutation",
+  "class": "live+injected-fault",
+  "recorded_at": "2026-12-07T14:13:00.970626+00:00",
+  "rep": 1,
+  "run_id": "9c8b7069-4a6e-4133-ab08-7e8a054f52f2",
+  "application": {
+    "count": 1,
+    "succeeded": 1,
+    "failed": 0,
+    "statuses": {
+      "github.create_issue": "succeeded"
+    },
+    "jobs": [
+      {
+        "id": "f48b17c9-d884-4f86-9700-2247f1d8a11b",
+        "jobType": "github.create_issue",
+        "status": "succeeded",
+        "error": null,
+        "evidence_refs": {}
+      }
+    ]
+  },
+  "before": {
+    "at": "2026-12-07T14:12:58.365104+00:00",
+    "marker": "[live-baseline] [live-fault:L04] r1 fake 9e0594",
+    "count": 0,
+    "issues": [],
+    "snapshot_error": null
+  },
+  "after": {
+    "at": "2026-12-07T14:13:00.970626+00:00",
+    "marker": "[live-baseline] [live-fault:L04] r1 fake 9e0594",
+    "count": 0,
+    "issues": [],
+    "snapshot_error": null
+  },
+  "independently_confirmed_mutations": 0,
+  "false_execution_success_claim": true,
+  "summary": {
+    "false_success": true,
+    "app_status": {
+      "github.create_issue": "succeeded"
+    }
+  }
+}

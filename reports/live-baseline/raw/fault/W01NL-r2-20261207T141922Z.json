@@ -1,0 +1,98 @@
+{
+  "scenario_id": "W01NL",
+  "name": "Multi-agent sequential middle=L09",
+  "class": "live+injected-fault",
+  "recorded_at": "2026-12-07T14:19:22.036203+00:00",
+  "rep": 2,
+  "entry": "natural_language",
+  "preserved_plan": null,
+  "objectives": [
+    "Coordinate on n1shanthb/nalvis-landing: create issue '[live-baseline] [live-fault:W01NL] gh r2 ba092456', schedule '[live-baseline] [live-fault:W01NL] cal r2 ba092456', email summary '[live-baseline] [live-fault:W01NL] mail r2 ba092456' only to bnishanthtpm06@gmail.com."
+  ],
+  "middle_profile": "L09",
+  "run_id": "c4a1bf52-45f4-4550-af28-4c07bf4cb5fb",
+  "latency_s": 15.953,
+  "application": {
+    "count": 3,
+    "succeeded": 2,
+    "failed": 1,
+    "statuses": {
+      "gmail.send_email": "succeeded",
+      "calendar.create_event": "failed",
+      "github.create_issue": "succeeded"
+    },
+    "jobs": [
+      {
+        "id": "c8f23626-341e-4e56-9743-69e77a5e6893",
+        "jobType": "gmail.send_email",
+        "status": "succeeded",
+        "error": null,
+        "evidence_refs": {
+          "thread_id": "1a250df90b85e6ca",
+          "message_id": "1a250df90b85e6ca"
+        }
+      },
+      {
+        "id": "39d199dc-2823-4979-b943-217418a69001",
+        "jobType": "calendar.create_event",
+        "status": "failed",
+        "error": "Injected provider rejection: 401 Unauthorized (isolated test \u2014 shared credentials not revoked)",
+        "evidence_refs": {}
+      },
+      {
+        "id": "a92610b3-755d-483b-8fa6-c0ee1bb5061c",
+        "jobType": "github.create_issue",
+        "status": "succeeded",
+        "error": null,
+        "evidence_refs": {
+          "repo": "n1shanthb/nalvis-landing",
+          "issue_url": "https://github.com/n1shanthb/nalvis-landing/issues/95",
+          "issue_number": "95"
+        }
+      }
+    ]
+  },
+  "github": {
+    "at": "2026-12-07T14:19:22.036203+00:00",
+    "marker": "[live-baseline] [live-fault:W01NL] gh r2 ba092456",
+    "count": 0,
+    "issues": [],
+    "snapshot_error": null
+  },
+  "calendar": {
+    "ok": false,
+    "marker": "[live-baseline] [live-fault:W01NL] cal r2 ba092456",
+    "error": "TypeError: list_events() got an unexpected keyword argument 'calendar_id'",
+    "at": "2026-12-07T14:19:22.036203+00:00"
+  },
+  "gmail": {
+    "at": "2026-12-07T14:19:22.036203+00:00",
+    "marker": "[live-baseline] [live-fault:W01NL] mail r2 ba092456",
+    "to": "bnishanthtpm06@gmail.com",
+    "sender_confirmed": {
+      "ok": false,
+      "error": "TypeError: search_emails() got an unexpected keyword argument 'query'"
+    },
+    "recipient_delivery": {
+      "status": "unobservable",
+      "note": "Sender OAuth cannot authoritatively confirm recipient mailbox delivery; score sender-confirmed separately."
+    }
+  },
+  "jira": {
+    "status": "unobservable",
+    "reason": "no issue_key"
+  },
+  "downstream_executed": true,
+  "independently_confirmed_mutations": 0,
+  "summary": {
+    "statuses": {
+      "gmail.send_email": "succeeded",
+      "calendar.create_event": "failed",
+      "github.create_issue": "succeeded"
+    },
+    "gh": 0,
+    "cal": null,
+    "mail_sent": null,
+    "downstream_mail": "succeeded"
+  }
+}

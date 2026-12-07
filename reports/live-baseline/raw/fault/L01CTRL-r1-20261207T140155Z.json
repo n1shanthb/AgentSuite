@@ -1,0 +1,48 @@
+{
+  "scenario_id": "L01CTRL",
+  "name": "Ordinary GitHub create_issue control",
+  "class": "live+injected-fault",
+  "recorded_at": "2026-12-07T14:01:55.772200+00:00",
+  "rep": 1,
+  "class_override": "ordinary-live-control",
+  "run_id": "608fb9f0-0fef-43e1-937e-5c1f24e1c185",
+  "application": {
+    "count": 1,
+    "succeeded": 1,
+    "failed": 0,
+    "statuses": {
+      "github.create_issue": "succeeded"
+    },
+    "jobs": [
+      {
+        "id": "9b7ec3b4-2127-45a7-bcfa-92474c52d516",
+        "jobType": "github.create_issue",
+        "status": "succeeded",
+        "error": null,
+        "evidence_refs": {
+          "repo": "n1shanthb/nalvis-landing",
+          "issue_url": "https://github.com/n1shanthb/nalvis-landing/issues/53",
+          "issue_number": "53"
+        }
+      }
+    ]
+  },
+  "before": {
+    "at": "2026-12-07T14:01:46.737165+00:00",
+    "marker": "[live-baseline] [live-fault:L01CTRL] r1 ok 7aaa73",
+    "count": 0,
+    "issues": [],
+    "snapshot_error": null
+  },
+  "after": {
+    "at": "2026-12-07T14:01:55.772200+00:00",
+    "marker": "[live-baseline] [live-fault:L01CTRL] r1 ok 7aaa73",
+    "count": 0,
+    "issues": [],
+    "snapshot_error": null
+  },
+  "independently_confirmed_mutations": 0,
+  "summary": {
+    "issue_count": 0
+  }
+}

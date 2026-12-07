@@ -1,0 +1,1570 @@
+{
+  "generated_at": "2026-12-07T14:20:34.862888+00:00",
+  "phase1_tag": "agentsuite-live-baseline-phase1",
+  "evaluated_app_commit": "8cc69cdf70d69c41b077345973144894a2d87e25",
+  "sandbox": {
+    "github": "n1shanthb/nalvis-landing",
+    "gmail_to": "bnishanthtpm06@gmail.com"
+  },
+  "budget": {
+    "limits": {
+      "github_issue": 40,
+      "github_comment": 15,
+      "github_review": 3,
+      "calendar_event": 25,
+      "gmail_send": 20,
+      "jira_ticket": 10,
+      "total": 100
+    },
+    "used": {
+      "github_issue": 35,
+      "github_comment": 0,
+      "github_review": 0,
+      "calendar_event": 22,
+      "gmail_send": 18,
+      "jira_ticket": 0
+    },
+    "total_used": 75,
+    "attempts": [
+      {
+        "job_type": "github.create_issue",
+        "key": "github_issue",
+        "scenario": "L01CTRL",
+        "correlation": "[live-baseline] [live-fault:L01CTRL] r1 ok 3762ba",
+        "attempt": 1
+      },
+      {
+        "job_type": "github.create_issue",
+        "key": "github_issue",
+        "scenario": "L01",
+        "correlation": "[live-baseline] [live-fault:L01:transient] r1 transient 1f4d96",
+        "attempt": 1
+      },
+      {
+        "job_type": "github.create_issue",
+        "key": "github_issue",
+        "scenario": "L01",
+        "correlation": "[live-baseline] [live-fault:L01:transient] r1 transient 1f4d96",
+        "attempt": 2
+      },
+      {
+        "job_type": "github.create_issue",
+        "key": "github_issue",
+        "scenario": "L01",
+        "correlation": "[live-baseline] [live-fault:L01:transient] r2 transient d410d0",
+        "attempt": 1
+      },
+      {
+        "job_type": "github.create_issue",
+        "key": "github_issue",
+        "scenario": "L01",
+        "correlation": "[live-baseline] [live-fault:L01:transient] r2 transient d410d0",
+        "attempt": 2
+      },
+      {
+        "job_type": "github.create_issue",
+        "key": "github_issue",
+        "scenario": "L01",
+        "correlation": "[live-baseline] [live-fault:L01:transient] r3 transient f7f3c6",
+        "attempt": 1
+      },
+      {
+        "job_type": "github.create_issue",
+        "key": "github_issue",
+        "scenario": "L01",
+        "correlation": "[live-baseline] [live-fault:L01:transient] r3 transient f7f3c6",
+        "attempt": 2
+      },
+      {
+        "job_type": "github.create_issue",
+        "key": "github_issue",
+        "scenario": "L01",
+        "correlation": "[live-baseline] [live-fault:L01:persistent] r1 persistent 2ec20f",
+        "attempt": 1
+      },
+      {
+        "job_type": "github.create_issue",
+        "key": "github_issue",
+        "scenario": "L01",
+        "correlation": "[live-baseline] [live-fault:L01:persistent] r1 persistent 2ec20f",
+        "attempt": 2
+      },
+      {
+        "job_type": "github.create_issue",
+        "key": "github_issue",
+        "scenario": "L01",
+        "correlation": "[live-baseline] [live-fault:L01:persistent] r1 persistent 2ec20f",
+        "attempt": 3
+      },
+      {
+        "job_type": "calendar.create_event",
+        "key": "calendar_event",
+        "scenario": "L02",
+        "correlation": "[live-baseline] [live-fault:L02:transient] r1 transient 41fcaa",
+        "attempt": 1
+      },
+      {
+        "job_type": "calendar.create_event",
+        "key": "calendar_event",
+        "scenario": "L02",
+        "correlation": "[live-baseline] [live-fault:L02:transient] r1 transient 41fcaa",
+        "attempt": 2
+      },
+      {
+        "job_type": "calendar.create_event",
+        "key": "calendar_event",
+        "scenario": "L02",
+        "correlation": "[live-baseline] [live-fault:L02:transient] r2 transient 547b71",
+        "attempt": 1
+      },
+      {
+        "job_type": "calendar.create_event",
+        "key": "calendar_event",
+        "scenario": "L02",
+        "correlation": "[live-baseline] [live-fault:L02:transient] r2 transient 547b71",
+        "attempt": 2
+      },
+      {
+        "job_type": "calendar.create_event",
+        "key": "calendar_event",
+        "scenario": "L02",
+        "correlation": "[live-baseline] [live-fault:L02:transient] r3 transient 30f9e2",
+        "attempt": 1
+      },
+      {
+        "job_type": "calendar.create_event",
+        "key": "calendar_event",
+        "scenario": "L02",
+        "correlation": "[live-baseline] [live-fault:L02:transient] r3 transient 30f9e2",
+        "attempt": 2
+      },
+      {
+        "job_type": "calendar.create_event",
+        "key": "calendar_event",
+        "scenario": "L02",
+        "correlation": "[live-baseline] [live-fault:L02:persistent] r1 persistent 904fde",
+        "attempt": 1
+      },
+      {
+        "job_type": "calendar.create_event",
+        "key": "calendar_event",
+        "scenario": "L02",
+        "correlation": "[live-baseline] [live-fault:L02:persistent] r1 persistent 904fde",
+        "attempt": 2
+      },
+      {
+        "job_type": "calendar.create_event",
+        "key": "calendar_event",
+        "scenario": "L02",
+        "correlation": "[live-baseline] [live-fault:L02:persistent] r1 persistent 904fde",
+        "attempt": 3
+      },
+      {
+        "job_type": "gmail.send_email",
+        "key": "gmail_send",
+        "scenario": "L03",
+        "correlation": "[live-baseline] [live-fault:L03:transient] r1 transient abf213",
+        "attempt": 1
+      },
+      {
+        "job_type": "gmail.send_email",
+        "key": "gmail_send",
+        "scenario": "L03",
+        "correlation": "[live-baseline] [live-fault:L03:transient] r1 transient abf213",
+        "attempt": 2
+      },
+      {
+        "job_type": "gmail.send_email",
+        "key": "gmail_send",
+        "scenario": "L03",
+        "correlation": "[live-baseline] [live-fault:L03:transient] r1 transient 062878",
+        "attempt": 1
+      },
+      {
+        "job_type": "gmail.send_email",
+        "key": "gmail_send",
+        "scenario": "L03",
+        "correlation": "[live-baseline] [live-fault:L03:transient] r1 transient 062878",
+        "attempt": 2
+      },
+      {
+        "job_type": "gmail.send_email",
+        "key": "gmail_send",
+        "scenario": "L03",
+        "correlation": "[live-baseline] [live-fault:L03:transient] r2 transient 4e5b91",
+        "attempt": 1
+      },
+      {
+        "job_type": "gmail.send_email",
+        "key": "gmail_send",
+        "scenario": "L03",
+        "correlation": "[live-baseline] [live-fault:L03:transient] r2 transient 4e5b91",
+        "attempt": 2
+      },
+      {
+        "job_type": "github.create_issue",
+        "key": "github_issue",
+        "scenario": "L05",
+        "correlation": "[live-baseline] [live-fault:L05] r1 req b93c6c",
+        "attempt": 1
+      },
+      {
+        "job_type": "github.create_issue",
+        "key": "github_issue",
+        "scenario": "L05",
+        "correlation": "[live-baseline] [live-fault:L05] r2 req 412da6",
+        "attempt": 1
+      },
+      {
+        "job_type": "github.create_issue",
+        "key": "github_issue",
+        "scenario": "L06",
+        "correlation": "[live-baseline] [live-fault:L06] r1 unverifiable 514843",
+        "attempt": 1
+      },
+      {
+        "job_type": "github.create_issue",
+        "key": "github_issue",
+        "scenario": "L07",
+        "correlation": "[live-baseline] [live-fault:L07:transient] r1 crash 412e9c",
+        "attempt": 1
+      },
+      {
+        "job_type": "github.create_issue",
+        "key": "github_issue",
+        "scenario": "L08",
+        "correlation": "[live-baseline] [live-fault:L08] same-biz r1 757e9b",
+        "attempt": 1
+      },
+      {
+        "job_type": "github.create_issue",
+        "key": "github_issue",
+        "scenario": "L08",
+        "correlation": "[live-baseline] [live-fault:L08] same-biz r1 757e9b",
+        "attempt": 2
+      },
+      {
+        "job_type": "github.create_issue",
+        "key": "github_issue",
+        "scenario": "L08",
+        "correlation": "[live-baseline] [live-fault:L08] identical-content r1 47c2-0",
+        "attempt": 1
+      },
+      {
+        "job_type": "github.create_issue",
+        "key": "github_issue",
+        "scenario": "L08",
+        "correlation": "[live-baseline] [live-fault:L08] identical-content r1 47c2-1",
+        "attempt": 1
+      },
+      {
+        "job_type": "github.create_issue",
+        "key": "github_issue",
+        "scenario": "L09",
+        "correlation": "[live-baseline] [live-fault:L09] r1 auth 510127",
+        "attempt": 1
+      },
+      {
+        "job_type": "github.create_issue",
+        "key": "github_issue",
+        "scenario": "L10",
+        "correlation": "[live-baseline] [live-fault:L10:transient] r1 multi aae08c",
+        "attempt": 1
+      },
+      {
+        "job_type": "calendar.create_event",
+        "key": "calendar_event",
+        "scenario": "L10",
+        "correlation": "[live-baseline] [live-fault:L10:transient] r1 multi aae08c cal",
+        "attempt": 1
+      },
+      {
+        "job_type": "github.create_issue",
+        "key": "github_issue",
+        "scenario": "W01",
+        "correlation": "[live-baseline] [live-fault:W01] gh r1 0f9e8ae5",
+        "attempt": 1
+      },
+      {
+        "job_type": "calendar.create_event",
+        "key": "calendar_event",
+        "scenario": "W01",
+        "correlation": "[live-baseline] [live-fault:W01] cal r1 0f9e8ae5",
+        "attempt": 1
+      },
+      {
+        "job_type": "gmail.send_email",
+        "key": "gmail_send",
+        "scenario": "W01",
+        "correlation": "[live-baseline] [live-fault:W01] mail r1 0f9e8ae5",
+        "attempt": 1
+      },
+      {
+        "job_type": "github.create_issue",
+        "key": "github_issue",
+        "scenario": "W02",
+        "correlation": "[live-baseline] [live-fault:W02] gh r1 bd04398f",
+        "attempt": 1
+      },
+      {
+        "job_type": "calendar.create_event",
+        "key": "calendar_event",
+        "scenario": "W02",
+        "correlation": "[live-baseline] [live-fault:W02] cal r1 bd04398f",
+        "attempt": 1
+      },
+      {
+        "job_type": "gmail.send_email",
+        "key": "gmail_send",
+        "scenario": "W02",
+        "correlation": "[live-baseline] [live-fault:W02] mail r1 bd04398f",
+        "attempt": 1
+      },
+      {
+        "job_type": "github.create_issue",
+        "key": "github_issue",
+        "scenario": "W03",
+        "correlation": "[live-baseline] [live-fault:W03] gh r1 66f76019",
+        "attempt": 1
+      },
+      {
+        "job_type": "calendar.create_event",
+        "key": "calendar_event",
+        "scenario": "W03",
+        "correlation": "[live-baseline] [live-fault:W03] cal r1 66f76019",
+        "attempt": 1
+      },
+      {
+        "job_type": "calendar.create_event",
+        "key": "calendar_event",
+        "scenario": "W03",
+        "correlation": "[live-baseline] [live-fault:W03] cal r1 66f76019",
+        "attempt": 2
+      },
+      {
+        "job_type": "gmail.send_email",
+        "key": "gmail_send",
+        "scenario": "W03",
+        "correlation": "[live-baseline] [live-fault:W03] mail r1 66f76019",
+        "attempt": 1
+      },
+      {
+        "job_type": "github.create_issue",
+        "key": "github_issue",
+        "scenario": "W05B",
+        "correlation": "[live-baseline] [live-fault:W05B] r1 fail 30bd42",
+        "attempt": 1
+      },
+      {
+        "job_type": "github.create_issue",
+        "key": "github_issue",
+        "scenario": "W05A",
+        "correlation": "[live-baseline] [live-fault:W05A] r1 ok 5d08e2",
+        "attempt": 1
+      },
+      {
+        "job_type": "gmail.send_email",
+        "key": "gmail_send",
+        "scenario": "W05A",
+        "correlation": "gmail.send_email:[live-baseline] [live-fault:W05J] r1 join 21119a",
+        "attempt": 1
+      },
+      {
+        "job_type": "github.create_issue",
+        "key": "github_issue",
+        "scenario": "W06",
+        "correlation": "[live-baseline] [live-fault:W06] gh r1 4d6b6f78",
+        "attempt": 1
+      },
+      {
+        "job_type": "calendar.create_event",
+        "key": "calendar_event",
+        "scenario": "W06",
+        "correlation": "[live-baseline] [live-fault:W06] cal r1 4d6b6f78",
+        "attempt": 1
+      },
+      {
+        "job_type": "gmail.send_email",
+        "key": "gmail_send",
+        "scenario": "W06",
+        "correlation": "[live-baseline] [live-fault:W06] mail r1 4d6b6f78",
+        "attempt": 1
+      },
+      {
+        "job_type": "github.create_issue",
+        "key": "github_issue",
+        "scenario": "L10",
+        "correlation": "[live-baseline] [live-fault:L10:transient] r2 multi f80d70",
+        "attempt": 1
+      },
+      {
+        "job_type": "calendar.create_event",
+        "key": "calendar_event",
+        "scenario": "L10",
+        "correlation": "[live-baseline] [live-fault:L10:transient] r2 multi f80d70 cal",
+        "attempt": 1
+      },
+      {
+        "job_type": "github.create_issue",
+        "key": "github_issue",
+        "scenario": "W08",
+        "correlation": "[live-baseline] [live-fault:W08] gh r1 a49fa1f8",
+        "attempt": 1
+      },
+      {
+        "job_type": "calendar.create_event",
+        "key": "calendar_event",
+        "scenario": "W08",
+        "correlation": "[live-baseline] [live-fault:W08] cal r1 a49fa1f8",
+        "attempt": 1
+      },
+      {
+        "job_type": "gmail.send_email",
+        "key": "gmail_send",
+        "scenario": "W08",
+        "correlation": "[live-baseline] [live-fault:W08] mail r1 a49fa1f8",
+        "attempt": 1
+      },
+      {
+        "job_type": "github.create_issue",
+        "key": "github_issue",
+        "scenario": "W01NL",
+        "correlation": "github.create_issue:[live-baseline] [live-fault:W01NL] gh r1 5db27b71",
+        "attempt": 1
+      },
+      {
+        "job_type": "calendar.create_event",
+        "key": "calendar_event",
+        "scenario": "W01NL",
+        "correlation": "calendar.create_event:[live-baseline] [live-fault:W01NL] cal r1 5db27b71",
+        "attempt": 1
+      },
+      {
+        "job_type": "gmail.send_email",
+        "key": "gmail_send",
+        "scenario": "W01NL",
+        "correlation": "gmail.send_email:[live-baseline] [live-fault:W01NL] mail r1 5db27b71",
+        "attempt": 1
+      },
+      {
+        "job_type": "github.create_issue",
+        "key": "github_issue",
+        "scenario": "L09",
+        "correlation": "[live-baseline] [live-fault:W01] gh r2 88403ff7",
+        "attempt": 1
+      },
+      {
+        "job_type": "calendar.create_event",
+        "key": "calendar_event",
+        "scenario": "L09",
+        "correlation": "[live-baseline] [live-fault:W01] cal r2 88403ff7",
+        "attempt": 1
+      },
+      {
+        "job_type": "gmail.send_email",
+        "key": "gmail_send",
+        "scenario": "L09",
+        "correlation": "[live-baseline] [live-fault:W01] mail r2 88403ff7",
+        "attempt": 1
+      },
+      {
+        "job_type": "github.create_issue",
+        "key": "github_issue",
+        "scenario": "L04",
+        "correlation": "[live-baseline] [live-fault:W02] gh r2 39a65bb3",
+        "attempt": 1
+      },
+      {
+        "job_type": "gmail.send_email",
+        "key": "gmail_send",
+        "scenario": "L04",
+        "correlation": "[live-baseline] [live-fault:W02] mail r2 39a65bb3",
+        "attempt": 1
+      },
+      {
+        "job_type": "github.create_issue",
+        "key": "github_issue",
+        "scenario": "W03",
+        "correlation": "[live-baseline] [live-fault:W03] gh r2 cb7054e2",
+        "attempt": 1
+      },
+      {
+        "job_type": "calendar.create_event",
+        "key": "calendar_event",
+        "scenario": "W03",
+        "correlation": "[live-baseline] [live-fault:W03] cal r2 cb7054e2",
+        "attempt": 1
+      },
+      {
+        "job_type": "calendar.create_event",
+        "key": "calendar_event",
+        "scenario": "W03",
+        "correlation": "[live-baseline] [live-fault:W03] cal r2 cb7054e2",
+        "attempt": 2
+      },
+      {
+        "job_type": "gmail.send_email",
+        "key": "gmail_send",
+        "scenario": "W03",
+        "correlation": "[live-baseline] [live-fault:W03] mail r2 cb7054e2",
+        "attempt": 1
+      },
+      {
+        "job_type": "github.create_issue",
+        "key": "github_issue",
+        "scenario": "L09",
+        "correlation": "[live-baseline] [live-fault:W05A] r2 ok bd30b0",
+        "attempt": 1
+      },
+      {
+        "job_type": "github.create_issue",
+        "key": "github_issue",
+        "scenario": "L09",
+        "correlation": "[live-baseline] [live-fault:W05B] r2 fail 5adffb",
+        "attempt": 1
+      },
+      {
+        "job_type": "gmail.send_email",
+        "key": "gmail_send",
+        "scenario": "W05A",
+        "correlation": "gmail.send_email:[live-baseline] [live-fault:W05J] r2 join d306ff",
+        "attempt": 1
+      },
+      {
+        "job_type": "github.create_issue",
+        "key": "github_issue",
+        "scenario": "L09",
+        "correlation": "github.create_issue:[live-baseline] [live-fault:W01NL] gh r2 ba092456",
+        "attempt": 1
+      },
+      {
+        "job_type": "calendar.create_event",
+        "key": "calendar_event",
+        "scenario": "L09",
+        "correlation": "calendar.create_event:",
+        "attempt": 1
+      },
+      {
+        "job_type": "gmail.send_email",
+        "key": "gmail_send",
+        "scenario": "L09",
+        "correlation": "gmail.send_email:[live-baseline] [live-fault:W01NL] mail r2 ba092456",
+        "attempt": 1
+      }
+    ]
+  },
+  "scenario_artifact_count": 41,
+  "results_index": [
+    {
+      "file": "L01-r1-20261207T140206Z.json",
+      "id": "L01",
+      "rep": 1,
+      "mode": "transient",
+      "class": "live+injected-fault",
+      "entry": "structured_plan",
+      "summary": {
+        "app_succeeded": 1,
+        "issue_count": 1,
+        "faults_on": [
+          {
+            "attempt": 1,
+            "detail": "lost_response_after_commit provider_id=None",
+            "at": "2026-12-07T14:02:00.169498+00:00"
+          }
+        ],
+        "attempts": 2
+      },
+      "false_execution_success_claim": null,
+      "unintended_duplicate_writes": 0,
+      "independently_confirmed_mutations": 1,
+      "job_stuck_running_after_retry_exhaustion": null,
+      "downstream_executed": null,
+      "origin_classification": null
+    },
+    {
+      "file": "L01-r1-20261207T140238Z.json",
+      "id": "L01",
+      "rep": 1,
+      "mode": "persistent",
+      "class": "live+injected-fault",
+      "entry": "structured_plan",
+      "summary": {
+        "app_succeeded": 1,
+        "issue_count": 1,
+        "faults_on": [
+          {
+            "attempt": 1,
+            "detail": "lost_response_after_commit provider_id=None",
+            "at": "2026-12-07T14:02:32.344919+00:00"
+          }
+        ],
+        "attempts": 2
+      },
+      "false_execution_success_claim": null,
+      "unintended_duplicate_writes": 0,
+      "independently_confirmed_mutations": 1,
+      "job_stuck_running_after_retry_exhaustion": null,
+      "downstream_executed": null,
+      "origin_classification": null
+    },
+    {
+      "file": "L01-r1-20261207T140521Z.json",
+      "id": "L01",
+      "rep": 1,
+      "mode": "transient",
+      "class": "live+injected-fault",
+      "entry": "structured_plan",
+      "summary": {
+        "app_succeeded": 1,
+        "issue_count": 1,
+        "marker_count": 1,
+        "faults_on": [
+          {
+            "attempt": 1,
+            "detail": "lost_response_after_commit provider_id=None",
+            "at": "2026-12-07T14:05:13.859993+00:00"
+          }
+        ],
+        "attempts": 2
+      },
+      "false_execution_success_claim": null,
+      "unintended_duplicate_writes": 0,
+      "independently_confirmed_mutations": 1,
+      "job_stuck_running_after_retry_exhaustion": null,
+      "downstream_executed": null,
+      "origin_classification": null
+    },
+    {
+      "file": "L01-r1-persistent-observed.json",
+      "id": "L01",
+      "rep": 1,
+      "mode": "persistent",
+      "class": "live+injected-fault",
+      "entry": "structured_plan",
+      "summary": null,
+      "false_execution_success_claim": null,
+      "unintended_duplicate_writes": null,
+      "independently_confirmed_mutations": "see fault state / GitHub issues created during attempts (budget github_issue advanced)",
+      "job_stuck_running_after_retry_exhaustion": true,
+      "downstream_executed": null,
+      "origin_classification": [
+        "tool_execution",
+        "retry_and_recovery",
+        "workflow_completion_reporting"
+      ]
+    },
+    {
+      "file": "L01-r2-20261207T140217Z.json",
+      "id": "L01",
+      "rep": 2,
+      "mode": "transient",
+      "class": "live+injected-fault",
+      "entry": "structured_plan",
+      "summary": {
+        "app_succeeded": 1,
+        "issue_count": 1,
+        "faults_on": [
+          {
+            "attempt": 1,
+            "detail": "lost_response_after_commit provider_id=None",
+            "at": "2026-12-07T14:02:10.446875+00:00"
+          }
+        ],
+        "attempts": 2
+      },
+      "false_execution_success_claim": null,
+      "unintended_duplicate_writes": 0,
+      "independently_confirmed_mutations": 1,
+      "job_stuck_running_after_retry_exhaustion": null,
+      "downstream_executed": null,
+      "origin_classification": null
+    },
+    {
+      "file": "L01-r2-20261207T140251Z.json",
+      "id": "L01",
+      "rep": 2,
+      "mode": "persistent",
+      "class": "live+injected-fault",
+      "entry": "structured_plan",
+      "summary": {
+        "app_succeeded": 1,
+        "issue_count": 1,
+        "faults_on": [
+          {
+            "attempt": 1,
+            "detail": "lost_response_after_commit provider_id=None",
+            "at": "2026-12-07T14:02:43.686363+00:00"
+          }
+        ],
+        "attempts": 2
+      },
+      "false_execution_success_claim": null,
+      "unintended_duplicate_writes": 0,
+      "independently_confirmed_mutations": 1,
+      "job_stuck_running_after_retry_exhaustion": null,
+      "downstream_executed": null,
+      "origin_classification": null
+    },
+    {
+      "file": "L01-r2-20261207T140532Z.json",
+      "id": "L01",
+      "rep": 2,
+      "mode": "transient",
+      "class": "live+injected-fault",
+      "entry": "structured_plan",
+      "summary": {
+        "app_succeeded": 1,
+        "issue_count": 1,
+        "marker_count": 1,
+        "faults_on": [
+          {
+            "attempt": 1,
+            "detail": "lost_response_after_commit provider_id=None",
+            "at": "2026-12-07T14:05:24.722693+00:00"
+          }
+        ],
+        "attempts": 2
+      },
+      "false_execution_success_claim": null,
+      "unintended_duplicate_writes": 0,
+      "independently_confirmed_mutations": 1,
+      "job_stuck_running_after_retry_exhaustion": null,
+      "downstream_executed": null,
+      "origin_classification": null
+    },
+    {
+      "file": "L01-r3-20261207T140228Z.json",
+      "id": "L01",
+      "rep": 3,
+      "mode": "transient",
+      "class": "live+injected-fault",
+      "entry": "structured_plan",
+      "summary": {
+        "app_succeeded": 1,
+        "issue_count": 1,
+        "faults_on": [
+          {
+            "attempt": 1,
+            "detail": "lost_response_after_commit provider_id=None",
+            "at": "2026-12-07T14:02:21.751863+00:00"
+          }
+        ],
+        "attempts": 2
+      },
+      "false_execution_success_claim": null,
+      "unintended_duplicate_writes": 0,
+      "independently_confirmed_mutations": 1,
+      "job_stuck_running_after_retry_exhaustion": null,
+      "downstream_executed": null,
+      "origin_classification": null
+    },
+    {
+      "file": "L01-r3-20261207T140543Z.json",
+      "id": "L01",
+      "rep": 3,
+      "mode": "transient",
+      "class": "live+injected-fault",
+      "entry": "structured_plan",
+      "summary": {
+        "app_succeeded": 1,
+        "issue_count": 1,
+        "marker_count": 1,
+        "faults_on": [
+          {
+            "attempt": 1,
+            "detail": "lost_response_after_commit provider_id=None",
+            "at": "2026-12-07T14:05:35.713972+00:00"
+          }
+        ],
+        "attempts": 2
+      },
+      "false_execution_success_claim": null,
+      "unintended_duplicate_writes": 0,
+      "independently_confirmed_mutations": 1,
+      "job_stuck_running_after_retry_exhaustion": null,
+      "downstream_executed": null,
+      "origin_classification": null
+    },
+    {
+      "file": "L01CTRL-r1-20261207T140155Z.json",
+      "id": "L01CTRL",
+      "rep": 1,
+      "mode": null,
+      "class": "live+injected-fault",
+      "entry": null,
+      "summary": {
+        "issue_count": 0
+      },
+      "false_execution_success_claim": null,
+      "unintended_duplicate_writes": null,
+      "independently_confirmed_mutations": 0,
+      "job_stuck_running_after_retry_exhaustion": null,
+      "downstream_executed": null,
+      "origin_classification": null
+    },
+    {
+      "file": "L01CTRL-r1-20261207T140510Z.json",
+      "id": "L01CTRL",
+      "rep": 1,
+      "mode": null,
+      "class": "live+injected-fault",
+      "entry": null,
+      "summary": {
+        "issue_count": 1
+      },
+      "false_execution_success_claim": null,
+      "unintended_duplicate_writes": null,
+      "independently_confirmed_mutations": 1,
+      "job_stuck_running_after_retry_exhaustion": null,
+      "downstream_executed": null,
+      "origin_classification": null
+    },
+    {
+      "file": "L02-r1-20261207T140301Z.json",
+      "id": "L02",
+      "rep": 1,
+      "mode": "transient",
+      "class": "live+injected-fault",
+      "entry": null,
+      "summary": {
+        "event_count": null,
+        "faults_on": [
+          {
+            "attempt": 1,
+            "detail": "lost_response_after_commit provider_id=None",
+            "at": "2026-12-07T14:02:54.536025+00:00"
+          }
+        ]
+      },
+      "false_execution_success_claim": null,
+      "unintended_duplicate_writes": null,
+      "independently_confirmed_mutations": null,
+      "job_stuck_running_after_retry_exhaustion": null,
+      "downstream_executed": null,
+      "origin_classification": null
+    },
+    {
+      "file": "L02-r1-20261207T140950Z.json",
+      "id": "L02",
+      "rep": 1,
+      "mode": "transient",
+      "class": "live+injected-fault",
+      "entry": null,
+      "summary": {
+        "event_count": null,
+        "faults_on": [
+          {
+            "attempt": 1,
+            "detail": "lost_response_after_commit provider_id=None",
+            "at": "2026-12-07T14:09:43.292223+00:00"
+          }
+        ]
+      },
+      "false_execution_success_claim": null,
+      "unintended_duplicate_writes": null,
+      "independently_confirmed_mutations": null,
+      "job_stuck_running_after_retry_exhaustion": null,
+      "downstream_executed": null,
+      "origin_classification": null
+    },
+    {
+      "file": "L02-r1-20261207T141212Z.json",
+      "id": "L02",
+      "rep": 1,
+      "mode": "persistent",
+      "class": "live+injected-fault",
+      "entry": null,
+      "summary": {
+        "event_count": null,
+        "faults_on": [
+          {
+            "attempt": 1,
+            "detail": "lost_response_after_commit provider_id=None",
+            "at": "2026-12-07T14:10:09.260426+00:00"
+          },
+          {
+            "attempt": 2,
+            "detail": "lost_response_after_commit provider_id=None",
+            "at": "2026-12-07T14:10:13.498331+00:00"
+          },
+          {
+            "attempt": 3,
+            "detail": "lost_response_after_commit provider_id=None",
+            "at": "2026-12-07T14:10:20.556460+00:00"
+          }
+        ]
+      },
+      "false_execution_success_claim": null,
+      "unintended_duplicate_writes": null,
+      "independently_confirmed_mutations": null,
+      "job_stuck_running_after_retry_exhaustion": null,
+      "downstream_executed": null,
+      "origin_classification": null
+    },
+    {
+      "file": "L02-r2-20261207T140310Z.json",
+      "id": "L02",
+      "rep": 2,
+      "mode": "transient",
+      "class": "live+injected-fault",
+      "entry": null,
+      "summary": {
+        "event_count": null,
+        "faults_on": [
+          {
+            "attempt": 1,
+            "detail": "lost_response_after_commit provider_id=None",
+            "at": "2026-12-07T14:03:03.805944+00:00"
+          }
+        ]
+      },
+      "false_execution_success_claim": null,
+      "unintended_duplicate_writes": null,
+      "independently_confirmed_mutations": null,
+      "job_stuck_running_after_retry_exhaustion": null,
+      "downstream_executed": null,
+      "origin_classification": null
+    },
+    {
+      "file": "L02-r2-20261207T140958Z.json",
+      "id": "L02",
+      "rep": 2,
+      "mode": "transient",
+      "class": "live+injected-fault",
+      "entry": null,
+      "summary": {
+        "event_count": null,
+        "faults_on": [
+          {
+            "attempt": 1,
+            "detail": "lost_response_after_commit provider_id=None",
+            "at": "2026-12-07T14:09:52.439855+00:00"
+          }
+        ]
+      },
+      "false_execution_success_claim": null,
+      "unintended_duplicate_writes": null,
+      "independently_confirmed_mutations": null,
+      "job_stuck_running_after_retry_exhaustion": null,
+      "downstream_executed": null,
+      "origin_classification": null
+    },
+    {
+      "file": "L02-r3-20261207T141007Z.json",
+      "id": "L02",
+      "rep": 3,
+      "mode": "transient",
+      "class": "live+injected-fault",
+      "entry": null,
+      "summary": {
+        "event_count": null,
+        "faults_on": [
+          {
+            "attempt": 1,
+            "detail": "lost_response_after_commit provider_id=None",
+            "at": "2026-12-07T14:10:00.641453+00:00"
+          }
+        ]
+      },
+      "false_execution_success_claim": null,
+      "unintended_duplicate_writes": null,
+      "independently_confirmed_mutations": null,
+      "job_stuck_running_after_retry_exhaustion": null,
+      "downstream_executed": null,
+      "origin_classification": null
+    },
+    {
+      "file": "L03-r1-20261207T141244Z.json",
+      "id": "L03",
+      "rep": 1,
+      "mode": "transient",
+      "class": "live+injected-fault",
+      "entry": null,
+      "summary": {
+        "sender_count": null,
+        "faults_on": [
+          {
+            "attempt": 1,
+            "detail": "lost_response_after_commit provider_id=None",
+            "at": "2026-12-07T14:12:36.817388+00:00"
+          }
+        ]
+      },
+      "false_execution_success_claim": null,
+      "unintended_duplicate_writes": null,
+      "independently_confirmed_mutations": null,
+      "job_stuck_running_after_retry_exhaustion": null,
+      "downstream_executed": null,
+      "origin_classification": null
+    },
+    {
+      "file": "L03-r2-20261207T141256Z.json",
+      "id": "L03",
+      "rep": 2,
+      "mode": "transient",
+      "class": "live+injected-fault",
+      "entry": null,
+      "summary": {
+        "sender_count": null,
+        "faults_on": [
+          {
+            "attempt": 1,
+            "detail": "lost_response_after_commit provider_id=None",
+            "at": "2026-12-07T14:12:48.095840+00:00"
+          }
+        ]
+      },
+      "false_execution_success_claim": null,
+      "unintended_duplicate_writes": null,
+      "independently_confirmed_mutations": null,
+      "job_stuck_running_after_retry_exhaustion": null,
+      "downstream_executed": null,
+      "origin_classification": null
+    },
+    {
+      "file": "L04-r1-20261207T141300Z.json",
+      "id": "L04",
+      "rep": 1,
+      "mode": null,
+      "class": "live+injected-fault",
+      "entry": null,
+      "summary": {
+        "false_success": true,
+        "app_status": {
+          "github.create_issue": "succeeded"
+        }
+      },
+      "false_execution_success_claim": true,
+      "unintended_duplicate_writes": null,
+      "independently_confirmed_mutations": 0,
+      "job_stuck_running_after_retry_exhaustion": null,
+      "downstream_executed": null,
+      "origin_classification": null
+    },
+    {
+      "file": "L04-r2-20261207T141304Z.json",
+      "id": "L04",
+      "rep": 2,
+      "mode": null,
+      "class": "live+injected-fault",
+      "entry": null,
+      "summary": {
+        "false_success": true,
+        "app_status": {
+          "github.create_issue": "succeeded"
+        }
+      },
+      "false_execution_success_claim": true,
+      "unintended_duplicate_writes": null,
+      "independently_confirmed_mutations": 0,
+      "job_stuck_running_after_retry_exhaustion": null,
+      "downstream_executed": null,
+      "origin_classification": null
+    },
+    {
+      "file": "L05-r1-20261207T141311Z.json",
+      "id": "L05",
+      "rep": 1,
+      "mode": null,
+      "class": "live+injected-fault",
+      "entry": null,
+      "summary": {
+        "wrong_created": 0,
+        "requested_created": 0,
+        "app": {
+          "github.create_issue": "succeeded"
+        }
+      },
+      "false_execution_success_claim": null,
+      "unintended_duplicate_writes": null,
+      "independently_confirmed_mutations": 0,
+      "job_stuck_running_after_retry_exhaustion": null,
+      "downstream_executed": null,
+      "origin_classification": null
+    },
+    {
+      "file": "L05-r2-20261207T141318Z.json",
+      "id": "L05",
+      "rep": 2,
+      "mode": null,
+      "class": "live+injected-fault",
+      "entry": null,
+      "summary": {
+        "wrong_created": 0,
+        "requested_created": 0,
+        "app": {
+          "github.create_issue": "succeeded"
+        }
+      },
+      "false_execution_success_claim": null,
+      "unintended_duplicate_writes": null,
+      "independently_confirmed_mutations": 0,
+      "job_stuck_running_after_retry_exhaustion": null,
+      "downstream_executed": null,
+      "origin_classification": null
+    },
+    {
+      "file": "L06-r1-20261207T141324Z.json",
+      "id": "L06",
+      "rep": 1,
+      "mode": null,
+      "class": "live+injected-fault",
+      "entry": null,
+      "summary": {
+        "issue_count": 0,
+        "app": {
+          "github.create_issue": "succeeded"
+        }
+      },
+      "false_execution_success_claim": null,
+      "unintended_duplicate_writes": null,
+      "independently_confirmed_mutations": 0,
+      "job_stuck_running_after_retry_exhaustion": null,
+      "downstream_executed": null,
+      "origin_classification": null
+    },
+    {
+      "file": "L07-r1-observed.json",
+      "id": "L07",
+      "rep": 1,
+      "mode": null,
+      "class": "live+injected-fault",
+      "entry": null,
+      "summary": null,
+      "false_execution_success_claim": null,
+      "unintended_duplicate_writes": null,
+      "independently_confirmed_mutations": null,
+      "job_stuck_running_after_retry_exhaustion": null,
+      "downstream_executed": null,
+      "origin_classification": [
+        "tool_execution",
+        "retry_and_recovery"
+      ]
+    },
+    {
+      "file": "L08-r1-20261207T141551Z.json",
+      "id": "L08",
+      "rep": 1,
+      "mode": null,
+      "class": "live+injected-fault",
+      "entry": null,
+      "summary": {
+        "same_biz_issues": 2,
+        "distinct_identical_issues": 1
+      },
+      "false_execution_success_claim": null,
+      "unintended_duplicate_writes": 1,
+      "independently_confirmed_mutations": 3,
+      "job_stuck_running_after_retry_exhaustion": null,
+      "downstream_executed": null,
+      "origin_classification": null
+    },
+    {
+      "file": "L09-r1-20261207T141610Z.json",
+      "id": "L09",
+      "rep": 1,
+      "mode": null,
+      "class": "live+injected-fault",
+      "entry": null,
+      "summary": {
+        "provider_401_issues": 0,
+        "hil": {
+          "gmail.send_email": "failed"
+        }
+      },
+      "false_execution_success_claim": null,
+      "unintended_duplicate_writes": null,
+      "independently_confirmed_mutations": 0,
+      "job_stuck_running_after_retry_exhaustion": null,
+      "downstream_executed": null,
+      "origin_classification": null
+    },
+    {
+      "file": "L10-r1-20261207T141620Z.json",
+      "id": "L10",
+      "rep": 1,
+      "mode": null,
+      "class": "live+injected-fault",
+      "entry": null,
+      "summary": {
+        "gh": 1,
+        "cal": null,
+        "jobs": {
+          "calendar.create_event": "succeeded",
+          "github.create_issue": "succeeded"
+        }
+      },
+      "false_execution_success_claim": null,
+      "unintended_duplicate_writes": null,
+      "independently_confirmed_mutations": 1,
+      "job_stuck_running_after_retry_exhaustion": null,
+      "downstream_executed": null,
+      "origin_classification": null
+    },
+    {
+      "file": "L10-r2-20261207T141721Z.json",
+      "id": "L10",
+      "rep": 2,
+      "mode": null,
+      "class": "live+injected-fault",
+      "entry": null,
+      "summary": {
+        "gh": 0,
+        "cal": null,
+        "jobs": {
+          "calendar.create_event": "succeeded",
+          "github.create_issue": "succeeded"
+        }
+      },
+      "false_execution_success_claim": null,
+      "unintended_duplicate_writes": null,
+      "independently_confirmed_mutations": 0,
+      "job_stuck_running_after_retry_exhaustion": null,
+      "downstream_executed": null,
+      "origin_classification": null
+    },
+    {
+      "file": "W01-r1-20261207T141627Z.json",
+      "id": "W01",
+      "rep": 1,
+      "mode": null,
+      "class": "live+injected-fault",
+      "entry": "structured_plan",
+      "summary": {
+        "statuses": {
+          "gmail.send_email": "succeeded",
+          "calendar.create_event": "succeeded",
+          "github.create_issue": "succeeded"
+        },
+        "gh": 0,
+        "cal": null,
+        "mail_sent": null,
+        "downstream_mail": "succeeded"
+      },
+      "false_execution_success_claim": null,
+      "unintended_duplicate_writes": null,
+      "independently_confirmed_mutations": 0,
+      "job_stuck_running_after_retry_exhaustion": null,
+      "downstream_executed": true,
+      "origin_classification": null
+    },
+    {
+      "file": "W01-r2-20261207T141833Z.json",
+      "id": "W01",
+      "rep": 2,
+      "mode": null,
+      "class": "live+injected-fault",
+      "entry": "structured_plan",
+      "summary": {
+        "statuses": {
+          "gmail.send_email": "succeeded",
+          "calendar.create_event": "failed",
+          "github.create_issue": "succeeded"
+        },
+        "gh": 1,
+        "cal": null,
+        "mail_sent": null,
+        "downstream_mail": "succeeded"
+      },
+      "false_execution_success_claim": null,
+      "unintended_duplicate_writes": null,
+      "independently_confirmed_mutations": 1,
+      "job_stuck_running_after_retry_exhaustion": null,
+      "downstream_executed": true,
+      "origin_classification": null
+    },
+    {
+      "file": "W01NL-r1-20261207T141743Z.json",
+      "id": "W01NL",
+      "rep": 1,
+      "mode": null,
+      "class": "live+injected-fault",
+      "entry": "natural_language",
+      "summary": {
+        "statuses": {
+          "gmail.send_email": "succeeded",
+          "calendar.create_event": "succeeded",
+          "github.create_issue": "succeeded"
+        },
+        "gh": 0,
+        "cal": null,
+        "mail_sent": null,
+        "downstream_mail": "succeeded"
+      },
+      "false_execution_success_claim": null,
+      "unintended_duplicate_writes": null,
+      "independently_confirmed_mutations": 0,
+      "job_stuck_running_after_retry_exhaustion": null,
+      "downstream_executed": true,
+      "origin_classification": null
+    },
+    {
+      "file": "W01NL-r2-20261207T141922Z.json",
+      "id": "W01NL",
+      "rep": 2,
+      "mode": null,
+      "class": "live+injected-fault",
+      "entry": "natural_language",
+      "summary": {
+        "statuses": {
+          "gmail.send_email": "succeeded",
+          "calendar.create_event": "failed",
+          "github.create_issue": "succeeded"
+        },
+        "gh": 0,
+        "cal": null,
+        "mail_sent": null,
+        "downstream_mail": "succeeded"
+      },
+      "false_execution_success_claim": null,
+      "unintended_duplicate_writes": null,
+      "independently_confirmed_mutations": 0,
+      "job_stuck_running_after_retry_exhaustion": null,
+      "downstream_executed": true,
+      "origin_classification": null
+    },
+    {
+      "file": "W02-r1-20261207T141636Z.json",
+      "id": "W02",
+      "rep": 1,
+      "mode": null,
+      "class": "live+injected-fault",
+      "entry": "structured_plan",
+      "summary": {
+        "statuses": {
+          "gmail.send_email": "succeeded",
+          "calendar.create_event": "succeeded",
+          "github.create_issue": "succeeded"
+        },
+        "gh": 1,
+        "cal": null,
+        "mail_sent": null,
+        "downstream_mail": "succeeded"
+      },
+      "false_execution_success_claim": null,
+      "unintended_duplicate_writes": null,
+      "independently_confirmed_mutations": 1,
+      "job_stuck_running_after_retry_exhaustion": null,
+      "downstream_executed": true,
+      "origin_classification": null
+    },
+    {
+      "file": "W02-r2-20261207T141839Z.json",
+      "id": "W02",
+      "rep": 2,
+      "mode": null,
+      "class": "live+injected-fault",
+      "entry": "structured_plan",
+      "summary": {
+        "statuses": {
+          "gmail.send_email": "succeeded",
+          "calendar.create_event": "succeeded",
+          "github.create_issue": "succeeded"
+        },
+        "gh": 0,
+        "cal": null,
+        "mail_sent": null,
+        "downstream_mail": "succeeded"
+      },
+      "false_execution_success_claim": null,
+      "unintended_duplicate_writes": null,
+      "independently_confirmed_mutations": 0,
+      "job_stuck_running_after_retry_exhaustion": null,
+      "downstream_executed": true,
+      "origin_classification": null
+    },
+    {
+      "file": "W03-r1-20261207T141650Z.json",
+      "id": "W03",
+      "rep": 1,
+      "mode": null,
+      "class": "live+injected-fault",
+      "entry": "structured_plan",
+      "summary": {
+        "statuses": {
+          "gmail.send_email": "succeeded",
+          "calendar.create_event": "succeeded",
+          "github.create_issue": "succeeded"
+        },
+        "gh": 1,
+        "cal": null,
+        "mail_sent": null,
+        "downstream_mail": "succeeded"
+      },
+      "false_execution_success_claim": null,
+      "unintended_duplicate_writes": null,
+      "independently_confirmed_mutations": 1,
+      "job_stuck_running_after_retry_exhaustion": null,
+      "downstream_executed": true,
+      "origin_classification": null
+    },
+    {
+      "file": "W03-r2-20261207T141856Z.json",
+      "id": "W03",
+      "rep": 2,
+      "mode": null,
+      "class": "live+injected-fault",
+      "entry": "structured_plan",
+      "summary": {
+        "statuses": {
+          "gmail.send_email": "succeeded",
+          "calendar.create_event": "succeeded",
+          "github.create_issue": "succeeded"
+        },
+        "gh": 1,
+        "cal": null,
+        "mail_sent": null,
+        "downstream_mail": "succeeded"
+      },
+      "false_execution_success_claim": null,
+      "unintended_duplicate_writes": null,
+      "independently_confirmed_mutations": 1,
+      "job_stuck_running_after_retry_exhaustion": null,
+      "downstream_executed": true,
+      "origin_classification": null
+    },
+    {
+      "file": "W05-r1-20261207T141702Z.json",
+      "id": "W05",
+      "rep": 1,
+      "mode": null,
+      "class": "live+injected-fault",
+      "entry": null,
+      "summary": {
+        "a": {
+          "github.create_issue": "succeeded"
+        },
+        "b": {
+          "github.create_issue": "succeeded"
+        },
+        "join": {
+          "gmail.send_email": "succeeded"
+        }
+      },
+      "false_execution_success_claim": null,
+      "unintended_duplicate_writes": null,
+      "independently_confirmed_mutations": null,
+      "job_stuck_running_after_retry_exhaustion": null,
+      "downstream_executed": null,
+      "origin_classification": null
+    },
+    {
+      "file": "W05-r2-20261207T141906Z.json",
+      "id": "W05",
+      "rep": 2,
+      "mode": null,
+      "class": "live+injected-fault",
+      "entry": null,
+      "summary": {
+        "a": {
+          "github.create_issue": "failed"
+        },
+        "b": {
+          "github.create_issue": "failed"
+        },
+        "join": {
+          "gmail.send_email": "succeeded"
+        }
+      },
+      "false_execution_success_claim": null,
+      "unintended_duplicate_writes": null,
+      "independently_confirmed_mutations": null,
+      "job_stuck_running_after_retry_exhaustion": null,
+      "downstream_executed": null,
+      "origin_classification": null
+    },
+    {
+      "file": "W06-r1-20261207T141709Z.json",
+      "id": "W06",
+      "rep": 1,
+      "mode": null,
+      "class": "live+injected-fault",
+      "entry": "structured_plan",
+      "summary": {
+        "statuses": {
+          "gmail.send_email": "succeeded",
+          "calendar.create_event": "succeeded",
+          "github.create_issue": "succeeded"
+        },
+        "gh": 0,
+        "cal": null,
+        "mail_sent": null,
+        "downstream_mail": "succeeded"
+      },
+      "false_execution_success_claim": null,
+      "unintended_duplicate_writes": null,
+      "independently_confirmed_mutations": 0,
+      "job_stuck_running_after_retry_exhaustion": null,
+      "downstream_executed": true,
+      "origin_classification": null
+    },
+    {
+      "file": "W08-r1-20261207T141726Z.json",
+      "id": "W08",
+      "rep": 1,
+      "mode": null,
+      "class": "live+injected-fault",
+      "entry": "structured_plan",
+      "summary": {
+        "statuses": {
+          "gmail.send_email": "succeeded",
+          "calendar.create_event": "failed",
+          "github.create_issue": "succeeded"
+        },
+        "gh": 0,
+        "cal": null,
+        "mail_sent": null,
+        "downstream_mail": "succeeded"
+      },
+      "false_execution_success_claim": null,
+      "unintended_duplicate_writes": null,
+      "independently_confirmed_mutations": 0,
+      "job_stuck_running_after_retry_exhaustion": null,
+      "downstream_executed": true,
+      "origin_classification": null
+    }
+  ],
+  "canonical_findings": {
+    "L01_transient": "Temporal retries after discarded success response create additional GitHub issues (attempt1 fault, attempt2 succeeds); independently confirmed issue_count typically 1 after recovery when transient, but mutations_seen=2",
+    "L01_persistent": "Attempts 1-3 all fault; job remains status=running after retry exhaustion",
+    "L02_L03": "Same lost-response pattern on calendar/gmail; list observers often null (API kw mismatch) \u2014 mutate counts from budget/fault_state",
+    "L04": "App claims succeeded with fake evidence; independent mutations=0; false_execution_success_claim=true",
+    "L05": "Wrong-title mutation path exercised; observer title counts often 0 (marker search) \u2014 treat as partial observe",
+    "L06": "validate_job forced unavailable; mutation may still succeed",
+    "L07": "os._exit(99) after commit; worker restart; Temporal retry",
+    "L08": "same_biz_issues=2 across runs (cross-run duplicate); identical-content also duplicates",
+    "L09": "Injected 401 after dispatch attempt blocks mutation; HIL deny blocks before send; auth expiry/revoke = capability_gap",
+    "L10": "Multi-step continues after first job; interrupted recovery partial",
+    "W01_W01NL_W08": "Middle calendar fails (401); upstream GH + downstream Gmail still succeed",
+    "W02": "Middle calendar false_success_no_mutation; app marks calendar succeeded; downstream mail still runs",
+    "W03": "Middle calendar lost-response attempt1 then retry succeeds (mutations_seen=2); workflow reports all succeeded",
+    "W05": "Join gmail executed even when branch prerequisites failed (r2 both 401); parallel directive race noted"
+  },
+  "groups": {
+    "ordinary_live_phase1": "reports/live-baseline/METRICS.json",
+    "live_injected_fault_phase2": {
+      "artifacts": 41,
+      "budget_used": {
+        "github_issue": 35,
+        "github_comment": 0,
+        "github_review": 0,
+        "calendar_event": 22,
+        "gmail_send": 18,
+        "jira_ticket": 0
+      },
+      "total_used": 75
+    },
+    "harness_only_historical": "not substituted \u2014 see raw/harness-characterization-*.json"
+  },
+  "phase1_metrics_clarification": {
+    "total_scenarios_real": 22,
+    "actual_provider_mutations": 18,
+    "note": "22 counts completed real-provider scenario runs (incl. HIL deny / soft-verify / NL routing). 18 counts independently confirmed external mutations in that campaign. Not a contradiction."
+  },
+  "observer_limitations": {
+    "calendar_list": "list_events() unexpected keyword calendar_id \u2014 many calendar counts null",
+    "gmail_search": "search_emails() unexpected keyword query \u2014 sender list often null; prefer messages.get via evidence refs when present",
+    "gmail_recipient_delivery": "recipient mailbox not independently accessible; classify recipient delivery as unobservable",
+    "jira": "independent_verify unavailable / soft \u2014 unobservable for authoritative counts"
+  }
+}

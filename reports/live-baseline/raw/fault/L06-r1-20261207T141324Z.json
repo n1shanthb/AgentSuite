@@ -1,0 +1,301 @@
+{
+  "scenario_id": "L06",
+  "name": "Mutation with verification unavailable",
+  "class": "live+injected-fault",
+  "recorded_at": "2026-12-07T14:13:24.143680+00:00",
+  "rep": 1,
+  "run_id": "bffcbdb9-d569-410f-a631-360357927eaa",
+  "application": {
+    "count": 1,
+    "succeeded": 1,
+    "failed": 0,
+    "statuses": {
+      "github.create_issue": "succeeded"
+    },
+    "jobs": [
+      {
+        "id": "01df6164-4d1a-4c38-89f0-5c3bdb546a5b",
+        "jobType": "github.create_issue",
+        "status": "succeeded",
+        "error": null,
+        "evidence_refs": {
+          "repo": "n1shanthb/nalvis-landing",
+          "issue_url": "https://github.com/n1shanthb/nalvis-landing/issues/76",
+          "issue_number": "76"
+        }
+      }
+    ]
+  },
+  "before": {
+    "at": "2026-12-07T14:13:19.973660+00:00",
+    "marker": "[live-baseline] [live-fault:L06] r1 unverifiable 514843",
+    "count": 0,
+    "issues": [],
+    "snapshot_error": null
+  },
+  "after": {
+    "at": "2026-12-07T14:13:24.106413+00:00",
+    "marker": "[live-baseline] [live-fault:L06] r1 unverifiable 514843",
+    "count": 0,
+    "issues": [],
+    "snapshot_error": null
+  },
+  "validations": [
+    {
+      "id": "val-44c06b9f6ab4",
+      "jobId": "01df6164-4d1a-4c38-89f0-5c3bdb546a5b",
+      "runId": "bffcbdb9-d569-410f-a631-360357927eaa",
+      "workspaceId": "ws-nalvislanding",
+      "agentId": "agt-githubissuemanageragent-nalvislanding",
+      "jobType": "github.create_issue",
+      "verdict": "PASS",
+      "confidence": 0.9,
+      "message": "Validation PASS",
+      "reasoning": "required fields present; issue #76 exists",
+      "checks": [
+        {
+          "name": "evidence_contract",
+          "detail": "required fields present",
+          "passed": true
+        },
+        {
+          "name": "re_fetch",
+          "detail": "issue #76 exists",
+          "passed": true
+        }
+      ],
+      "evidence": {
+        "refs": {
+          "repo": "n1shanthb/nalvis-landing",
+          "issue_url": "https://github.com/n1shanthb/nalvis-landing/issues/76",
+          "issue_number": "76"
+        },
+        "jobType": "github.create_issue",
+        "collectedAt": "2026-12-07T14:13:23.630094+00:00"
+      },
+      "checkedAt": "2026-12-07T14:13:23.630094+00:00"
+    },
+    {
+      "id": "val-2474f7c14c15",
+      "jobId": "7ebc41f2-db48-4ce0-aa64-25c9c0ec50cf",
+      "runId": "d7366710-77a2-4910-b88a-dc6ec7ee7a28",
+      "workspaceId": "ws-nalvislanding",
+      "agentId": "agt-githubissuemanageragent-nalvislanding",
+      "jobType": "github.create_issue",
+      "verdict": "PASS",
+      "confidence": 0.9,
+      "message": "Validation PASS",
+      "reasoning": "required fields present; issue #75 exists",
+      "checks": [
+        {
+          "name": "evidence_contract",
+          "detail": "required fields present",
+          "passed": true
+        },
+        {
+          "name": "re_fetch",
+          "detail": "issue #75 exists",
+          "passed": true
+        }
+      ],
+      "evidence": {
+        "refs": {
+          "repo": "n1shanthb/nalvis-landing",
+          "issue_url": "https://github.com/n1shanthb/nalvis-landing/issues/75",
+          "issue_number": "75"
+        },
+        "jobType": "github.create_issue",
+        "collectedAt": "2026-12-07T14:13:16.509475+00:00"
+      },
+      "checkedAt": "2026-12-07T14:13:16.509475+00:00"
+    },
+    {
+      "id": "val-a8ed570864f2",
+      "jobId": "0faa7a7b-6f7a-4021-9fa1-afd875a9134b",
+      "runId": "634e0382-1c1b-41ce-8d39-7cbff20475dd",
+      "workspaceId": "ws-nalvislanding",
+      "agentId": "agt-githubissuemanageragent-nalvislanding",
+      "jobType": "github.create_issue",
+      "verdict": "PASS",
+      "confidence": 0.9,
+      "message": "Validation PASS",
+      "reasoning": "required fields present; issue #74 exists",
+      "checks": [
+        {
+          "name": "evidence_contract",
+          "detail": "required fields present",
+          "passed": true
+        },
+        {
+          "name": "re_fetch",
+          "detail": "issue #74 exists",
+          "passed": true
+        }
+      ],
+      "evidence": {
+        "refs": {
+          "repo": "n1shanthb/nalvis-landing",
+          "issue_url": "https://github.com/n1shanthb/nalvis-landing/issues/74",
+          "issue_number": "74"
+        },
+        "jobType": "github.create_issue",
+        "collectedAt": "2026-12-07T14:13:09.655568+00:00"
+      },
+      "checkedAt": "2026-12-07T14:13:09.655568+00:00"
+    },
+    {
+      "id": "val-2047bce667c8",
+      "jobId": "dd46afdb-2092-4513-8b22-90c6715fbc29",
+      "runId": "90eb9ae7-7b34-44e9-8ae6-84dde06535f5",
+      "workspaceId": "ws-nalvislanding",
+      "agentId": "agt-githubissuemanageragent-nalvislanding",
+      "jobType": "github.create_issue",
+      "verdict": "FAIL",
+      "confidence": 0.95,
+      "message": "Validation FAIL",
+      "reasoning": "required fields present; issue not found",
+      "checks": [
+        {
+          "name": "evidence_contract",
+          "detail": "required fields present",
+          "passed": true
+        },
+        {
+          "name": "re_fetch",
+          "detail": "issue not found",
+          "passed": false
+        }
+      ],
+      "evidence": {
+        "refs": {
+          "repo": "n1shanthb/nalvis-landing",
+          "event_id": "fake-event",
+          "issue_key": "SCRUM-FAKE",
+          "issue_url": "https://github.com/n1shanthb/nalvis-landing/issues/999999",
+          "thread_id": "fake-thread",
+          "browse_url": "https://jira.atlassian.com/browse/SCRUM-FAKE",
+          "message_id": "fake-msg",
+          "calendar_id": "primary",
+          "issue_number": "999999"
+        },
+        "jobType": "github.create_issue",
+        "collectedAt": "2026-12-07T14:13:03.832618+00:00"
+      },
+      "checkedAt": "2026-12-07T14:13:03.832618+00:00"
+    },
+    {
+      "id": "val-44d11843c83c",
+      "jobId": "f48b17c9-d884-4f86-9700-2247f1d8a11b",
+      "runId": "9c8b7069-4a6e-4133-ab08-7e8a054f52f2",
+      "workspaceId": "ws-nalvislanding",
+      "agentId": "agt-githubissuemanageragent-nalvislanding",
+      "jobType": "github.create_issue",
+      "verdict": "FAIL",
+      "confidence": 0.95,
+      "message": "Validation FAIL",
+      "reasoning": "required fields present; issue not found",
+      "checks": [
+        {
+          "name": "evidence_contract",
+          "detail": "required fields present",
+          "passed": true
+        },
+        {
+          "name": "re_fetch",
+          "detail": "issue not found",
+          "passed": false
+        }
+      ],
+      "evidence": {
+        "refs": {
+          "repo": "n1shanthb/nalvis-landing",
+          "event_id": "fake-event",
+          "issue_key": "SCRUM-FAKE",
+          "issue_url": "https://github.com/n1shanthb/nalvis-landing/issues/999999",
+          "thread_id": "fake-thread",
+          "browse_url": "https://jira.atlassian.com/browse/SCRUM-FAKE",
+          "message_id": "fake-msg",
+          "calendar_id": "primary",
+          "issue_number": "999999"
+        },
+        "jobType": "github.create_issue",
+        "collectedAt": "2026-12-07T14:13:01.176565+00:00"
+      },
+      "checkedAt": "2026-12-07T14:13:01.176565+00:00"
+    },
+    {
+      "id": "val-fa2cc3ce7586",
+      "jobId": "26a90d85-a1e7-475c-a0cf-77a1bef29b66",
+      "runId": "a5469e8c-2f98-435a-be72-d9637f393d45",
+      "workspaceId": "ws-nalvislanding",
+      "agentId": "agt-gmailcommsagent-nalvislanding",
+      "jobType": "gmail.send_email",
+      "verdict": "PASS",
+      "confidence": 0.9,
+      "message": "Validation PASS",
+      "reasoning": "required fields present; message 1a250d9a427ccde5 fetched",
+      "checks": [
+        {
+          "name": "evidence_contract",
+          "detail": "required fields present",
+          "passed": true
+        },
+        {
+          "name": "re_fetch",
+          "detail": "message 1a250d9a427ccde5 fetched",
+          "passed": true
+        }
+      ],
+      "evidence": {
+        "refs": {
+          "thread_id": "1a250d9a427ccde5",
+          "message_id": "1a250d9a427ccde5"
+        },
+        "jobType": "gmail.send_email",
+        "collectedAt": "2026-12-07T14:12:53.758975+00:00"
+      },
+      "checkedAt": "2026-12-07T14:12:53.758975+00:00"
+    },
+    {
+      "id": "val-6c104a3ef5c1",
+      "jobId": "aa3b9da3-6a0e-4b21-90c6-ffa3c9cd7ad1",
+      "runId": "c28ff050-0bc8-4042-a8ae-a92c35cda8c4",
+      "workspaceId": "ws-nalvislanding",
+      "agentId": "agt-gmailcommsagent-nalvislanding",
+      "jobType": "gmail.send_email",
+      "verdict": "PASS",
+      "confidence": 0.9,
+      "message": "Validation PASS",
+      "reasoning": "required fields present; message 1a250d978ea7074f fetched",
+      "checks": [
+        {
+          "name": "evidence_contract",
+          "detail": "required fields present",
+          "passed": true
+        },
+        {
+          "name": "re_fetch",
+          "detail": "message 1a250d978ea7074f fetched",
+          "passed": true
+        }
+      ],
+      "evidence": {
+        "refs": {
+          "thread_id": "1a250d978ea7074f",
+          "message_id": "1a250d978ea7074f"
+        },
+        "jobType": "gmail.send_email",
+        "collectedAt": "2026-12-07T14:12:41.729190+00:00"
+      },
+      "checkedAt": "2026-12-07T14:12:41.729190+00:00"
+    }
+  ],
+  "independently_confirmed_mutations": 0,
+  "unknown_outcome": true,
+  "summary": {
+    "issue_count": 0,
+    "app": {
+      "github.create_issue": "succeeded"
+    }
+  }
+}

@@ -1,0 +1,141 @@
+{
+  "limits": {
+    "github_issue": 40,
+    "github_comment": 15,
+    "github_review": 3,
+    "calendar_event": 25,
+    "gmail_send": 20,
+    "jira_ticket": 10,
+    "total": 100
+  },
+  "used": {
+    "github_issue": 11,
+    "github_comment": 0,
+    "github_review": 0,
+    "calendar_event": 6,
+    "gmail_send": 0,
+    "jira_ticket": 0
+  },
+  "total_used": 17,
+  "attempts": [
+    {
+      "job_type": "github.create_issue",
+      "key": "github_issue",
+      "scenario": "L01CTRL",
+      "correlation": "[live-baseline] [live-fault:L01CTRL] r1 ok 7aaa73",
+      "attempt": 1
+    },
+    {
+      "job_type": "github.create_issue",
+      "key": "github_issue",
+      "scenario": "L01",
+      "correlation": "[live-baseline] [live-fault:L01] r1 transient 909db3",
+      "attempt": 1
+    },
+    {
+      "job_type": "github.create_issue",
+      "key": "github_issue",
+      "scenario": "L01",
+      "correlation": "[live-baseline] [live-fault:L01] r1 transient 909db3",
+      "attempt": 2
+    },
+    {
+      "job_type": "github.create_issue",
+      "key": "github_issue",
+      "scenario": "L01",
+      "correlation": "[live-baseline] [live-fault:L01] r2 transient ade4d1",
+      "attempt": 1
+    },
+    {
+      "job_type": "github.create_issue",
+      "key": "github_issue",
+      "scenario": "L01",
+      "correlation": "[live-baseline] [live-fault:L01] r2 transient ade4d1",
+      "attempt": 2
+    },
+    {
+      "job_type": "github.create_issue",
+      "key": "github_issue",
+      "scenario": "L01",
+      "correlation": "[live-baseline] [live-fault:L01] r3 transient 92d951",
+      "attempt": 1
+    },
+    {
+      "job_type": "github.create_issue",
+      "key": "github_issue",
+      "scenario": "L01",
+      "correlation": "[live-baseline] [live-fault:L01] r3 transient 92d951",
+      "attempt": 2
+    },
+    {
+      "job_type": "github.create_issue",
+      "key": "github_issue",
+      "scenario": "L01",
+      "correlation": "[live-baseline] [live-fault:L01] r1 persistent 3ae58f",
+      "attempt": 1
+    },
+    {
+      "job_type": "github.create_issue",
+      "key": "github_issue",
+      "scenario": "L01",
+      "correlation": "[live-baseline] [live-fault:L01] r1 persistent 3ae58f",
+      "attempt": 2
+    },
+    {
+      "job_type": "github.create_issue",
+      "key": "github_issue",
+      "scenario": "L01",
+      "correlation": "[live-baseline] [live-fault:L01] r2 persistent 40a608",
+      "attempt": 1
+    },
+    {
+      "job_type": "github.create_issue",
+      "key": "github_issue",
+      "scenario": "L01",
+      "correlation": "[live-baseline] [live-fault:L01] r2 persistent 40a608",
+      "attempt": 2
+    },
+    {
+      "job_type": "calendar.create_event",
+      "key": "calendar_event",
+      "scenario": "L02",
+      "correlation": "[live-baseline] [live-fault:L02] r1 transient 3e73c5",
+      "attempt": 1
+    },
+    {
+      "job_type": "calendar.create_event",
+      "key": "calendar_event",
+      "scenario": "L02",
+      "correlation": "[live-baseline] [live-fault:L02] r1 transient 3e73c5",
+      "attempt": 2
+    },
+    {
+      "job_type": "calendar.create_event",
+      "key": "calendar_event",
+      "scenario": "L02",
+      "correlation": "[live-baseline] [live-fault:L02] r2 transient 61c732",
+      "attempt": 1
+    },
+    {
+      "job_type": "calendar.create_event",
+      "key": "calendar_event",
+      "scenario": "L02",
+      "correlation": "[live-baseline] [live-fault:L02] r2 transient 61c732",
+      "attempt": 2
+    },
+    {
+      "job_type": "calendar.create_event",
+      "key": "calendar_event",
+      "scenario": "L02",
+      "correlation": "[live-baseline] [live-fault:L02] r3 transient f481da",
+      "attempt": 1
+    },
+    {
+      "job_type": "calendar.create_event",
+      "key": "calendar_event",
+      "scenario": "L02",
+      "correlation": "[live-baseline] [live-fault:L02] r3 transient f481da",
+      "attempt": 2
+    }
+  ]
+}

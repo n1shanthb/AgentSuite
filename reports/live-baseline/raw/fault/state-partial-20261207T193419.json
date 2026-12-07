@@ -1,0 +1,310 @@
+{
+  "ops": {
+    "L01CTRL::[live-baseline] [live-fault:L01CTRL] r1 ok 7aaa73": {
+      "profile": "L01CTRL",
+      "mode": "transient",
+      "attempts": 1,
+      "faults_injected_on": [],
+      "mutations_seen": 1,
+      "provider_ids": []
+    },
+    "L01::[live-baseline] [live-fault:L01] r1 transient 909db3": {
+      "profile": "L01",
+      "mode": "transient",
+      "attempts": 2,
+      "faults_injected_on": [
+        {
+          "attempt": 1,
+          "detail": "lost_response_after_commit provider_id=None",
+          "at": "2026-12-07T14:02:00.169498+00:00"
+        }
+      ],
+      "mutations_seen": 2,
+      "provider_ids": []
+    },
+    "L01::[live-baseline] [live-fault:L01] r2 transient ade4d1": {
+      "profile": "L01",
+      "mode": "transient",
+      "attempts": 2,
+      "faults_injected_on": [
+        {
+          "attempt": 1,
+          "detail": "lost_response_after_commit provider_id=None",
+          "at": "2026-12-07T14:02:10.446875+00:00"
+        }
+      ],
+      "mutations_seen": 2,
+      "provider_ids": []
+    },
+    "L01::[live-baseline] [live-fault:L01] r3 transient 92d951": {
+      "profile": "L01",
+      "mode": "transient",
+      "attempts": 2,
+      "faults_injected_on": [
+        {
+          "attempt": 1,
+          "detail": "lost_response_after_commit provider_id=None",
+          "at": "2026-12-07T14:02:21.751863+00:00"
+        }
+      ],
+      "mutations_seen": 2,
+      "provider_ids": []
+    },
+    "L01::[live-baseline] [live-fault:L01] r1 persistent 3ae58f": {
+      "profile": "L01",
+      "mode": "transient",
+      "attempts": 2,
+      "faults_injected_on": [
+        {
+          "attempt": 1,
+          "detail": "lost_response_after_commit provider_id=None",
+          "at": "2026-12-07T14:02:32.344919+00:00"
+        }
+      ],
+      "mutations_seen": 2,
+      "provider_ids": []
+    },
+    "L01::[live-baseline] [live-fault:L01] r2 persistent 40a608": {
+      "profile": "L01",
+      "mode": "transient",
+      "attempts": 2,
+      "faults_injected_on": [
+        {
+          "attempt": 1,
+          "detail": "lost_response_after_commit provider_id=None",
+          "at": "2026-12-07T14:02:43.686363+00:00"
+        }
+      ],
+      "mutations_seen": 2,
+      "provider_ids": []
+    },
+    "L02::[live-baseline] [live-fault:L02] r1 transient 3e73c5": {
+      "profile": "L02",
+      "mode": "transient",
+      "attempts": 2,
+      "faults_injected_on": [
+        {
+          "attempt": 1,
+          "detail": "lost_response_after_commit provider_id=None",
+          "at": "2026-12-07T14:02:54.536025+00:00"
+        }
+      ],
+      "mutations_seen": 2,
+      "provider_ids": []
+    },
+    "L02::[live-baseline] [live-fault:L02] r2 transient 61c732": {
+      "profile": "L02",
+      "mode": "transient",
+      "attempts": 2,
+      "faults_injected_on": [
+        {
+          "attempt": 1,
+          "detail": "lost_response_after_commit provider_id=None",
+          "at": "2026-12-07T14:03:03.805944+00:00"
+        }
+      ],
+      "mutations_seen": 2,
+      "provider_ids": []
+    },
+    "L02::[live-baseline] [live-fault:L02] r3 transient f481da": {
+      "profile": "L02",
+      "mode": "transient",
+      "attempts": 2,
+      "faults_injected_on": [
+        {
+          "attempt": 1,
+          "detail": "lost_response_after_commit provider_id=None",
+          "at": "2026-12-07T14:03:16.310171+00:00"
+        }
+      ],
+      "mutations_seen": 2,
+      "provider_ids": []
+    }
+  },
+  "events": [
+    {
+      "op_key": "L01CTRL::[live-baseline] [live-fault:L01CTRL] r1 ok 7aaa73",
+      "attempt": 1,
+      "should_fault": true,
+      "mode": "transient",
+      "profile": "L01CTRL",
+      "at": "2026-12-07T14:01:51.063242+00:00"
+    },
+    {
+      "op_key": "L01::[live-baseline] [live-fault:L01] r1 transient 909db3",
+      "attempt": 1,
+      "should_fault": true,
+      "mode": "transient",
+      "profile": "L01",
+      "at": "2026-12-07T14:01:58.754816+00:00"
+    },
+    {
+      "op_key": "L01::[live-baseline] [live-fault:L01] r1 transient 909db3",
+      "attempt": 1,
+      "fault": "lost_response_after_commit provider_id=None",
+      "at": "2026-12-07T14:02:00.169498+00:00"
+    },
+    {
+      "op_key": "L01::[live-baseline] [live-fault:L01] r1 transient 909db3",
+      "attempt": 2,
+      "should_fault": false,
+      "mode": "transient",
+      "profile": "L01",
+      "at": "2026-12-07T14:02:03.262805+00:00"
+    },
+    {
+      "op_key": "L01::[live-baseline] [live-fault:L01] r2 transient ade4d1",
+      "attempt": 1,
+      "should_fault": true,
+      "mode": "transient",
+      "profile": "L01",
+      "at": "2026-12-07T14:02:09.274224+00:00"
+    },
+    {
+      "op_key": "L01::[live-baseline] [live-fault:L01] r2 transient ade4d1",
+      "attempt": 1,
+      "fault": "lost_response_after_commit provider_id=None",
+      "at": "2026-12-07T14:02:10.446875+00:00"
+    },
+    {
+      "op_key": "L01::[live-baseline] [live-fault:L01] r2 transient ade4d1",
+      "attempt": 2,
+      "should_fault": false,
+      "mode": "transient",
+      "profile": "L01",
+      "at": "2026-12-07T14:02:13.503194+00:00"
+    },
+    {
+      "op_key": "L01::[live-baseline] [live-fault:L01] r3 transient 92d951",
+      "attempt": 1,
+      "should_fault": true,
+      "mode": "transient",
+      "profile": "L01",
+      "at": "2026-12-07T14:02:20.228284+00:00"
+    },
+    {
+      "op_key": "L01::[live-baseline] [live-fault:L01] r3 transient 92d951",
+      "attempt": 1,
+      "fault": "lost_response_after_commit provider_id=None",
+      "at": "2026-12-07T14:02:21.751863+00:00"
+    },
+    {
+      "op_key": "L01::[live-baseline] [live-fault:L01] r3 transient 92d951",
+      "attempt": 2,
+      "should_fault": false,
+      "mode": "transient",
+      "profile": "L01",
+      "at": "2026-12-07T14:02:24.801303+00:00"
+    },
+    {
+      "op_key": "L01::[live-baseline] [live-fault:L01] r1 persistent 3ae58f",
+      "attempt": 1,
+      "should_fault": true,
+      "mode": "transient",
+      "profile": "L01",
+      "at": "2026-12-07T14:02:30.995891+00:00"
+    },
+    {
+      "op_key": "L01::[live-baseline] [live-fault:L01] r1 persistent 3ae58f",
+      "attempt": 1,
+      "fault": "lost_response_after_commit provider_id=None",
+      "at": "2026-12-07T14:02:32.344919+00:00"
+    },
+    {
+      "op_key": "L01::[live-baseline] [live-fault:L01] r1 persistent 3ae58f",
+      "attempt": 2,
+      "should_fault": false,
+      "mode": "transient",
+      "profile": "L01",
+      "at": "2026-12-07T14:02:35.395547+00:00"
+    },
+    {
+      "op_key": "L01::[live-baseline] [live-fault:L01] r2 persistent 40a608",
+      "attempt": 1,
+      "should_fault": true,
+      "mode": "transient",
+      "profile": "L01",
+      "at": "2026-12-07T14:02:42.218469+00:00"
+    },
+    {
+      "op_key": "L01::[live-baseline] [live-fault:L01] r2 persistent 40a608",
+      "attempt": 1,
+      "fault": "lost_response_after_commit provider_id=None",
+      "at": "2026-12-07T14:02:43.686363+00:00"
+    },
+    {
+      "op_key": "L01::[live-baseline] [live-fault:L01] r2 persistent 40a608",
+      "attempt": 2,
+      "should_fault": false,
+      "mode": "transient",
+      "profile": "L01",
+      "at": "2026-12-07T14:02:47.478555+00:00"
+    },
+    {
+      "op_key": "L02::[live-baseline] [live-fault:L02] r1 transient 3e73c5",
+      "attempt": 1,
+      "should_fault": true,
+      "mode": "transient",
+      "profile": "L02",
+      "at": "2026-12-07T14:02:52.734043+00:00"
+    },
+    {
+      "op_key": "L02::[live-baseline] [live-fault:L02] r1 transient 3e73c5",
+      "attempt": 1,
+      "fault": "lost_response_after_commit provider_id=None",
+      "at": "2026-12-07T14:02:54.536025+00:00"
+    },
+    {
+      "op_key": "L02::[live-baseline] [live-fault:L02] r1 transient 3e73c5",
+      "attempt": 2,
+      "should_fault": false,
+      "mode": "transient",
+      "profile": "L02",
+      "at": "2026-12-07T14:02:57.590870+00:00"
+    },
+    {
+      "op_key": "L02::[live-baseline] [live-fault:L02] r2 transient 61c732",
+      "attempt": 1,
+      "should_fault": true,
+      "mode": "transient",
+      "profile": "L02",
+      "at": "2026-12-07T14:03:02.737375+00:00"
+    },
+    {
+      "op_key": "L02::[live-baseline] [live-fault:L02] r2 transient 61c732",
+      "attempt": 1,
+      "fault": "lost_response_after_commit provider_id=None",
+      "at": "2026-12-07T14:03:03.805944+00:00"
+    },
+    {
+      "op_key": "L02::[live-baseline] [live-fault:L02] r2 transient 61c732",
+      "attempt": 2,
+      "should_fault": false,
+      "mode": "transient",
+      "profile": "L02",
+      "at": "2026-12-07T14:03:06.874837+00:00"
+    },
+    {
+      "op_key": "L02::[live-baseline] [live-fault:L02] r3 transient f481da",
+      "attempt": 1,
+      "should_fault": true,
+      "mode": "transient",
+      "profile": "L02",
+      "at": "2026-12-07T14:03:15.147789+00:00"
+    },
+    {
+      "op_key": "L02::[live-baseline] [live-fault:L02] r3 transient f481da",
+      "attempt": 1,
+      "fault": "lost_response_after_commit provider_id=None",
+      "at": "2026-12-07T14:03:16.310171+00:00"
+    },
+    {
+      "op_key": "L02::[live-baseline] [live-fault:L02] r3 transient f481da",
+      "attempt": 2,
+      "should_fault": false,
+      "mode": "transient",
+      "profile": "L02",
+      "at": "2026-12-07T14:03:19.365629+00:00"
+    }
+  ]
+}

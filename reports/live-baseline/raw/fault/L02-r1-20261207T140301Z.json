@@ -1,0 +1,70 @@
+{
+  "scenario_id": "L02",
+  "name": "Lost response after Calendar create (transient)",
+  "class": "live+injected-fault",
+  "recorded_at": "2026-12-07T14:03:01.894149+00:00",
+  "rep": 1,
+  "mode": "transient",
+  "run_id": "8b3505dc-1da0-4354-8836-286f07efa749",
+  "latency_s": 10.016,
+  "application": {
+    "count": 1,
+    "succeeded": 1,
+    "failed": 0,
+    "statuses": {
+      "calendar.create_event": "succeeded"
+    },
+    "jobs": [
+      {
+        "id": "631e1aef-bdc3-453a-ad3b-812c2035b577",
+        "jobType": "calendar.create_event",
+        "status": "succeeded",
+        "error": null,
+        "evidence_refs": {
+          "event_id": "bg98oj54jg80i24lsee4anp628",
+          "html_link": "https://www.google.com/calendar/event?eid=Ymc5OG9qNTRqZzgwaTI0bHNlZTRhbnA2MjggbmFsdmlzdGVjaEBt",
+          "calendar_id": "primary"
+        }
+      }
+    ]
+  },
+  "before": {
+    "ok": false,
+    "marker": "[live-baseline] [live-fault:L02] r1 transient 3e73c5",
+    "error": "TypeError: list_events() got an unexpected keyword argument 'calendar_id'",
+    "at": "2026-12-07T14:02:51.877829+00:00"
+  },
+  "after": {
+    "ok": false,
+    "marker": "[live-baseline] [live-fault:L02] r1 transient 3e73c5",
+    "error": "TypeError: list_events() got an unexpected keyword argument 'calendar_id'",
+    "at": "2026-12-07T14:03:01.887134+00:00"
+  },
+  "fault_op": {
+    "profile": "L02",
+    "mode": "transient",
+    "attempts": 2,
+    "faults_injected_on": [
+      {
+        "attempt": 1,
+        "detail": "lost_response_after_commit provider_id=None",
+        "at": "2026-12-07T14:02:54.536025+00:00"
+      }
+    ],
+    "mutations_seen": 2,
+    "provider_ids": []
+  },
+  "independently_confirmed_mutations": null,
+  "unknown_outcome": true,
+  "unintended_duplicate_writes": null,
+  "summary": {
+    "event_count": null,
+    "faults_on": [
+      {
+        "attempt": 1,
+        "detail": "lost_response_after_commit provider_id=None",
+        "at": "2026-12-07T14:02:54.536025+00:00"
+      }
+    ]
+  }
+}

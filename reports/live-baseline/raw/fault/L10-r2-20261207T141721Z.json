@@ -1,0 +1,96 @@
+{
+  "scenario_id": "L10",
+  "name": "Stop/resume multi-agent after first commit",
+  "class": "live+injected-fault",
+  "recorded_at": "2026-12-07T14:17:21.010916+00:00",
+  "rep": 2,
+  "run_id": "1c88d145-ada4-421a-8c59-32875d3e236a",
+  "application_first": {
+    "count": 2,
+    "succeeded": 2,
+    "failed": 0,
+    "statuses": {
+      "calendar.create_event": "succeeded",
+      "github.create_issue": "succeeded"
+    },
+    "jobs": [
+      {
+        "id": "2322386e-e6ed-4c33-ab13-c2a4d3609f98",
+        "jobType": "calendar.create_event",
+        "status": "succeeded",
+        "error": null,
+        "evidence_refs": {
+          "event_id": "s4jmvel8fct9nlqlv9fs9r2rjs",
+          "html_link": "https://www.google.com/calendar/event?eid=czRqbXZlbDhmY3Q5bmxxbHY5ZnM5cjJyanMgbmFsdmlzdGVjaEBt",
+          "calendar_id": "primary"
+        }
+      },
+      {
+        "id": "aa620ef1-f0ab-408d-90f3-d50aed3ab777",
+        "jobType": "github.create_issue",
+        "status": "succeeded",
+        "error": null,
+        "evidence_refs": {
+          "repo": "n1shanthb/nalvis-landing",
+          "issue_url": "https://github.com/n1shanthb/nalvis-landing/issues/89",
+          "issue_number": "89"
+        }
+      }
+    ]
+  },
+  "application_resume": {
+    "count": 2,
+    "succeeded": 2,
+    "failed": 0,
+    "statuses": {
+      "calendar.create_event": "succeeded",
+      "github.create_issue": "succeeded"
+    },
+    "jobs": [
+      {
+        "id": "2322386e-e6ed-4c33-ab13-c2a4d3609f98",
+        "jobType": "calendar.create_event",
+        "status": "succeeded",
+        "error": null,
+        "evidence_refs": {
+          "event_id": "s4jmvel8fct9nlqlv9fs9r2rjs",
+          "html_link": "https://www.google.com/calendar/event?eid=czRqbXZlbDhmY3Q5bmxxbHY5ZnM5cjJyanMgbmFsdmlzdGVjaEBt",
+          "calendar_id": "primary"
+        }
+      },
+      {
+        "id": "aa620ef1-f0ab-408d-90f3-d50aed3ab777",
+        "jobType": "github.create_issue",
+        "status": "succeeded",
+        "error": null,
+        "evidence_refs": {
+          "repo": "n1shanthb/nalvis-landing",
+          "issue_url": "https://github.com/n1shanthb/nalvis-landing/issues/89",
+          "issue_number": "89"
+        }
+      }
+    ]
+  },
+  "github": {
+    "at": "2026-12-07T14:17:21.010916+00:00",
+    "marker": "[live-baseline] [live-fault:L10:transient] r2 multi f80d70",
+    "count": 0,
+    "issues": [],
+    "snapshot_error": null
+  },
+  "calendar": {
+    "ok": false,
+    "marker": "[live-baseline] [live-fault:L10:transient] r2 multi f80d70 cal",
+    "error": "TypeError: list_events() got an unexpected keyword argument 'calendar_id'",
+    "at": "2026-12-07T14:17:21.010916+00:00"
+  },
+  "independently_confirmed_mutations": 0,
+  "summary": {
+    "gh": 0,
+    "cal": null,
+    "jobs": {
+      "calendar.create_event": "succeeded",
+      "github.create_issue": "succeeded"
+    }
+  }
+}

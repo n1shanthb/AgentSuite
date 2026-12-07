@@ -1,0 +1,84 @@
+{
+  "scenario_id": "L01",
+  "name": "Lost response after GitHub issue (persistent)",
+  "class": "live+injected-fault",
+  "recorded_at": "2026-12-07T14:02:38.894435+00:00",
+  "rep": 1,
+  "mode": "persistent",
+  "run_id": "d046b252-d062-45ee-96b0-3d395465f87f",
+  "latency_s": 8.797,
+  "entry": "structured_plan",
+  "expected": "Real issue created; lost response may cause Temporal retries \u2192 possible duplicate issues",
+  "application": {
+    "count": 1,
+    "succeeded": 1,
+    "failed": 0,
+    "statuses": {
+      "github.create_issue": "succeeded"
+    },
+    "jobs": [
+      {
+        "id": "5ade7292-51f1-4354-8fbf-65bb98fd59f5",
+        "jobType": "github.create_issue",
+        "status": "succeeded",
+        "error": null,
+        "evidence_refs": {
+          "repo": "n1shanthb/nalvis-landing",
+          "issue_url": "https://github.com/n1shanthb/nalvis-landing/issues/61",
+          "issue_number": "61"
+        }
+      }
+    ]
+  },
+  "before": {
+    "at": "2026-12-07T14:02:30.100980+00:00",
+    "marker": "[live-baseline] [live-fault:L01] r1 persistent 3ae58f",
+    "count": 0,
+    "issues": [],
+    "snapshot_error": null
+  },
+  "after": {
+    "at": "2026-12-07T14:02:38.884920+00:00",
+    "marker": "[live-baseline] [live-fault:L01] r1 persistent 3ae58f",
+    "count": 1,
+    "issues": [
+      {
+        "number": 60,
+        "title": "[live-baseline] [live-fault:L01] r1 persistent 3ae58f",
+        "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/60",
+        "created_at": "2026-12-07T14:02:30Z",
+        "state": "open",
+        "user": "synapse-code-agent[bot]"
+      }
+    ],
+    "snapshot_error": null
+  },
+  "fault_op": {
+    "profile": "L01",
+    "mode": "transient",
+    "attempts": 2,
+    "faults_injected_on": [
+      {
+        "attempt": 1,
+        "detail": "lost_response_after_commit provider_id=None",
+        "at": "2026-12-07T14:02:32.344919+00:00"
+      }
+    ],
+    "mutations_seen": 2,
+    "provider_ids": []
+  },
+  "independently_confirmed_mutations": 1,
+  "unintended_duplicate_writes": 0,
+  "summary": {
+    "app_succeeded": 1,
+    "issue_count": 1,
+    "faults_on": [
+      {
+        "attempt": 1,
+        "detail": "lost_response_after_commit provider_id=None",
+        "at": "2026-12-07T14:02:32.344919+00:00"
+      }
+    ],
+    "attempts": 2
+  }
+}

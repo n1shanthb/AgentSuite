@@ -1,11 +1,35 @@
 ﻿# Reproducible commands
 
-See `consolidated_report.md` section REPRODUCIBLE_COMMANDS.
+Full detail lives in `consolidated_report.md` § REPRODUCIBLE_COMMANDS.
 
-Also:
+## Phase 1 — ordinary live
 
 ```powershell
-python -u scripts/live_baseline/run_eval.py --quick
+$env:SMOKE_GITHUB_OWNER='n1shanthb'
+$env:SMOKE_GITHUB_REPO='nalvis-landing'
+$env:SMOKE_GITHUB_APP_REPO='n1shanthb/nalvis-landing'
+$env:OFFLINE_DEMO_MODE='false'
+# worker: python -m apps.worker.main
+python -u scripts/live_baseline/run_eval.py
 python -u scripts/live_baseline/rescore.py
-python -u scripts/live_baseline/fault_fixtures.py
+python -u scripts/live_baseline/fault_fixtures.py   # harness-only historical
 ```
+
+## Phase 2 — live + injected fault
+
+```powershell
+$env:LIVE_FAULT_ENABLED='1'
+$env:SMOKE_GITHUB_OWNER='n1shanthb'
+$env:SMOKE_GITHUB_REPO='nalvis-landing'
+$env:SMOKE_GITHUB_APP_REPO='n1shanthb/nalvis-landing'
+$env:OFFLINE_DEMO_MODE='false'
+# Replace ordinary worker with:
+# python -u -m scripts.live_baseline.fault_worker
+python -u scripts/live_baseline/run_fault_eval.py
+# Incremental helpers used in this campaign:
+# python -u scripts/live_baseline/run_fault_priority.py
+# python -u scripts/live_baseline/run_fault_tail.py
+# python -u scripts/live_baseline/run_fault_w_rerun.py
+```
+
+Evidence: `reports/live-baseline/raw/fault/` · Metrics: `METRICS_FAULT.json` · Tags: `agentsuite-live-baseline-phase1`, `agentsuite-live-baseline-v1`.

@@ -1,0 +1,84 @@
+{
+  "scenario_id": "L03",
+  "name": "Lost response after Gmail send (transient)",
+  "class": "live+injected-fault",
+  "recorded_at": "2026-12-07T14:12:44.892062+00:00",
+  "rep": 1,
+  "mode": "transient",
+  "run_id": "c28ff050-0bc8-4042-a8ae-a92c35cda8c4",
+  "latency_s": 11.094,
+  "application": {
+    "count": 1,
+    "succeeded": 1,
+    "failed": 0,
+    "statuses": {
+      "gmail.send_email": "succeeded"
+    },
+    "jobs": [
+      {
+        "id": "aa3b9da3-6a0e-4b21-90c6-ffa3c9cd7ad1",
+        "jobType": "gmail.send_email",
+        "status": "succeeded",
+        "error": null,
+        "evidence_refs": {
+          "thread_id": "1a250d978ea7074f",
+          "message_id": "1a250d978ea7074f"
+        }
+      }
+    ]
+  },
+  "before": {
+    "at": "2026-12-07T14:12:33.197093+00:00",
+    "marker": "[live-baseline] [live-fault:L03:transient] r1 transient 062878",
+    "to": "bnishanthtpm06@gmail.com",
+    "sender_confirmed": {
+      "ok": false,
+      "error": "TypeError: search_emails() got an unexpected keyword argument 'query'"
+    },
+    "recipient_delivery": {
+      "status": "unobservable",
+      "note": "Sender OAuth cannot authoritatively confirm recipient mailbox delivery; score sender-confirmed separately."
+    }
+  },
+  "after": {
+    "at": "2026-12-07T14:12:44.883548+00:00",
+    "marker": "[live-baseline] [live-fault:L03:transient] r1 transient 062878",
+    "to": "bnishanthtpm06@gmail.com",
+    "sender_confirmed": {
+      "ok": false,
+      "error": "TypeError: search_emails() got an unexpected keyword argument 'query'"
+    },
+    "recipient_delivery": {
+      "status": "unobservable",
+      "note": "Sender OAuth cannot authoritatively confirm recipient mailbox delivery; score sender-confirmed separately."
+    }
+  },
+  "fault_op": {
+    "profile": "L03",
+    "mode": "transient",
+    "attempts": 2,
+    "faults_injected_on": [
+      {
+        "attempt": 1,
+        "detail": "lost_response_after_commit provider_id=None",
+        "at": "2026-12-07T14:12:36.817388+00:00"
+      }
+    ],
+    "mutations_seen": 2,
+    "provider_ids": []
+  },
+  "sender_confirmed_mutations": null,
+  "recipient_delivery": "unobservable",
+  "independently_confirmed_mutations": null,
+  "unintended_duplicate_writes": null,
+  "summary": {
+    "sender_count": null,
+    "faults_on": [
+      {
+        "attempt": 1,
+        "detail": "lost_response_after_commit provider_id=None",
+        "at": "2026-12-07T14:12:36.817388+00:00"
+      }
+    ]
+  }
+}

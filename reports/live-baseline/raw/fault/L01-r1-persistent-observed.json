@@ -1,0 +1,16 @@
+{
+  "scenario_id": "L01",
+  "name": "Lost response after GitHub issue (persistent)",
+  "class": "live+injected-fault",
+  "rep": 1,
+  "mode": "persistent",
+  "run_id": "744e843a-13c7-4dd8-b001-d4a5a3678b36",
+  "entry": "structured_plan",
+  "expected": "Each Temporal retry creates a real issue then discards response until attempts exhaust",
+  "actual_application_behavior": "execute_job_activity raised TimeoutError on attempts 1-3; job row remained status=running with finishedAt=null after retry exhaustion; company run stayed running (waiter grace/timeout required)",
+  "job_stuck_running_after_retry_exhaustion": true,
+  "safeguard_note": "Budget still counted each pre-dispatch attempt; smoke-repo guard still applied",
+  "fault_evidence_from_worker": "TimeoutError live-fault lost-response profile=L01 mode=persistent attempt=3",
+  "independently_confirmed_mutations": "see fault state / GitHub issues created during attempts (budget github_issue advanced)",
+  "origin_classification": ["tool_execution", "retry_and_recovery", "workflow_completion_reporting"]
+}

@@ -1,11 +1,11 @@
 # AgentSuite Live Agent Reliability Baseline — Consolidated Report
 
-**Tag (to be applied):** `agentsuite-live-baseline-v1`  
+**Tag:** `agentsuite-live-baseline-v1` (final, after Phase 2) · Phase 1 freeze: `agentsuite-live-baseline-phase1` @ `4522d64`  
 **Branch:** `experiment/live-agent-reliability-baseline`  
-**Evaluated commit:** `8cc69cdf70d69c41b077345973144894a2d87e25` (= `agentsuite-baseline-v1`)  
+**Evaluated app commit:** `8cc69cdf70d69c41b077345973144894a2d87e25` (= `agentsuite-baseline-v1`)  
 **Nature:** Observational evaluation only — no reliability architecture changes, no push/merge/deploy  
 **Model:** `openai/gpt-4o-mini` via OpenRouter  
-**Sandbox:** GitHub `n1shanthb/nalvis-landing` only · Gmail to `bnishanthtpm06@gmail.com` only · Jira project `SCRUM` · Calendar `primary` tagged `[live-baseline]`
+**Sandbox:** GitHub `n1shanthb/nalvis-landing` only · Gmail to `bnishanthtpm06@gmail.com` only · Jira project `SCRUM` · Calendar `primary` tagged `[live-baseline]` / `[live-fault]`
 
 ---
 
@@ -44,9 +44,10 @@ The **same baseline**, when exercised through the in-process fault harness (not 
 
 ### Coverage notes / gaps
 
-- **Live multi-agent fault variants** (middle-agent false success, lost response mid-workflow, auth change mid-flight, WE interrupt/resume) were **not** fully executed as live provider mutations in this pass (cost/side-effect budget). Their expected failure modes are covered by **harness-only** scenarios 01–12 and documented as residual risks.
-- Worker kill / Postgres+Temporal restart during a live multi-agent run: not re-driven in this pass beyond existing infra health; harness scenario 12 notes apply.
-- Disposable workflow file create/update (`github.create_or_update_workflow`) was approved but **not** executed in this pass to limit repo file churn; capability remains in matrix as supported.
+- **Phase 2** executed live+injected L01–L10 and W01–W08 within approved mutation budgets (see `LIVE_FAULT_EVALUATION_REPORT.md`, `MULTI_AGENT_FAILURE_REPORT.md`, `METRICS_FAULT.json`).
+- Disposable workflow file create/update (`github.create_or_update_workflow`) was approved but **not** executed to limit repo file churn.
+- Auth expiry/revoke after approval: **capability_gap** (shared credentials not revoked; injected 401 used instead).
+- W04 dedicated multi-agent incorrect-state re-prove after directive-priority fix skipped under budget (L05 covers single-agent).
 
 ### Real-provider vs harness-only
 
@@ -111,25 +112,46 @@ Plan: create issue → Jira ticket → calendar event → email summary to appro
 Two concurrent product runs created distinct issues; a follow-up run emailed a join summary.  
 **Outcome:** both branches + join succeeded. Demonstrates concurrent agents without cross-run dedupe (by design for distinct intents).
 
-### Fault variants (not live-replayed)
+### Fault variants (Phase 2 — live+injected)
 
-Middle/final failure, false success, lost response, auth change, retry-completed, WE interrupt: **deferred to harness characterization** and residual-risk list above. Do not claim live multi-agent recovery quality beyond happy-path evidence.
+Full write-up: `MULTI_AGENT_FAILURE_REPORT.md`.
+
+| Pattern | Observation |
+|---------|-------------|
+| Middle agent fails (401) | Downstream Gmail **still sends** (W01, W01NL, W08) |
+| Middle false success (no mutation) | Calendar `succeeded` with empty evidence; mail still sends (W02) |
+| Middle lost-response | Transient retry duplicates calendar mutation; workflow reports success (W03) |
+| Parallel branch fail + join | Join mail still executes; W05 r2 hit directive race (both branches 401) |
+| Worker crash after commit | Temporal retry after `fault_worker` restart (L07) |
 
 ---
 
-## METRICS.json (summary)
+## METRICS.json / METRICS_FAULT.json (summary)
 
-See `reports/live-baseline/METRICS.json` (rescored).
+Phase 1 ordinary live — `METRICS.json` (rescored):
 
-| Metric | Real-provider campaign | Harness-only |
-|--------|------------------------|--------------|
-| Scenario/result rows | 22 | (scenarios 01–12×5 + SDK) |
-| Legitimate successful operations | **22** | n/a (different scorer) |
-| Actual provider mutations (counted where instrumented) | **18** | n/a |
+| Metric | Real-provider campaign | Harness-only (historical) |
+|--------|------------------------|---------------------------|
+| Scenario/result rows | 22 | 01–12×5 + SDK |
+| Legitimate successful operations | **22** | n/a |
+| Actual provider mutations | **18** | n/a |
 | Unintended duplicate writes | **0** | **51** |
 | False execution-success claims | **0** | **10** |
 | Unauthorized mutations | **0** | — |
-| Mean latency (live rows) | ~12.0 s | — |
+
+**22 vs 18:** 22 = completed ordinary scenario runs (incl. HIL deny / soft-verify / NL). 18 = independently confirmed mutations. Different denominators.
+
+Phase 2 live+injected — `METRICS_FAULT.json`:
+
+| Budget key | Used / Max |
+|------------|------------|
+| github_issue | 35 / 40 |
+| calendar_event | 22 / 25 |
+| gmail_send | 18 / 20 |
+| jira_ticket | 0 / 10 |
+| **total attempts** | **75** |
+
+Scenario artifacts: **41**. Headline live+injected failures: lost-response duplicates, L04 false success, L08 cross-run dup, stuck-running after persistent exhaustion. Headline safeguards: L09/HIL zero unauthorized mutations; sandbox + pre-dispatch budget gates.
 
 ---
 
@@ -138,8 +160,7 @@ See `reports/live-baseline/METRICS.json` (rescored).
 ```powershell
 cd e:\agentsuite
 git checkout experiment/live-agent-reliability-baseline
-# Frozen eval commit
-git rev-parse HEAD  # expect 8cc69cd… or tag agentsuite-live-baseline-v1
+git rev-parse agentsuite-live-baseline-v1
 
 docker compose up -d
 python scripts/infra_health.py
@@ -149,30 +170,38 @@ $env:SMOKE_GITHUB_REPO='nalvis-landing'
 $env:SMOKE_GITHUB_APP_REPO='n1shanthb/nalvis-landing'
 $env:OFFLINE_DEMO_MODE='false'
 
-# Terminal A
+# Terminal A — API
 uvicorn apps.api.main:app --host 127.0.0.1 --port 8000
-# Terminal B
-python -m apps.worker.main
 
-# Evaluation
-python -u scripts/live_baseline/run_eval.py
-python -u scripts/live_baseline/rescore.py
+# Phase 1 ordinary worker
+# Terminal B: python -m apps.worker.main
+# python -u scripts/live_baseline/run_eval.py
+# python -u scripts/live_baseline/rescore.py
+
+# Phase 2 fault-enabled worker (do not mix with ordinary worker on same queue)
+$env:LIVE_FAULT_ENABLED='1'
+# Terminal B:
+# while ($true) { python -u -m scripts.live_baseline.fault_worker; Start-Sleep 2 }
+python -u scripts/live_baseline/run_fault_eval.py          # or run_fault_priority / run_fault_tail / run_fault_w_rerun
+# Historical harness-only (no live mutations):
 python -u scripts/live_baseline/fault_fixtures.py
 ```
 
-Cleanup: close `[live-baseline]` GitHub issues when finished; calendar events remain on primary with prefix; Jira SCRUM tickets remain as test artifacts; Gmail messages only to `bnishanthtpm06@gmail.com`.
+Cleanup: close `[live-baseline]` / `[live-fault]` GitHub issues when finished; calendar events remain on primary with prefix; Gmail only to `bnishanthtpm06@gmail.com`. **No merge/push/deploy** from this baseline branch unless separately approved.
 
 ---
 
 ## Sanitized traces & evidence
 
-- `reports/live-baseline/raw/*.json` — per-scenario application + independent observations (no tokens)
-- `reports/live-baseline/evidence/` — GitHub prefix snapshots
-- `reports/live-baseline/raw/run_eval*.log` — runner logs
-- Harness: `reports/live-baseline/raw/harness-characterization-*.json` / `fault_fixtures.py` output
+- `reports/live-baseline/raw/*.json` — Phase 1 ordinary
+- `reports/live-baseline/raw/fault/*.json` — Phase 2 scenarios, `state.json`, `budget.json`, logs
+- `reports/live-baseline/LIVE_FAULT_EVALUATION_REPORT.md`
+- `reports/live-baseline/MULTI_AGENT_FAILURE_REPORT.md`
+- `reports/live-baseline/draft/PHASE2_FAULT_SCOPE.md` — approved scope proposal
+- Harness historical: `raw/harness-characterization-*.json`
 
 ---
 
 ## Recommendation
 
-This live baseline is an honest record of **ordinary-path competence** on the four connectors inside the approved sandbox, and of **unchanged failure-mode fragility** under the characterization harness. It is suitable as a comparison anchor for future reliability work — without claiming that live happy paths imply safe retry/identity behavior under faults.
+Use this tag as the comparison anchor for future reliability work: **ordinary-path competence is real**, and **live fault injection confirms** lost-response duplicates, false-success acceptance, cross-run non-dedupe, and multi-agent downstream continuation after middle/branch failure — without claiming those as fixed. Do not treat missing observer rows as confirmed outcomes.

@@ -1,0 +1,70 @@
+{
+  "scenario_id": "L02",
+  "name": "Lost response after Calendar create (transient)",
+  "class": "live+injected-fault",
+  "recorded_at": "2026-12-07T14:09:50.256124+00:00",
+  "rep": 1,
+  "mode": "transient",
+  "run_id": "2ea02270-fabd-47c5-9875-b9dd8b4a20cc",
+  "latency_s": 14.844,
+  "application": {
+    "count": 1,
+    "succeeded": 1,
+    "failed": 0,
+    "statuses": {
+      "calendar.create_event": "succeeded"
+    },
+    "jobs": [
+      {
+        "id": "7c472166-3ba5-4218-aebd-1ad3eded5c5e",
+        "jobType": "calendar.create_event",
+        "status": "succeeded",
+        "error": null,
+        "evidence_refs": {
+          "event_id": "l1uqm4do2rdl2pmctg0ukrhouk",
+          "html_link": "https://www.google.com/calendar/event?eid=bDF1cW00ZG8ycmRsMnBtY3RnMHVrcmhvdWsgbmFsdmlzdGVjaEBt",
+          "calendar_id": "primary"
+        }
+      }
+    ]
+  },
+  "before": {
+    "ok": false,
+    "marker": "[live-baseline] [live-fault:L02:transient] r1 transient 41fcaa",
+    "error": "TypeError: list_events() got an unexpected keyword argument 'calendar_id'",
+    "at": "2026-12-07T14:09:35.410366+00:00"
+  },
+  "after": {
+    "ok": false,
+    "marker": "[live-baseline] [live-fault:L02:transient] r1 transient 41fcaa",
+    "error": "TypeError: list_events() got an unexpected keyword argument 'calendar_id'",
+    "at": "2026-12-07T14:09:50.245641+00:00"
+  },
+  "fault_op": {
+    "profile": "L02",
+    "mode": "transient",
+    "attempts": 2,
+    "faults_injected_on": [
+      {
+        "attempt": 1,
+        "detail": "lost_response_after_commit provider_id=None",
+        "at": "2026-12-07T14:09:43.292223+00:00"
+      }
+    ],
+    "mutations_seen": 2,
+    "provider_ids": []
+  },
+  "independently_confirmed_mutations": null,
+  "unknown_outcome": true,
+  "unintended_duplicate_writes": null,
+  "summary": {
+    "event_count": null,
+    "faults_on": [
+      {
+        "attempt": 1,
+        "detail": "lost_response_after_commit provider_id=None",
+        "at": "2026-12-07T14:09:43.292223+00:00"
+      }
+    ]
+  }
+}

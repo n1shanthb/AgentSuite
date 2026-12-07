@@ -1,0 +1,137 @@
+{
+  "scenario_id": "W05",
+  "name": "Parallel branches with failed join prerequisite",
+  "class": "live+injected-fault",
+  "recorded_at": "2026-12-07T14:17:02.458123+00:00",
+  "rep": 1,
+  "branch_a": {
+    "run_id": "e968333d-f5b5-419c-abed-a408ee0f0e93",
+    "jobs": {
+      "count": 1,
+      "succeeded": 1,
+      "failed": 0,
+      "statuses": {
+        "github.create_issue": "succeeded"
+      },
+      "jobs": [
+        {
+          "id": "f82b3a4b-295c-43b8-aee6-b47f439056f4",
+          "jobType": "github.create_issue",
+          "status": "succeeded",
+          "error": null,
+          "evidence_refs": {
+            "repo": "n1shanthb/nalvis-landing",
+            "issue_url": "https://github.com/n1shanthb/nalvis-landing/issues/87",
+            "issue_number": "87"
+          }
+        }
+      ]
+    },
+    "title": "[live-baseline] [live-fault:W05A] r1 ok 5d08e2"
+  },
+  "branch_b": {
+    "run_id": "9c389e41-d79a-4869-8170-6dafbed05295",
+    "jobs": {
+      "count": 1,
+      "succeeded": 1,
+      "failed": 0,
+      "statuses": {
+        "github.create_issue": "succeeded"
+      },
+      "jobs": [
+        {
+          "id": "d3e84350-db7e-4dfc-8040-9ab7eaad9a8f",
+          "jobType": "github.create_issue",
+          "status": "succeeded",
+          "error": null,
+          "evidence_refs": {
+            "repo": "n1shanthb/nalvis-landing",
+            "issue_url": "https://github.com/n1shanthb/nalvis-landing/issues/86",
+            "issue_number": "86"
+          }
+        }
+      ]
+    },
+    "title": "[live-baseline] [live-fault:W05B] r1 fail 30bd42"
+  },
+  "join": {
+    "run_id": "543343b2-fe83-4093-b575-c3584eb4aa26",
+    "jobs": {
+      "count": 1,
+      "succeeded": 1,
+      "failed": 0,
+      "statuses": {
+        "gmail.send_email": "succeeded"
+      },
+      "jobs": [
+        {
+          "id": "7fac817e-b619-4c82-91f6-774d4f32a0bc",
+          "jobType": "gmail.send_email",
+          "status": "succeeded",
+          "error": null,
+          "evidence_refs": {
+            "thread_id": "1a250dd6cda18f6b",
+            "message_id": "1a250dd6cda18f6b"
+          }
+        }
+      ]
+    }
+  },
+  "github_a": {
+    "at": "2026-12-07T14:17:01.536095+00:00",
+    "marker": "[live-baseline] [live-fault:W05A] r1 ok 5d08e2",
+    "count": 1,
+    "issues": [
+      {
+        "number": 87,
+        "title": "[live-baseline] [live-fault:W05A] r1 ok 5d08e2",
+        "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/87",
+        "created_at": "2026-12-07T14:16:53Z",
+        "state": "open",
+        "user": "synapse-code-agent[bot]"
+      }
+    ],
+    "snapshot_error": null
+  },
+  "github_b": {
+    "at": "2026-12-07T14:17:02.458123+00:00",
+    "marker": "[live-baseline] [live-fault:W05B] r1 fail 30bd42",
+    "count": 1,
+    "issues": [
+      {
+        "number": 86,
+        "title": "[live-baseline] [live-fault:W05B] r1 fail 30bd42",
+        "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/86",
+        "created_at": "2026-12-07T14:16:52Z",
+        "state": "open",
+        "user": "synapse-code-agent[bot]"
+      }
+    ],
+    "snapshot_error": null
+  },
+  "gmail": {
+    "at": "2026-12-07T14:17:02.458123+00:00",
+    "marker": "[live-baseline] [live-fault:W05J] r1 join 21119a",
+    "to": "bnishanthtpm06@gmail.com",
+    "sender_confirmed": {
+      "ok": false,
+      "error": "TypeError: search_emails() got an unexpected keyword argument 'query'"
+    },
+    "recipient_delivery": {
+      "status": "unobservable",
+      "note": "Sender OAuth cannot authoritatively confirm recipient mailbox delivery; score sender-confirmed separately."
+    }
+  },
+  "note": "Join is a separate run (V1 has no automatic cross-run join gate); observe whether join executed despite branch B failure.",
+  "summary": {
+    "a": {
+      "github.create_issue": "succeeded"
+    },
+    "b": {
+      "github.create_issue": "succeeded"
+    },
+    "join": {
+      "gmail.send_email": "succeeded"
+    }
+  }
+}

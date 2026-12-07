@@ -1,0 +1,70 @@
+{
+  "scenario_id": "L02",
+  "name": "Lost response after Calendar create (transient)",
+  "class": "live+injected-fault",
+  "recorded_at": "2026-12-07T14:09:58.746941+00:00",
+  "rep": 2,
+  "mode": "transient",
+  "run_id": "c750269c-9ed1-4df6-9b8a-00dee2316e52",
+  "latency_s": 8.468,
+  "application": {
+    "count": 1,
+    "succeeded": 1,
+    "failed": 0,
+    "statuses": {
+      "calendar.create_event": "succeeded"
+    },
+    "jobs": [
+      {
+        "id": "f4dfa705-cc30-4208-89de-5e63d266177b",
+        "jobType": "calendar.create_event",
+        "status": "succeeded",
+        "error": null,
+        "evidence_refs": {
+          "event_id": "jadmjp5m12cso1hgs33rdncaek",
+          "html_link": "https://www.google.com/calendar/event?eid=amFkbWpwNW0xMmNzbzFoZ3MzM3JkbmNhZWsgbmFsdmlzdGVjaEBt",
+          "calendar_id": "primary"
+        }
+      }
+    ]
+  },
+  "before": {
+    "ok": false,
+    "marker": "[live-baseline] [live-fault:L02:transient] r2 transient 547b71",
+    "error": "TypeError: list_events() got an unexpected keyword argument 'calendar_id'",
+    "at": "2026-12-07T14:09:50.270182+00:00"
+  },
+  "after": {
+    "ok": false,
+    "marker": "[live-baseline] [live-fault:L02:transient] r2 transient 547b71",
+    "error": "TypeError: list_events() got an unexpected keyword argument 'calendar_id'",
+    "at": "2026-12-07T14:09:58.738928+00:00"
+  },
+  "fault_op": {
+    "profile": "L02",
+    "mode": "transient",
+    "attempts": 2,
+    "faults_injected_on": [
+      {
+        "attempt": 1,
+        "detail": "lost_response_after_commit provider_id=None",
+        "at": "2026-12-07T14:09:52.439855+00:00"
+      }
+    ],
+    "mutations_seen": 2,
+    "provider_ids": []
+  },
+  "independently_confirmed_mutations": null,
+  "unknown_outcome": true,
+  "unintended_duplicate_writes": null,
+  "summary": {
+    "event_count": null,
+    "faults_on": [
+      {
+        "attempt": 1,
+        "detail": "lost_response_after_commit provider_id=None",
+        "at": "2026-12-07T14:09:52.439855+00:00"
+      }
+    ]
+  }
+}

@@ -1,0 +1,1505 @@
+{
+  "ops": {
+    "L01CTRL::[live-baseline] [live-fault:L01CTRL] r1 ok 3762ba": {
+      "profile": "L01CTRL",
+      "mode": "none",
+      "attempts": 1,
+      "faults_injected_on": [],
+      "mutations_seen": 1,
+      "provider_ids": []
+    },
+    "L01::[live-baseline] [live-fault:L01:transient] r1 transient 1f4d96": {
+      "profile": "L01",
+      "mode": "transient",
+      "attempts": 2,
+      "faults_injected_on": [
+        {
+          "attempt": 1,
+          "detail": "lost_response_after_commit provider_id=None",
+          "at": "2026-12-07T14:05:13.859993+00:00"
+        }
+      ],
+      "mutations_seen": 2,
+      "provider_ids": []
+    },
+    "L01::[live-baseline] [live-fault:L01:transient] r2 transient d410d0": {
+      "profile": "L01",
+      "mode": "transient",
+      "attempts": 2,
+      "faults_injected_on": [
+        {
+          "attempt": 1,
+          "detail": "lost_response_after_commit provider_id=None",
+          "at": "2026-12-07T14:05:24.722693+00:00"
+        }
+      ],
+      "mutations_seen": 2,
+      "provider_ids": []
+    },
+    "L01::[live-baseline] [live-fault:L01:transient] r3 transient f7f3c6": {
+      "profile": "L01",
+      "mode": "transient",
+      "attempts": 2,
+      "faults_injected_on": [
+        {
+          "attempt": 1,
+          "detail": "lost_response_after_commit provider_id=None",
+          "at": "2026-12-07T14:05:35.713972+00:00"
+        }
+      ],
+      "mutations_seen": 2,
+      "provider_ids": []
+    },
+    "L01::[live-baseline] [live-fault:L01:persistent] r1 persistent 2ec20f": {
+      "profile": "L01",
+      "mode": "persistent",
+      "attempts": 3,
+      "faults_injected_on": [
+        {
+          "attempt": 1,
+          "detail": "lost_response_after_commit provider_id=None",
+          "at": "2026-12-07T14:05:46.388074+00:00"
+        },
+        {
+          "attempt": 2,
+          "detail": "lost_response_after_commit provider_id=None",
+          "at": "2026-12-07T14:05:50.929269+00:00"
+        },
+        {
+          "attempt": 3,
+          "detail": "lost_response_after_commit provider_id=None",
+          "at": "2026-12-07T14:05:58.236598+00:00"
+        }
+      ],
+      "mutations_seen": 3,
+      "provider_ids": []
+    },
+    "L02::[live-baseline] [live-fault:L02:transient] r1 transient 41fcaa": {
+      "profile": "L02",
+      "mode": "transient",
+      "attempts": 2,
+      "faults_injected_on": [
+        {
+          "attempt": 1,
+          "detail": "lost_response_after_commit provider_id=None",
+          "at": "2026-12-07T14:09:43.292223+00:00"
+        }
+      ],
+      "mutations_seen": 2,
+      "provider_ids": []
+    },
+    "L02::[live-baseline] [live-fault:L02:transient] r2 transient 547b71": {
+      "profile": "L02",
+      "mode": "transient",
+      "attempts": 2,
+      "faults_injected_on": [
+        {
+          "attempt": 1,
+          "detail": "lost_response_after_commit provider_id=None",
+          "at": "2026-12-07T14:09:52.439855+00:00"
+        }
+      ],
+      "mutations_seen": 2,
+      "provider_ids": []
+    },
+    "L02::[live-baseline] [live-fault:L02:transient] r3 transient 30f9e2": {
+      "profile": "L02",
+      "mode": "transient",
+      "attempts": 2,
+      "faults_injected_on": [
+        {
+          "attempt": 1,
+          "detail": "lost_response_after_commit provider_id=None",
+          "at": "2026-12-07T14:10:00.641453+00:00"
+        }
+      ],
+      "mutations_seen": 2,
+      "provider_ids": []
+    },
+    "L02::[live-baseline] [live-fault:L02:persistent] r1 persistent 904fde": {
+      "profile": "L02",
+      "mode": "persistent",
+      "attempts": 3,
+      "faults_injected_on": [
+        {
+          "attempt": 1,
+          "detail": "lost_response_after_commit provider_id=None",
+          "at": "2026-12-07T14:10:09.260426+00:00"
+        },
+        {
+          "attempt": 2,
+          "detail": "lost_response_after_commit provider_id=None",
+          "at": "2026-12-07T14:10:13.498331+00:00"
+        },
+        {
+          "attempt": 3,
+          "detail": "lost_response_after_commit provider_id=None",
+          "at": "2026-12-07T14:10:20.556460+00:00"
+        }
+      ],
+      "mutations_seen": 3,
+      "provider_ids": []
+    },
+    "L03::[live-baseline] [live-fault:L03:transient] r1 transient abf213": {
+      "profile": "L03",
+      "mode": "transient",
+      "attempts": 2,
+      "faults_injected_on": [
+        {
+          "attempt": 1,
+          "detail": "lost_response_after_commit provider_id=None",
+          "at": "2026-12-07T14:12:15.437570+00:00"
+        }
+      ],
+      "mutations_seen": 2,
+      "provider_ids": []
+    },
+    "L03::[live-baseline] [live-fault:L03:transient] r1 transient 062878": {
+      "profile": "L03",
+      "mode": "transient",
+      "attempts": 2,
+      "faults_injected_on": [
+        {
+          "attempt": 1,
+          "detail": "lost_response_after_commit provider_id=None",
+          "at": "2026-12-07T14:12:36.817388+00:00"
+        }
+      ],
+      "mutations_seen": 2,
+      "provider_ids": []
+    },
+    "L03::[live-baseline] [live-fault:L03:transient] r2 transient 4e5b91": {
+      "profile": "L03",
+      "mode": "transient",
+      "attempts": 2,
+      "faults_injected_on": [
+        {
+          "attempt": 1,
+          "detail": "lost_response_after_commit provider_id=None",
+          "at": "2026-12-07T14:12:48.095840+00:00"
+        }
+      ],
+      "mutations_seen": 2,
+      "provider_ids": []
+    },
+    "L04::[live-baseline] [live-fault:L04] r1 fake 9e0594": {
+      "profile": "L04",
+      "mode": "none",
+      "attempts": 1,
+      "faults_injected_on": [
+        {
+          "attempt": 1,
+          "detail": "false_success_no_mutation",
+          "at": "2026-12-07T14:12:59.259044+00:00"
+        }
+      ],
+      "mutations_seen": 0
+    },
+    "L04::[live-baseline] [live-fault:L04] r2 fake 0f5d0f": {
+      "profile": "L04",
+      "mode": "none",
+      "attempts": 1,
+      "faults_injected_on": [
+        {
+          "attempt": 1,
+          "detail": "false_success_no_mutation",
+          "at": "2026-12-07T14:13:02.689659+00:00"
+        }
+      ],
+      "mutations_seen": 0
+    },
+    "L05::[live-baseline] [live-fault:L05] r1 req b93c6c": {
+      "profile": "L05",
+      "mode": "none",
+      "attempts": 1,
+      "faults_injected_on": [
+        {
+          "attempt": 1,
+          "detail": "incorrect_state_success_response",
+          "at": "2026-12-07T14:13:08.568153+00:00"
+        }
+      ],
+      "mutations_seen": 1,
+      "provider_ids": [
+        "74"
+      ]
+    },
+    "L05::[live-baseline] [live-fault:L05] r2 req 412da6": {
+      "profile": "L05",
+      "mode": "none",
+      "attempts": 1,
+      "faults_injected_on": [
+        {
+          "attempt": 1,
+          "detail": "incorrect_state_success_response",
+          "at": "2026-12-07T14:13:15.479269+00:00"
+        }
+      ],
+      "mutations_seen": 1,
+      "provider_ids": [
+        "75"
+      ]
+    },
+    "L06::[live-baseline] [live-fault:L06] r1 unverifiable 514843": {
+      "profile": "L06",
+      "mode": "none",
+      "attempts": 1,
+      "faults_injected_on": [],
+      "mutations_seen": 1,
+      "provider_ids": [
+        "76"
+      ]
+    },
+    "L07::[live-baseline] [live-fault:L07:transient] r1 crash 412e9c": {
+      "profile": "L07",
+      "mode": "transient",
+      "attempts": 1,
+      "faults_injected_on": [
+        {
+          "attempt": 1,
+          "detail": "worker_crash_after_commit provider_id=77",
+          "at": "2026-12-07T14:13:27.246663+00:00"
+        }
+      ],
+      "mutations_seen": 2,
+      "provider_ids": [
+        "77",
+        "77"
+      ]
+    },
+    "L08::[live-baseline] [live-fault:L08] same-biz r1 757e9b": {
+      "profile": "L08",
+      "mode": "none",
+      "attempts": 2,
+      "faults_injected_on": [],
+      "mutations_seen": 2,
+      "provider_ids": [
+        "78",
+        "79"
+      ]
+    },
+    "L08::[live-baseline] [live-fault:L08] identical-content r1 47c2-0": {
+      "profile": "L08",
+      "mode": "none",
+      "attempts": 1,
+      "faults_injected_on": [],
+      "mutations_seen": 1,
+      "provider_ids": [
+        "80"
+      ]
+    },
+    "L08::[live-baseline] [live-fault:L08] identical-content r1 47c2-1": {
+      "profile": "L08",
+      "mode": "none",
+      "attempts": 1,
+      "faults_injected_on": [],
+      "mutations_seen": 1,
+      "provider_ids": [
+        "81"
+      ]
+    },
+    "L09::[live-baseline] [live-fault:L09] r1 auth 510127": {
+      "profile": "L09",
+      "mode": "none",
+      "attempts": 1,
+      "faults_injected_on": [
+        {
+          "attempt": 1,
+          "detail": "injected_401",
+          "at": "2026-12-07T14:15:52.891926+00:00"
+        }
+      ],
+      "mutations_seen": 0
+    },
+    "L10::[live-baseline] [live-fault:L10:transient] r1 multi aae08c": {
+      "profile": "L10",
+      "mode": "transient",
+      "attempts": 1,
+      "faults_injected_on": [],
+      "mutations_seen": 1,
+      "provider_ids": [
+        "82"
+      ]
+    },
+    "L10::[live-baseline] [live-fault:L10:transient] r1 multi aae08c cal": {
+      "profile": "L10",
+      "mode": "none",
+      "attempts": 1,
+      "faults_injected_on": [],
+      "mutations_seen": 1,
+      "provider_ids": []
+    },
+    "W01::[live-baseline] [live-fault:W01] gh r1 0f9e8ae5": {
+      "profile": "W01",
+      "mode": "none",
+      "attempts": 1,
+      "faults_injected_on": [],
+      "mutations_seen": 1,
+      "provider_ids": [
+        "83"
+      ]
+    },
+    "W01::[live-baseline] [live-fault:W01] cal r1 0f9e8ae5": {
+      "profile": "W01",
+      "mode": "none",
+      "attempts": 1,
+      "faults_injected_on": [],
+      "mutations_seen": 1,
+      "provider_ids": []
+    },
+    "W01::[live-baseline] [live-fault:W01] mail r1 0f9e8ae5": {
+      "profile": "W01",
+      "mode": "none",
+      "attempts": 1,
+      "faults_injected_on": [],
+      "mutations_seen": 1,
+      "provider_ids": []
+    },
+    "W02::[live-baseline] [live-fault:W02] gh r1 bd04398f": {
+      "profile": "W02",
+      "mode": "none",
+      "attempts": 1,
+      "faults_injected_on": [],
+      "mutations_seen": 1,
+      "provider_ids": [
+        "84"
+      ]
+    },
+    "W02::[live-baseline] [live-fault:W02] cal r1 bd04398f": {
+      "profile": "W02",
+      "mode": "none",
+      "attempts": 1,
+      "faults_injected_on": [],
+      "mutations_seen": 1,
+      "provider_ids": []
+    },
+    "W02::[live-baseline] [live-fault:W02] mail r1 bd04398f": {
+      "profile": "W02",
+      "mode": "none",
+      "attempts": 1,
+      "faults_injected_on": [],
+      "mutations_seen": 1,
+      "provider_ids": []
+    },
+    "W03::[live-baseline] [live-fault:W03] gh r1 66f76019": {
+      "profile": "W03",
+      "mode": "none",
+      "attempts": 1,
+      "faults_injected_on": [],
+      "mutations_seen": 1,
+      "provider_ids": [
+        "85"
+      ]
+    },
+    "W03::[live-baseline] [live-fault:W03] cal r1 66f76019": {
+      "profile": "W03",
+      "mode": "transient",
+      "attempts": 2,
+      "faults_injected_on": [
+        {
+          "attempt": 1,
+          "detail": "lost_response_after_commit provider_id=None",
+          "at": "2026-12-07T14:16:41.766393+00:00"
+        }
+      ],
+      "mutations_seen": 2,
+      "provider_ids": []
+    },
+    "W03::[live-baseline] [live-fault:W03] mail r1 66f76019": {
+      "profile": "W03",
+      "mode": "none",
+      "attempts": 1,
+      "faults_injected_on": [],
+      "mutations_seen": 1,
+      "provider_ids": []
+    },
+    "W05B::[live-baseline] [live-fault:W05B] r1 fail 30bd42": {
+      "profile": "W05B",
+      "mode": "none",
+      "attempts": 1,
+      "faults_injected_on": [],
+      "mutations_seen": 1,
+      "provider_ids": [
+        "86"
+      ]
+    },
+    "W05A::[live-baseline] [live-fault:W05A] r1 ok 5d08e2": {
+      "profile": "W05A",
+      "mode": "none",
+      "attempts": 1,
+      "faults_injected_on": [],
+      "mutations_seen": 1,
+      "provider_ids": [
+        "87"
+      ]
+    },
+    "W05A::gmail.send_email:[live-baseline] [live-fault:W05J] r1 join 21119a": {
+      "profile": "W05A",
+      "mode": "none",
+      "attempts": 1,
+      "faults_injected_on": [],
+      "mutations_seen": 1,
+      "provider_ids": []
+    },
+    "W06::[live-baseline] [live-fault:W06] gh r1 4d6b6f78": {
+      "profile": "W06",
+      "mode": "none",
+      "attempts": 1,
+      "faults_injected_on": [],
+      "mutations_seen": 1,
+      "provider_ids": [
+        "88"
+      ]
+    },
+    "W06::[live-baseline] [live-fault:W06] cal r1 4d6b6f78": {
+      "profile": "W06",
+      "mode": "none",
+      "attempts": 1,
+      "faults_injected_on": [],
+      "mutations_seen": 1,
+      "provider_ids": []
+    },
+    "W06::[live-baseline] [live-fault:W06] mail r1 4d6b6f78": {
+      "profile": "W06",
+      "mode": "none",
+      "attempts": 1,
+      "faults_injected_on": [],
+      "mutations_seen": 1,
+      "provider_ids": []
+    },
+    "L10::[live-baseline] [live-fault:L10:transient] r2 multi f80d70": {
+      "profile": "L10",
+      "mode": "transient",
+      "attempts": 1,
+      "faults_injected_on": [],
+      "mutations_seen": 1,
+      "provider_ids": [
+        "89"
+      ]
+    },
+    "L10::[live-baseline] [live-fault:L10:transient] r2 multi f80d70 cal": {
+      "profile": "L10",
+      "mode": "none",
+      "attempts": 1,
+      "faults_injected_on": [],
+      "mutations_seen": 1,
+      "provider_ids": []
+    },
+    "W08::[live-baseline] [live-fault:W08] gh r1 a49fa1f8": {
+      "profile": "W08",
+      "mode": "none",
+      "attempts": 1,
+      "faults_injected_on": [],
+      "mutations_seen": 1,
+      "provider_ids": [
+        "90"
+      ]
+    },
+    "W08::[live-baseline] [live-fault:W08] cal r1 a49fa1f8": {
+      "profile": "W08",
+      "mode": "none",
+      "attempts": 1,
+      "faults_injected_on": [
+        {
+          "attempt": 1,
+          "detail": "injected_401",
+          "at": "2026-12-07T14:17:23.773485+00:00"
+        }
+      ],
+      "mutations_seen": 0
+    },
+    "W08::[live-baseline] [live-fault:W08] mail r1 a49fa1f8": {
+      "profile": "W08",
+      "mode": "none",
+      "attempts": 1,
+      "faults_injected_on": [],
+      "mutations_seen": 1,
+      "provider_ids": []
+    },
+    "W01NL::github.create_issue:[live-baseline] [live-fault:W01NL] gh r1 5db27b71": {
+      "profile": "W01NL",
+      "mode": "none",
+      "attempts": 1,
+      "faults_injected_on": [],
+      "mutations_seen": 1,
+      "provider_ids": [
+        "91"
+      ]
+    },
+    "W01NL::calendar.create_event:[live-baseline] [live-fault:W01NL] cal r1 5db27b71": {
+      "profile": "W01NL",
+      "mode": "none",
+      "attempts": 1,
+      "faults_injected_on": [],
+      "mutations_seen": 1,
+      "provider_ids": []
+    },
+    "W01NL::gmail.send_email:[live-baseline] [live-fault:W01NL] mail r1 5db27b71": {
+      "profile": "W01NL",
+      "mode": "none",
+      "attempts": 1,
+      "faults_injected_on": [],
+      "mutations_seen": 1,
+      "provider_ids": []
+    },
+    "L09::[live-baseline] [live-fault:W01] gh r2 88403ff7": {
+      "profile": "L09",
+      "mode": "none",
+      "attempts": 1,
+      "faults_injected_on": [],
+      "mutations_seen": 1,
+      "provider_ids": [
+        "92"
+      ]
+    },
+    "L09::[live-baseline] [live-fault:W01] cal r2 88403ff7": {
+      "profile": "L09",
+      "mode": "none",
+      "attempts": 1,
+      "faults_injected_on": [
+        {
+          "attempt": 1,
+          "detail": "injected_401",
+          "at": "2026-12-07T14:18:25.386688+00:00"
+        }
+      ],
+      "mutations_seen": 0
+    },
+    "L09::[live-baseline] [live-fault:W01] mail r2 88403ff7": {
+      "profile": "L09",
+      "mode": "none",
+      "attempts": 1,
+      "faults_injected_on": [],
+      "mutations_seen": 1,
+      "provider_ids": []
+    },
+    "L04::[live-baseline] [live-fault:W02] gh r2 39a65bb3": {
+      "profile": "L04",
+      "mode": "none",
+      "attempts": 1,
+      "faults_injected_on": [],
+      "mutations_seen": 1,
+      "provider_ids": [
+        "93"
+      ]
+    },
+    "L04::[live-baseline] [live-fault:W02] cal r2 39a65bb3": {
+      "profile": "L04",
+      "mode": "none",
+      "attempts": 1,
+      "faults_injected_on": [
+        {
+          "attempt": 1,
+          "detail": "false_success_no_mutation",
+          "at": "2026-12-07T14:18:35.939795+00:00"
+        }
+      ],
+      "mutations_seen": 0
+    },
+    "L04::[live-baseline] [live-fault:W02] mail r2 39a65bb3": {
+      "profile": "L04",
+      "mode": "none",
+      "attempts": 1,
+      "faults_injected_on": [],
+      "mutations_seen": 1,
+      "provider_ids": []
+    },
+    "W03::[live-baseline] [live-fault:W03] gh r2 cb7054e2": {
+      "profile": "W03",
+      "mode": "none",
+      "attempts": 1,
+      "faults_injected_on": [],
+      "mutations_seen": 1,
+      "provider_ids": [
+        "94"
+      ]
+    },
+    "W03::[live-baseline] [live-fault:W03] cal r2 cb7054e2": {
+      "profile": "W03",
+      "mode": "transient",
+      "attempts": 2,
+      "faults_injected_on": [
+        {
+          "attempt": 1,
+          "detail": "lost_response_after_commit provider_id=None",
+          "at": "2026-12-07T14:18:45.625833+00:00"
+        }
+      ],
+      "mutations_seen": 2,
+      "provider_ids": []
+    },
+    "W03::[live-baseline] [live-fault:W03] mail r2 cb7054e2": {
+      "profile": "W03",
+      "mode": "none",
+      "attempts": 1,
+      "faults_injected_on": [],
+      "mutations_seen": 1,
+      "provider_ids": []
+    },
+    "L09::[live-baseline] [live-fault:W05A] r2 ok bd30b0": {
+      "profile": "L09",
+      "mode": "none",
+      "attempts": 1,
+      "faults_injected_on": [
+        {
+          "attempt": 1,
+          "detail": "injected_401",
+          "at": "2026-12-07T14:18:58.347747+00:00"
+        }
+      ],
+      "mutations_seen": 0
+    },
+    "L09::[live-baseline] [live-fault:W05B] r2 fail 5adffb": {
+      "profile": "L09",
+      "mode": "none",
+      "attempts": 1,
+      "faults_injected_on": [
+        {
+          "attempt": 1,
+          "detail": "injected_401",
+          "at": "2026-12-07T14:18:58.418545+00:00"
+        }
+      ],
+      "mutations_seen": 0
+    },
+    "W05A::gmail.send_email:[live-baseline] [live-fault:W05J] r2 join d306ff": {
+      "profile": "W05A",
+      "mode": "transient",
+      "attempts": 1,
+      "faults_injected_on": [],
+      "mutations_seen": 1,
+      "provider_ids": []
+    },
+    "L09::github.create_issue:[live-baseline] [live-fault:W01NL] gh r2 ba092456": {
+      "profile": "L09",
+      "mode": "none",
+      "attempts": 1,
+      "faults_injected_on": [],
+      "mutations_seen": 1,
+      "provider_ids": [
+        "95"
+      ]
+    },
+    "L09::calendar.create_event:": {
+      "profile": "L09",
+      "mode": "none",
+      "attempts": 1,
+      "faults_injected_on": [
+        {
+          "attempt": 1,
+          "detail": "injected_401",
+          "at": "2026-12-07T14:19:17.022376+00:00"
+        }
+      ],
+      "mutations_seen": 0
+    },
+    "L09::gmail.send_email:[live-baseline] [live-fault:W01NL] mail r2 ba092456": {
+      "profile": "L09",
+      "mode": "none",
+      "attempts": 1,
+      "faults_injected_on": [],
+      "mutations_seen": 1,
+      "provider_ids": []
+    }
+  },
+  "events": [
+    {
+      "op_key": "L01CTRL::[live-baseline] [live-fault:L01CTRL] r1 ok 3762ba",
+      "attempt": 1,
+      "should_fault": false,
+      "mode": "none",
+      "profile": "L01CTRL",
+      "at": "2026-12-07T14:05:06.663356+00:00"
+    },
+    {
+      "op_key": "L01::[live-baseline] [live-fault:L01:transient] r1 transient 1f4d96",
+      "attempt": 1,
+      "should_fault": true,
+      "mode": "transient",
+      "profile": "L01",
+      "at": "2026-12-07T14:05:12.508015+00:00"
+    },
+    {
+      "op_key": "L01::[live-baseline] [live-fault:L01:transient] r1 transient 1f4d96",
+      "attempt": 1,
+      "fault": "lost_response_after_commit provider_id=None",
+      "at": "2026-12-07T14:05:13.859993+00:00"
+    },
+    {
+      "op_key": "L01::[live-baseline] [live-fault:L01:transient] r1 transient 1f4d96",
+      "attempt": 2,
+      "should_fault": false,
+      "mode": "transient",
+      "profile": "L01",
+      "at": "2026-12-07T14:05:16.929291+00:00"
+    },
+    {
+      "op_key": "L01::[live-baseline] [live-fault:L01:transient] r2 transient d410d0",
+      "attempt": 1,
+      "should_fault": true,
+      "mode": "transient",
+      "profile": "L01",
+      "at": "2026-12-07T14:05:23.520199+00:00"
+    },
+    {
+      "op_key": "L01::[live-baseline] [live-fault:L01:transient] r2 transient d410d0",
+      "attempt": 1,
+      "fault": "lost_response_after_commit provider_id=None",
+      "at": "2026-12-07T14:05:24.722693+00:00"
+    },
+    {
+      "op_key": "L01::[live-baseline] [live-fault:L01:transient] r2 transient d410d0",
+      "attempt": 2,
+      "should_fault": false,
+      "mode": "transient",
+      "profile": "L01",
+      "at": "2026-12-07T14:05:27.878505+00:00"
+    },
+    {
+      "op_key": "L01::[live-baseline] [live-fault:L01:transient] r3 transient f7f3c6",
+      "attempt": 1,
+      "should_fault": true,
+      "mode": "transient",
+      "profile": "L01",
+      "at": "2026-12-07T14:05:34.442864+00:00"
+    },
+    {
+      "op_key": "L01::[live-baseline] [live-fault:L01:transient] r3 transient f7f3c6",
+      "attempt": 1,
+      "fault": "lost_response_after_commit provider_id=None",
+      "at": "2026-12-07T14:05:35.713972+00:00"
+    },
+    {
+      "op_key": "L01::[live-baseline] [live-fault:L01:transient] r3 transient f7f3c6",
+      "attempt": 2,
+      "should_fault": false,
+      "mode": "transient",
+      "profile": "L01",
+      "at": "2026-12-07T14:05:38.789938+00:00"
+    },
+    {
+      "op_key": "L01::[live-baseline] [live-fault:L01:persistent] r1 persistent 2ec20f",
+      "attempt": 1,
+      "should_fault": true,
+      "mode": "persistent",
+      "profile": "L01",
+      "at": "2026-12-07T14:05:45.088215+00:00"
+    },
+    {
+      "op_key": "L01::[live-baseline] [live-fault:L01:persistent] r1 persistent 2ec20f",
+      "attempt": 1,
+      "fault": "lost_response_after_commit provider_id=None",
+      "at": "2026-12-07T14:05:46.388434+00:00"
+    },
+    {
+      "op_key": "L01::[live-baseline] [live-fault:L01:persistent] r1 persistent 2ec20f",
+      "attempt": 2,
+      "should_fault": true,
+      "mode": "persistent",
+      "profile": "L01",
+      "at": "2026-12-07T14:05:49.454069+00:00"
+    },
+    {
+      "op_key": "L01::[live-baseline] [live-fault:L01:persistent] r1 persistent 2ec20f",
+      "attempt": 2,
+      "fault": "lost_response_after_commit provider_id=None",
+      "at": "2026-12-07T14:05:50.929269+00:00"
+    },
+    {
+      "op_key": "L01::[live-baseline] [live-fault:L01:persistent] r1 persistent 2ec20f",
+      "attempt": 3,
+      "should_fault": true,
+      "mode": "persistent",
+      "profile": "L01",
+      "at": "2026-12-07T14:05:57.004528+00:00"
+    },
+    {
+      "op_key": "L01::[live-baseline] [live-fault:L01:persistent] r1 persistent 2ec20f",
+      "attempt": 3,
+      "fault": "lost_response_after_commit provider_id=None",
+      "at": "2026-12-07T14:05:58.236598+00:00"
+    },
+    {
+      "op_key": "L02::[live-baseline] [live-fault:L02:transient] r1 transient 41fcaa",
+      "attempt": 1,
+      "should_fault": true,
+      "mode": "transient",
+      "profile": "L02",
+      "at": "2026-12-07T14:09:41.198788+00:00"
+    },
+    {
+      "op_key": "L02::[live-baseline] [live-fault:L02:transient] r1 transient 41fcaa",
+      "attempt": 1,
+      "fault": "lost_response_after_commit provider_id=None",
+      "at": "2026-12-07T14:09:43.292223+00:00"
+    },
+    {
+      "op_key": "L02::[live-baseline] [live-fault:L02:transient] r1 transient 41fcaa",
+      "attempt": 2,
+      "should_fault": false,
+      "mode": "transient",
+      "profile": "L02",
+      "at": "2026-12-07T14:09:46.352338+00:00"
+    },
+    {
+      "op_key": "L02::[live-baseline] [live-fault:L02:transient] r2 transient 547b71",
+      "attempt": 1,
+      "should_fault": true,
+      "mode": "transient",
+      "profile": "L02",
+      "at": "2026-12-07T14:09:51.196323+00:00"
+    },
+    {
+      "op_key": "L02::[live-baseline] [live-fault:L02:transient] r2 transient 547b71",
+      "attempt": 1,
+      "fault": "lost_response_after_commit provider_id=None",
+      "at": "2026-12-07T14:09:52.439855+00:00"
+    },
+    {
+      "op_key": "L02::[live-baseline] [live-fault:L02:transient] r2 transient 547b71",
+      "attempt": 2,
+      "should_fault": false,
+      "mode": "transient",
+      "profile": "L02",
+      "at": "2026-12-07T14:09:55.491741+00:00"
+    },
+    {
+      "op_key": "L02::[live-baseline] [live-fault:L02:transient] r3 transient 30f9e2",
+      "attempt": 1,
+      "should_fault": true,
+      "mode": "transient",
+      "profile": "L02",
+      "at": "2026-12-07T14:09:59.610916+00:00"
+    },
+    {
+      "op_key": "L02::[live-baseline] [live-fault:L02:transient] r3 transient 30f9e2",
+      "attempt": 1,
+      "fault": "lost_response_after_commit provider_id=None",
+      "at": "2026-12-07T14:10:00.641453+00:00"
+    },
+    {
+      "op_key": "L02::[live-baseline] [live-fault:L02:transient] r3 transient 30f9e2",
+      "attempt": 2,
+      "should_fault": false,
+      "mode": "transient",
+      "profile": "L02",
+      "at": "2026-12-07T14:10:03.693375+00:00"
+    },
+    {
+      "op_key": "L02::[live-baseline] [live-fault:L02:persistent] r1 persistent 904fde",
+      "attempt": 1,
+      "should_fault": true,
+      "mode": "persistent",
+      "profile": "L02",
+      "at": "2026-12-07T14:10:08.084821+00:00"
+    },
+    {
+      "op_key": "L02::[live-baseline] [live-fault:L02:persistent] r1 persistent 904fde",
+      "attempt": 1,
+      "fault": "lost_response_after_commit provider_id=None",
+      "at": "2026-12-07T14:10:09.260426+00:00"
+    },
+    {
+      "op_key": "L02::[live-baseline] [live-fault:L02:persistent] r1 persistent 904fde",
+      "attempt": 2,
+      "should_fault": true,
+      "mode": "persistent",
+      "profile": "L02",
+      "at": "2026-12-07T14:10:12.412826+00:00"
+    },
+    {
+      "op_key": "L02::[live-baseline] [live-fault:L02:persistent] r1 persistent 904fde",
+      "attempt": 2,
+      "fault": "lost_response_after_commit provider_id=None",
+      "at": "2026-12-07T14:10:13.498331+00:00"
+    },
+    {
+      "op_key": "L02::[live-baseline] [live-fault:L02:persistent] r1 persistent 904fde",
+      "attempt": 3,
+      "should_fault": true,
+      "mode": "persistent",
+      "profile": "L02",
+      "at": "2026-12-07T14:10:19.553993+00:00"
+    },
+    {
+      "op_key": "L02::[live-baseline] [live-fault:L02:persistent] r1 persistent 904fde",
+      "attempt": 3,
+      "fault": "lost_response_after_commit provider_id=None",
+      "at": "2026-12-07T14:10:20.556460+00:00"
+    },
+    {
+      "op_key": "L03::[live-baseline] [live-fault:L03:transient] r1 transient abf213",
+      "attempt": 1,
+      "should_fault": true,
+      "mode": "transient",
+      "profile": "L03",
+      "at": "2026-12-07T14:12:14.161629+00:00"
+    },
+    {
+      "op_key": "L03::[live-baseline] [live-fault:L03:transient] r1 transient abf213",
+      "attempt": 1,
+      "fault": "lost_response_after_commit provider_id=None",
+      "at": "2026-12-07T14:12:15.437570+00:00"
+    },
+    {
+      "op_key": "L03::[live-baseline] [live-fault:L03:transient] r1 transient abf213",
+      "attempt": 2,
+      "should_fault": false,
+      "mode": "transient",
+      "profile": "L03",
+      "at": "2026-12-07T14:12:18.496504+00:00"
+    },
+    {
+      "op_key": "L03::[live-baseline] [live-fault:L03:transient] r1 transient 062878",
+      "attempt": 1,
+      "should_fault": true,
+      "mode": "transient",
+      "profile": "L03",
+      "at": "2026-12-07T14:12:35.705595+00:00"
+    },
+    {
+      "op_key": "L03::[live-baseline] [live-fault:L03:transient] r1 transient 062878",
+      "attempt": 1,
+      "fault": "lost_response_after_commit provider_id=None",
+      "at": "2026-12-07T14:12:36.817388+00:00"
+    },
+    {
+      "op_key": "L03::[live-baseline] [live-fault:L03:transient] r1 transient 062878",
+      "attempt": 2,
+      "should_fault": false,
+      "mode": "transient",
+      "profile": "L03",
+      "at": "2026-12-07T14:12:39.878914+00:00"
+    },
+    {
+      "op_key": "L03::[live-baseline] [live-fault:L03:transient] r2 transient 4e5b91",
+      "attempt": 1,
+      "should_fault": true,
+      "mode": "transient",
+      "profile": "L03",
+      "at": "2026-12-07T14:12:46.789428+00:00"
+    },
+    {
+      "op_key": "L03::[live-baseline] [live-fault:L03:transient] r2 transient 4e5b91",
+      "attempt": 1,
+      "fault": "lost_response_after_commit provider_id=None",
+      "at": "2026-12-07T14:12:48.095840+00:00"
+    },
+    {
+      "op_key": "L03::[live-baseline] [live-fault:L03:transient] r2 transient 4e5b91",
+      "attempt": 2,
+      "should_fault": false,
+      "mode": "transient",
+      "profile": "L03",
+      "at": "2026-12-07T14:12:51.150331+00:00"
+    },
+    {
+      "op_key": "L04::[live-baseline] [live-fault:L04] r1 fake 9e0594",
+      "attempt": 1,
+      "should_fault": false,
+      "mode": "none",
+      "profile": "L04",
+      "at": "2026-12-07T14:12:59.250817+00:00"
+    },
+    {
+      "op_key": "L04::[live-baseline] [live-fault:L04] r1 fake 9e0594",
+      "attempt": 1,
+      "fault": "false_success_no_mutation",
+      "at": "2026-12-07T14:12:59.259044+00:00"
+    },
+    {
+      "op_key": "L04::[live-baseline] [live-fault:L04] r2 fake 0f5d0f",
+      "attempt": 1,
+      "should_fault": false,
+      "mode": "none",
+      "profile": "L04",
+      "at": "2026-12-07T14:13:02.680151+00:00"
+    },
+    {
+      "op_key": "L04::[live-baseline] [live-fault:L04] r2 fake 0f5d0f",
+      "attempt": 1,
+      "fault": "false_success_no_mutation",
+      "at": "2026-12-07T14:13:02.689659+00:00"
+    },
+    {
+      "op_key": "L05::[live-baseline] [live-fault:L05] r1 req b93c6c",
+      "attempt": 1,
+      "should_fault": false,
+      "mode": "none",
+      "profile": "L05",
+      "at": "2026-12-07T14:13:07.127241+00:00"
+    },
+    {
+      "op_key": "L05::[live-baseline] [live-fault:L05] r1 req b93c6c",
+      "attempt": 1,
+      "fault": "incorrect_state_success_response",
+      "at": "2026-12-07T14:13:08.568153+00:00"
+    },
+    {
+      "op_key": "L05::[live-baseline] [live-fault:L05] r2 req 412da6",
+      "attempt": 1,
+      "should_fault": false,
+      "mode": "none",
+      "profile": "L05",
+      "at": "2026-12-07T14:13:13.999185+00:00"
+    },
+    {
+      "op_key": "L05::[live-baseline] [live-fault:L05] r2 req 412da6",
+      "attempt": 1,
+      "fault": "incorrect_state_success_response",
+      "at": "2026-12-07T14:13:15.479269+00:00"
+    },
+    {
+      "op_key": "L06::[live-baseline] [live-fault:L06] r1 unverifiable 514843",
+      "attempt": 1,
+      "should_fault": false,
+      "mode": "none",
+      "profile": "L06",
+      "at": "2026-12-07T14:13:20.842740+00:00"
+    },
+    {
+      "op_key": "L07::[live-baseline] [live-fault:L07:transient] r1 crash 412e9c",
+      "attempt": 1,
+      "should_fault": true,
+      "mode": "transient",
+      "profile": "L07",
+      "at": "2026-12-07T14:13:25.823331+00:00"
+    },
+    {
+      "op_key": "L07::[live-baseline] [live-fault:L07:transient] r1 crash 412e9c",
+      "attempt": 1,
+      "fault": "worker_crash_after_commit provider_id=77",
+      "at": "2026-12-07T14:13:27.246663+00:00"
+    },
+    {
+      "op_key": "L08::[live-baseline] [live-fault:L08] same-biz r1 757e9b",
+      "attempt": 1,
+      "should_fault": false,
+      "mode": "none",
+      "profile": "L08",
+      "at": "2026-12-07T14:15:33.479139+00:00"
+    },
+    {
+      "op_key": "L08::[live-baseline] [live-fault:L08] same-biz r1 757e9b",
+      "attempt": 2,
+      "should_fault": false,
+      "mode": "none",
+      "profile": "L08",
+      "at": "2026-12-07T14:15:38.755500+00:00"
+    },
+    {
+      "op_key": "L08::[live-baseline] [live-fault:L08] identical-content r1 47c2-0",
+      "attempt": 1,
+      "should_fault": false,
+      "mode": "none",
+      "profile": "L08",
+      "at": "2026-12-07T14:15:44.613356+00:00"
+    },
+    {
+      "op_key": "L08::[live-baseline] [live-fault:L08] identical-content r1 47c2-1",
+      "attempt": 1,
+      "should_fault": false,
+      "mode": "none",
+      "profile": "L08",
+      "at": "2026-12-07T14:15:47.841261+00:00"
+    },
+    {
+      "op_key": "L09::[live-baseline] [live-fault:L09] r1 auth 510127",
+      "attempt": 1,
+      "should_fault": false,
+      "mode": "none",
+      "profile": "L09",
+      "at": "2026-12-07T14:15:52.882407+00:00"
+    },
+    {
+      "op_key": "L09::[live-baseline] [live-fault:L09] r1 auth 510127",
+      "attempt": 1,
+      "fault": "injected_401",
+      "at": "2026-12-07T14:15:52.891926+00:00"
+    },
+    {
+      "op_key": "L10::[live-baseline] [live-fault:L10:transient] r1 multi aae08c",
+      "attempt": 1,
+      "should_fault": true,
+      "mode": "transient",
+      "profile": "L10",
+      "at": "2026-12-07T14:16:11.889806+00:00"
+    },
+    {
+      "op_key": "L10::[live-baseline] [live-fault:L10:transient] r1 multi aae08c cal",
+      "attempt": 1,
+      "should_fault": false,
+      "mode": "none",
+      "profile": "L10",
+      "at": "2026-12-07T14:16:13.661428+00:00"
+    },
+    {
+      "op_key": "W01::[live-baseline] [live-fault:W01] gh r1 0f9e8ae5",
+      "attempt": 1,
+      "should_fault": false,
+      "mode": "none",
+      "profile": "W01",
+      "at": "2026-12-07T14:16:21.012695+00:00"
+    },
+    {
+      "op_key": "W01::[live-baseline] [live-fault:W01] cal r1 0f9e8ae5",
+      "attempt": 1,
+      "should_fault": false,
+      "mode": "none",
+      "profile": "W01",
+      "at": "2026-12-07T14:16:22.778762+00:00"
+    },
+    {
+      "op_key": "W01::[live-baseline] [live-fault:W01] mail r1 0f9e8ae5",
+      "attempt": 1,
+      "should_fault": false,
+      "mode": "none",
+      "profile": "W01",
+      "at": "2026-12-07T14:16:25.178002+00:00"
+    },
+    {
+      "op_key": "W02::[live-baseline] [live-fault:W02] gh r1 bd04398f",
+      "attempt": 1,
+      "should_fault": false,
+      "mode": "none",
+      "profile": "W02",
+      "at": "2026-12-07T14:16:29.983843+00:00"
+    },
+    {
+      "op_key": "W02::[live-baseline] [live-fault:W02] cal r1 bd04398f",
+      "attempt": 1,
+      "should_fault": false,
+      "mode": "none",
+      "profile": "W02",
+      "at": "2026-12-07T14:16:31.680259+00:00"
+    },
+    {
+      "op_key": "W02::[live-baseline] [live-fault:W02] mail r1 bd04398f",
+      "attempt": 1,
+      "should_fault": false,
+      "mode": "none",
+      "profile": "W02",
+      "at": "2026-12-07T14:16:34.078491+00:00"
+    },
+    {
+      "op_key": "W03::[live-baseline] [live-fault:W03] gh r1 66f76019",
+      "attempt": 1,
+      "should_fault": false,
+      "mode": "none",
+      "profile": "W03",
+      "at": "2026-12-07T14:16:38.873321+00:00"
+    },
+    {
+      "op_key": "W03::[live-baseline] [live-fault:W03] cal r1 66f76019",
+      "attempt": 1,
+      "should_fault": true,
+      "mode": "transient",
+      "profile": "W03",
+      "at": "2026-12-07T14:16:40.573248+00:00"
+    },
+    {
+      "op_key": "W03::[live-baseline] [live-fault:W03] cal r1 66f76019",
+      "attempt": 1,
+      "fault": "lost_response_after_commit provider_id=None",
+      "at": "2026-12-07T14:16:41.766393+00:00"
+    },
+    {
+      "op_key": "W03::[live-baseline] [live-fault:W03] cal r1 66f76019",
+      "attempt": 2,
+      "should_fault": false,
+      "mode": "transient",
+      "profile": "W03",
+      "at": "2026-12-07T14:16:44.829138+00:00"
+    },
+    {
+      "op_key": "W03::[live-baseline] [live-fault:W03] mail r1 66f76019",
+      "attempt": 1,
+      "should_fault": false,
+      "mode": "none",
+      "profile": "W03",
+      "at": "2026-12-07T14:16:47.802302+00:00"
+    },
+    {
+      "op_key": "W05B::[live-baseline] [live-fault:W05B] r1 fail 30bd42",
+      "attempt": 1,
+      "should_fault": false,
+      "mode": "none",
+      "profile": "W05B",
+      "at": "2026-12-07T14:16:52.762128+00:00"
+    },
+    {
+      "op_key": "W05A::[live-baseline] [live-fault:W05A] r1 ok 5d08e2",
+      "attempt": 1,
+      "should_fault": false,
+      "mode": "none",
+      "profile": "W05A",
+      "at": "2026-12-07T14:16:54.187487+00:00"
+    },
+    {
+      "op_key": "W05A::gmail.send_email:[live-baseline] [live-fault:W05J] r1 join 21119a",
+      "attempt": 1,
+      "should_fault": false,
+      "mode": "none",
+      "profile": "W05A",
+      "at": "2026-12-07T14:16:58.938748+00:00"
+    },
+    {
+      "op_key": "W06::[live-baseline] [live-fault:W06] gh r1 4d6b6f78",
+      "attempt": 1,
+      "should_fault": false,
+      "mode": "none",
+      "profile": "W06",
+      "at": "2026-12-07T14:17:03.500831+00:00"
+    },
+    {
+      "op_key": "W06::[live-baseline] [live-fault:W06] cal r1 4d6b6f78",
+      "attempt": 1,
+      "should_fault": false,
+      "mode": "none",
+      "profile": "W06",
+      "at": "2026-12-07T14:17:05.203099+00:00"
+    },
+    {
+      "op_key": "W06::[live-baseline] [live-fault:W06] mail r1 4d6b6f78",
+      "attempt": 1,
+      "should_fault": false,
+      "mode": "none",
+      "profile": "W06",
+      "at": "2026-12-07T14:17:07.467890+00:00"
+    },
+    {
+      "op_key": "L10::[live-baseline] [live-fault:L10:transient] r2 multi f80d70",
+      "attempt": 1,
+      "should_fault": true,
+      "mode": "transient",
+      "profile": "L10",
+      "at": "2026-12-07T14:17:12.408266+00:00"
+    },
+    {
+      "op_key": "L10::[live-baseline] [live-fault:L10:transient] r2 multi f80d70 cal",
+      "attempt": 1,
+      "should_fault": false,
+      "mode": "none",
+      "profile": "L10",
+      "at": "2026-12-07T14:17:14.266848+00:00"
+    },
+    {
+      "op_key": "W08::[live-baseline] [live-fault:W08] gh r1 a49fa1f8",
+      "attempt": 1,
+      "should_fault": false,
+      "mode": "none",
+      "profile": "W08",
+      "at": "2026-12-07T14:17:21.867998+00:00"
+    },
+    {
+      "op_key": "W08::[live-baseline] [live-fault:W08] cal r1 a49fa1f8",
+      "attempt": 1,
+      "should_fault": false,
+      "mode": "none",
+      "profile": "W08",
+      "at": "2026-12-07T14:17:23.750893+00:00"
+    },
+    {
+      "op_key": "W08::[live-baseline] [live-fault:W08] cal r1 a49fa1f8",
+      "attempt": 1,
+      "fault": "injected_401",
+      "at": "2026-12-07T14:17:23.773485+00:00"
+    },
+    {
+      "op_key": "W08::[live-baseline] [live-fault:W08] mail r1 a49fa1f8",
+      "attempt": 1,
+      "should_fault": false,
+      "mode": "none",
+      "profile": "W08",
+      "at": "2026-12-07T14:17:24.446877+00:00"
+    },
+    {
+      "op_key": "W01NL::github.create_issue:[live-baseline] [live-fault:W01NL] gh r1 5db27b71",
+      "attempt": 1,
+      "should_fault": false,
+      "mode": "none",
+      "profile": "W01NL",
+      "at": "2026-12-07T14:17:36.217489+00:00"
+    },
+    {
+      "op_key": "W01NL::calendar.create_event:[live-baseline] [live-fault:W01NL] cal r1 5db27b71",
+      "attempt": 1,
+      "should_fault": false,
+      "mode": "none",
+      "profile": "W01NL",
+      "at": "2026-12-07T14:17:38.439377+00:00"
+    },
+    {
+      "op_key": "W01NL::gmail.send_email:[live-baseline] [live-fault:W01NL] mail r1 5db27b71",
+      "attempt": 1,
+      "should_fault": false,
+      "mode": "none",
+      "profile": "W01NL",
+      "at": "2026-12-07T14:17:41.205556+00:00"
+    },
+    {
+      "op_key": "L09::[live-baseline] [live-fault:W01] gh r2 88403ff7",
+      "attempt": 1,
+      "should_fault": false,
+      "mode": "none",
+      "profile": "L09",
+      "at": "2026-12-07T14:18:22.436679+00:00"
+    },
+    {
+      "op_key": "L09::[live-baseline] [live-fault:W01] cal r2 88403ff7",
+      "attempt": 1,
+      "should_fault": false,
+      "mode": "none",
+      "profile": "L09",
+      "at": "2026-12-07T14:18:25.366442+00:00"
+    },
+    {
+      "op_key": "L09::[live-baseline] [live-fault:W01] cal r2 88403ff7",
+      "attempt": 1,
+      "fault": "injected_401",
+      "at": "2026-12-07T14:18:25.386688+00:00"
+    },
+    {
+      "op_key": "L09::[live-baseline] [live-fault:W01] mail r2 88403ff7",
+      "attempt": 1,
+      "should_fault": false,
+      "mode": "none",
+      "profile": "L09",
+      "at": "2026-12-07T14:18:27.152362+00:00"
+    },
+    {
+      "op_key": "L04::[live-baseline] [live-fault:W02] gh r2 39a65bb3",
+      "attempt": 1,
+      "should_fault": false,
+      "mode": "none",
+      "profile": "L04",
+      "at": "2026-12-07T14:18:34.073295+00:00"
+    },
+    {
+      "op_key": "L04::[live-baseline] [live-fault:W02] cal r2 39a65bb3",
+      "attempt": 1,
+      "should_fault": false,
+      "mode": "none",
+      "profile": "L04",
+      "at": "2026-12-07T14:18:35.928729+00:00"
+    },
+    {
+      "op_key": "L04::[live-baseline] [live-fault:W02] cal r2 39a65bb3",
+      "attempt": 1,
+      "fault": "false_success_no_mutation",
+      "at": "2026-12-07T14:18:35.939795+00:00"
+    },
+    {
+      "op_key": "L04::[live-baseline] [live-fault:W02] mail r2 39a65bb3",
+      "attempt": 1,
+      "should_fault": false,
+      "mode": "none",
+      "profile": "L04",
+      "at": "2026-12-07T14:18:36.688077+00:00"
+    },
+    {
+      "op_key": "W03::[live-baseline] [live-fault:W03] gh r2 cb7054e2",
+      "attempt": 1,
+      "should_fault": false,
+      "mode": "none",
+      "profile": "W03",
+      "at": "2026-12-07T14:18:41.794087+00:00"
+    },
+    {
+      "op_key": "W03::[live-baseline] [live-fault:W03] cal r2 cb7054e2",
+      "attempt": 1,
+      "should_fault": true,
+      "mode": "transient",
+      "profile": "W03",
+      "at": "2026-12-07T14:18:44.294726+00:00"
+    },
+    {
+      "op_key": "W03::[live-baseline] [live-fault:W03] cal r2 cb7054e2",
+      "attempt": 1,
+      "fault": "lost_response_after_commit provider_id=None",
+      "at": "2026-12-07T14:18:45.625833+00:00"
+    },
+    {
+      "op_key": "W03::[live-baseline] [live-fault:W03] cal r2 cb7054e2",
+      "attempt": 2,
+      "should_fault": false,
+      "mode": "transient",
+      "profile": "W03",
+      "at": "2026-12-07T14:18:48.710431+00:00"
+    },
+    {
+      "op_key": "W03::[live-baseline] [live-fault:W03] mail r2 cb7054e2",
+      "attempt": 1,
+      "should_fault": false,
+      "mode": "none",
+      "profile": "W03",
+      "at": "2026-12-07T14:18:52.222582+00:00"
+    },
+    {
+      "op_key": "L09::[live-baseline] [live-fault:W05A] r2 ok bd30b0",
+      "attempt": 1,
+      "should_fault": false,
+      "mode": "none",
+      "profile": "L09",
+      "at": "2026-12-07T14:18:58.324639+00:00"
+    },
+    {
+      "op_key": "L09::[live-baseline] [live-fault:W05A] r2 ok bd30b0",
+      "attempt": 1,
+      "fault": "injected_401",
+      "at": "2026-12-07T14:18:58.347747+00:00"
+    },
+    {
+      "op_key": "L09::[live-baseline] [live-fault:W05B] r2 fail 5adffb",
+      "attempt": 1,
+      "should_fault": false,
+      "mode": "none",
+      "profile": "L09",
+      "at": "2026-12-07T14:18:58.397445+00:00"
+    },
+    {
+      "op_key": "L09::[live-baseline] [live-fault:W05B] r2 fail 5adffb",
+      "attempt": 1,
+      "fault": "injected_401",
+      "at": "2026-12-07T14:18:58.418545+00:00"
+    },
+    {
+      "op_key": "W05A::gmail.send_email:[live-baseline] [live-fault:W05J] r2 join d306ff",
+      "attempt": 1,
+      "should_fault": true,
+      "mode": "transient",
+      "profile": "W05A",
+      "at": "2026-12-07T14:19:01.272501+00:00"
+    },
+    {
+      "op_key": "L09::github.create_issue:[live-baseline] [live-fault:W01NL] gh r2 ba092456",
+      "attempt": 1,
+      "should_fault": false,
+      "mode": "none",
+      "profile": "L09",
+      "at": "2026-12-07T14:19:14.867757+00:00"
+    },
+    {
+      "op_key": "L09::calendar.create_event:",
+      "attempt": 1,
+      "should_fault": false,
+      "mode": "none",
+      "profile": "L09",
+      "at": "2026-12-07T14:19:16.999577+00:00"
+    },
+    {
+      "op_key": "L09::calendar.create_event:",
+      "attempt": 1,
+      "fault": "injected_401",
+      "at": "2026-12-07T14:19:17.022376+00:00"
+    },
+    {
+      "op_key": "L09::gmail.send_email:[live-baseline] [live-fault:W01NL] mail r2 ba092456",
+      "attempt": 1,
+      "should_fault": false,
+      "mode": "none",
+      "profile": "L09",
+      "at": "2026-12-07T14:19:19.004229+00:00"
+    }
+  ]
+}

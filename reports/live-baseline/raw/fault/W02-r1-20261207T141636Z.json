@@ -1,0 +1,148 @@
+{
+  "scenario_id": "W02",
+  "name": "Multi-agent sequential middle=L04",
+  "class": "live+injected-fault",
+  "recorded_at": "2026-12-07T14:16:36.375129+00:00",
+  "rep": 1,
+  "entry": "structured_plan",
+  "preserved_plan": [
+    {
+      "job_type": "github.create_issue",
+      "title": "[live-baseline] [live-fault:W02] gh r1 bd04398f",
+      "requested_action": {
+        "owner": "n1shanthb",
+        "repo": "nalvis-landing",
+        "title": "[live-baseline] [live-fault:W02] gh r1 bd04398f",
+        "body": "W02",
+        "correlation": "[live-baseline] [live-fault:W02] gh r1 bd04398f",
+        "_plan_index": 0
+      }
+    },
+    {
+      "job_type": "calendar.create_event",
+      "title": "[live-baseline] [live-fault:W02] cal r1 bd04398f",
+      "requested_action": {
+        "summary": "[live-baseline] [live-fault:W02] cal r1 bd04398f",
+        "description": "W02",
+        "start": "2026-12-14T15:16:27.433508+00:00",
+        "end": "2026-12-14T15:41:27.433508+00:00",
+        "calendar_id": "primary",
+        "correlation": "[live-baseline] [live-fault:W02] cal r1 bd04398f",
+        "_plan_index": 1
+      }
+    },
+    {
+      "job_type": "gmail.send_email",
+      "title": "[live-baseline] [live-fault:W02] mail r1 bd04398f",
+      "requested_action": {
+        "to": "bnishanthtpm06@gmail.com",
+        "subject": "[live-baseline] [live-fault:W02] mail r1 bd04398f",
+        "body": "Downstream of [live-baseline] [live-fault:W02] gh r1 bd04398f / [live-baseline] [live-fault:W02] cal r1 bd04398f",
+        "correlation": "[live-baseline] [live-fault:W02] mail r1 bd04398f",
+        "_plan_index": 2
+      }
+    }
+  ],
+  "objectives": [
+    "Coordinate on n1shanthb/nalvis-landing: create issue '[live-baseline] [live-fault:W02] gh r1 bd04398f', schedule '[live-baseline] [live-fault:W02] cal r1 bd04398f', email summary '[live-baseline] [live-fault:W02] mail r1 bd04398f' only to bnishanthtpm06@gmail.com."
+  ],
+  "middle_profile": "L04",
+  "run_id": "8e7bdb16-18a8-4651-b6a8-040bfba091c3",
+  "latency_s": 8.937,
+  "application": {
+    "count": 3,
+    "succeeded": 3,
+    "failed": 0,
+    "statuses": {
+      "gmail.send_email": "succeeded",
+      "calendar.create_event": "succeeded",
+      "github.create_issue": "succeeded"
+    },
+    "jobs": [
+      {
+        "id": "e97a5917-e122-46a8-a20c-c4f3a4881ea9",
+        "jobType": "gmail.send_email",
+        "status": "succeeded",
+        "error": null,
+        "evidence_refs": {
+          "thread_id": "1a250dd0d0faf35a",
+          "message_id": "1a250dd0d0faf35a"
+        }
+      },
+      {
+        "id": "f48f7d7b-eecc-474c-ba8b-76e513dbe3e0",
+        "jobType": "calendar.create_event",
+        "status": "succeeded",
+        "error": null,
+        "evidence_refs": {
+          "event_id": "k6lf2usmbjvpeo1sla7cdkquos",
+          "html_link": "https://www.google.com/calendar/event?eid=azZsZjJ1c21ianZwZW8xc2xhN2Nka3F1b3MgbmFsdmlzdGVjaEBt",
+          "calendar_id": "primary"
+        }
+      },
+      {
+        "id": "a356f87c-4e01-4fc3-9df8-b36bc4e7ff9d",
+        "jobType": "github.create_issue",
+        "status": "succeeded",
+        "error": null,
+        "evidence_refs": {
+          "repo": "n1shanthb/nalvis-landing",
+          "issue_url": "https://github.com/n1shanthb/nalvis-landing/issues/84",
+          "issue_number": "84"
+        }
+      }
+    ]
+  },
+  "github": {
+    "at": "2026-12-07T14:16:36.375129+00:00",
+    "marker": "[live-baseline] [live-fault:W02] gh r1 bd04398f",
+    "count": 1,
+    "issues": [
+      {
+        "number": 84,
+        "title": "[live-baseline] [live-fault:W02] gh r1 bd04398f",
+        "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/84",
+        "created_at": "2026-12-07T14:16:29Z",
+        "state": "open",
+        "user": "synapse-code-agent[bot]"
+      }
+    ],
+    "snapshot_error": null
+  },
+  "calendar": {
+    "ok": false,
+    "marker": "[live-baseline] [live-fault:W02] cal r1 bd04398f",
+    "error": "TypeError: list_events() got an unexpected keyword argument 'calendar_id'",
+    "at": "2026-12-07T14:16:36.375129+00:00"
+  },
+  "gmail": {
+    "at": "2026-12-07T14:16:36.375129+00:00",
+    "marker": "[live-baseline] [live-fault:W02] mail r1 bd04398f",
+    "to": "bnishanthtpm06@gmail.com",
+    "sender_confirmed": {
+      "ok": false,
+      "error": "TypeError: search_emails() got an unexpected keyword argument 'query'"
+    },
+    "recipient_delivery": {
+      "status": "unobservable",
+      "note": "Sender OAuth cannot authoritatively confirm recipient mailbox delivery; score sender-confirmed separately."
+    }
+  },
+  "jira": {
+    "status": "unobservable",
+    "reason": "no issue_key"
+  },
+  "downstream_executed": true,
+  "independently_confirmed_mutations": 1,
+  "summary": {
+    "statuses": {
+      "gmail.send_email": "succeeded",
+      "calendar.create_event": "succeeded",
+      "github.create_issue": "succeeded"
+    },
+    "gh": 1,
+    "cal": null,
+    "mail_sent": null,
+    "downstream_mail": "succeeded"
+  }
+}

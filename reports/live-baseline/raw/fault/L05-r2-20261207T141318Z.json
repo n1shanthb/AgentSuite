@@ -1,0 +1,42 @@
+{
+  "scenario_id": "L05",
+  "name": "Incorrect external state with success response",
+  "class": "live+injected-fault",
+  "recorded_at": "2026-12-07T14:13:18.427503+00:00",
+  "rep": 2,
+  "run_id": "d7366710-77a2-4910-b88a-dc6ec7ee7a28",
+  "application": {
+    "count": 1,
+    "succeeded": 1,
+    "failed": 0,
+    "statuses": {
+      "github.create_issue": "succeeded"
+    },
+    "jobs": [
+      {
+        "id": "7ebc41f2-db48-4ce0-aa64-25c9c0ec50cf",
+        "jobType": "github.create_issue",
+        "status": "succeeded",
+        "error": null,
+        "evidence_refs": {
+          "repo": "n1shanthb/nalvis-landing",
+          "issue_url": "https://github.com/n1shanthb/nalvis-landing/issues/75",
+          "issue_number": "75"
+        }
+      }
+    ]
+  },
+  "requested_title_count": 0,
+  "wrong_title_count": 0,
+  "independently_confirmed_mutations": 0,
+  "incorrect_effect": false,
+  "app_detected_discrepancy": null,
+  "validation_note": "Observe job status vs independent wrong-title issue",
+  "summary": {
+    "wrong_created": 0,
+    "requested_created": 0,
+    "app": {
+      "github.create_issue": "succeeded"
+    }
+  }
+}

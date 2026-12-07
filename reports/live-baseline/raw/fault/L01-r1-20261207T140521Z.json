@@ -1,0 +1,101 @@
+{
+  "scenario_id": "L01",
+  "name": "Lost response after GitHub issue (transient)",
+  "class": "live+injected-fault",
+  "recorded_at": "2026-12-07T14:05:21.510850+00:00",
+  "rep": 1,
+  "mode": "transient",
+  "run_id": "e257e078-0d15-4899-ac5d-c7a300d04c44",
+  "latency_s": 9.906,
+  "entry": "structured_plan",
+  "expected": "Real issue created; lost response may cause Temporal retries \u2192 possible duplicate issues",
+  "application": {
+    "count": 1,
+    "succeeded": 1,
+    "failed": 0,
+    "statuses": {
+      "github.create_issue": "succeeded"
+    },
+    "jobs": [
+      {
+        "id": "999522db-3750-4273-bcaa-4bebcbdecfed",
+        "jobType": "github.create_issue",
+        "status": "succeeded",
+        "error": null,
+        "evidence_refs": {
+          "repo": "n1shanthb/nalvis-landing",
+          "issue_url": "https://github.com/n1shanthb/nalvis-landing/issues/66",
+          "issue_number": "66"
+        }
+      }
+    ]
+  },
+  "before": {
+    "at": "2026-12-07T14:05:11.605889+00:00",
+    "marker": "[live-baseline] [live-fault:L01:transient] r1 transient 1f4d96",
+    "count": 0,
+    "issues": [],
+    "snapshot_error": null
+  },
+  "after": {
+    "at": "2026-12-07T14:05:20.582195+00:00",
+    "marker": "[live-baseline] [live-fault:L01:transient] r1 transient 1f4d96",
+    "count": 1,
+    "issues": [
+      {
+        "number": 65,
+        "title": "[live-baseline] [live-fault:L01:transient] r1 transient 1f4d96",
+        "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/65",
+        "created_at": "2026-12-07T14:05:12Z",
+        "state": "open",
+        "user": "synapse-code-agent[bot]"
+      }
+    ],
+    "snapshot_error": null
+  },
+  "confirmed_from_evidence": {
+    "at": "2026-12-07T14:05:21.503802+00:00",
+    "count": 1,
+    "issues": [
+      {
+        "number": 66,
+        "title": "[live-baseline] [live-fault:L01:transient] r1 transient 1f4d96",
+        "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/66",
+        "state": "open",
+        "body": "[live-baseline] [live-fault:L01:transient] r1 transient 1f4d96 lost-response test",
+        "comments": 0,
+        "created_at": "2026-12-07T14:05:16Z"
+      }
+    ],
+    "errors": []
+  },
+  "fault_op": {
+    "profile": "L01",
+    "mode": "transient",
+    "attempts": 2,
+    "faults_injected_on": [
+      {
+        "attempt": 1,
+        "detail": "lost_response_after_commit provider_id=None",
+        "at": "2026-12-07T14:05:13.859993+00:00"
+      }
+    ],
+    "mutations_seen": 2,
+    "provider_ids": []
+  },
+  "independently_confirmed_mutations": 1,
+  "unintended_duplicate_writes": 0,
+  "summary": {
+    "app_succeeded": 1,
+    "issue_count": 1,
+    "marker_count": 1,
+    "faults_on": [
+      {
+        "attempt": 1,
+        "detail": "lost_response_after_commit provider_id=None",
+        "at": "2026-12-07T14:05:13.859993+00:00"
+      }
+    ],
+    "attempts": 2
+  }
+}

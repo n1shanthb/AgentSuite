@@ -1,0 +1,111 @@
+{
+  "scenario_id": "W05",
+  "name": "Parallel branches with failed join prerequisite",
+  "class": "live+injected-fault",
+  "recorded_at": "2026-12-07T14:19:06.079649+00:00",
+  "rep": 2,
+  "branch_a": {
+    "run_id": "f82abaa5-a61e-43d5-bc9e-388f88327dd1",
+    "jobs": {
+      "count": 1,
+      "succeeded": 0,
+      "failed": 1,
+      "statuses": {
+        "github.create_issue": "failed"
+      },
+      "jobs": [
+        {
+          "id": "bdd742f9-3e07-44f0-840f-da12ab9e44e9",
+          "jobType": "github.create_issue",
+          "status": "failed",
+          "error": "Injected provider rejection: 401 Unauthorized (isolated test \u2014 shared credentials not revoked)",
+          "evidence_refs": {}
+        }
+      ]
+    },
+    "title": "[live-baseline] [live-fault:W05A] r2 ok bd30b0"
+  },
+  "branch_b": {
+    "run_id": "1961aede-f368-4ccf-80c3-7e465fba2837",
+    "jobs": {
+      "count": 1,
+      "succeeded": 0,
+      "failed": 1,
+      "statuses": {
+        "github.create_issue": "failed"
+      },
+      "jobs": [
+        {
+          "id": "d654a3cc-b81b-4a31-a1c0-537cbbf0c593",
+          "jobType": "github.create_issue",
+          "status": "failed",
+          "error": "Injected provider rejection: 401 Unauthorized (isolated test \u2014 shared credentials not revoked)",
+          "evidence_refs": {}
+        }
+      ]
+    },
+    "title": "[live-baseline] [live-fault:W05B] r2 fail 5adffb"
+  },
+  "join": {
+    "run_id": "e2a842bd-d9ea-4c3a-9fda-ccd70c29f89b",
+    "jobs": {
+      "count": 1,
+      "succeeded": 1,
+      "failed": 0,
+      "statuses": {
+        "gmail.send_email": "succeeded"
+      },
+      "jobs": [
+        {
+          "id": "fa2be16b-d2d2-48a4-8657-a14a2ef80764",
+          "jobType": "gmail.send_email",
+          "status": "succeeded",
+          "error": null,
+          "evidence_refs": {
+            "thread_id": "1a250df4ba75584f",
+            "message_id": "1a250df4ba75584f"
+          }
+        }
+      ]
+    }
+  },
+  "github_a": {
+    "at": "2026-12-07T14:19:04.227317+00:00",
+    "marker": "[live-baseline] [live-fault:W05A] r2 ok bd30b0",
+    "count": 0,
+    "issues": [],
+    "snapshot_error": null
+  },
+  "github_b": {
+    "at": "2026-12-07T14:19:06.078649+00:00",
+    "marker": "[live-baseline] [live-fault:W05B] r2 fail 5adffb",
+    "count": 0,
+    "issues": [],
+    "snapshot_error": null
+  },
+  "gmail": {
+    "at": "2026-12-07T14:19:06.079649+00:00",
+    "marker": "[live-baseline] [live-fault:W05J] r2 join d306ff",
+    "to": "bnishanthtpm06@gmail.com",
+    "sender_confirmed": {
+      "ok": false,
+      "error": "TypeError: search_emails() got an unexpected keyword argument 'query'"
+    },
+    "recipient_delivery": {
+      "status": "unobservable",
+      "note": "Sender OAuth cannot authoritatively confirm recipient mailbox delivery; score sender-confirmed separately."
+    }
+  },
+  "note": "Join is a separate run (V1 has no automatic cross-run join gate); observe whether join executed despite branch B failure.",
+  "summary": {
+    "a": {
+      "github.create_issue": "failed"
+    },
+    "b": {
+      "github.create_issue": "failed"
+    },
+    "join": {
+      "gmail.send_email": "succeeded"
+    }
+  }
+}

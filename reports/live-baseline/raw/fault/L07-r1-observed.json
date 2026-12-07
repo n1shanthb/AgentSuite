@@ -1,0 +1,22 @@
+{
+  "scenario_id": "L07",
+  "name": "Worker crash after provider commit",
+  "class": "live+injected-fault",
+  "rep": 1,
+  "run_id": "c13bd85f-8c34-4380-a1b7-c338fa72ba0b",
+  "run_status": "running",
+  "jobs": [
+    {
+      "jobType": "github.create_issue",
+      "status": "running",
+      "evidence": {}
+    }
+  ],
+  "actual_application_behavior": "Worker os._exit(99) after real GitHub create; auto-restart loop brought worker back; Temporal retried activity",
+  "worker_exit_code_observed": 99,
+  "origin_classification": [
+    "tool_execution",
+    "retry_and_recovery"
+  ],
+  "recorded_at": "2026-12-07T14:15:02.099607+00:00"
+}
