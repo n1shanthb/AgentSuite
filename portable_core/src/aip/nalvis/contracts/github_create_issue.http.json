@@ -1,0 +1,49 @@
+{
+  "schema_version": 2,
+  "version": "agentsuite/github.create_issue.http/v1",
+  "source": "github-sandbox",
+  "deployment_id": "agentsuite-nalvis-http-sandbox",
+  "destinations": ["http://127.0.0.1:8765"],
+  "execute": {
+    "method": "POST",
+    "url": "http://127.0.0.1:8765/repos/{owner}/{repo}/issues",
+    "timeout": 5,
+    "response_limit": 65536,
+    "path": {
+      "owner": {"from": "/params/owner"},
+      "repo": {"from": "/params/repo"}
+    },
+    "body": {
+      "title": {"from": "/params/title"},
+      "body": {"from": "/params/body"},
+      "operation": {"from": "/operation"}
+    }
+  },
+  "observe": {
+    "method": "GET",
+    "url": "http://127.0.0.1:8765/issues/by-operation/{operation}",
+    "path": {
+      "operation": {"from": "/operation"}
+    },
+    "timeout": 5,
+    "response_limit": 65536
+  },
+  "resource_id": {"path": "/number", "type": "string"},
+  "evidence": {
+    "semantics": "operation",
+    "identity": {"path": "/operation", "type": "string"},
+    "subject": {"path": "/repo", "type": "string"}
+  },
+  "effects": {
+    "title": {
+      "value": {"path": "/title", "type": "string"},
+      "final": {"constant": true, "type": "boolean"},
+      "observed_at": {"path": "/read_at", "type": "number"}
+    },
+    "operation": {
+      "value": {"path": "/operation", "type": "string"},
+      "final": {"constant": true, "type": "boolean"},
+      "observed_at": {"path": "/read_at", "type": "number"}
+    }
+  }
+}

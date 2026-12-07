@@ -236,12 +236,82 @@ async def execute_job_activity(payload: dict[str, Any]) -> dict[str, Any]:
         return {"ok": False, "error": rl.get("error")}
 
     t0 = time.monotonic()
+    # Stamp durable business operation id before dispatch (stable across Temporal retries).
+    try:
+        from aip.nalvis.controlled import is_nalvis_job_type
+        from aip.nalvis.operation_id import ensure_business_operation_id
+        from aip.nalvis.settings import nalvis_settings
+
+        if is_nalvis_job_type(job_type):
+            action, _op = ensure_business_operation_id(
+                action,
+                tenant=nalvis_settings.nalvis_tenant,
+                environment=nalvis_settings.nalvis_environment,
+                job_type=job_type,
+                job_id=job_id,
+            )
+    except ImportError:
+        pass
+
     result = execute_job_via_agents_runtime(
         job_type,
         action,
         agent_role=str(payload.get("agent_role") or "SpecialistAgent"),
+        job_id=job_id,
+        hil_decision=str(payload.get("hil_decision") or "") or None,
     )
     latency_ms = int((time.monotonic() - t0) * 1000)
+
+    # Preserve pending/uncertain semantics for claim-gated jobs (do not raise → no blind retry).
+    if result.get("status") in {"pending", "uncertain"} and not result.get("ok"):
+        with session_scope() as session:
+            from aip.db.orm import JobRow
+            from aip.db.repo import record_integration_call
+
+            job_row = session.get(JobRow, job_id)
+            run_id = job_row.run_id if job_row else ""
+            if system != "unknown":
+                record_integration_call(
+                    session,
+                    system=system,
+                    ok=False,
+                    error=str(result.get("error"))[:500],
+                    latency_ms=latency_ms,
+                )
+            # pending = dependency held; uncertain = observed without blind redispatch.
+            state = "blocked_for_approval" if result.get("status") == "pending" else "failed"
+            transition_job(
+                session,
+                job_id,
+                state,
+                error=str(result.get("error"))[:500],
+                evidence={
+                    "nalvis_status": result.get("status"),
+                    "business_operation_id": result.get("business_operation_id"),
+                    "nalvis": result.get("nalvis"),
+                },
+            )
+            if run_id:
+                append_audit(
+                    session,
+                    run_id=run_id,
+                    job_id=job_id,
+                    kind=f"nalvis_{result.get('status')}",
+                    label=f"Nalvis {result.get('status')}: {job_type}",
+                    meta={
+                        "status": result.get("status"),
+                        "error": result.get("error"),
+                        "business_operation_id": result.get("business_operation_id"),
+                    },
+                )
+        return {
+            "ok": False,
+            "status": result.get("status"),
+            "error": result.get("error"),
+            "job_id": job_id,
+            "nalvis": result.get("nalvis"),
+            "business_operation_id": result.get("business_operation_id"),
+        }
 
     with session_scope() as session:
         from datetime import datetime, timezone

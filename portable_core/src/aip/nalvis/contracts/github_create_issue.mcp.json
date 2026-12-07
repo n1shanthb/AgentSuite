@@ -1,0 +1,87 @@
+{
+  "transport": "mcp",
+  "version": "agentsuite/github.create_issue.mcp/v1",
+  "deployment_id": "agentsuite-nalvis-mcp-sandbox",
+  "source": "github-mcp-sandbox",
+  "argv": [
+    "C:\\Users\\Nishanth\\AppData\\Local\\Programs\\Python\\Python311\\python.exe",
+    "-u",
+    "-m",
+    "aip.nalvis.mcp_sandbox_server"
+  ],
+  "execute": {
+    "tool": "create_issue",
+    "fingerprint": "e381c327a7153aba3f0328bbeff55ae632ce93e371611c7cad1f6c4d07969a1a",
+    "arguments": {
+      "owner": {
+        "from": "/params/owner"
+      },
+      "repo": {
+        "from": "/params/repo"
+      },
+      "title": {
+        "from": "/params/title"
+      },
+      "body": {
+        "from": "/params/body"
+      },
+      "operation": {
+        "from": "/operation"
+      }
+    }
+  },
+  "observe": {
+    "tool": "get_issue_by_operation",
+    "fingerprint": "93caa0c5998af2a1eba6b5fb5f6b59e09a5e5b5c637662e96fbd0b866df7f027",
+    "reviewed_read_only": true,
+    "arguments": {
+      "operation": {
+        "from": "/operation"
+      }
+    }
+  },
+  "evidence": {
+    "semantics": "operation",
+    "identity": {
+      "path": "/operation",
+      "type": "string"
+    },
+    "subject": {
+      "path": "/repo",
+      "type": "string"
+    },
+    "notes": "Observation tool is read-only and correlates by durable operation id."
+  },
+  "effects": {
+    "title": {
+      "value": {
+        "path": "/title",
+        "type": "string"
+      },
+      "final": {
+        "constant": true,
+        "type": "boolean"
+      }
+    },
+    "receipt": {
+      "value": {
+        "path": "/receipt",
+        "type": "boolean"
+      },
+      "final": {
+        "constant": true,
+        "type": "boolean"
+      }
+    },
+    "operation": {
+      "value": {
+        "path": "/operation",
+        "type": "string"
+      },
+      "final": {
+        "constant": true,
+        "type": "boolean"
+      }
+    }
+  }
+}

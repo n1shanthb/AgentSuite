@@ -416,11 +416,11 @@ def scenario_agents_sdk_double_write(*, repetitions: int = 3) -> ScenarioResult:
         provider = FaultInjectingProvider(mode=FaultMode.NORMAL)
         calls = {"n": 0}
 
-        def fake_execute(job_type: str, action: dict[str, Any]) -> dict[str, Any]:
+        def fake_execute(job_type: str, action: dict[str, Any], **_kwargs: Any) -> dict[str, Any]:
             calls["n"] += 1
             return provider.execute_create_issue(action)
 
-        def fake_sdk(job_type: str, requested_action: dict[str, Any], agent_role: str):
+        def fake_sdk(job_type: str, requested_action: dict[str, Any], agent_role: str, **_kwargs: Any):
             # First invocation happens "inside" the tool
             fake_execute(job_type, requested_action or {})
             # Unparseable / no ok detected → return None to force fallthrough
@@ -430,6 +430,7 @@ def scenario_agents_sdk_double_write(*, repetitions: int = 3) -> ScenarioResult:
             patch("aip.runtime.agents_sdk._run_via_sdk_llm", side_effect=fake_sdk),
             patch("aip.runtime.agents_sdk.execute_job_type", side_effect=fake_execute),
         ):
+            # Baseline characterization remains Nalvis-off; kwargs are forward-compatible only.
             result = execute_job_via_agents_runtime(
                 "github.create_issue",
                 {"title": f"sdk-double-{i}"},

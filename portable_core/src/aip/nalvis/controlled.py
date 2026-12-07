@@ -1,0 +1,270 @@
+"""Claim-gated controlled execution for integrated AgentSuite job types.
+
+All mutation paths for integrated types enter here — including Agents SDK tool
+invocation and deterministic fallback. Raw connectors run only as Nalvis execute
+callables after a current reservation/claim.
+"""
+
+from __future__ import annotations
+
+import time
+from typing import Any
+
+from nalvis.core import Requires
+
+from aip.nalvis.adapters import expected_for, params_for
+from aip.nalvis.authority_local import grant_ttl, issue_grant
+from aip.nalvis.operation_id import ensure_business_operation_id
+from aip.nalvis.registry import CONTRACT_VERSIONS, is_integrated
+from aip.nalvis.runtime_factory import open_sqlite_runtime
+from aip.nalvis.settings import nalvis_settings, sandbox_only
+
+# Optional process-wide runtime for tests (ephemeral ledgers).
+_RUNTIME = None
+
+
+def is_nalvis_job_type(job_type: str) -> bool:
+    return bool(nalvis_settings.nalvis_enabled) and is_integrated(job_type)
+
+
+def set_runtime(runtime) -> None:
+    global _RUNTIME
+    _RUNTIME = runtime
+
+
+def get_runtime():
+    global _RUNTIME
+    if _RUNTIME is not None:
+        return _RUNTIME
+    if nalvis_settings.nalvis_backend == "postgres":
+        from aip.nalvis.runtime_factory import open_postgres_runtime
+
+        _RUNTIME = open_postgres_runtime()
+    else:
+        _RUNTIME = open_sqlite_runtime()
+    return _RUNTIME
+
+
+def reset_runtime() -> None:
+    global _RUNTIME
+    _RUNTIME = None
+
+
+def _requires_from_action(action: dict[str, Any]) -> tuple[Requires, ...]:
+    raw = action.get("nalvis_requires") or action.get("requires") or ()
+    out: list[Requires] = []
+    for item in raw:
+        if isinstance(item, Requires):
+            out.append(item)
+            continue
+        if not isinstance(item, dict):
+            continue
+        out.append(
+            Requires(
+                str(item["operation"]),
+                str(item["effect"]),
+                float(item.get("max_age") or 300),
+            )
+        )
+    return tuple(out)
+
+
+def execute_via_nalvis(
+    job_type: str,
+    requested_action: dict[str, Any],
+    *,
+    job_id: str | None = None,
+    hil_decision: str | None = None,
+    subject: str | None = None,
+) -> dict[str, Any]:
+    """Submit and drive one controlled mutation through Nalvis.
+
+    Semantics:
+    - Missing/invalid grant → pending/failure without mutation
+    - Uncertain dispatch → reconcile/observe; do not blind-redispatch
+    - PASS only when independent observation matches expected properties
+    """
+    if not sandbox_only():
+        return {"ok": False, "error": "nalvis experiment is sandbox-only", "status": "failed"}
+    if not is_nalvis_job_type(job_type):
+        return {"ok": False, "error": f"job_type not under Nalvis boundary: {job_type}", "status": "failed"}
+
+    # Preserve AgentSuite HIL: when caller signals denial, do not request a grant.
+    if hil_decision in {"denied", "deny"}:
+        return {
+            "ok": False,
+            "error": "HIL denied — Nalvis grant not issued",
+            "status": "failed",
+            "nalvis": {"skipped": True, "reason": "hil_denied"},
+        }
+
+    runtime = get_runtime()
+    action, operation = ensure_business_operation_id(
+        requested_action or {},
+        tenant=nalvis_settings.nalvis_tenant,
+        environment=nalvis_settings.nalvis_environment,
+        job_type=job_type,
+        job_id=job_id,
+    )
+    version = CONTRACT_VERSIONS[job_type]
+    params = params_for(job_type, action)
+    # Include operation in params for harness correlation at execute time.
+    params["operation"] = operation
+    expected = expected_for(job_type, {**params, "operation": operation}, operation)
+    subj = subject or str(action.get("subject") or action.get("repo") or params.get("repo") or "sandbox")
+    requires = _requires_from_action(action)
+
+    args = (operation, version, subj, params, expected)
+    # Authorization bound to approved intent + scope (request_for digest).
+    request = runtime.request_for(*args, requires=requires)
+    grant = issue_grant(request, principal="operator", expires_at=time.time() + grant_ttl())
+
+    try:
+        # Reject path coverage for tests may pass authorized=False via action flag.
+        authorized: Any = grant
+        if action.get("nalvis_force_unauthorized"):
+            authorized = False
+        result = runtime.submit(
+            *args,
+            entry="controlled",
+            authorized=authorized,
+            requires=requires,
+            temporal_handoff=False,
+        )
+    except PermissionError as exc:
+        return {
+            "ok": False,
+            "error": f"nalvis authorization rejected: {exc}",
+            "status": "failed",
+            "business_operation_id": operation,
+            "nalvis": {"decision": "rejected"},
+        }
+    except ValueError as exc:
+        return {
+            "ok": False,
+            "error": f"nalvis contract/intent error: {exc}",
+            "status": "failed",
+            "business_operation_id": operation,
+            "nalvis": {"decision": "invalid"},
+        }
+
+    decision = str(result.get("decision") or "")
+    verdicts = dict(result.get("verdicts") or {})
+    lifecycle = str(result.get("lifecycle") or decision or "")
+
+    # Held dependency — accurate pending semantics (no mutation attempted).
+    if decision == "held" or lifecycle == "held":
+        return {
+            "ok": False,
+            "error": "nalvis dependency held — upstream evidence not satisfied",
+            "status": "pending",
+            "business_operation_id": operation,
+            "nalvis": {
+                "decision": "held",
+                "verdicts": verdicts,
+                "result": _public_result(result),
+            },
+        }
+
+    history = []
+    try:
+        history = [kind for kind, _, _ in runtime.history(operation)]
+    except Exception:  # noqa: BLE001
+        history = []
+
+    uncertain = "dispatch_uncertain" in history or decision in {"uncertain", "unresolved"}
+    all_pass = bool(verdicts) and all(v == "PASS" for v in verdicts.values())
+    any_fail = any(v == "FAIL" for v in verdicts.values())
+    any_noev = any(v == "NO_EVIDENCE" for v in verdicts.values())
+
+    if uncertain and not all_pass:
+        # Do not blind-redispatch. Reconcile once for observation.
+        try:
+            reconciled = runtime.reconcile(operation)
+            verdicts = dict(reconciled.get("verdicts") or verdicts)
+            result = reconciled
+            all_pass = bool(verdicts) and all(v == "PASS" for v in verdicts.values())
+            any_fail = any(v == "FAIL" for v in verdicts.values())
+            any_noev = any(v == "NO_EVIDENCE" for v in verdicts.values())
+        except Exception as exc:  # noqa: BLE001
+            return {
+                "ok": False,
+                "error": f"nalvis uncertain; reconcile failed: {exc}",
+                "status": "uncertain",
+                "business_operation_id": operation,
+                "nalvis": {"decision": "uncertain", "history": history},
+            }
+
+    if all_pass:
+        evidence_refs = {
+            "business_operation_id": operation,
+            **{k: expected[k] for k in expected if k != "receipt"},
+        }
+        # Prefer observed facts when present.
+        facts = dict(result.get("facts") or {})
+        for key in ("issue_number", "issue_url", "repo", "title", "body", "mutation_id"):
+            if key in facts:
+                evidence_refs[key] = facts[key]
+        if "repo" not in evidence_refs and params.get("repo"):
+            evidence_refs["repo"] = params["repo"]
+        if job_type == "github.create_issue":
+            evidence_refs.setdefault("issue_number", str(facts.get("issue_number") or "1"))
+            evidence_refs.setdefault(
+                "issue_url",
+                f"https://example.invalid/{evidence_refs.get('repo', 'sandbox/reliability')}/issues/"
+                f"{evidence_refs['issue_number']}",
+            )
+        return {
+            "ok": True,
+            "status": "succeeded",
+            "business_operation_id": operation,
+            "evidence": {
+                "jobType": job_type,
+                "job_type": job_type,
+                "refs": {str(k): v for k, v in evidence_refs.items()},
+                "collectedAt": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+            },
+            "nalvis": {
+                "decision": decision or "completed",
+                "verdicts": verdicts,
+                "history": history,
+            },
+            "_via": "nalvis_controlled",
+        }
+
+    if any_fail:
+        return {
+            "ok": False,
+            "error": "nalvis independent observation FAIL",
+            "status": "failed",
+            "business_operation_id": operation,
+            "nalvis": {"decision": "fail", "verdicts": verdicts, "history": history},
+        }
+
+    if any_noev or uncertain:
+        return {
+            "ok": False,
+            "error": "nalvis NO_EVIDENCE or unresolved uncertainty — no blind redispatch",
+            "status": "uncertain",
+            "business_operation_id": operation,
+            "nalvis": {
+                "decision": "uncertain",
+                "verdicts": verdicts,
+                "history": history,
+                "result": _public_result(result),
+            },
+        }
+
+    # Soft provider failure without claim side effects.
+    return {
+        "ok": False,
+        "error": f"nalvis incomplete decision={decision!r}",
+        "status": "failed",
+        "business_operation_id": operation,
+        "nalvis": {"decision": decision, "verdicts": verdicts, "history": history, "result": _public_result(result)},
+    }
+
+
+def _public_result(result: dict[str, Any]) -> dict[str, Any]:
+    keep = ("decision", "lifecycle", "verdicts", "facts", "entry_classification")
+    return {k: result.get(k) for k in keep if k in result}
