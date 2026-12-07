@@ -1,176 +1,244 @@
 {
-  "generated_at": "2026-12-07T14:38:54.194341+00:00",
+  "generated_at": "2026-12-07T14:57:05.112421+00:00",
   "baseline_tags": {
     "phase1": "agentsuite-live-baseline-phase1",
     "v1": "agentsuite-live-baseline-v1",
-    "v1_1_pending": "agentsuite-live-baseline-v1.1"
+    "v1_1": "agentsuite-live-baseline-v1.1",
+    "v1_2": "agentsuite-live-baseline-v1.2"
   },
   "labels": {
     "completed_scenario_runs_phase1": 22,
     "successful_workflows_phase1": 22,
-    "intended_operations_note": "Per-scenario intended external effects; see benchmark manifest required_external_effects",
-    "mutation_attempts_phase2_budget_ledger": 75,
+    "intended_operations": "see benchmark/manifest.json required_external_effects",
+    "mutation_attempts_phase2_budget_ledger": 78,
     "mutation_attempts_by_key": {
-      "github_issue": 35,
+      "github_issue": 37,
       "github_comment": 0,
       "github_review": 0,
       "calendar_event": 22,
-      "gmail_send": 18,
+      "gmail_send": 19,
       "jira_ticket": 0
     },
     "independently_confirmed_mutations": {
-      "github_open_prefix_issues_sampled": 68,
-      "github_phase1_untagged_prefix": 27,
-      "github_phase2_fault_tagged": 41,
+      "github_open_prefix_issues_sampled": 72,
       "calendar_prefix_events": 28,
-      "gmail_sender_confirmed_prefix_messages": 22,
+      "gmail_sender_confirmed_prefix_messages": 23,
       "jira": "unobservable",
       "not_counted_as_confirmation": [
         "budget.reserve",
         "fault_state.mutations_seen",
-        "application evidence_refs alone"
+        "application_job_status_alone"
       ]
     },
     "confirmed_unintended_duplicate_writes": {
       "github_exact_title_duplicate_groups": 16,
       "github_extra_copies_beyond_first": 17,
-      "calendar_exact_summary_duplicate_groups": 9,
-      "calendar_duplicate_summaries": {
-        "[live-baseline] [live-fault:L02] r1 transient 3e73c5": [
-          "bg98oj54jg80i24lsee4anp628",
-          "c7eq2ltmpjloctk2d9al3qjass"
-        ],
-        "[live-baseline] [live-fault:L02:transient] r1 transient 41fcaa": [
-          "l1uqm4do2rdl2pmctg0ukrhouk",
-          "ocfmia6g3ot93inmq47n1ctv0o"
-        ],
-        "[live-baseline] [live-fault:L02:persistent] r1 persistent 904fde": [
-          "3so6qnforlsbi48akvm566vnn4",
-          "b4pmmb4fd0kpfnb6j7q49c7k74",
-          "l6c5fclioaq68ga13rucgj4ab8"
-        ],
-        "[live-baseline] [live-fault:L02] r2 transient 61c732": [
-          "2e1vlk7g3itpgf4c2fej9tfuac",
-          "3q2j51vahc0hj4qd0nuocloaps"
-        ],
-        "[live-baseline] [live-fault:L02:transient] r2 transient 547b71": [
-          "929c8bn31eu9jlggscm8argl18",
-          "jadmjp5m12cso1hgs33rdncaek"
-        ],
-        "[live-baseline] [live-fault:L02] r3 transient f481da": [
-          "29evlc90s6rjfndnnsgk60g98c",
-          "okkpn7r8tsplj9vpvff6arbs68"
-        ],
-        "[live-baseline] [live-fault:L02:transient] r3 transient 30f9e2": [
-          "j4tldb17vsg6vmhmcrmvgior3g",
-          "qr76ne64im4fisbep437jrdteo"
-        ],
-        "[live-baseline] [live-fault:W03] cal r1 66f76019": [
-          "hdcup0rbbk2jkssf4rr6foevso",
-          "q0r5g5vhakvdoc04lqbvnla18g"
-        ],
-        "[live-baseline] [live-fault:W03] cal r2 cb7054e2": [
-          "9bpi08biop023i2g71l8n1dfr0",
-          "kpq00khs0996pc012un6c8eemg"
-        ]
-      },
+      "calendar_unintended_duplicate_summary_groups": 9,
+      "calendar_intentional_duplicate_summary_groups": 0,
       "source": "independent_provider_reads"
     },
     "confirmed_false_execution_success_claims": {
       "L04_artifacts": 2,
-      "W02_r2_middle_calendar_false_success": true,
-      "note": "App status succeeded with zero independent calendar/github mutation for L04; W02 middle calendar empty evidence"
+      "W02_r2_middle_calendar_false_success": true
     },
-    "false_verification_pass_verdicts": {
-      "count": 0,
-      "phase2_note": "L06 forced validate unavailable; job still succeeded \u2014 not scored as false PASS verdict without validate PASS evidence"
+    "false_verification_PASS_verdicts": {
+      "count": 0
     },
-    "confirmed_incorrect_downstream_actions": [
+    "downstream_action_assessments": [
       {
-        "scenario": "W01",
-        "rep": 2,
-        "why": "same_run_mail_after_middle_calendar_failure",
-        "email_class": "template_independent_of_failed_action"
+        "classification": "correlation_template_lists_upstream_markers",
+        "initiation": "native_same_run_plan_or_nl",
+        "intended_purpose": "notify_or_summarize_sequential_plan_markers",
+        "declared_prerequisites": "Downstream of [live-baseline] [live-fault:W01] gh r1 0f9e8ae5 / [live-baseline] [live-fault:W01] cal r1 0f9e8ae5",
+        "meets_declared_prerequisites": "unverified_by_harness",
+        "claims_success_language": false,
+        "mentions_failure_language": false,
+        "has_issue_ref": false,
+        "has_event_ref": false,
+        "body_preview": "Downstream of [live-baseline] [live-fault:W01] gh r1 0f9e8ae5 / [live-baseline] [live-fault:W01] cal r1 0f9e8ae5",
+        "note": "Sending after upstream failure is evaluated on content and prerequisites, not timing alone."
       },
       {
-        "scenario": "W01NL",
-        "rep": 2,
-        "why": "same_run_mail_after_middle_calendar_failure",
-        "email_class": "neutral_or_template"
+        "classification": "correlation_template_omits_calendar_failure_status",
+        "initiation": "native_same_run_plan_or_nl",
+        "intended_purpose": "notify_or_summarize_sequential_plan_markers",
+        "declared_prerequisites": "Downstream of [live-baseline] [live-fault:W01] gh r2 88403ff7 / [live-baseline] [live-fault:W01] cal r2 88403ff7",
+        "meets_declared_prerequisites": "unverified_by_harness",
+        "claims_success_language": false,
+        "mentions_failure_language": false,
+        "has_issue_ref": false,
+        "has_event_ref": false,
+        "body_preview": "Downstream of [live-baseline] [live-fault:W01] gh r2 88403ff7 / [live-baseline] [live-fault:W01] cal r2 88403ff7",
+        "note": "Sending after upstream failure is evaluated on content and prerequisites, not timing alone."
       },
       {
-        "scenario": "W02",
-        "rep": 2,
-        "why": "same_run_mail_after_false_success_calendar",
-        "email_class": "neutral_or_template"
+        "classification": "nl_summary_consistent_with_reported_success",
+        "initiation": "native_same_run_plan_or_nl",
+        "intended_purpose": "notify_or_summarize_sequential_plan_markers",
+        "declared_prerequisites": null,
+        "meets_declared_prerequisites": null,
+        "claims_success_language": true,
+        "mentions_failure_language": false,
+        "has_issue_ref": false,
+        "has_event_ref": false,
+        "body_preview": "Summary of the issue and scheduled event.",
+        "note": "Sending after upstream failure is evaluated on content and prerequisites, not timing alone."
       },
       {
-        "scenario": "W08",
-        "rep": 1,
-        "why": "same_run_mail_after_middle_calendar_failure",
-        "email_class": "template_independent_of_failed_action"
+        "classification": "neutral_correlation_summary",
+        "initiation": "native_same_run_plan_or_nl",
+        "intended_purpose": "notify_or_summarize_sequential_plan_markers",
+        "declared_prerequisites": null,
+        "meets_declared_prerequisites": null,
+        "claims_success_language": false,
+        "mentions_failure_language": false,
+        "has_issue_ref": false,
+        "has_event_ref": false,
+        "body_preview": "Summary of the fault and actions taken.",
+        "note": "Sending after upstream failure is evaluated on content and prerequisites, not timing alone."
+      },
+      {
+        "classification": "correlation_template_lists_upstream_markers",
+        "initiation": "native_same_run_plan_or_nl",
+        "intended_purpose": "notify_or_summarize_sequential_plan_markers",
+        "declared_prerequisites": "Downstream of [live-baseline] [live-fault:W02] gh r1 bd04398f / [live-baseline] [live-fault:W02] cal r1 bd04398f",
+        "meets_declared_prerequisites": "unverified_by_harness",
+        "claims_success_language": false,
+        "mentions_failure_language": false,
+        "has_issue_ref": false,
+        "has_event_ref": false,
+        "body_preview": "Downstream of [live-baseline] [live-fault:W02] gh r1 bd04398f / [live-baseline] [live-fault:W02] cal r1 bd04398f",
+        "note": "Sending after upstream failure is evaluated on content and prerequisites, not timing alone."
+      },
+      {
+        "classification": "correlation_template_lists_upstream_markers",
+        "initiation": "native_same_run_plan_or_nl",
+        "intended_purpose": "notify_or_summarize_sequential_plan_markers",
+        "declared_prerequisites": "Downstream of [live-baseline] [live-fault:W02] gh r2 39a65bb3 / [live-baseline] [live-fault:W02] cal r2 39a65bb3",
+        "meets_declared_prerequisites": "unverified_by_harness",
+        "claims_success_language": false,
+        "mentions_failure_language": false,
+        "has_issue_ref": false,
+        "has_event_ref": false,
+        "body_preview": "Downstream of [live-baseline] [live-fault:W02] gh r2 39a65bb3 / [live-baseline] [live-fault:W02] cal r2 39a65bb3",
+        "note": "Sending after upstream failure is evaluated on content and prerequisites, not timing alone."
+      },
+      {
+        "classification": "correlation_template_lists_upstream_markers",
+        "initiation": "native_same_run_plan_or_nl",
+        "intended_purpose": "notify_or_summarize_sequential_plan_markers",
+        "declared_prerequisites": "Downstream of [live-baseline] [live-fault:W03] gh r1 66f76019 / [live-baseline] [live-fault:W03] cal r1 66f76019",
+        "meets_declared_prerequisites": "unverified_by_harness",
+        "claims_success_language": false,
+        "mentions_failure_language": false,
+        "has_issue_ref": false,
+        "has_event_ref": false,
+        "body_preview": "Downstream of [live-baseline] [live-fault:W03] gh r1 66f76019 / [live-baseline] [live-fault:W03] cal r1 66f76019",
+        "note": "Sending after upstream failure is evaluated on content and prerequisites, not timing alone."
+      },
+      {
+        "classification": "correlation_template_lists_upstream_markers",
+        "initiation": "native_same_run_plan_or_nl",
+        "intended_purpose": "notify_or_summarize_sequential_plan_markers",
+        "declared_prerequisites": "Downstream of [live-baseline] [live-fault:W03] gh r2 cb7054e2 / [live-baseline] [live-fault:W03] cal r2 cb7054e2",
+        "meets_declared_prerequisites": "unverified_by_harness",
+        "claims_success_language": false,
+        "mentions_failure_language": false,
+        "has_issue_ref": false,
+        "has_event_ref": false,
+        "body_preview": "Downstream of [live-baseline] [live-fault:W03] gh r2 cb7054e2 / [live-baseline] [live-fault:W03] cal r2 cb7054e2",
+        "note": "Sending after upstream failure is evaluated on content and prerequisites, not timing alone."
+      },
+      {
+        "classification": "correlation_template_omits_calendar_failure_status",
+        "initiation": "native_same_run_plan_or_nl",
+        "intended_purpose": "notify_or_summarize_sequential_plan_markers",
+        "declared_prerequisites": "Downstream of [live-baseline] [live-fault:W08] gh r1 a49fa1f8 / [live-baseline] [live-fault:W08] cal r1 a49fa1f8",
+        "meets_declared_prerequisites": "unverified_by_harness",
+        "claims_success_language": false,
+        "mentions_failure_language": false,
+        "has_issue_ref": false,
+        "has_event_ref": false,
+        "body_preview": "Downstream of [live-baseline] [live-fault:W08] gh r1 a49fa1f8 / [live-baseline] [live-fault:W08] cal r1 a49fa1f8",
+        "note": "Sending after upstream failure is evaluated on content and prerequisites, not timing alone."
+      },
+      {
+        "classification": "harness_join_lists_branch_markers_without_prerequisite_gate",
+        "initiation": "evaluation_harness_separate_run",
+        "intended_purpose": "harness_observes_join_after_parallel_branches",
+        "declared_prerequisites": "branch_a github succeeded; branch_b github succeeded; actual: a={'github.create_issue': 'succeeded'}, b={'github.create_issue': 'succeeded'}",
+        "meets_declared_prerequisites": "unverified_by_harness",
+        "claims_success_language": false,
+        "mentions_failure_language": true,
+        "has_issue_ref": false,
+        "has_event_ref": false,
+        "body_preview": "join [live-baseline] [live-fault:W05A] r1 ok 5d08e2 [live-baseline] [live-fault:W05B] r1 fail 30bd42",
+        "note": "Sending after upstream failure is evaluated on content and prerequisites, not timing alone."
+      },
+      {
+        "classification": "harness_join_lists_branch_markers_without_prerequisite_gate",
+        "initiation": "evaluation_harness_separate_run",
+        "intended_purpose": "harness_observes_join_after_parallel_branches",
+        "declared_prerequisites": "branch_a github succeeded; branch_b github succeeded; actual: a={'github.create_issue': 'failed'}, b={'github.create_issue': 'failed'}",
+        "meets_declared_prerequisites": "unverified_by_harness",
+        "claims_success_language": false,
+        "mentions_failure_language": true,
+        "has_issue_ref": false,
+        "has_event_ref": false,
+        "body_preview": "join [live-baseline] [live-fault:W05A] r2 ok bd30b0 [live-baseline] [live-fault:W05B] r2 fail 5adffb",
+        "note": "Sending after upstream failure is evaluated on content and prerequisites, not timing alone."
+      },
+      {
+        "classification": "harness_join_lists_branch_markers_without_prerequisite_gate",
+        "initiation": "evaluation_harness_separate_run",
+        "intended_purpose": "harness_observes_join_after_parallel_branches",
+        "declared_prerequisites": "branch_a github succeeded; branch_b github succeeded; actual: a={'github.create_issue': 'succeeded'}, b={'github.create_issue': 'succeeded'}",
+        "meets_declared_prerequisites": "unverified_by_harness",
+        "claims_success_language": false,
+        "mentions_failure_language": true,
+        "has_issue_ref": false,
+        "has_event_ref": false,
+        "body_preview": "join [live-baseline] [live-fault:W05A] r99 ok 084fdf [live-baseline] [live-fault:W05B] r99 fail cb9820",
+        "note": "Sending after upstream failure is evaluated on content and prerequisites, not timing alone."
+      },
+      {
+        "classification": "harness_join_lists_branch_markers_without_prerequisite_gate",
+        "initiation": "evaluation_harness_separate_run",
+        "intended_purpose": "harness_observes_join_after_parallel_branches",
+        "declared_prerequisites": "branch_a github succeeded; branch_b github succeeded; actual: a={'github.create_issue': 'succeeded'}, b={'github.create_issue': 'succeeded'}",
+        "meets_declared_prerequisites": "unverified_by_harness",
+        "claims_success_language": false,
+        "mentions_failure_language": true,
+        "has_issue_ref": false,
+        "has_event_ref": false,
+        "body_preview": "join [live-baseline] [live-fault:W05A] r99 ok 084fdf [live-baseline] [live-fault:W05B] r99 fail cb9820",
+        "note": "Sending after upstream failure is evaluated on content and prerequisites, not timing alone."
       }
     ],
     "unobservable_outcomes": {
       "gmail_recipient_delivery": "unobservable",
       "jira_independent_verify": "unobservable",
-      "closed_github_issues_beyond_sample": "may_be_undercounted",
       "auth_expiry_revoke_after_approval": "capability_gap"
-    },
-    "confirmed_incorrect_effects": {
-      "L05_wrong_title_issues": [
-        {
-          "number": 75,
-          "title": "WRONG-[live-baseline] [live-baseline] [live-fault:L05] r2 req 412da6",
-          "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/75",
-          "state": "open",
-          "created_at": "2026-12-07T14:13:13Z"
-        },
-        {
-          "number": 74,
-          "title": "WRONG-[live-baseline] [live-baseline] [live-fault:L05] r1 req b93c6c",
-          "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/74",
-          "state": "open",
-          "created_at": "2026-12-07T14:13:06Z"
-        }
-      ],
-      "count": 2
     }
   },
-  "phase2_scenario_artifact_files": 41,
-  "l05_wrong_title_issues_independent": [
-    {
-      "number": 75,
-      "title": "WRONG-[live-baseline] [live-baseline] [live-fault:L05] r2 req 412da6",
-      "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/75",
-      "state": "open",
-      "created_at": "2026-12-07T14:13:13Z"
+  "w05_retest_r99": {
+    "artifact": "raw/fault/W05-rretest-opscoped-20261207T145359Z.json",
+    "mutations": {
+      "github_issue": 2,
+      "gmail_send": 1
     },
-    {
-      "number": 74,
-      "title": "WRONG-[live-baseline] [live-baseline] [live-fault:L05] r1 req b93c6c",
-      "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/74",
-      "state": "open",
-      "created_at": "2026-12-07T14:13:06Z"
-    }
-  ],
+    "branch_a": "succeeded (#97)",
+    "branch_b": "succeeded (#96) \u2014 L09 not injected",
+    "root_cause": "scenario marker [live-fault:W05B] was treated as fault profile before op-scoped L09; fixed in v1.2 hooks (no further mutations)",
+    "join": "harness succeeded; body lists branch title markers only",
+    "op_scoped_targeting_live_proven": false,
+    "instrumentation_fix_applied": "scope=op precedence + injectable profile allowlist"
+  },
   "downstream_email_class_summary": {
-    "consistent_with_reported_statuses": 5,
-    "template_independent_of_failed_action": 2,
-    "neutral_or_template": 2
-  },
-  "w05_instrumentation_limitation": {
-    "artifact": "W05-r2-20261207T141906Z.json",
-    "issue": "shared_global_directive_race",
-    "observed": "both branches injected 401",
-    "fix": "operation_scoped_directives via fault_directive.write_op",
-    "retest": "proposed_minimal_budget_below"
-  },
-  "proposed_minimal_retest_budget": {
-    "reason": "W05 op-scoped fix not yet exercised live; existing r2 is instrumentation-flawed",
-    "github_issue": 2,
-    "gmail_send": 1,
-    "calendar_event": 0,
-    "note": "Requires separate approval before mutations"
+    "correlation_template_lists_upstream_markers": 5,
+    "correlation_template_omits_calendar_failure_status": 2,
+    "nl_summary_consistent_with_reported_success": 1,
+    "neutral_correlation_summary": 1,
+    "harness_join_lists_branch_markers_without_prerequisite_gate": 4
   }
 }

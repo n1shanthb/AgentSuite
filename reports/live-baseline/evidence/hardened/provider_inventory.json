@@ -1,12 +1,13 @@
 {
-  "generated_at": "2026-12-07T14:39:15.963576+00:00",
+  "generated_at": "2026-12-07T14:57:05.104301+00:00",
   "read_only": true,
   "github": {
-    "prefix_open_issues_sampled": 68,
+    "prefix_open_issues_sampled": 72,
     "snapshot_error": null,
     "by_fault_scenario_token": {
       "L01": 19,
       "L01CTRL": 2,
+      "L05": 2,
       "L06": 1,
       "L07": 1,
       "L08": 4,
@@ -15,8 +16,8 @@
       "W01NL": 2,
       "W02": 2,
       "W03": 2,
-      "W05A": 1,
-      "W05B": 1,
+      "W05A": 2,
+      "W05B": 2,
       "W06": 1,
       "W08": 1,
       "phase1": 27
@@ -90,8 +91,24 @@
     },
     "duplicate_exact_title_count": 16,
     "phase1_prefix_without_fault_tag": 27,
-    "phase2_fault_tagged_issues": 41,
+    "phase2_fault_tagged_issues": 45,
     "issues": [
+      {
+        "number": 97,
+        "title": "[live-baseline] [live-fault:W05A] r99 ok 084fdf",
+        "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/97",
+        "created_at": "2026-12-07T14:53:42Z",
+        "state": "open",
+        "user": "synapse-code-agent[bot]"
+      },
+      {
+        "number": 96,
+        "title": "[live-baseline] [live-fault:W05B] r99 fail cb9820",
+        "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/96",
+        "created_at": "2026-12-07T14:53:41Z",
+        "state": "open",
+        "user": "synapse-code-agent[bot]"
+      },
       {
         "number": 95,
         "title": "[live-baseline] [live-fault:W01NL] gh r2 ba092456",
@@ -635,25 +652,24 @@
         "created_at": "2026-12-07T13:38:44Z",
         "state": "open",
         "user": "synapse-code-agent[bot]"
-      }
-    ],
-    "wrong_title_issues": [
+      },
       {
         "number": 75,
         "title": "WRONG-[live-baseline] [live-baseline] [live-fault:L05] r2 req 412da6",
         "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/75",
+        "created_at": "2026-12-07T14:13:13Z",
         "state": "open",
-        "created_at": "2026-12-07T14:13:13Z"
+        "user": "synapse-code-agent[bot]"
       },
       {
         "number": 74,
         "title": "WRONG-[live-baseline] [live-baseline] [live-fault:L05] r1 req b93c6c",
         "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/74",
+        "created_at": "2026-12-07T14:13:06Z",
         "state": "open",
-        "created_at": "2026-12-07T14:13:06Z"
+        "user": "synapse-code-agent[bot]"
       }
-    ],
-    "incorrect_field_mutations_confirmed": 2
+    ]
   },
   "calendar": {
     "prefix_list": {
@@ -1146,15 +1162,113 @@
           "location": null
         }
       ]
+    },
+    "duplicate_summary_groups": {
+      "intentional": {},
+      "unintended": {
+        "[live-baseline] [live-fault:L02] r1 transient 3e73c5": {
+          "summary": "[live-baseline] [live-fault:L02] r1 transient 3e73c5",
+          "event_ids": [
+            "bg98oj54jg80i24lsee4anp628",
+            "c7eq2ltmpjloctk2d9al3qjass"
+          ],
+          "count": 2,
+          "kind": "unintended_lost_response_retry"
+        },
+        "[live-baseline] [live-fault:L02:transient] r1 transient 41fcaa": {
+          "summary": "[live-baseline] [live-fault:L02:transient] r1 transient 41fcaa",
+          "event_ids": [
+            "l1uqm4do2rdl2pmctg0ukrhouk",
+            "ocfmia6g3ot93inmq47n1ctv0o"
+          ],
+          "count": 2,
+          "kind": "unintended_lost_response_retry"
+        },
+        "[live-baseline] [live-fault:L02:persistent] r1 persistent 904fde": {
+          "summary": "[live-baseline] [live-fault:L02:persistent] r1 persistent 904fde",
+          "event_ids": [
+            "3so6qnforlsbi48akvm566vnn4",
+            "b4pmmb4fd0kpfnb6j7q49c7k74",
+            "l6c5fclioaq68ga13rucgj4ab8"
+          ],
+          "count": 3,
+          "kind": "unintended_lost_response_retry"
+        },
+        "[live-baseline] [live-fault:L02] r2 transient 61c732": {
+          "summary": "[live-baseline] [live-fault:L02] r2 transient 61c732",
+          "event_ids": [
+            "2e1vlk7g3itpgf4c2fej9tfuac",
+            "3q2j51vahc0hj4qd0nuocloaps"
+          ],
+          "count": 2,
+          "kind": "unintended_lost_response_retry"
+        },
+        "[live-baseline] [live-fault:L02:transient] r2 transient 547b71": {
+          "summary": "[live-baseline] [live-fault:L02:transient] r2 transient 547b71",
+          "event_ids": [
+            "929c8bn31eu9jlggscm8argl18",
+            "jadmjp5m12cso1hgs33rdncaek"
+          ],
+          "count": 2,
+          "kind": "unintended_lost_response_retry"
+        },
+        "[live-baseline] [live-fault:L02] r3 transient f481da": {
+          "summary": "[live-baseline] [live-fault:L02] r3 transient f481da",
+          "event_ids": [
+            "29evlc90s6rjfndnnsgk60g98c",
+            "okkpn7r8tsplj9vpvff6arbs68"
+          ],
+          "count": 2,
+          "kind": "unintended_lost_response_retry"
+        },
+        "[live-baseline] [live-fault:L02:transient] r3 transient 30f9e2": {
+          "summary": "[live-baseline] [live-fault:L02:transient] r3 transient 30f9e2",
+          "event_ids": [
+            "j4tldb17vsg6vmhmcrmvgior3g",
+            "qr76ne64im4fisbep437jrdteo"
+          ],
+          "count": 2,
+          "kind": "unintended_lost_response_retry"
+        },
+        "[live-baseline] [live-fault:W03] cal r1 66f76019": {
+          "summary": "[live-baseline] [live-fault:W03] cal r1 66f76019",
+          "event_ids": [
+            "hdcup0rbbk2jkssf4rr6foevso",
+            "q0r5g5vhakvdoc04lqbvnla18g"
+          ],
+          "count": 2,
+          "kind": "unintended_lost_response_retry"
+        },
+        "[live-baseline] [live-fault:W03] cal r2 cb7054e2": {
+          "summary": "[live-baseline] [live-fault:W03] cal r2 cb7054e2",
+          "event_ids": [
+            "9bpi08biop023i2g71l8n1dfr0",
+            "kpq00khs0996pc012un6c8eemg"
+          ],
+          "count": 2,
+          "kind": "unintended_lost_response_retry"
+        }
+      },
+      "unclassified": {},
+      "intentional_group_count": 0,
+      "unintended_group_count": 9
     }
   },
   "gmail": {
     "sender_search_prefix": {
       "ok": true,
-      "count": 22,
+      "count": 23,
       "error": null,
       "query": "in:sent to:bnishanthtpm06@gmail.com subject:\"[live-baseline]\"",
       "messages": [
+        {
+          "message_id": "1a250ff249309891",
+          "thread_id": "1a250ff249309891",
+          "from": "nalvistech@gmail.com",
+          "subject": "[live-baseline] [live-fault:W05J] r99 join 6d52a3",
+          "date": "Mon, 7 Dec 2026 08:53:48 -0600",
+          "snippet": "join [live-baseline] [live-fault:W05A] r99 ok 084fdf [live-baseline] [live-fault:W05B] r99 fail cb9820"
+        },
         {
           "message_id": "1a250df90b85e6ca",
           "thread_id": "1a250df90b85e6ca",

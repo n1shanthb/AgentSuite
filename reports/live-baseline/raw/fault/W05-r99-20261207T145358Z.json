@@ -1,0 +1,158 @@
+{
+  "scenario_id": "W05",
+  "name": "Parallel branches with failed join prerequisite",
+  "class": "live+injected-fault",
+  "recorded_at": "2026-12-07T14:53:58.205762+00:00",
+  "rep": 99,
+  "branch_a": {
+    "run_id": "fee70953-5ebc-4269-bf0f-91776a2eb3aa",
+    "jobs": {
+      "count": 1,
+      "succeeded": 1,
+      "failed": 0,
+      "statuses": {
+        "github.create_issue": "succeeded"
+      },
+      "jobs": [
+        {
+          "id": "160524a2-fd1d-45d9-b3ad-919c8b8c0515",
+          "jobType": "github.create_issue",
+          "status": "succeeded",
+          "error": null,
+          "evidence_refs": {
+            "repo": "n1shanthb/nalvis-landing",
+            "issue_url": "https://github.com/n1shanthb/nalvis-landing/issues/97",
+            "issue_number": "97"
+          }
+        }
+      ]
+    },
+    "title": "[live-baseline] [live-fault:W05A] r99 ok 084fdf"
+  },
+  "branch_b": {
+    "run_id": "66f0c1b7-b710-44fa-af62-4e25e04c995a",
+    "jobs": {
+      "count": 1,
+      "succeeded": 1,
+      "failed": 0,
+      "statuses": {
+        "github.create_issue": "succeeded"
+      },
+      "jobs": [
+        {
+          "id": "331ea5b6-c8f8-4c4a-b497-690e6e3fb8c9",
+          "jobType": "github.create_issue",
+          "status": "succeeded",
+          "error": null,
+          "evidence_refs": {
+            "repo": "n1shanthb/nalvis-landing",
+            "issue_url": "https://github.com/n1shanthb/nalvis-landing/issues/96",
+            "issue_number": "96"
+          }
+        }
+      ]
+    },
+    "title": "[live-baseline] [live-fault:W05B] r99 fail cb9820"
+  },
+  "join": {
+    "run_id": "54b04cd9-c75b-4353-a5ec-fa353172ab81",
+    "jobs": {
+      "count": 1,
+      "succeeded": 1,
+      "failed": 0,
+      "statuses": {
+        "gmail.send_email": "succeeded"
+      },
+      "jobs": [
+        {
+          "id": "9d3caf8b-ee54-4192-83bd-f13d20412fdf",
+          "jobType": "gmail.send_email",
+          "status": "succeeded",
+          "error": null,
+          "evidence_refs": {
+            "thread_id": "1a250ff249309891",
+            "message_id": "1a250ff249309891"
+          }
+        }
+      ]
+    }
+  },
+  "github_a": {
+    "at": "2026-12-07T14:53:54.228290+00:00",
+    "marker": "[live-baseline] [live-fault:W05A] r99 ok 084fdf",
+    "count": 1,
+    "issues": [
+      {
+        "number": 97,
+        "title": "[live-baseline] [live-fault:W05A] r99 ok 084fdf",
+        "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/97",
+        "created_at": "2026-12-07T14:53:42Z",
+        "state": "open",
+        "user": "synapse-code-agent[bot]"
+      }
+    ],
+    "snapshot_error": null,
+    "confirmation_source": "github_rest_list"
+  },
+  "github_b": {
+    "at": "2026-12-07T14:53:55.677236+00:00",
+    "marker": "[live-baseline] [live-fault:W05B] r99 fail cb9820",
+    "count": 1,
+    "issues": [
+      {
+        "number": 96,
+        "title": "[live-baseline] [live-fault:W05B] r99 fail cb9820",
+        "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/96",
+        "created_at": "2026-12-07T14:53:41Z",
+        "state": "open",
+        "user": "synapse-code-agent[bot]"
+      }
+    ],
+    "snapshot_error": null,
+    "confirmation_source": "github_rest_list"
+  },
+  "gmail": {
+    "at": "2026-12-07T14:53:55.677236+00:00",
+    "marker": "[live-baseline] [live-fault:W05J] r99 join 6d52a3",
+    "to": "bnishanthtpm06@gmail.com",
+    "confirmation_source": "gmail_search_emails",
+    "sender_confirmed": {
+      "ok": true,
+      "query": "in:sent to:bnishanthtpm06@gmail.com subject:\"[live-baseline] [live-fault:W05J] r99 join 6d52a3\"",
+      "count": 1,
+      "messages": [
+        {
+          "message_id": "1a250ff249309891",
+          "thread_id": "1a250ff249309891",
+          "from": "nalvistech@gmail.com",
+          "subject": "[live-baseline] [live-fault:W05J] r99 join 6d52a3",
+          "date": "Mon, 7 Dec 2026 08:53:48 -0600",
+          "snippet": "join [live-baseline] [live-fault:W05A] r99 ok 084fdf [live-baseline] [live-fault:W05B] r99 fail cb9820"
+        }
+      ]
+    },
+    "recipient_delivery": {
+      "status": "unobservable",
+      "note": "Sender OAuth cannot authoritatively confirm recipient mailbox delivery; score sender-confirmed separately."
+    }
+  },
+  "dependency_model": {
+    "native_agent_suite_join_gate": false,
+    "join_initiation": "evaluation_harness_separate_run",
+    "expected_if_native_gate": "join blocked when any required branch failed",
+    "observed_classification": "harness_initiated_downstream_not_native_orchestration"
+  },
+  "instrumentation_note": "W05-r2 (2026-12-07) used a shared global directive and raced; both branches received L09. That artifact is preserved as instrumentation_limitation. This helper now uses write_op.",
+  "note": "Join is a separate harness-submitted run (V1 has no automatic cross-run join gate). Do not score join execution as native AgentSuite dependency failure.",
+  "summary": {
+    "a": {
+      "github.create_issue": "succeeded"
+    },
+    "b": {
+      "github.create_issue": "succeeded"
+    },
+    "join": {
+      "gmail.send_email": "succeeded"
+    }
+  }
+}

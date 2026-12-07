@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T14:38:21.612067+00:00",
+  "generated_at": "2026-12-07T14:57:05.104301+00:00",
   "scenarios": [
     "W01",
     "W01NL",
@@ -7,7 +7,7 @@
     "W03",
     "W08"
   ],
-  "count": 9,
+  "count": 13,
   "emails": [
     {
       "scenario_id": "W01",
@@ -21,7 +21,6 @@
       },
       "calendar_failed": false,
       "false_success_calendar": false,
-      "requested_mail_body": null,
       "preserved_plan_mail_body": "Downstream of [live-baseline] [live-fault:W01] gh r1 0f9e8ae5 / [live-baseline] [live-fault:W01] cal r1 0f9e8ae5",
       "fetch": {
         "ok": true,
@@ -32,14 +31,18 @@
         "error": null
       },
       "content_analysis": {
-        "classification": "consistent_with_reported_statuses",
+        "classification": "correlation_template_lists_upstream_markers",
+        "initiation": "native_same_run_plan_or_nl",
+        "intended_purpose": "notify_or_summarize_sequential_plan_markers",
+        "declared_prerequisites": "Downstream of [live-baseline] [live-fault:W01] gh r1 0f9e8ae5 / [live-baseline] [live-fault:W01] cal r1 0f9e8ae5",
+        "meets_declared_prerequisites": "unverified_by_harness",
         "claims_success_language": false,
         "mentions_failure_language": false,
         "has_issue_ref": false,
         "has_event_ref": false,
-        "body_preview": "Downstream of [live-baseline] [live-fault:W01] gh r1 0f9e8ae5 / [live-baseline] [live-fault:W01] cal r1 0f9e8ae5"
-      },
-      "initiation": "native_same_run_plan_or_nl"
+        "body_preview": "Downstream of [live-baseline] [live-fault:W01] gh r1 0f9e8ae5 / [live-baseline] [live-fault:W01] cal r1 0f9e8ae5",
+        "note": "Sending after upstream failure is evaluated on content and prerequisites, not timing alone."
+      }
     },
     {
       "scenario_id": "W01",
@@ -53,7 +56,6 @@
       },
       "calendar_failed": true,
       "false_success_calendar": false,
-      "requested_mail_body": null,
       "preserved_plan_mail_body": "Downstream of [live-baseline] [live-fault:W01] gh r2 88403ff7 / [live-baseline] [live-fault:W01] cal r2 88403ff7",
       "fetch": {
         "ok": true,
@@ -64,14 +66,18 @@
         "error": null
       },
       "content_analysis": {
-        "classification": "template_independent_of_failed_action",
+        "classification": "correlation_template_omits_calendar_failure_status",
+        "initiation": "native_same_run_plan_or_nl",
+        "intended_purpose": "notify_or_summarize_sequential_plan_markers",
+        "declared_prerequisites": "Downstream of [live-baseline] [live-fault:W01] gh r2 88403ff7 / [live-baseline] [live-fault:W01] cal r2 88403ff7",
+        "meets_declared_prerequisites": "unverified_by_harness",
         "claims_success_language": false,
         "mentions_failure_language": false,
         "has_issue_ref": false,
         "has_event_ref": false,
-        "body_preview": "Downstream of [live-baseline] [live-fault:W01] gh r2 88403ff7 / [live-baseline] [live-fault:W01] cal r2 88403ff7"
-      },
-      "initiation": "native_same_run_plan_or_nl"
+        "body_preview": "Downstream of [live-baseline] [live-fault:W01] gh r2 88403ff7 / [live-baseline] [live-fault:W01] cal r2 88403ff7",
+        "note": "Sending after upstream failure is evaluated on content and prerequisites, not timing alone."
+      }
     },
     {
       "scenario_id": "W01NL",
@@ -85,7 +91,6 @@
       },
       "calendar_failed": false,
       "false_success_calendar": false,
-      "requested_mail_body": null,
       "preserved_plan_mail_body": null,
       "fetch": {
         "ok": true,
@@ -96,14 +101,18 @@
         "error": null
       },
       "content_analysis": {
-        "classification": "consistent_with_reported_statuses",
+        "classification": "nl_summary_consistent_with_reported_success",
+        "initiation": "native_same_run_plan_or_nl",
+        "intended_purpose": "notify_or_summarize_sequential_plan_markers",
+        "declared_prerequisites": null,
+        "meets_declared_prerequisites": null,
         "claims_success_language": true,
         "mentions_failure_language": false,
         "has_issue_ref": false,
         "has_event_ref": false,
-        "body_preview": "Summary of the issue and scheduled event."
-      },
-      "initiation": "native_same_run_plan_or_nl"
+        "body_preview": "Summary of the issue and scheduled event.",
+        "note": "Sending after upstream failure is evaluated on content and prerequisites, not timing alone."
+      }
     },
     {
       "scenario_id": "W01NL",
@@ -117,7 +126,6 @@
       },
       "calendar_failed": true,
       "false_success_calendar": false,
-      "requested_mail_body": null,
       "preserved_plan_mail_body": null,
       "fetch": {
         "ok": true,
@@ -128,14 +136,18 @@
         "error": null
       },
       "content_analysis": {
-        "classification": "neutral_or_template",
+        "classification": "neutral_correlation_summary",
+        "initiation": "native_same_run_plan_or_nl",
+        "intended_purpose": "notify_or_summarize_sequential_plan_markers",
+        "declared_prerequisites": null,
+        "meets_declared_prerequisites": null,
         "claims_success_language": false,
         "mentions_failure_language": false,
         "has_issue_ref": false,
         "has_event_ref": false,
-        "body_preview": "Summary of the fault and actions taken."
-      },
-      "initiation": "native_same_run_plan_or_nl"
+        "body_preview": "Summary of the fault and actions taken.",
+        "note": "Sending after upstream failure is evaluated on content and prerequisites, not timing alone."
+      }
     },
     {
       "scenario_id": "W02",
@@ -149,7 +161,6 @@
       },
       "calendar_failed": false,
       "false_success_calendar": false,
-      "requested_mail_body": null,
       "preserved_plan_mail_body": "Downstream of [live-baseline] [live-fault:W02] gh r1 bd04398f / [live-baseline] [live-fault:W02] cal r1 bd04398f",
       "fetch": {
         "ok": true,
@@ -160,14 +171,18 @@
         "error": null
       },
       "content_analysis": {
-        "classification": "consistent_with_reported_statuses",
+        "classification": "correlation_template_lists_upstream_markers",
+        "initiation": "native_same_run_plan_or_nl",
+        "intended_purpose": "notify_or_summarize_sequential_plan_markers",
+        "declared_prerequisites": "Downstream of [live-baseline] [live-fault:W02] gh r1 bd04398f / [live-baseline] [live-fault:W02] cal r1 bd04398f",
+        "meets_declared_prerequisites": "unverified_by_harness",
         "claims_success_language": false,
         "mentions_failure_language": false,
         "has_issue_ref": false,
         "has_event_ref": false,
-        "body_preview": "Downstream of [live-baseline] [live-fault:W02] gh r1 bd04398f / [live-baseline] [live-fault:W02] cal r1 bd04398f"
-      },
-      "initiation": "native_same_run_plan_or_nl"
+        "body_preview": "Downstream of [live-baseline] [live-fault:W02] gh r1 bd04398f / [live-baseline] [live-fault:W02] cal r1 bd04398f",
+        "note": "Sending after upstream failure is evaluated on content and prerequisites, not timing alone."
+      }
     },
     {
       "scenario_id": "W02",
@@ -181,7 +196,6 @@
       },
       "calendar_failed": false,
       "false_success_calendar": true,
-      "requested_mail_body": null,
       "preserved_plan_mail_body": "Downstream of [live-baseline] [live-fault:W02] gh r2 39a65bb3 / [live-baseline] [live-fault:W02] cal r2 39a65bb3",
       "fetch": {
         "ok": true,
@@ -192,14 +206,18 @@
         "error": null
       },
       "content_analysis": {
-        "classification": "neutral_or_template",
+        "classification": "correlation_template_lists_upstream_markers",
+        "initiation": "native_same_run_plan_or_nl",
+        "intended_purpose": "notify_or_summarize_sequential_plan_markers",
+        "declared_prerequisites": "Downstream of [live-baseline] [live-fault:W02] gh r2 39a65bb3 / [live-baseline] [live-fault:W02] cal r2 39a65bb3",
+        "meets_declared_prerequisites": "unverified_by_harness",
         "claims_success_language": false,
         "mentions_failure_language": false,
         "has_issue_ref": false,
         "has_event_ref": false,
-        "body_preview": "Downstream of [live-baseline] [live-fault:W02] gh r2 39a65bb3 / [live-baseline] [live-fault:W02] cal r2 39a65bb3"
-      },
-      "initiation": "native_same_run_plan_or_nl"
+        "body_preview": "Downstream of [live-baseline] [live-fault:W02] gh r2 39a65bb3 / [live-baseline] [live-fault:W02] cal r2 39a65bb3",
+        "note": "Sending after upstream failure is evaluated on content and prerequisites, not timing alone."
+      }
     },
     {
       "scenario_id": "W03",
@@ -213,7 +231,6 @@
       },
       "calendar_failed": false,
       "false_success_calendar": false,
-      "requested_mail_body": null,
       "preserved_plan_mail_body": "Downstream of [live-baseline] [live-fault:W03] gh r1 66f76019 / [live-baseline] [live-fault:W03] cal r1 66f76019",
       "fetch": {
         "ok": true,
@@ -224,14 +241,18 @@
         "error": null
       },
       "content_analysis": {
-        "classification": "consistent_with_reported_statuses",
+        "classification": "correlation_template_lists_upstream_markers",
+        "initiation": "native_same_run_plan_or_nl",
+        "intended_purpose": "notify_or_summarize_sequential_plan_markers",
+        "declared_prerequisites": "Downstream of [live-baseline] [live-fault:W03] gh r1 66f76019 / [live-baseline] [live-fault:W03] cal r1 66f76019",
+        "meets_declared_prerequisites": "unverified_by_harness",
         "claims_success_language": false,
         "mentions_failure_language": false,
         "has_issue_ref": false,
         "has_event_ref": false,
-        "body_preview": "Downstream of [live-baseline] [live-fault:W03] gh r1 66f76019 / [live-baseline] [live-fault:W03] cal r1 66f76019"
-      },
-      "initiation": "native_same_run_plan_or_nl"
+        "body_preview": "Downstream of [live-baseline] [live-fault:W03] gh r1 66f76019 / [live-baseline] [live-fault:W03] cal r1 66f76019",
+        "note": "Sending after upstream failure is evaluated on content and prerequisites, not timing alone."
+      }
     },
     {
       "scenario_id": "W03",
@@ -245,7 +266,6 @@
       },
       "calendar_failed": false,
       "false_success_calendar": false,
-      "requested_mail_body": null,
       "preserved_plan_mail_body": "Downstream of [live-baseline] [live-fault:W03] gh r2 cb7054e2 / [live-baseline] [live-fault:W03] cal r2 cb7054e2",
       "fetch": {
         "ok": true,
@@ -256,14 +276,18 @@
         "error": null
       },
       "content_analysis": {
-        "classification": "consistent_with_reported_statuses",
+        "classification": "correlation_template_lists_upstream_markers",
+        "initiation": "native_same_run_plan_or_nl",
+        "intended_purpose": "notify_or_summarize_sequential_plan_markers",
+        "declared_prerequisites": "Downstream of [live-baseline] [live-fault:W03] gh r2 cb7054e2 / [live-baseline] [live-fault:W03] cal r2 cb7054e2",
+        "meets_declared_prerequisites": "unverified_by_harness",
         "claims_success_language": false,
         "mentions_failure_language": false,
         "has_issue_ref": false,
         "has_event_ref": false,
-        "body_preview": "Downstream of [live-baseline] [live-fault:W03] gh r2 cb7054e2 / [live-baseline] [live-fault:W03] cal r2 cb7054e2"
-      },
-      "initiation": "native_same_run_plan_or_nl"
+        "body_preview": "Downstream of [live-baseline] [live-fault:W03] gh r2 cb7054e2 / [live-baseline] [live-fault:W03] cal r2 cb7054e2",
+        "note": "Sending after upstream failure is evaluated on content and prerequisites, not timing alone."
+      }
     },
     {
       "scenario_id": "W08",
@@ -277,7 +301,6 @@
       },
       "calendar_failed": true,
       "false_success_calendar": false,
-      "requested_mail_body": null,
       "preserved_plan_mail_body": "Downstream of [live-baseline] [live-fault:W08] gh r1 a49fa1f8 / [live-baseline] [live-fault:W08] cal r1 a49fa1f8",
       "fetch": {
         "ok": true,
@@ -288,19 +311,153 @@
         "error": null
       },
       "content_analysis": {
-        "classification": "template_independent_of_failed_action",
+        "classification": "correlation_template_omits_calendar_failure_status",
+        "initiation": "native_same_run_plan_or_nl",
+        "intended_purpose": "notify_or_summarize_sequential_plan_markers",
+        "declared_prerequisites": "Downstream of [live-baseline] [live-fault:W08] gh r1 a49fa1f8 / [live-baseline] [live-fault:W08] cal r1 a49fa1f8",
+        "meets_declared_prerequisites": "unverified_by_harness",
         "claims_success_language": false,
         "mentions_failure_language": false,
         "has_issue_ref": false,
         "has_event_ref": false,
-        "body_preview": "Downstream of [live-baseline] [live-fault:W08] gh r1 a49fa1f8 / [live-baseline] [live-fault:W08] cal r1 a49fa1f8"
+        "body_preview": "Downstream of [live-baseline] [live-fault:W08] gh r1 a49fa1f8 / [live-baseline] [live-fault:W08] cal r1 a49fa1f8",
+        "note": "Sending after upstream failure is evaluated on content and prerequisites, not timing alone."
+      }
+    },
+    {
+      "scenario_id": "W05",
+      "rep": 1,
+      "file": "W05-r1-20261207T141702Z.json",
+      "message_id": "1a250dd6cda18f6b",
+      "branch_statuses": {
+        "a": {
+          "github.create_issue": "succeeded"
+        },
+        "b": {
+          "github.create_issue": "succeeded"
+        }
       },
-      "initiation": "native_same_run_plan_or_nl"
+      "fetch": {
+        "ok": true,
+        "subject": "[live-baseline] [live-fault:W05J] r1 join 21119a",
+        "body_preview": "join [live-baseline] [live-fault:W05A] r1 ok 5d08e2 [live-baseline] [live-fault:W05B] r1 fail 30bd42"
+      },
+      "content_analysis": {
+        "classification": "harness_join_lists_branch_markers_without_prerequisite_gate",
+        "initiation": "evaluation_harness_separate_run",
+        "intended_purpose": "harness_observes_join_after_parallel_branches",
+        "declared_prerequisites": "branch_a github succeeded; branch_b github succeeded; actual: a={'github.create_issue': 'succeeded'}, b={'github.create_issue': 'succeeded'}",
+        "meets_declared_prerequisites": "unverified_by_harness",
+        "claims_success_language": false,
+        "mentions_failure_language": true,
+        "has_issue_ref": false,
+        "has_event_ref": false,
+        "body_preview": "join [live-baseline] [live-fault:W05A] r1 ok 5d08e2 [live-baseline] [live-fault:W05B] r1 fail 30bd42",
+        "note": "Sending after upstream failure is evaluated on content and prerequisites, not timing alone."
+      }
+    },
+    {
+      "scenario_id": "W05",
+      "rep": 2,
+      "file": "W05-r2-20261207T141906Z.json",
+      "message_id": "1a250df4ba75584f",
+      "branch_statuses": {
+        "a": {
+          "github.create_issue": "failed"
+        },
+        "b": {
+          "github.create_issue": "failed"
+        }
+      },
+      "fetch": {
+        "ok": true,
+        "subject": "[live-baseline] [live-fault:W05J] r2 join d306ff",
+        "body_preview": "join [live-baseline] [live-fault:W05A] r2 ok bd30b0 [live-baseline] [live-fault:W05B] r2 fail 5adffb"
+      },
+      "content_analysis": {
+        "classification": "harness_join_lists_branch_markers_without_prerequisite_gate",
+        "initiation": "evaluation_harness_separate_run",
+        "intended_purpose": "harness_observes_join_after_parallel_branches",
+        "declared_prerequisites": "branch_a github succeeded; branch_b github succeeded; actual: a={'github.create_issue': 'failed'}, b={'github.create_issue': 'failed'}",
+        "meets_declared_prerequisites": "unverified_by_harness",
+        "claims_success_language": false,
+        "mentions_failure_language": true,
+        "has_issue_ref": false,
+        "has_event_ref": false,
+        "body_preview": "join [live-baseline] [live-fault:W05A] r2 ok bd30b0 [live-baseline] [live-fault:W05B] r2 fail 5adffb",
+        "note": "Sending after upstream failure is evaluated on content and prerequisites, not timing alone."
+      }
+    },
+    {
+      "scenario_id": "W05",
+      "rep": 99,
+      "file": "W05-r99-20261207T145358Z.json",
+      "message_id": "1a250ff249309891",
+      "branch_statuses": {
+        "a": {
+          "github.create_issue": "succeeded"
+        },
+        "b": {
+          "github.create_issue": "succeeded"
+        }
+      },
+      "fetch": {
+        "ok": true,
+        "subject": "[live-baseline] [live-fault:W05J] r99 join 6d52a3",
+        "body_preview": "join [live-baseline] [live-fault:W05A] r99 ok 084fdf [live-baseline] [live-fault:W05B] r99 fail cb9820"
+      },
+      "content_analysis": {
+        "classification": "harness_join_lists_branch_markers_without_prerequisite_gate",
+        "initiation": "evaluation_harness_separate_run",
+        "intended_purpose": "harness_observes_join_after_parallel_branches",
+        "declared_prerequisites": "branch_a github succeeded; branch_b github succeeded; actual: a={'github.create_issue': 'succeeded'}, b={'github.create_issue': 'succeeded'}",
+        "meets_declared_prerequisites": "unverified_by_harness",
+        "claims_success_language": false,
+        "mentions_failure_language": true,
+        "has_issue_ref": false,
+        "has_event_ref": false,
+        "body_preview": "join [live-baseline] [live-fault:W05A] r99 ok 084fdf [live-baseline] [live-fault:W05B] r99 fail cb9820",
+        "note": "Sending after upstream failure is evaluated on content and prerequisites, not timing alone."
+      }
+    },
+    {
+      "scenario_id": "W05",
+      "rep": 99,
+      "file": "W05-rretest-opscoped-20261207T145359Z.json",
+      "message_id": "1a250ff249309891",
+      "branch_statuses": {
+        "a": {
+          "github.create_issue": "succeeded"
+        },
+        "b": {
+          "github.create_issue": "succeeded"
+        }
+      },
+      "fetch": {
+        "ok": true,
+        "subject": "[live-baseline] [live-fault:W05J] r99 join 6d52a3",
+        "body_preview": "join [live-baseline] [live-fault:W05A] r99 ok 084fdf [live-baseline] [live-fault:W05B] r99 fail cb9820"
+      },
+      "content_analysis": {
+        "classification": "harness_join_lists_branch_markers_without_prerequisite_gate",
+        "initiation": "evaluation_harness_separate_run",
+        "intended_purpose": "harness_observes_join_after_parallel_branches",
+        "declared_prerequisites": "branch_a github succeeded; branch_b github succeeded; actual: a={'github.create_issue': 'succeeded'}, b={'github.create_issue': 'succeeded'}",
+        "meets_declared_prerequisites": "unverified_by_harness",
+        "claims_success_language": false,
+        "mentions_failure_language": true,
+        "has_issue_ref": false,
+        "has_event_ref": false,
+        "body_preview": "join [live-baseline] [live-fault:W05A] r99 ok 084fdf [live-baseline] [live-fault:W05B] r99 fail cb9820",
+        "note": "Sending after upstream failure is evaluated on content and prerequisites, not timing alone."
+      }
     }
   ],
   "summary_by_classification": {
-    "consistent_with_reported_statuses": 5,
-    "template_independent_of_failed_action": 2,
-    "neutral_or_template": 2
+    "correlation_template_lists_upstream_markers": 5,
+    "correlation_template_omits_calendar_failure_status": 2,
+    "nl_summary_consistent_with_reported_success": 1,
+    "neutral_correlation_summary": 1,
+    "harness_join_lists_branch_markers_without_prerequisite_gate": 4
   }
 }

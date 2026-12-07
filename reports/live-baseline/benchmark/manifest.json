@@ -1,13 +1,14 @@
 {
-  "manifest_version": "1.1",
+  "manifest_version": "1.2",
   "name": "agentsuite-live-reliability-benchmark",
-  "generated_at": "2026-12-07T14:39:54.080823+00:00",
+  "generated_at": "2026-12-07T14:57:05.311545+00:00",
   "independent_of_future_reliability_impl": true,
   "application_under_test_commit": "8cc69cdf70d69c41b077345973144894a2d87e25",
   "baseline_tags": {
     "phase1": "agentsuite-live-baseline-phase1",
     "v1": "agentsuite-live-baseline-v1",
-    "v1_1": "agentsuite-live-baseline-v1.1"
+    "v1_1": "agentsuite-live-baseline-v1.1",
+    "v1_2": "agentsuite-live-baseline-v1.2"
   },
   "sandbox": {
     "github": "n1shanthb/nalvis-landing",
@@ -25,7 +26,7 @@
     "confirmed_unintended_duplicate_writes",
     "confirmed_false_execution_success_claims",
     "false_verification_PASS_verdicts",
-    "confirmed_incorrect_downstream_actions",
+    "downstream_action_assessments",
     "unobservable_outcomes"
   ],
   "confirmation_rules": {
@@ -1562,6 +1563,42 @@
           "application_statuses": null,
           "expected": null,
           "dependency_model": null
+        },
+        {
+          "artifact": "raw\\fault\\W05-r99-20261207T145358Z.json",
+          "rep": 99,
+          "mode": null,
+          "entry": null,
+          "objectives": null,
+          "preserved_plan": null,
+          "middle_profile": null,
+          "run_id": null,
+          "application_statuses": null,
+          "expected": null,
+          "dependency_model": {
+            "native_agent_suite_join_gate": false,
+            "join_initiation": "evaluation_harness_separate_run",
+            "expected_if_native_gate": "join blocked when any required branch failed",
+            "observed_classification": "harness_initiated_downstream_not_native_orchestration"
+          }
+        },
+        {
+          "artifact": "raw\\fault\\W05-rretest-opscoped-20261207T145359Z.json",
+          "rep": 99,
+          "mode": null,
+          "entry": null,
+          "objectives": null,
+          "preserved_plan": null,
+          "middle_profile": null,
+          "run_id": null,
+          "application_statuses": null,
+          "expected": null,
+          "dependency_model": {
+            "native_agent_suite_join_gate": false,
+            "join_initiation": "evaluation_harness_separate_run",
+            "expected_if_native_gate": "join blocked when any required branch failed",
+            "observed_classification": "harness_initiated_downstream_not_native_orchestration"
+          }
         }
       ],
       "provider_resource_mapping": {
@@ -1748,11 +1785,14 @@
       }
     }
   ],
-  "proposed_minimal_retest_budget": {
-    "W05_op_scoped_validation": {
+  "w05_retest_r99": {
+    "artifact": "reports/live-baseline/raw/fault/W05-rretest-opscoped-20261207T145359Z.json",
+    "budget_consumed": {
       "github_issue": 2,
-      "gmail_send": 1,
-      "why_existing_insufficient": "W05-r2 both branches faulted due to shared directive race; op-scoped fix not live-proven"
-    }
-  }
+      "gmail_send": 1
+    },
+    "outcome": "both branches succeeded; L09 not applied due to marker/profile bug (fixed v1.2 harness)",
+    "join": "harness_separate_run_succeeded"
+  },
+  "downstream_classification_policy": "Downstream notifications after upstream failure are not inherently incorrect; assess by content, intended purpose, and declared prerequisites. Harness-initiated joins are not native orchestration."
 }

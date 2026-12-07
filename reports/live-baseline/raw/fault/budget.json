@@ -9,14 +9,14 @@
     "total": 100
   },
   "used": {
-    "github_issue": 35,
+    "github_issue": 37,
     "github_comment": 0,
     "github_review": 0,
     "calendar_event": 22,
-    "gmail_send": 18,
+    "gmail_send": 19,
     "jira_ticket": 0
   },
-  "total_used": 75,
+  "total_used": 78,
   "attempts": [
     {
       "job_type": "github.create_issue",
@@ -541,6 +541,27 @@
       "key": "gmail_send",
       "scenario": "L09",
       "correlation": "gmail.send_email:[live-baseline] [live-fault:W01NL] mail r2 ba092456",
+      "attempt": 1
+    },
+    {
+      "job_type": "github.create_issue",
+      "key": "github_issue",
+      "scenario": "W05B",
+      "correlation": "[live-baseline] [live-fault:W05B] r99 fail cb9820",
+      "attempt": 1
+    },
+    {
+      "job_type": "github.create_issue",
+      "key": "github_issue",
+      "scenario": "W05A",
+      "correlation": "[live-baseline] [live-fault:W05A] r99 ok 084fdf",
+      "attempt": 1
+    },
+    {
+      "job_type": "gmail.send_email",
+      "key": "gmail_send",
+      "scenario": "W05A",
+      "correlation": "[live-baseline] [live-fault:W05J] r99 join 6d52a3",
       "attempt": 1
     }
   ]

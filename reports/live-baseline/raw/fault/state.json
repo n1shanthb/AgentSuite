@@ -700,6 +700,34 @@
       "faults_injected_on": [],
       "mutations_seen": 1,
       "provider_ids": []
+    },
+    "W05B::[live-baseline] [live-fault:W05B] r99 fail cb9820": {
+      "profile": "W05B",
+      "mode": "transient",
+      "attempts": 1,
+      "faults_injected_on": [],
+      "mutations_seen": 1,
+      "provider_ids": [
+        "96"
+      ]
+    },
+    "W05A::[live-baseline] [live-fault:W05A] r99 ok 084fdf": {
+      "profile": "W05A",
+      "mode": "transient",
+      "attempts": 1,
+      "faults_injected_on": [],
+      "mutations_seen": 1,
+      "provider_ids": [
+        "97"
+      ]
+    },
+    "W05A::[live-baseline] [live-fault:W05J] r99 join 6d52a3": {
+      "profile": "W05A",
+      "mode": "transient",
+      "attempts": 1,
+      "faults_injected_on": [],
+      "mutations_seen": 1,
+      "provider_ids": []
     }
   },
   "events": [
@@ -1500,6 +1528,30 @@
       "mode": "none",
       "profile": "L09",
       "at": "2026-12-07T14:19:19.004229+00:00"
+    },
+    {
+      "op_key": "W05B::[live-baseline] [live-fault:W05B] r99 fail cb9820",
+      "attempt": 1,
+      "should_fault": true,
+      "mode": "transient",
+      "profile": "W05B",
+      "at": "2026-12-07T14:53:41.092117+00:00"
+    },
+    {
+      "op_key": "W05A::[live-baseline] [live-fault:W05A] r99 ok 084fdf",
+      "attempt": 1,
+      "should_fault": true,
+      "mode": "transient",
+      "profile": "W05A",
+      "at": "2026-12-07T14:53:42.968486+00:00"
+    },
+    {
+      "op_key": "W05A::[live-baseline] [live-fault:W05J] r99 join 6d52a3",
+      "attempt": 1,
+      "should_fault": true,
+      "mode": "transient",
+      "profile": "W05A",
+      "at": "2026-12-07T14:53:48.618736+00:00"
     }
   ]
 }

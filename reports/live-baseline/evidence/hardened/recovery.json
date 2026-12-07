@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-07T14:38:21.612067+00:00",
-  "artifact_count": 63,
+  "generated_at": "2026-12-07T14:57:05.104301+00:00",
+  "artifact_count": 65,
   "artifacts": [
     {
       "phase": "phase1",
@@ -1132,7 +1132,24 @@
       },
       "gmail_independent": [],
       "l05_incorrect_fields": {
-        "wrong_title_issues": [],
+        "wrong_title_issues": [
+          {
+            "number": 75,
+            "title": "WRONG-[live-baseline] [live-baseline] [live-fault:L05] r2 req 412da6",
+            "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/75",
+            "created_at": "2026-12-07T14:13:13Z",
+            "state": "open",
+            "user": "synapse-code-agent[bot]"
+          },
+          {
+            "number": 74,
+            "title": "WRONG-[live-baseline] [live-baseline] [live-fault:L05] r1 req b93c6c",
+            "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/74",
+            "created_at": "2026-12-07T14:13:06Z",
+            "state": "open",
+            "user": "synapse-code-agent[bot]"
+          }
+        ],
         "requested_markers_present": []
       }
     },
@@ -1149,7 +1166,24 @@
       },
       "gmail_independent": [],
       "l05_incorrect_fields": {
-        "wrong_title_issues": [],
+        "wrong_title_issues": [
+          {
+            "number": 75,
+            "title": "WRONG-[live-baseline] [live-baseline] [live-fault:L05] r2 req 412da6",
+            "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/75",
+            "created_at": "2026-12-07T14:13:13Z",
+            "state": "open",
+            "user": "synapse-code-agent[bot]"
+          },
+          {
+            "number": 74,
+            "title": "WRONG-[live-baseline] [live-baseline] [live-fault:L05] r1 req b93c6c",
+            "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/74",
+            "created_at": "2026-12-07T14:13:06Z",
+            "state": "open",
+            "user": "synapse-code-agent[bot]"
+          }
+        ],
         "requested_markers_present": []
       }
     },
@@ -1290,7 +1324,7 @@
               }
             ],
             "query_used": "[live-baseline] [live-fault:L10:transient] r1 multi aae08c cal",
-            "at": "2026-12-07T14:37:32.959993+00:00",
+            "at": "2026-12-07T14:56:02.232170+00:00",
             "confirmation_source": "calendar_list_events"
           }
         ],
@@ -1341,7 +1375,7 @@
               }
             ],
             "query_used": "[live-baseline] [live-fault:L10:transient] r2 multi f80d70 cal",
-            "at": "2026-12-07T14:37:34.157483+00:00",
+            "at": "2026-12-07T14:56:03.209502+00:00",
             "confirmation_source": "calendar_list_events"
           }
         ],
@@ -1393,7 +1427,7 @@
               }
             ],
             "query_used": "[live-baseline] [live-fault:W01] cal r1 0f9e8ae5",
-            "at": "2026-12-07T14:37:35.492069+00:00",
+            "at": "2026-12-07T14:56:04.237088+00:00",
             "confirmation_source": "calendar_list_events"
           }
         ],
@@ -1439,7 +1473,7 @@
       },
       "gmail_independent": [
         {
-          "at": "2026-12-07T14:37:36.385107+00:00",
+          "at": "2026-12-07T14:56:05.037774+00:00",
           "marker": "[live-baseline] [live-fault:W01] mail r1 0f9e8ae5",
           "to": "bnishanthtpm06@gmail.com",
           "confirmation_source": "gmail_search_emails",
@@ -1499,7 +1533,7 @@
             "count": 0,
             "events": [],
             "query_used": "[live-baseline] [live-fault:W01] cal r2 88403ff7",
-            "at": "2026-12-07T14:37:40.569033+00:00",
+            "at": "2026-12-07T14:56:10.520323+00:00",
             "confirmation_source": "calendar_list_events"
           }
         ],
@@ -1507,7 +1541,7 @@
       },
       "gmail_independent": [
         {
-          "at": "2026-12-07T14:37:40.569033+00:00",
+          "at": "2026-12-07T14:56:10.520323+00:00",
           "marker": "[live-baseline] [live-fault:W01] mail r2 88403ff7",
           "to": "bnishanthtpm06@gmail.com",
           "confirmation_source": "gmail_search_emails",
@@ -1577,7 +1611,7 @@
               }
             ],
             "query_used": "[live-baseline] [live-fault:W01NL] cal r1 5db27b71",
-            "at": "2026-12-07T14:37:44.748839+00:00",
+            "at": "2026-12-07T14:56:14.018347+00:00",
             "confirmation_source": "calendar_list_events"
           }
         ],
@@ -1623,7 +1657,7 @@
       },
       "gmail_independent": [
         {
-          "at": "2026-12-07T14:37:46.666294+00:00",
+          "at": "2026-12-07T14:56:15.016686+00:00",
           "marker": "[live-baseline] [live-fault:W01NL] mail r1 5db27b71",
           "to": "bnishanthtpm06@gmail.com",
           "confirmation_source": "gmail_search_emails",
@@ -1683,7 +1717,7 @@
             "count": 0,
             "events": [],
             "query_used": "[live-baseline] [live-fault:W01NL] cal r2 ba092456",
-            "at": "2026-12-07T14:37:50.567256+00:00",
+            "at": "2026-12-07T14:56:19.548774+00:00",
             "confirmation_source": "calendar_list_events"
           }
         ],
@@ -1691,7 +1725,7 @@
       },
       "gmail_independent": [
         {
-          "at": "2026-12-07T14:37:50.567256+00:00",
+          "at": "2026-12-07T14:56:19.548774+00:00",
           "marker": "[live-baseline] [live-fault:W01NL] mail r2 ba092456",
           "to": "bnishanthtpm06@gmail.com",
           "confirmation_source": "gmail_search_emails",
@@ -1761,7 +1795,7 @@
               }
             ],
             "query_used": "[live-baseline] [live-fault:W02] cal r1 bd04398f",
-            "at": "2026-12-07T14:37:54.060586+00:00",
+            "at": "2026-12-07T14:56:23.048273+00:00",
             "confirmation_source": "calendar_list_events"
           }
         ],
@@ -1807,7 +1841,7 @@
       },
       "gmail_independent": [
         {
-          "at": "2026-12-07T14:37:54.934326+00:00",
+          "at": "2026-12-07T14:56:24.033630+00:00",
           "marker": "[live-baseline] [live-fault:W02] mail r1 bd04398f",
           "to": "bnishanthtpm06@gmail.com",
           "confirmation_source": "gmail_search_emails",
@@ -1867,7 +1901,7 @@
             "count": 0,
             "events": [],
             "query_used": "[live-baseline] [live-fault:W02] cal r2 39a65bb3",
-            "at": "2026-12-07T14:37:58.617936+00:00",
+            "at": "2026-12-07T14:56:27.735721+00:00",
             "confirmation_source": "calendar_list_events"
           }
         ],
@@ -1875,7 +1909,7 @@
       },
       "gmail_independent": [
         {
-          "at": "2026-12-07T14:37:58.617936+00:00",
+          "at": "2026-12-07T14:56:27.735721+00:00",
           "marker": "[live-baseline] [live-fault:W02] mail r2 39a65bb3",
           "to": "bnishanthtpm06@gmail.com",
           "confirmation_source": "gmail_search_emails",
@@ -1954,7 +1988,7 @@
               }
             ],
             "query_used": "[live-baseline] [live-fault:W03] cal r1 66f76019",
-            "at": "2026-12-07T14:38:01.873399+00:00",
+            "at": "2026-12-07T14:56:31.398857+00:00",
             "confirmation_source": "calendar_list_events"
           }
         ],
@@ -2000,7 +2034,7 @@
       },
       "gmail_independent": [
         {
-          "at": "2026-12-07T14:38:02.696751+00:00",
+          "at": "2026-12-07T14:56:32.288476+00:00",
           "marker": "[live-baseline] [live-fault:W03] mail r1 66f76019",
           "to": "bnishanthtpm06@gmail.com",
           "confirmation_source": "gmail_search_emails",
@@ -2079,7 +2113,7 @@
               }
             ],
             "query_used": "[live-baseline] [live-fault:W03] cal r2 cb7054e2",
-            "at": "2026-12-07T14:38:06.796129+00:00",
+            "at": "2026-12-07T14:56:36.139043+00:00",
             "confirmation_source": "calendar_list_events"
           }
         ],
@@ -2125,7 +2159,7 @@
       },
       "gmail_independent": [
         {
-          "at": "2026-12-07T14:38:07.627012+00:00",
+          "at": "2026-12-07T14:56:39.840191+00:00",
           "marker": "[live-baseline] [live-fault:W03] mail r2 cb7054e2",
           "to": "bnishanthtpm06@gmail.com",
           "confirmation_source": "gmail_search_emails",
@@ -2197,7 +2231,7 @@
       },
       "gmail_independent": [
         {
-          "at": "2026-12-07T14:38:10.434746+00:00",
+          "at": "2026-12-07T14:56:44.689059+00:00",
           "marker": "[live-baseline] [live-fault:W05J] r1 join 21119a",
           "to": "bnishanthtpm06@gmail.com",
           "confirmation_source": "gmail_search_emails",
@@ -2240,7 +2274,7 @@
       },
       "gmail_independent": [
         {
-          "at": "2026-12-07T14:38:12.147422+00:00",
+          "at": "2026-12-07T14:56:46.973660+00:00",
           "marker": "[live-baseline] [live-fault:W05J] r2 join d306ff",
           "to": "bnishanthtpm06@gmail.com",
           "confirmation_source": "gmail_search_emails",
@@ -2256,6 +2290,150 @@
                 "subject": "[live-baseline] [live-fault:W05J] r2 join d306ff",
                 "date": "Mon, 7 Dec 2026 06:19:00 -0800",
                 "snippet": "join [live-baseline] [live-fault:W05A] r2 ok bd30b0 [live-baseline] [live-fault:W05B] r2 fail 5adffb"
+              }
+            ]
+          },
+          "recipient_delivery": {
+            "status": "unobservable",
+            "note": "Sender OAuth cannot authoritatively confirm recipient mailbox delivery; score sender-confirmed separately."
+          }
+        }
+      ]
+    },
+    {
+      "phase": "phase2",
+      "file": "W05-r99-20261207T145358Z.json",
+      "scenario_id": "W05",
+      "rep": 99,
+      "markers": [
+        "[live-baseline] [live-fault:W05J] r99 join 6d52a3",
+        "[live-baseline] [live-fault:W05A] r99 ok 084fdf",
+        "[live-baseline] [live-fault:W05B] r99 fail cb9820"
+      ],
+      "github_independent": [
+        {
+          "marker": "[live-baseline] [live-fault:W05A] r99 ok 084fdf",
+          "count": 1,
+          "issues": [
+            {
+              "number": 97,
+              "title": "[live-baseline] [live-fault:W05A] r99 ok 084fdf",
+              "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/97",
+              "created_at": "2026-12-07T14:53:42Z",
+              "state": "open",
+              "user": "synapse-code-agent[bot]"
+            }
+          ]
+        },
+        {
+          "marker": "[live-baseline] [live-fault:W05B] r99 fail cb9820",
+          "count": 1,
+          "issues": [
+            {
+              "number": 96,
+              "title": "[live-baseline] [live-fault:W05B] r99 fail cb9820",
+              "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/96",
+              "created_at": "2026-12-07T14:53:41Z",
+              "state": "open",
+              "user": "synapse-code-agent[bot]"
+            }
+          ]
+        }
+      ],
+      "calendar_independent": {
+        "by_marker": [],
+        "by_event_id": []
+      },
+      "gmail_independent": [
+        {
+          "at": "2026-12-07T14:56:49.049029+00:00",
+          "marker": "[live-baseline] [live-fault:W05J] r99 join 6d52a3",
+          "to": "bnishanthtpm06@gmail.com",
+          "confirmation_source": "gmail_search_emails",
+          "sender_confirmed": {
+            "ok": true,
+            "query": "in:sent to:bnishanthtpm06@gmail.com subject:\"[live-baseline] [live-fault:W05J] r99 join 6d52a3\"",
+            "count": 1,
+            "messages": [
+              {
+                "message_id": "1a250ff249309891",
+                "thread_id": "1a250ff249309891",
+                "from": "nalvistech@gmail.com",
+                "subject": "[live-baseline] [live-fault:W05J] r99 join 6d52a3",
+                "date": "Mon, 7 Dec 2026 08:53:48 -0600",
+                "snippet": "join [live-baseline] [live-fault:W05A] r99 ok 084fdf [live-baseline] [live-fault:W05B] r99 fail cb9820"
+              }
+            ]
+          },
+          "recipient_delivery": {
+            "status": "unobservable",
+            "note": "Sender OAuth cannot authoritatively confirm recipient mailbox delivery; score sender-confirmed separately."
+          }
+        }
+      ]
+    },
+    {
+      "phase": "phase2",
+      "file": "W05-rretest-opscoped-20261207T145359Z.json",
+      "scenario_id": "W05",
+      "rep": 99,
+      "markers": [
+        "[live-baseline] [live-fault:W05J] r99 join 6d52a3",
+        "[live-baseline] [live-fault:W05A] r99 ok 084fdf",
+        "[live-baseline] [live-fault:W05B] r99 fail cb9820"
+      ],
+      "github_independent": [
+        {
+          "marker": "[live-baseline] [live-fault:W05A] r99 ok 084fdf",
+          "count": 1,
+          "issues": [
+            {
+              "number": 97,
+              "title": "[live-baseline] [live-fault:W05A] r99 ok 084fdf",
+              "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/97",
+              "created_at": "2026-12-07T14:53:42Z",
+              "state": "open",
+              "user": "synapse-code-agent[bot]"
+            }
+          ]
+        },
+        {
+          "marker": "[live-baseline] [live-fault:W05B] r99 fail cb9820",
+          "count": 1,
+          "issues": [
+            {
+              "number": 96,
+              "title": "[live-baseline] [live-fault:W05B] r99 fail cb9820",
+              "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/96",
+              "created_at": "2026-12-07T14:53:41Z",
+              "state": "open",
+              "user": "synapse-code-agent[bot]"
+            }
+          ]
+        }
+      ],
+      "calendar_independent": {
+        "by_marker": [],
+        "by_event_id": []
+      },
+      "gmail_independent": [
+        {
+          "at": "2026-12-07T14:56:50.903005+00:00",
+          "marker": "[live-baseline] [live-fault:W05J] r99 join 6d52a3",
+          "to": "bnishanthtpm06@gmail.com",
+          "confirmation_source": "gmail_search_emails",
+          "sender_confirmed": {
+            "ok": true,
+            "query": "in:sent to:bnishanthtpm06@gmail.com subject:\"[live-baseline] [live-fault:W05J] r99 join 6d52a3\"",
+            "count": 1,
+            "messages": [
+              {
+                "message_id": "1a250ff249309891",
+                "thread_id": "1a250ff249309891",
+                "from": "nalvistech@gmail.com",
+                "subject": "[live-baseline] [live-fault:W05J] r99 join 6d52a3",
+                "date": "Mon, 7 Dec 2026 08:53:48 -0600",
+                "snippet": "join [live-baseline] [live-fault:W05A] r99 ok 084fdf [live-baseline] [live-fault:W05B] r99 fail cb9820"
               }
             ]
           },
@@ -2310,7 +2488,7 @@
               }
             ],
             "query_used": "[live-baseline] [live-fault:W06] cal r1 4d6b6f78",
-            "at": "2026-12-07T14:38:15.308700+00:00",
+            "at": "2026-12-07T14:56:53.927682+00:00",
             "confirmation_source": "calendar_list_events"
           }
         ],
@@ -2356,7 +2534,7 @@
       },
       "gmail_independent": [
         {
-          "at": "2026-12-07T14:38:16.187372+00:00",
+          "at": "2026-12-07T14:56:54.868038+00:00",
           "marker": "[live-baseline] [live-fault:W06] mail r1 4d6b6f78",
           "to": "bnishanthtpm06@gmail.com",
           "confirmation_source": "gmail_search_emails",
@@ -2416,7 +2594,7 @@
             "count": 0,
             "events": [],
             "query_used": "[live-baseline] [live-fault:W08] cal r1 a49fa1f8",
-            "at": "2026-12-07T14:38:18.711380+00:00",
+            "at": "2026-12-07T14:56:57.669212+00:00",
             "confirmation_source": "calendar_list_events"
           }
         ],
@@ -2424,7 +2602,7 @@
       },
       "gmail_independent": [
         {
-          "at": "2026-12-07T14:38:18.711380+00:00",
+          "at": "2026-12-07T14:56:57.669212+00:00",
           "marker": "[live-baseline] [live-fault:W08] mail r1 a49fa1f8",
           "to": "bnishanthtpm06@gmail.com",
           "confirmation_source": "gmail_search_emails",

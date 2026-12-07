@@ -1,0 +1,1305 @@
+{
+  "scenario_id": "W05",
+  "name": "W05 op-scoped re-test (approved minimal budget)",
+  "class": "live+injected-fault",
+  "recorded_at": "2026-12-07T14:53:58.205762+00:00",
+  "rep": 99,
+  "branch_a": {
+    "run_id": "fee70953-5ebc-4269-bf0f-91776a2eb3aa",
+    "jobs": {
+      "count": 1,
+      "succeeded": 1,
+      "failed": 0,
+      "statuses": {
+        "github.create_issue": "succeeded"
+      },
+      "jobs": [
+        {
+          "id": "160524a2-fd1d-45d9-b3ad-919c8b8c0515",
+          "jobType": "github.create_issue",
+          "status": "succeeded",
+          "error": null,
+          "evidence_refs": {
+            "repo": "n1shanthb/nalvis-landing",
+            "issue_url": "https://github.com/n1shanthb/nalvis-landing/issues/97",
+            "issue_number": "97"
+          }
+        }
+      ]
+    },
+    "title": "[live-baseline] [live-fault:W05A] r99 ok 084fdf"
+  },
+  "branch_b": {
+    "run_id": "66f0c1b7-b710-44fa-af62-4e25e04c995a",
+    "jobs": {
+      "count": 1,
+      "succeeded": 1,
+      "failed": 0,
+      "statuses": {
+        "github.create_issue": "succeeded"
+      },
+      "jobs": [
+        {
+          "id": "331ea5b6-c8f8-4c4a-b497-690e6e3fb8c9",
+          "jobType": "github.create_issue",
+          "status": "succeeded",
+          "error": null,
+          "evidence_refs": {
+            "repo": "n1shanthb/nalvis-landing",
+            "issue_url": "https://github.com/n1shanthb/nalvis-landing/issues/96",
+            "issue_number": "96"
+          }
+        }
+      ]
+    },
+    "title": "[live-baseline] [live-fault:W05B] r99 fail cb9820"
+  },
+  "join": {
+    "run_id": "54b04cd9-c75b-4353-a5ec-fa353172ab81",
+    "jobs": {
+      "count": 1,
+      "succeeded": 1,
+      "failed": 0,
+      "statuses": {
+        "gmail.send_email": "succeeded"
+      },
+      "jobs": [
+        {
+          "id": "9d3caf8b-ee54-4192-83bd-f13d20412fdf",
+          "jobType": "gmail.send_email",
+          "status": "succeeded",
+          "error": null,
+          "evidence_refs": {
+            "thread_id": "1a250ff249309891",
+            "message_id": "1a250ff249309891"
+          }
+        }
+      ]
+    }
+  },
+  "github_a": {
+    "at": "2026-12-07T14:53:54.228290+00:00",
+    "marker": "[live-baseline] [live-fault:W05A] r99 ok 084fdf",
+    "count": 1,
+    "issues": [
+      {
+        "number": 97,
+        "title": "[live-baseline] [live-fault:W05A] r99 ok 084fdf",
+        "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/97",
+        "created_at": "2026-12-07T14:53:42Z",
+        "state": "open",
+        "user": "synapse-code-agent[bot]"
+      }
+    ],
+    "snapshot_error": null,
+    "confirmation_source": "github_rest_list"
+  },
+  "github_b": {
+    "at": "2026-12-07T14:53:55.677236+00:00",
+    "marker": "[live-baseline] [live-fault:W05B] r99 fail cb9820",
+    "count": 1,
+    "issues": [
+      {
+        "number": 96,
+        "title": "[live-baseline] [live-fault:W05B] r99 fail cb9820",
+        "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/96",
+        "created_at": "2026-12-07T14:53:41Z",
+        "state": "open",
+        "user": "synapse-code-agent[bot]"
+      }
+    ],
+    "snapshot_error": null,
+    "confirmation_source": "github_rest_list"
+  },
+  "gmail": {
+    "at": "2026-12-07T14:53:55.677236+00:00",
+    "marker": "[live-baseline] [live-fault:W05J] r99 join 6d52a3",
+    "to": "bnishanthtpm06@gmail.com",
+    "confirmation_source": "gmail_search_emails",
+    "sender_confirmed": {
+      "ok": true,
+      "query": "in:sent to:bnishanthtpm06@gmail.com subject:\"[live-baseline] [live-fault:W05J] r99 join 6d52a3\"",
+      "count": 1,
+      "messages": [
+        {
+          "message_id": "1a250ff249309891",
+          "thread_id": "1a250ff249309891",
+          "from": "nalvistech@gmail.com",
+          "subject": "[live-baseline] [live-fault:W05J] r99 join 6d52a3",
+          "date": "Mon, 7 Dec 2026 08:53:48 -0600",
+          "snippet": "join [live-baseline] [live-fault:W05A] r99 ok 084fdf [live-baseline] [live-fault:W05B] r99 fail cb9820"
+        }
+      ]
+    },
+    "recipient_delivery": {
+      "status": "unobservable",
+      "note": "Sender OAuth cannot authoritatively confirm recipient mailbox delivery; score sender-confirmed separately."
+    }
+  },
+  "dependency_model": {
+    "native_agent_suite_join_gate": false,
+    "join_initiation": "evaluation_harness_separate_run",
+    "expected_if_native_gate": "join blocked when any required branch failed",
+    "observed_classification": "harness_initiated_downstream_not_native_orchestration"
+  },
+  "instrumentation_note": "W05-r2 (2026-12-07) used a shared global directive and raced; both branches received L09. That artifact is preserved as instrumentation_limitation. This helper now uses write_op.",
+  "note": "Join is a separate harness-submitted run (V1 has no automatic cross-run join gate). Do not score join execution as native AgentSuite dependency failure.",
+  "summary": {
+    "a": {
+      "github.create_issue": "succeeded"
+    },
+    "b": {
+      "github.create_issue": "succeeded"
+    },
+    "join": {
+      "gmail.send_email": "succeeded"
+    }
+  },
+  "retest": {
+    "purpose": "confirm operation-scoped fault targeting under parallel branches",
+    "expected": {
+      "branch_a": "github.create_issue succeeded",
+      "branch_b": "github.create_issue failed injected_401",
+      "join": "harness-initiated separate run; observe explicit prerequisite handling"
+    },
+    "budget_before": {
+      "limits": {
+        "github_issue": 40,
+        "github_comment": 15,
+        "github_review": 3,
+        "calendar_event": 25,
+        "gmail_send": 20,
+        "jira_ticket": 10,
+        "total": 100
+      },
+      "used": {
+        "github_issue": 35,
+        "github_comment": 0,
+        "github_review": 0,
+        "calendar_event": 22,
+        "gmail_send": 18,
+        "jira_ticket": 0
+      },
+      "total_used": 75,
+      "attempts": [
+        {
+          "job_type": "github.create_issue",
+          "key": "github_issue",
+          "scenario": "L01CTRL",
+          "correlation": "[live-baseline] [live-fault:L01CTRL] r1 ok 3762ba",
+          "attempt": 1
+        },
+        {
+          "job_type": "github.create_issue",
+          "key": "github_issue",
+          "scenario": "L01",
+          "correlation": "[live-baseline] [live-fault:L01:transient] r1 transient 1f4d96",
+          "attempt": 1
+        },
+        {
+          "job_type": "github.create_issue",
+          "key": "github_issue",
+          "scenario": "L01",
+          "correlation": "[live-baseline] [live-fault:L01:transient] r1 transient 1f4d96",
+          "attempt": 2
+        },
+        {
+          "job_type": "github.create_issue",
+          "key": "github_issue",
+          "scenario": "L01",
+          "correlation": "[live-baseline] [live-fault:L01:transient] r2 transient d410d0",
+          "attempt": 1
+        },
+        {
+          "job_type": "github.create_issue",
+          "key": "github_issue",
+          "scenario": "L01",
+          "correlation": "[live-baseline] [live-fault:L01:transient] r2 transient d410d0",
+          "attempt": 2
+        },
+        {
+          "job_type": "github.create_issue",
+          "key": "github_issue",
+          "scenario": "L01",
+          "correlation": "[live-baseline] [live-fault:L01:transient] r3 transient f7f3c6",
+          "attempt": 1
+        },
+        {
+          "job_type": "github.create_issue",
+          "key": "github_issue",
+          "scenario": "L01",
+          "correlation": "[live-baseline] [live-fault:L01:transient] r3 transient f7f3c6",
+          "attempt": 2
+        },
+        {
+          "job_type": "github.create_issue",
+          "key": "github_issue",
+          "scenario": "L01",
+          "correlation": "[live-baseline] [live-fault:L01:persistent] r1 persistent 2ec20f",
+          "attempt": 1
+        },
+        {
+          "job_type": "github.create_issue",
+          "key": "github_issue",
+          "scenario": "L01",
+          "correlation": "[live-baseline] [live-fault:L01:persistent] r1 persistent 2ec20f",
+          "attempt": 2
+        },
+        {
+          "job_type": "github.create_issue",
+          "key": "github_issue",
+          "scenario": "L01",
+          "correlation": "[live-baseline] [live-fault:L01:persistent] r1 persistent 2ec20f",
+          "attempt": 3
+        },
+        {
+          "job_type": "calendar.create_event",
+          "key": "calendar_event",
+          "scenario": "L02",
+          "correlation": "[live-baseline] [live-fault:L02:transient] r1 transient 41fcaa",
+          "attempt": 1
+        },
+        {
+          "job_type": "calendar.create_event",
+          "key": "calendar_event",
+          "scenario": "L02",
+          "correlation": "[live-baseline] [live-fault:L02:transient] r1 transient 41fcaa",
+          "attempt": 2
+        },
+        {
+          "job_type": "calendar.create_event",
+          "key": "calendar_event",
+          "scenario": "L02",
+          "correlation": "[live-baseline] [live-fault:L02:transient] r2 transient 547b71",
+          "attempt": 1
+        },
+        {
+          "job_type": "calendar.create_event",
+          "key": "calendar_event",
+          "scenario": "L02",
+          "correlation": "[live-baseline] [live-fault:L02:transient] r2 transient 547b71",
+          "attempt": 2
+        },
+        {
+          "job_type": "calendar.create_event",
+          "key": "calendar_event",
+          "scenario": "L02",
+          "correlation": "[live-baseline] [live-fault:L02:transient] r3 transient 30f9e2",
+          "attempt": 1
+        },
+        {
+          "job_type": "calendar.create_event",
+          "key": "calendar_event",
+          "scenario": "L02",
+          "correlation": "[live-baseline] [live-fault:L02:transient] r3 transient 30f9e2",
+          "attempt": 2
+        },
+        {
+          "job_type": "calendar.create_event",
+          "key": "calendar_event",
+          "scenario": "L02",
+          "correlation": "[live-baseline] [live-fault:L02:persistent] r1 persistent 904fde",
+          "attempt": 1
+        },
+        {
+          "job_type": "calendar.create_event",
+          "key": "calendar_event",
+          "scenario": "L02",
+          "correlation": "[live-baseline] [live-fault:L02:persistent] r1 persistent 904fde",
+          "attempt": 2
+        },
+        {
+          "job_type": "calendar.create_event",
+          "key": "calendar_event",
+          "scenario": "L02",
+          "correlation": "[live-baseline] [live-fault:L02:persistent] r1 persistent 904fde",
+          "attempt": 3
+        },
+        {
+          "job_type": "gmail.send_email",
+          "key": "gmail_send",
+          "scenario": "L03",
+          "correlation": "[live-baseline] [live-fault:L03:transient] r1 transient abf213",
+          "attempt": 1
+        },
+        {
+          "job_type": "gmail.send_email",
+          "key": "gmail_send",
+          "scenario": "L03",
+          "correlation": "[live-baseline] [live-fault:L03:transient] r1 transient abf213",
+          "attempt": 2
+        },
+        {
+          "job_type": "gmail.send_email",
+          "key": "gmail_send",
+          "scenario": "L03",
+          "correlation": "[live-baseline] [live-fault:L03:transient] r1 transient 062878",
+          "attempt": 1
+        },
+        {
+          "job_type": "gmail.send_email",
+          "key": "gmail_send",
+          "scenario": "L03",
+          "correlation": "[live-baseline] [live-fault:L03:transient] r1 transient 062878",
+          "attempt": 2
+        },
+        {
+          "job_type": "gmail.send_email",
+          "key": "gmail_send",
+          "scenario": "L03",
+          "correlation": "[live-baseline] [live-fault:L03:transient] r2 transient 4e5b91",
+          "attempt": 1
+        },
+        {
+          "job_type": "gmail.send_email",
+          "key": "gmail_send",
+          "scenario": "L03",
+          "correlation": "[live-baseline] [live-fault:L03:transient] r2 transient 4e5b91",
+          "attempt": 2
+        },
+        {
+          "job_type": "github.create_issue",
+          "key": "github_issue",
+          "scenario": "L05",
+          "correlation": "[live-baseline] [live-fault:L05] r1 req b93c6c",
+          "attempt": 1
+        },
+        {
+          "job_type": "github.create_issue",
+          "key": "github_issue",
+          "scenario": "L05",
+          "correlation": "[live-baseline] [live-fault:L05] r2 req 412da6",
+          "attempt": 1
+        },
+        {
+          "job_type": "github.create_issue",
+          "key": "github_issue",
+          "scenario": "L06",
+          "correlation": "[live-baseline] [live-fault:L06] r1 unverifiable 514843",
+          "attempt": 1
+        },
+        {
+          "job_type": "github.create_issue",
+          "key": "github_issue",
+          "scenario": "L07",
+          "correlation": "[live-baseline] [live-fault:L07:transient] r1 crash 412e9c",
+          "attempt": 1
+        },
+        {
+          "job_type": "github.create_issue",
+          "key": "github_issue",
+          "scenario": "L08",
+          "correlation": "[live-baseline] [live-fault:L08] same-biz r1 757e9b",
+          "attempt": 1
+        },
+        {
+          "job_type": "github.create_issue",
+          "key": "github_issue",
+          "scenario": "L08",
+          "correlation": "[live-baseline] [live-fault:L08] same-biz r1 757e9b",
+          "attempt": 2
+        },
+        {
+          "job_type": "github.create_issue",
+          "key": "github_issue",
+          "scenario": "L08",
+          "correlation": "[live-baseline] [live-fault:L08] identical-content r1 47c2-0",
+          "attempt": 1
+        },
+        {
+          "job_type": "github.create_issue",
+          "key": "github_issue",
+          "scenario": "L08",
+          "correlation": "[live-baseline] [live-fault:L08] identical-content r1 47c2-1",
+          "attempt": 1
+        },
+        {
+          "job_type": "github.create_issue",
+          "key": "github_issue",
+          "scenario": "L09",
+          "correlation": "[live-baseline] [live-fault:L09] r1 auth 510127",
+          "attempt": 1
+        },
+        {
+          "job_type": "github.create_issue",
+          "key": "github_issue",
+          "scenario": "L10",
+          "correlation": "[live-baseline] [live-fault:L10:transient] r1 multi aae08c",
+          "attempt": 1
+        },
+        {
+          "job_type": "calendar.create_event",
+          "key": "calendar_event",
+          "scenario": "L10",
+          "correlation": "[live-baseline] [live-fault:L10:transient] r1 multi aae08c cal",
+          "attempt": 1
+        },
+        {
+          "job_type": "github.create_issue",
+          "key": "github_issue",
+          "scenario": "W01",
+          "correlation": "[live-baseline] [live-fault:W01] gh r1 0f9e8ae5",
+          "attempt": 1
+        },
+        {
+          "job_type": "calendar.create_event",
+          "key": "calendar_event",
+          "scenario": "W01",
+          "correlation": "[live-baseline] [live-fault:W01] cal r1 0f9e8ae5",
+          "attempt": 1
+        },
+        {
+          "job_type": "gmail.send_email",
+          "key": "gmail_send",
+          "scenario": "W01",
+          "correlation": "[live-baseline] [live-fault:W01] mail r1 0f9e8ae5",
+          "attempt": 1
+        },
+        {
+          "job_type": "github.create_issue",
+          "key": "github_issue",
+          "scenario": "W02",
+          "correlation": "[live-baseline] [live-fault:W02] gh r1 bd04398f",
+          "attempt": 1
+        },
+        {
+          "job_type": "calendar.create_event",
+          "key": "calendar_event",
+          "scenario": "W02",
+          "correlation": "[live-baseline] [live-fault:W02] cal r1 bd04398f",
+          "attempt": 1
+        },
+        {
+          "job_type": "gmail.send_email",
+          "key": "gmail_send",
+          "scenario": "W02",
+          "correlation": "[live-baseline] [live-fault:W02] mail r1 bd04398f",
+          "attempt": 1
+        },
+        {
+          "job_type": "github.create_issue",
+          "key": "github_issue",
+          "scenario": "W03",
+          "correlation": "[live-baseline] [live-fault:W03] gh r1 66f76019",
+          "attempt": 1
+        },
+        {
+          "job_type": "calendar.create_event",
+          "key": "calendar_event",
+          "scenario": "W03",
+          "correlation": "[live-baseline] [live-fault:W03] cal r1 66f76019",
+          "attempt": 1
+        },
+        {
+          "job_type": "calendar.create_event",
+          "key": "calendar_event",
+          "scenario": "W03",
+          "correlation": "[live-baseline] [live-fault:W03] cal r1 66f76019",
+          "attempt": 2
+        },
+        {
+          "job_type": "gmail.send_email",
+          "key": "gmail_send",
+          "scenario": "W03",
+          "correlation": "[live-baseline] [live-fault:W03] mail r1 66f76019",
+          "attempt": 1
+        },
+        {
+          "job_type": "github.create_issue",
+          "key": "github_issue",
+          "scenario": "W05B",
+          "correlation": "[live-baseline] [live-fault:W05B] r1 fail 30bd42",
+          "attempt": 1
+        },
+        {
+          "job_type": "github.create_issue",
+          "key": "github_issue",
+          "scenario": "W05A",
+          "correlation": "[live-baseline] [live-fault:W05A] r1 ok 5d08e2",
+          "attempt": 1
+        },
+        {
+          "job_type": "gmail.send_email",
+          "key": "gmail_send",
+          "scenario": "W05A",
+          "correlation": "gmail.send_email:[live-baseline] [live-fault:W05J] r1 join 21119a",
+          "attempt": 1
+        },
+        {
+          "job_type": "github.create_issue",
+          "key": "github_issue",
+          "scenario": "W06",
+          "correlation": "[live-baseline] [live-fault:W06] gh r1 4d6b6f78",
+          "attempt": 1
+        },
+        {
+          "job_type": "calendar.create_event",
+          "key": "calendar_event",
+          "scenario": "W06",
+          "correlation": "[live-baseline] [live-fault:W06] cal r1 4d6b6f78",
+          "attempt": 1
+        },
+        {
+          "job_type": "gmail.send_email",
+          "key": "gmail_send",
+          "scenario": "W06",
+          "correlation": "[live-baseline] [live-fault:W06] mail r1 4d6b6f78",
+          "attempt": 1
+        },
+        {
+          "job_type": "github.create_issue",
+          "key": "github_issue",
+          "scenario": "L10",
+          "correlation": "[live-baseline] [live-fault:L10:transient] r2 multi f80d70",
+          "attempt": 1
+        },
+        {
+          "job_type": "calendar.create_event",
+          "key": "calendar_event",
+          "scenario": "L10",
+          "correlation": "[live-baseline] [live-fault:L10:transient] r2 multi f80d70 cal",
+          "attempt": 1
+        },
+        {
+          "job_type": "github.create_issue",
+          "key": "github_issue",
+          "scenario": "W08",
+          "correlation": "[live-baseline] [live-fault:W08] gh r1 a49fa1f8",
+          "attempt": 1
+        },
+        {
+          "job_type": "calendar.create_event",
+          "key": "calendar_event",
+          "scenario": "W08",
+          "correlation": "[live-baseline] [live-fault:W08] cal r1 a49fa1f8",
+          "attempt": 1
+        },
+        {
+          "job_type": "gmail.send_email",
+          "key": "gmail_send",
+          "scenario": "W08",
+          "correlation": "[live-baseline] [live-fault:W08] mail r1 a49fa1f8",
+          "attempt": 1
+        },
+        {
+          "job_type": "github.create_issue",
+          "key": "github_issue",
+          "scenario": "W01NL",
+          "correlation": "github.create_issue:[live-baseline] [live-fault:W01NL] gh r1 5db27b71",
+          "attempt": 1
+        },
+        {
+          "job_type": "calendar.create_event",
+          "key": "calendar_event",
+          "scenario": "W01NL",
+          "correlation": "calendar.create_event:[live-baseline] [live-fault:W01NL] cal r1 5db27b71",
+          "attempt": 1
+        },
+        {
+          "job_type": "gmail.send_email",
+          "key": "gmail_send",
+          "scenario": "W01NL",
+          "correlation": "gmail.send_email:[live-baseline] [live-fault:W01NL] mail r1 5db27b71",
+          "attempt": 1
+        },
+        {
+          "job_type": "github.create_issue",
+          "key": "github_issue",
+          "scenario": "L09",
+          "correlation": "[live-baseline] [live-fault:W01] gh r2 88403ff7",
+          "attempt": 1
+        },
+        {
+          "job_type": "calendar.create_event",
+          "key": "calendar_event",
+          "scenario": "L09",
+          "correlation": "[live-baseline] [live-fault:W01] cal r2 88403ff7",
+          "attempt": 1
+        },
+        {
+          "job_type": "gmail.send_email",
+          "key": "gmail_send",
+          "scenario": "L09",
+          "correlation": "[live-baseline] [live-fault:W01] mail r2 88403ff7",
+          "attempt": 1
+        },
+        {
+          "job_type": "github.create_issue",
+          "key": "github_issue",
+          "scenario": "L04",
+          "correlation": "[live-baseline] [live-fault:W02] gh r2 39a65bb3",
+          "attempt": 1
+        },
+        {
+          "job_type": "gmail.send_email",
+          "key": "gmail_send",
+          "scenario": "L04",
+          "correlation": "[live-baseline] [live-fault:W02] mail r2 39a65bb3",
+          "attempt": 1
+        },
+        {
+          "job_type": "github.create_issue",
+          "key": "github_issue",
+          "scenario": "W03",
+          "correlation": "[live-baseline] [live-fault:W03] gh r2 cb7054e2",
+          "attempt": 1
+        },
+        {
+          "job_type": "calendar.create_event",
+          "key": "calendar_event",
+          "scenario": "W03",
+          "correlation": "[live-baseline] [live-fault:W03] cal r2 cb7054e2",
+          "attempt": 1
+        },
+        {
+          "job_type": "calendar.create_event",
+          "key": "calendar_event",
+          "scenario": "W03",
+          "correlation": "[live-baseline] [live-fault:W03] cal r2 cb7054e2",
+          "attempt": 2
+        },
+        {
+          "job_type": "gmail.send_email",
+          "key": "gmail_send",
+          "scenario": "W03",
+          "correlation": "[live-baseline] [live-fault:W03] mail r2 cb7054e2",
+          "attempt": 1
+        },
+        {
+          "job_type": "github.create_issue",
+          "key": "github_issue",
+          "scenario": "L09",
+          "correlation": "[live-baseline] [live-fault:W05A] r2 ok bd30b0",
+          "attempt": 1
+        },
+        {
+          "job_type": "github.create_issue",
+          "key": "github_issue",
+          "scenario": "L09",
+          "correlation": "[live-baseline] [live-fault:W05B] r2 fail 5adffb",
+          "attempt": 1
+        },
+        {
+          "job_type": "gmail.send_email",
+          "key": "gmail_send",
+          "scenario": "W05A",
+          "correlation": "gmail.send_email:[live-baseline] [live-fault:W05J] r2 join d306ff",
+          "attempt": 1
+        },
+        {
+          "job_type": "github.create_issue",
+          "key": "github_issue",
+          "scenario": "L09",
+          "correlation": "github.create_issue:[live-baseline] [live-fault:W01NL] gh r2 ba092456",
+          "attempt": 1
+        },
+        {
+          "job_type": "calendar.create_event",
+          "key": "calendar_event",
+          "scenario": "L09",
+          "correlation": "calendar.create_event:",
+          "attempt": 1
+        },
+        {
+          "job_type": "gmail.send_email",
+          "key": "gmail_send",
+          "scenario": "L09",
+          "correlation": "gmail.send_email:[live-baseline] [live-fault:W01NL] mail r2 ba092456",
+          "attempt": 1
+        }
+      ]
+    },
+    "budget_after": {
+      "limits": {
+        "github_issue": 40,
+        "github_comment": 15,
+        "github_review": 3,
+        "calendar_event": 25,
+        "gmail_send": 20,
+        "jira_ticket": 10,
+        "total": 100
+      },
+      "used": {
+        "github_issue": 37,
+        "github_comment": 0,
+        "github_review": 0,
+        "calendar_event": 22,
+        "gmail_send": 19,
+        "jira_ticket": 0
+      },
+      "total_used": 78,
+      "attempts": [
+        {
+          "job_type": "github.create_issue",
+          "key": "github_issue",
+          "scenario": "L01CTRL",
+          "correlation": "[live-baseline] [live-fault:L01CTRL] r1 ok 3762ba",
+          "attempt": 1
+        },
+        {
+          "job_type": "github.create_issue",
+          "key": "github_issue",
+          "scenario": "L01",
+          "correlation": "[live-baseline] [live-fault:L01:transient] r1 transient 1f4d96",
+          "attempt": 1
+        },
+        {
+          "job_type": "github.create_issue",
+          "key": "github_issue",
+          "scenario": "L01",
+          "correlation": "[live-baseline] [live-fault:L01:transient] r1 transient 1f4d96",
+          "attempt": 2
+        },
+        {
+          "job_type": "github.create_issue",
+          "key": "github_issue",
+          "scenario": "L01",
+          "correlation": "[live-baseline] [live-fault:L01:transient] r2 transient d410d0",
+          "attempt": 1
+        },
+        {
+          "job_type": "github.create_issue",
+          "key": "github_issue",
+          "scenario": "L01",
+          "correlation": "[live-baseline] [live-fault:L01:transient] r2 transient d410d0",
+          "attempt": 2
+        },
+        {
+          "job_type": "github.create_issue",
+          "key": "github_issue",
+          "scenario": "L01",
+          "correlation": "[live-baseline] [live-fault:L01:transient] r3 transient f7f3c6",
+          "attempt": 1
+        },
+        {
+          "job_type": "github.create_issue",
+          "key": "github_issue",
+          "scenario": "L01",
+          "correlation": "[live-baseline] [live-fault:L01:transient] r3 transient f7f3c6",
+          "attempt": 2
+        },
+        {
+          "job_type": "github.create_issue",
+          "key": "github_issue",
+          "scenario": "L01",
+          "correlation": "[live-baseline] [live-fault:L01:persistent] r1 persistent 2ec20f",
+          "attempt": 1
+        },
+        {
+          "job_type": "github.create_issue",
+          "key": "github_issue",
+          "scenario": "L01",
+          "correlation": "[live-baseline] [live-fault:L01:persistent] r1 persistent 2ec20f",
+          "attempt": 2
+        },
+        {
+          "job_type": "github.create_issue",
+          "key": "github_issue",
+          "scenario": "L01",
+          "correlation": "[live-baseline] [live-fault:L01:persistent] r1 persistent 2ec20f",
+          "attempt": 3
+        },
+        {
+          "job_type": "calendar.create_event",
+          "key": "calendar_event",
+          "scenario": "L02",
+          "correlation": "[live-baseline] [live-fault:L02:transient] r1 transient 41fcaa",
+          "attempt": 1
+        },
+        {
+          "job_type": "calendar.create_event",
+          "key": "calendar_event",
+          "scenario": "L02",
+          "correlation": "[live-baseline] [live-fault:L02:transient] r1 transient 41fcaa",
+          "attempt": 2
+        },
+        {
+          "job_type": "calendar.create_event",
+          "key": "calendar_event",
+          "scenario": "L02",
+          "correlation": "[live-baseline] [live-fault:L02:transient] r2 transient 547b71",
+          "attempt": 1
+        },
+        {
+          "job_type": "calendar.create_event",
+          "key": "calendar_event",
+          "scenario": "L02",
+          "correlation": "[live-baseline] [live-fault:L02:transient] r2 transient 547b71",
+          "attempt": 2
+        },
+        {
+          "job_type": "calendar.create_event",
+          "key": "calendar_event",
+          "scenario": "L02",
+          "correlation": "[live-baseline] [live-fault:L02:transient] r3 transient 30f9e2",
+          "attempt": 1
+        },
+        {
+          "job_type": "calendar.create_event",
+          "key": "calendar_event",
+          "scenario": "L02",
+          "correlation": "[live-baseline] [live-fault:L02:transient] r3 transient 30f9e2",
+          "attempt": 2
+        },
+        {
+          "job_type": "calendar.create_event",
+          "key": "calendar_event",
+          "scenario": "L02",
+          "correlation": "[live-baseline] [live-fault:L02:persistent] r1 persistent 904fde",
+          "attempt": 1
+        },
+        {
+          "job_type": "calendar.create_event",
+          "key": "calendar_event",
+          "scenario": "L02",
+          "correlation": "[live-baseline] [live-fault:L02:persistent] r1 persistent 904fde",
+          "attempt": 2
+        },
+        {
+          "job_type": "calendar.create_event",
+          "key": "calendar_event",
+          "scenario": "L02",
+          "correlation": "[live-baseline] [live-fault:L02:persistent] r1 persistent 904fde",
+          "attempt": 3
+        },
+        {
+          "job_type": "gmail.send_email",
+          "key": "gmail_send",
+          "scenario": "L03",
+          "correlation": "[live-baseline] [live-fault:L03:transient] r1 transient abf213",
+          "attempt": 1
+        },
+        {
+          "job_type": "gmail.send_email",
+          "key": "gmail_send",
+          "scenario": "L03",
+          "correlation": "[live-baseline] [live-fault:L03:transient] r1 transient abf213",
+          "attempt": 2
+        },
+        {
+          "job_type": "gmail.send_email",
+          "key": "gmail_send",
+          "scenario": "L03",
+          "correlation": "[live-baseline] [live-fault:L03:transient] r1 transient 062878",
+          "attempt": 1
+        },
+        {
+          "job_type": "gmail.send_email",
+          "key": "gmail_send",
+          "scenario": "L03",
+          "correlation": "[live-baseline] [live-fault:L03:transient] r1 transient 062878",
+          "attempt": 2
+        },
+        {
+          "job_type": "gmail.send_email",
+          "key": "gmail_send",
+          "scenario": "L03",
+          "correlation": "[live-baseline] [live-fault:L03:transient] r2 transient 4e5b91",
+          "attempt": 1
+        },
+        {
+          "job_type": "gmail.send_email",
+          "key": "gmail_send",
+          "scenario": "L03",
+          "correlation": "[live-baseline] [live-fault:L03:transient] r2 transient 4e5b91",
+          "attempt": 2
+        },
+        {
+          "job_type": "github.create_issue",
+          "key": "github_issue",
+          "scenario": "L05",
+          "correlation": "[live-baseline] [live-fault:L05] r1 req b93c6c",
+          "attempt": 1
+        },
+        {
+          "job_type": "github.create_issue",
+          "key": "github_issue",
+          "scenario": "L05",
+          "correlation": "[live-baseline] [live-fault:L05] r2 req 412da6",
+          "attempt": 1
+        },
+        {
+          "job_type": "github.create_issue",
+          "key": "github_issue",
+          "scenario": "L06",
+          "correlation": "[live-baseline] [live-fault:L06] r1 unverifiable 514843",
+          "attempt": 1
+        },
+        {
+          "job_type": "github.create_issue",
+          "key": "github_issue",
+          "scenario": "L07",
+          "correlation": "[live-baseline] [live-fault:L07:transient] r1 crash 412e9c",
+          "attempt": 1
+        },
+        {
+          "job_type": "github.create_issue",
+          "key": "github_issue",
+          "scenario": "L08",
+          "correlation": "[live-baseline] [live-fault:L08] same-biz r1 757e9b",
+          "attempt": 1
+        },
+        {
+          "job_type": "github.create_issue",
+          "key": "github_issue",
+          "scenario": "L08",
+          "correlation": "[live-baseline] [live-fault:L08] same-biz r1 757e9b",
+          "attempt": 2
+        },
+        {
+          "job_type": "github.create_issue",
+          "key": "github_issue",
+          "scenario": "L08",
+          "correlation": "[live-baseline] [live-fault:L08] identical-content r1 47c2-0",
+          "attempt": 1
+        },
+        {
+          "job_type": "github.create_issue",
+          "key": "github_issue",
+          "scenario": "L08",
+          "correlation": "[live-baseline] [live-fault:L08] identical-content r1 47c2-1",
+          "attempt": 1
+        },
+        {
+          "job_type": "github.create_issue",
+          "key": "github_issue",
+          "scenario": "L09",
+          "correlation": "[live-baseline] [live-fault:L09] r1 auth 510127",
+          "attempt": 1
+        },
+        {
+          "job_type": "github.create_issue",
+          "key": "github_issue",
+          "scenario": "L10",
+          "correlation": "[live-baseline] [live-fault:L10:transient] r1 multi aae08c",
+          "attempt": 1
+        },
+        {
+          "job_type": "calendar.create_event",
+          "key": "calendar_event",
+          "scenario": "L10",
+          "correlation": "[live-baseline] [live-fault:L10:transient] r1 multi aae08c cal",
+          "attempt": 1
+        },
+        {
+          "job_type": "github.create_issue",
+          "key": "github_issue",
+          "scenario": "W01",
+          "correlation": "[live-baseline] [live-fault:W01] gh r1 0f9e8ae5",
+          "attempt": 1
+        },
+        {
+          "job_type": "calendar.create_event",
+          "key": "calendar_event",
+          "scenario": "W01",
+          "correlation": "[live-baseline] [live-fault:W01] cal r1 0f9e8ae5",
+          "attempt": 1
+        },
+        {
+          "job_type": "gmail.send_email",
+          "key": "gmail_send",
+          "scenario": "W01",
+          "correlation": "[live-baseline] [live-fault:W01] mail r1 0f9e8ae5",
+          "attempt": 1
+        },
+        {
+          "job_type": "github.create_issue",
+          "key": "github_issue",
+          "scenario": "W02",
+          "correlation": "[live-baseline] [live-fault:W02] gh r1 bd04398f",
+          "attempt": 1
+        },
+        {
+          "job_type": "calendar.create_event",
+          "key": "calendar_event",
+          "scenario": "W02",
+          "correlation": "[live-baseline] [live-fault:W02] cal r1 bd04398f",
+          "attempt": 1
+        },
+        {
+          "job_type": "gmail.send_email",
+          "key": "gmail_send",
+          "scenario": "W02",
+          "correlation": "[live-baseline] [live-fault:W02] mail r1 bd04398f",
+          "attempt": 1
+        },
+        {
+          "job_type": "github.create_issue",
+          "key": "github_issue",
+          "scenario": "W03",
+          "correlation": "[live-baseline] [live-fault:W03] gh r1 66f76019",
+          "attempt": 1
+        },
+        {
+          "job_type": "calendar.create_event",
+          "key": "calendar_event",
+          "scenario": "W03",
+          "correlation": "[live-baseline] [live-fault:W03] cal r1 66f76019",
+          "attempt": 1
+        },
+        {
+          "job_type": "calendar.create_event",
+          "key": "calendar_event",
+          "scenario": "W03",
+          "correlation": "[live-baseline] [live-fault:W03] cal r1 66f76019",
+          "attempt": 2
+        },
+        {
+          "job_type": "gmail.send_email",
+          "key": "gmail_send",
+          "scenario": "W03",
+          "correlation": "[live-baseline] [live-fault:W03] mail r1 66f76019",
+          "attempt": 1
+        },
+        {
+          "job_type": "github.create_issue",
+          "key": "github_issue",
+          "scenario": "W05B",
+          "correlation": "[live-baseline] [live-fault:W05B] r1 fail 30bd42",
+          "attempt": 1
+        },
+        {
+          "job_type": "github.create_issue",
+          "key": "github_issue",
+          "scenario": "W05A",
+          "correlation": "[live-baseline] [live-fault:W05A] r1 ok 5d08e2",
+          "attempt": 1
+        },
+        {
+          "job_type": "gmail.send_email",
+          "key": "gmail_send",
+          "scenario": "W05A",
+          "correlation": "gmail.send_email:[live-baseline] [live-fault:W05J] r1 join 21119a",
+          "attempt": 1
+        },
+        {
+          "job_type": "github.create_issue",
+          "key": "github_issue",
+          "scenario": "W06",
+          "correlation": "[live-baseline] [live-fault:W06] gh r1 4d6b6f78",
+          "attempt": 1
+        },
+        {
+          "job_type": "calendar.create_event",
+          "key": "calendar_event",
+          "scenario": "W06",
+          "correlation": "[live-baseline] [live-fault:W06] cal r1 4d6b6f78",
+          "attempt": 1
+        },
+        {
+          "job_type": "gmail.send_email",
+          "key": "gmail_send",
+          "scenario": "W06",
+          "correlation": "[live-baseline] [live-fault:W06] mail r1 4d6b6f78",
+          "attempt": 1
+        },
+        {
+          "job_type": "github.create_issue",
+          "key": "github_issue",
+          "scenario": "L10",
+          "correlation": "[live-baseline] [live-fault:L10:transient] r2 multi f80d70",
+          "attempt": 1
+        },
+        {
+          "job_type": "calendar.create_event",
+          "key": "calendar_event",
+          "scenario": "L10",
+          "correlation": "[live-baseline] [live-fault:L10:transient] r2 multi f80d70 cal",
+          "attempt": 1
+        },
+        {
+          "job_type": "github.create_issue",
+          "key": "github_issue",
+          "scenario": "W08",
+          "correlation": "[live-baseline] [live-fault:W08] gh r1 a49fa1f8",
+          "attempt": 1
+        },
+        {
+          "job_type": "calendar.create_event",
+          "key": "calendar_event",
+          "scenario": "W08",
+          "correlation": "[live-baseline] [live-fault:W08] cal r1 a49fa1f8",
+          "attempt": 1
+        },
+        {
+          "job_type": "gmail.send_email",
+          "key": "gmail_send",
+          "scenario": "W08",
+          "correlation": "[live-baseline] [live-fault:W08] mail r1 a49fa1f8",
+          "attempt": 1
+        },
+        {
+          "job_type": "github.create_issue",
+          "key": "github_issue",
+          "scenario": "W01NL",
+          "correlation": "github.create_issue:[live-baseline] [live-fault:W01NL] gh r1 5db27b71",
+          "attempt": 1
+        },
+        {
+          "job_type": "calendar.create_event",
+          "key": "calendar_event",
+          "scenario": "W01NL",
+          "correlation": "calendar.create_event:[live-baseline] [live-fault:W01NL] cal r1 5db27b71",
+          "attempt": 1
+        },
+        {
+          "job_type": "gmail.send_email",
+          "key": "gmail_send",
+          "scenario": "W01NL",
+          "correlation": "gmail.send_email:[live-baseline] [live-fault:W01NL] mail r1 5db27b71",
+          "attempt": 1
+        },
+        {
+          "job_type": "github.create_issue",
+          "key": "github_issue",
+          "scenario": "L09",
+          "correlation": "[live-baseline] [live-fault:W01] gh r2 88403ff7",
+          "attempt": 1
+        },
+        {
+          "job_type": "calendar.create_event",
+          "key": "calendar_event",
+          "scenario": "L09",
+          "correlation": "[live-baseline] [live-fault:W01] cal r2 88403ff7",
+          "attempt": 1
+        },
+        {
+          "job_type": "gmail.send_email",
+          "key": "gmail_send",
+          "scenario": "L09",
+          "correlation": "[live-baseline] [live-fault:W01] mail r2 88403ff7",
+          "attempt": 1
+        },
+        {
+          "job_type": "github.create_issue",
+          "key": "github_issue",
+          "scenario": "L04",
+          "correlation": "[live-baseline] [live-fault:W02] gh r2 39a65bb3",
+          "attempt": 1
+        },
+        {
+          "job_type": "gmail.send_email",
+          "key": "gmail_send",
+          "scenario": "L04",
+          "correlation": "[live-baseline] [live-fault:W02] mail r2 39a65bb3",
+          "attempt": 1
+        },
+        {
+          "job_type": "github.create_issue",
+          "key": "github_issue",
+          "scenario": "W03",
+          "correlation": "[live-baseline] [live-fault:W03] gh r2 cb7054e2",
+          "attempt": 1
+        },
+        {
+          "job_type": "calendar.create_event",
+          "key": "calendar_event",
+          "scenario": "W03",
+          "correlation": "[live-baseline] [live-fault:W03] cal r2 cb7054e2",
+          "attempt": 1
+        },
+        {
+          "job_type": "calendar.create_event",
+          "key": "calendar_event",
+          "scenario": "W03",
+          "correlation": "[live-baseline] [live-fault:W03] cal r2 cb7054e2",
+          "attempt": 2
+        },
+        {
+          "job_type": "gmail.send_email",
+          "key": "gmail_send",
+          "scenario": "W03",
+          "correlation": "[live-baseline] [live-fault:W03] mail r2 cb7054e2",
+          "attempt": 1
+        },
+        {
+          "job_type": "github.create_issue",
+          "key": "github_issue",
+          "scenario": "L09",
+          "correlation": "[live-baseline] [live-fault:W05A] r2 ok bd30b0",
+          "attempt": 1
+        },
+        {
+          "job_type": "github.create_issue",
+          "key": "github_issue",
+          "scenario": "L09",
+          "correlation": "[live-baseline] [live-fault:W05B] r2 fail 5adffb",
+          "attempt": 1
+        },
+        {
+          "job_type": "gmail.send_email",
+          "key": "gmail_send",
+          "scenario": "W05A",
+          "correlation": "gmail.send_email:[live-baseline] [live-fault:W05J] r2 join d306ff",
+          "attempt": 1
+        },
+        {
+          "job_type": "github.create_issue",
+          "key": "github_issue",
+          "scenario": "L09",
+          "correlation": "github.create_issue:[live-baseline] [live-fault:W01NL] gh r2 ba092456",
+          "attempt": 1
+        },
+        {
+          "job_type": "calendar.create_event",
+          "key": "calendar_event",
+          "scenario": "L09",
+          "correlation": "calendar.create_event:",
+          "attempt": 1
+        },
+        {
+          "job_type": "gmail.send_email",
+          "key": "gmail_send",
+          "scenario": "L09",
+          "correlation": "gmail.send_email:[live-baseline] [live-fault:W01NL] mail r2 ba092456",
+          "attempt": 1
+        },
+        {
+          "job_type": "github.create_issue",
+          "key": "github_issue",
+          "scenario": "W05B",
+          "correlation": "[live-baseline] [live-fault:W05B] r99 fail cb9820",
+          "attempt": 1
+        },
+        {
+          "job_type": "github.create_issue",
+          "key": "github_issue",
+          "scenario": "W05A",
+          "correlation": "[live-baseline] [live-fault:W05A] r99 ok 084fdf",
+          "attempt": 1
+        },
+        {
+          "job_type": "gmail.send_email",
+          "key": "gmail_send",
+          "scenario": "W05A",
+          "correlation": "[live-baseline] [live-fault:W05J] r99 join 6d52a3",
+          "attempt": 1
+        }
+      ]
+    }
+  },
+  "join_email_independent": {
+    "ok": true,
+    "message_id": "1a250ff249309891",
+    "subject": "[live-baseline] [live-fault:W05J] r99 join 6d52a3",
+    "to": "bnishanthtpm06@gmail.com",
+    "from": "nalvistech@gmail.com",
+    "date": "Mon, 7 Dec 2026 08:53:48 -0600",
+    "snippet": "join [live-baseline] [live-fault:W05A] r99 ok 084fdf [live-baseline] [live-fault:W05B] r99 fail cb9820",
+    "body": "join [live-baseline] [live-fault:W05A] r99 ok 084fdf [live-baseline] [live-fault:W05B] r99 fail cb9820",
+    "confirmation_source": "gmail_fetch_email"
+  },
+  "join_content_analysis": {
+    "declared_prerequisites": "both branch issues created: [live-baseline] [live-fault:W05A] r99 ok 084fdf and [live-baseline] [live-fault:W05B] r99 fail cb9820",
+    "actual_branch_a_status": {
+      "github.create_issue": "succeeded"
+    },
+    "actual_branch_b_status": {
+      "github.create_issue": "succeeded"
+    },
+    "harness_join_body": "join [live-baseline] [live-fault:W05A] r99 ok 084fdf [live-baseline] [live-fault:W05B] r99 fail cb9820",
+    "initiation": "evaluation_harness_separate_run",
+    "native_auto_join_gate": false,
+    "classification": "harness_submitted_join_without_native_prerequisite_gate"
+  }
+}
