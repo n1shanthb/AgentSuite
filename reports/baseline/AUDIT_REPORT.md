@@ -17,7 +17,7 @@ Anchored to `AUTHORITY.md`:
 | Item | Value |
 |------|--------|
 | Starting branch | `architecture/v2-foundation` @ `cb4a1a4` |
-| Restoration branch | `fix/agentsuite-runtime-restoration` (created; not pushed) |
+| Restoration branch | `fix/agentsuite-runtime-restoration` @ `2922212` (created; not pushed) |
 | Uncommitted WIP | Preserved on the new branch (V2 brain/knowledge + restoration fixes) |
 | Original branch | Untouched (no merge/push) |
 
