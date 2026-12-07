@@ -6,7 +6,7 @@ Ingest a company knowledge graph → split into product workspaces → run speci
 
 This is an **operations console**, not a chatbot. Agents are specialized executors; claims without machine-checkable evidence do not pass.
 
-> Authority contract: [`AUTHORITY.md`](AUTHORITY.md) · Deep dives: [`docs/FEATURES.md`](docs/FEATURES.md) · [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) · [`docs/SETUP.md`](docs/SETUP.md)
+> Authority contract: [`docs/AUTHORITY_CONTRACT.md`](docs/AUTHORITY_CONTRACT.md) · Deep dives: [`docs/FEATURES.md`](docs/FEATURES.md) · [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) · [`docs/SETUP.md`](docs/SETUP.md)
 
 ---
 
