@@ -39,8 +39,8 @@ Domain engine lives in `portable_core` (`aip.*`).
 |-----|--------|------------|-------------|
 | P0 | Host Postgres auth failed with compose credentials on `127.0.0.1:5432` | On this Windows/Docker Desktop host, `127.0.0.1:5432` and `localhost:5432` reach **different** Postgres servers (SSL probe `S` vs `N`) | **Fixed** — DSNs prefer `localhost`; documented in `.env.example`, `config.py`, `docs/SETUP.md` |
 | P0 | `.env` `DATABASE_URL` pointed at SQLite while sync URL was Postgres | Stale local config drift | **Fixed** locally in `.env` (gitignored) |
-| P0 | OpenRouter LLM returns `401 User not found` | Invalid/expired `OPENROUTER_API_KEY`; `OPENAI_API_KEY` empty | **Blocker documented** — not fabricated as working |
-| P0 | Gmail OAuth refresh fails (`400` / expired refresh token) | Stale `GMAIL_REFRESH_TOKEN` | **Blocker documented** — re-consent required |
+| P0 | OpenRouter LLM returns `401 User not found` | Invalid/expired `OPENROUTER_API_KEY` | **Cleared** — key recharged/replaced; free-text Director OK |
+| P0 | Gmail OAuth refresh fails (`400` / expired refresh token) | Stale `GMAIL_REFRESH_TOKEN` | **Cleared** — `google_oauth_consent.py --write-env --verify` |
 | P1 | Director test failed when LLM configured but broken | On LLM exception, notes lacked refuse-closed language | **Fixed** — fail-closed notes in `director/router.py` |
 | P1 | Calendar integration reported `healthy` while sharing failed Gmail OAuth | Smoke console payload ignored Gmail OAuth error for calendar | **Fixed** — calendar marked `degraded` when Gmail OAuth fails |
 | P1 | Frontend hydrate had no error path (infinite “Loading console…”) | `hydrate()` rejection left `hydrated=false` forever | **Fixed** — error + retry UI in `App.tsx` |
@@ -60,16 +60,16 @@ Domain engine lives in `portable_core` (`aip.*`).
 
 ## Agent and connector capability matrix
 
-| Specialization | Synthesized | Routed (structured plan) | Live mutate | Validated | Notes |
-|----------------|-------------|--------------------------|-------------|-----------|-------|
-| GitHub Issue Manager | Yes | Yes | **Yes** (`analytics-resume` #16/#17/#18) | PASS | Sandbox repo |
-| GitHub PR Reviewer | Yes | Yes | **Yes** (PR #15 review) | PASS | App-installed `nalvis-landing` |
-| GitHub CI/CD | Yes | Yes | **Yes** (workflow file commit) | PASS | Required HIL approve |
-| Jira Sync | Yes | Yes | **Yes** (`SCRUM-8`) | PASS | Atlassian MCP |
-| Gmail Comms | Yes | Skipped in smoke when degraded | **No** | N/A | OAuth blocker |
-| Calendar Scheduler | Yes | Attempted | **Failed** | FAIL | Same OAuth |
-| Validation Agent | Yes | Auto after writes | N/A (read-only) | PASS/FAIL emitted | Independent evidence reads observed in worker logs |
-| Director | Routing component (not catalog stamp) | Free-text blocked by LLM 401; structured plan OK | N/A | N/A | Refuse-closed without LLM |
+| Specialization | Synthesized | Routed | Live mutate | Validated | Notes |
+|----------------|-------------|--------|-------------|-----------|-------|
+| GitHub Issue Manager | Yes | Plan + LLM free-text | **Yes** | PASS | Incl. Temporal free-text run → issue #20 |
+| GitHub PR Reviewer | Yes | Plan | **Yes** | PASS | App-installed `nalvis-landing` |
+| GitHub CI/CD | Yes | Plan | **Yes** | PASS | HIL approve path |
+| Jira Sync | Yes | Plan | **Yes** | PASS | Atlassian MCP |
+| Gmail Comms | Yes | Plan | **Yes** | PASS | After OAuth renew |
+| Calendar Scheduler | Yes | Plan | **Yes** create+update | PASS | After OAuth renew |
+| Validation Agent | Yes | Auto after writes | N/A (read-only) | PASS | Independent provider GETs in worker logs |
+| Director | Code router | Free-text LLM + plan | N/A | N/A | Live Temporal empty-plan run succeeded |
 
 Unsupported stubs from richer KGs (Notion/Slack) remain non-executable when inventory mentions them.
 
@@ -117,14 +117,13 @@ Merged from [Audit frontend tests docs](e5146247-1fa4-4373-9558-47d9d7054e98) an
 
 ## Known limitations / unresolved blockers
 
-1. Valid OpenAI or OpenRouter key required for free-text Director / LLM synthesis proof
-2. Gmail refresh token must be renewed for Gmail + Calendar live writes
-3. Title-level duplicate GitHub issues are not suppressed across runs
-4. Do not declare Gmail/Calendar/LLM free-text routing as operational until blockers cleared
-5. Competing Postgres on `127.0.0.1:5432` may still confuse tools that hardcode that host
-6. `AUTHORITY.md` remains gitignored — share privately or publish a surrogate for new clones
-7. No committed Python lockfile / CI to catch frontend or spine regressions automatically
+1. Title-level duplicate GitHub issues are not suppressed across runs
+2. Competing Postgres on `127.0.0.1:5432` may still confuse tools that hardcode that host
+3. `AUTHORITY.md` remains gitignored — share privately or publish a surrogate for new clones
+4. No committed Python lockfile / CI to catch frontend or spine regressions automatically
+5. Write-activity Temporal retries lack connector-level idempotency (gap, not fixed this milestone)
+6. Agents SDK LLM path can theoretically double-write if tool output is unparseable (gap)
 
 ## Operational verdict
 
-**Partially operational baseline restored.** Infrastructure, control plane, worker, KG→agents, GitHub+Jira durable runs with HIL and validation work on sandbox resources. Gmail/Calendar and live LLM routing remain explicitly blocked.
+**V1 runtime baseline operational on sandbox resources.** Infra, control plane, worker, KG→agents, Director free-text LLM routing, GitHub/Jira/Gmail/Calendar live mutations, HIL, and independent validation all verified (`ship_smoke` `ok: true`). Remaining items are reproducibility/reliability gaps, not startup blockers.

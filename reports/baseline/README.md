@@ -14,14 +14,15 @@ This directory holds evidence from the restoration milestone. Measurements and o
 |------|--------|
 | Docker infra (Postgres/Redis/Temporal) | **OK** after DSN host fix |
 | API + Temporal worker | **OK** |
-| KG ingest → agent synthesis | **OK** (7 executable + Validation) |
+| KG ingest → agent synthesis | **OK** |
 | GitHub issue / PR review / CI workflow | **Live PASS** on sandbox repos |
-| Jira create ticket | **Live PASS** (`SCRUM-8`) |
-| Gmail / Calendar writes | **Blocked** — OAuth refresh token expired |
-| Director free-text LLM routing | **Blocked** — OpenRouter `401 User not found` |
+| Jira create ticket | **Live PASS** |
+| Gmail / Calendar writes | **Live PASS** (OAuth renewed) |
+| Director free-text LLM routing | **Live OK** (OpenRouter key valid) |
 | HIL approve / deny | **OK** |
-| Independent validation | **PASS/FAIL observed** |
+| Independent validation | **PASS** observed on live mutations |
 | Frontend ops console | **Loads Live API** (`VITE_API_MODE=http`) |
+| Full `ship_smoke.py` | **`ok: true`** — see `ship-latest-complete.json` |
 
 ## Reports in this folder
 

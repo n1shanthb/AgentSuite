@@ -1,0 +1,222 @@
+{
+  "started_at": "20261207T040717Z",
+  "goal": "goalship",
+  "steps": [
+    {
+      "ingest": {
+        "id": "ctx-af4b1fe1df3d",
+        "workspaceIds": [
+          "ws-analytics"
+        ]
+      }
+    },
+    {
+      "plan_job_types": [
+        "github.create_issue",
+        "github.review_pr",
+        "calendar.create_event",
+        "gmail.send_email",
+        "jira.create_ticket"
+      ]
+    },
+    {
+      "start_run": {
+        "id": "b7ecdc1f-45fe-4477-a0bd-7a6e12e95ca0",
+        "temporalWorkflowId": "company-run-b7ecdc1f-45fe-4477-a0bd-7a6e12e95ca0"
+      }
+    },
+    {
+      "calendar_update_run": "1fbdaa43-55d2-4ade-adcb-c49c55872a42"
+    },
+    {
+      "jobs": [
+        {
+          "id": "e6074e70-e204-4c00-9dbf-88ec35ebad28",
+          "jobType": "jira.create_ticket",
+          "status": "succeeded",
+          "evidence": {
+            "refs": {
+              "issue_key": "SCRUM-9",
+              "browse_url": "https://jira.atlassian.com/browse/SCRUM-9",
+              "project_key": "SCRUM"
+            },
+            "jobType": "jira.create_ticket",
+            "job_type": "jira.create_ticket",
+            "collectedAt": "2026-12-07T04:07:52.977111+00:00"
+          }
+        },
+        {
+          "id": "8ba8a553-89c1-4242-a402-2959077dc6ac",
+          "jobType": "gmail.send_email",
+          "status": "succeeded",
+          "evidence": {
+            "refs": {
+              "thread_id": "1a24eafb41b2e261",
+              "message_id": "1a24eafb41b2e261"
+            },
+            "jobType": "gmail.send_email",
+            "job_type": "gmail.send_email",
+            "collectedAt": "2026-12-07T04:07:49.570991+00:00"
+          }
+        },
+        {
+          "id": "4cc0683c-bff2-4dec-9790-5e25c5910007",
+          "jobType": "calendar.create_event",
+          "status": "succeeded",
+          "evidence": {
+            "refs": {
+              "event_id": "o8gd64qmjdadv34vaeunpm39qo",
+              "html_link": "https://www.google.com/calendar/event?eid=bzhnZDY0cW1qZGFkdjM0dmFldW5wbTM5cW8gbmFsdmlzdGVjaEBt",
+              "calendar_id": "primary"
+            },
+            "jobType": "calendar.create_event",
+            "job_type": "calendar.create_event",
+            "collectedAt": "2026-12-07T04:07:45.630784+00:00"
+          }
+        },
+        {
+          "id": "9e4195d7-e236-4674-9ed5-6fb296ab6823",
+          "jobType": "github.review_pr",
+          "status": "succeeded",
+          "evidence": {
+            "refs": {
+              "repo": "n1shanthb/nalvis-landing",
+              "pr_url": "https://github.com/n1shanthb/nalvis-landing/pull/15#pullrequestreview-6215505216",
+              "review_id": "6215505216",
+              "pull_number": "15"
+            },
+            "jobType": "github.review_pr",
+            "job_type": "github.review_pr",
+            "collectedAt": "2026-12-07T04:07:43.579193+00:00"
+          }
+        },
+        {
+          "id": "6d793f96-5ab1-4b18-8232-08b725262576",
+          "jobType": "github.create_issue",
+          "status": "succeeded",
+          "evidence": {
+            "refs": {
+              "repo": "n1shanthb/analytics-resume",
+              "issue_url": "https://github.com/n1shanthb/analytics-resume/issues/19",
+              "issue_number": "19"
+            },
+            "jobType": "github.create_issue",
+            "job_type": "github.create_issue",
+            "collectedAt": "2026-12-07T04:07:41.516430+00:00"
+          }
+        },
+        {
+          "id": "ea2d9e50-4b6f-40f4-8a7a-b2163c17473c",
+          "jobType": "calendar.update_event",
+          "status": "succeeded",
+          "evidence": {
+            "refs": {
+              "event_id": "o8gd64qmjdadv34vaeunpm39qo",
+              "calendar_id": "primary"
+            },
+            "jobType": "calendar.update_event",
+            "job_type": "calendar.update_event",
+            "collectedAt": "2026-12-07T04:07:59.996603+00:00"
+          }
+        }
+      ],
+      "validations": [
+        {
+          "jobType": "jira.create_ticket",
+          "verdict": "PASS"
+        },
+        {
+          "jobType": "gmail.send_email",
+          "verdict": "PASS"
+        },
+        {
+          "jobType": "calendar.create_event",
+          "verdict": "PASS"
+        },
+        {
+          "jobType": "github.review_pr",
+          "verdict": "PASS"
+        },
+        {
+          "jobType": "github.create_issue",
+          "verdict": "PASS"
+        }
+      ]
+    }
+  ],
+  "dod": {
+    "1_llm_freetext": true,
+    "3_ingest_agents": {
+      "agent_count": 12,
+      "unsupported": [
+        "notion",
+        "slack"
+      ]
+    },
+    "8_cross_system_planned": true,
+    "4_github_two_types": true,
+    "5_jira": true,
+    "6_calendar": true,
+    "6b_calendar_update": true,
+    "7_gmail": true,
+    "8_cross_system": true,
+    "9_last_successful_call": true
+  },
+  "ok": true,
+  "llm": {
+    "configured": true,
+    "key_source": "openrouter",
+    "key_prefix": "sk-or-v1\u2026",
+    "jobs": [
+      {
+        "job_type": "github.create_issue",
+        "agent_id": "agt-gh",
+        "rationale": "The objective requires creating a GitHub issue, which is directly supported by the GitHubIssueManagerAgent."
+      }
+    ],
+    "notes": []
+  },
+  "integrations_health": {
+    "ok": true,
+    "integrations": [
+      {
+        "name": "github",
+        "status": "healthy",
+        "lastSuccessfulCallAt": null
+      },
+      {
+        "name": "jira",
+        "status": "healthy",
+        "lastSuccessfulCallAt": null
+      },
+      {
+        "name": "gmail",
+        "status": "healthy",
+        "lastSuccessfulCallAt": null
+      },
+      {
+        "name": "calendar",
+        "status": "healthy",
+        "lastSuccessfulCallAt": null
+      }
+    ]
+  },
+  "integrations_after": [
+    {
+      "name": "github",
+      "lastSuccessfulCallAt": "2026-12-07T04:07:43.583347+00:00"
+    },
+    {
+      "name": "jira",
+      "lastSuccessfulCallAt": "2026-12-07T04:07:52.981358+00:00"
+    },
+    {
+      "name": "gmail",
+      "lastSuccessfulCallAt": "2026-12-07T04:07:49.575709+00:00"
+    },
+    {
+      "name": "calendar",
+      "lastSuccessfulCallAt": "2026-12-07T04:08:00.002948+00:00"
+    }
+  ]
+}

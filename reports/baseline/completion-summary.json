@@ -1,0 +1,33 @@
+{
+  "captured_at": "2026-12-07T04:08:20.608334+00:00",
+  "ship_ok": true,
+  "dod": {
+    "1_llm_freetext": true,
+    "3_ingest_agents": {
+      "agent_count": 12,
+      "unsupported": [
+        "notion",
+        "slack"
+      ]
+    },
+    "8_cross_system_planned": true,
+    "4_github_two_types": true,
+    "5_jira": true,
+    "6_calendar": true,
+    "6b_calendar_update": true,
+    "7_gmail": true,
+    "8_cross_system": true,
+    "9_last_successful_call": true
+  },
+  "blockers_cleared": [
+    "openrouter_llm",
+    "gmail_oauth",
+    "calendar_oauth"
+  ],
+  "remaining_gaps": [
+    "write_activity_retry_idempotency",
+    "agents_sdk_double_execute_risk",
+    "authority_md_gitignored",
+    "no_python_lockfile_or_ci"
+  ]
+}
