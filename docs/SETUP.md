@@ -36,7 +36,7 @@ Edit `.env` with your credentials. Minimum for a live spine:
 | `TEMPORAL_HOST` | Temporal gRPC (`127.0.0.1:7233`) |
 | `GITHUB_APP_ID`, `GITHUB_APP_INSTALLATION_ID`, `GITHUB_APP_PRIVATE_KEY_PATH` | GitHub App writes |
 | `GMAIL_CLIENT_ID`, `GMAIL_CLIENT_SECRET`, `GMAIL_REFRESH_TOKEN`, `GMAIL_USER` | Gmail / Calendar |
-| `OPENROUTER_API_KEY` or `OPENAI_API_KEY` | LLM (set `LLM_MODE=litellm` for live routing) |
+| `OPENROUTER_API_KEY` or `OPENAI_API_KEY` | LLM (live paths activate when a key is present; `LLM_MODE` is unused) |
 | `SMOKE_GITHUB_OWNER`, `SMOKE_GITHUB_REPO`, `SMOKE_GITHUB_APP_REPO` | Smoke / App write targets |
 
 Never commit `.env`. See `.env.example` for the full catalog.
