@@ -1,6 +1,6 @@
 # Benchmark readiness assessment — `agentsuite-live-baseline-v1.1`
 
-**Exact commit:** *(filled at tag time; see `git rev-parse agentsuite-live-baseline-v1.1`)*  
+**Exact commit:** `0a33763` (docs evidence-hardening; parent harness fix `7aabf78`) — confirm with `git rev-parse agentsuite-live-baseline-v1.1`  
 **Preserved prior tag:** `agentsuite-live-baseline-v1` (unchanged)  
 **App under test:** `8cc69cd` (`agentsuite-baseline-v1`) — **no application behavior changes**  
 **Nature:** Evidence hardening + portable benchmark packaging only  
