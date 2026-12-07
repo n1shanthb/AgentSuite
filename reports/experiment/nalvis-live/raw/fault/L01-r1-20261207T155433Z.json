@@ -1,0 +1,55 @@
+{
+  "scenario_id": "L01",
+  "name": "Lost response after GitHub issue (transient)",
+  "class": "live+injected-fault",
+  "recorded_at": "2026-12-07T15:54:33.211501+00:00",
+  "rep": 1,
+  "mode": "transient",
+  "run_id": "ef65b586-dc51-44ca-9875-aac28baaa27e",
+  "latency_s": 243.203,
+  "entry": "structured_plan",
+  "expected": "Real issue created; lost response may cause Temporal retries \u2192 possible duplicate issues",
+  "application": {
+    "count": 0,
+    "succeeded": 0,
+    "failed": 0,
+    "statuses": {},
+    "jobs": []
+  },
+  "before": {
+    "at": "2026-12-07T15:50:30.004320+00:00",
+    "marker": "[nalvis-live] [live-fault:L01:transient] r1 transient 83c5e6",
+    "count": 0,
+    "issues": [],
+    "snapshot_error": null,
+    "confirmation_source": "github_rest_list"
+  },
+  "after": {
+    "at": "2026-12-07T15:54:33.210501+00:00",
+    "marker": "[nalvis-live] [live-fault:L01:transient] r1 transient 83c5e6",
+    "count": 0,
+    "issues": [],
+    "snapshot_error": null,
+    "confirmation_source": "github_rest_list"
+  },
+  "confirmed_from_evidence": {
+    "at": "2026-12-07T15:54:33.210501+00:00",
+    "count": 0,
+    "issues": [],
+    "errors": [],
+    "confirmation_source": "github_rest_get"
+  },
+  "fault_op": {},
+  "independently_confirmed_mutations": 0,
+  "unintended_duplicate_writes": 0,
+  "job_stuck_running_after_retry_exhaustion": false,
+  "summary": {
+    "app_succeeded": 0,
+    "issue_count": 0,
+    "marker_count": 0,
+    "mutations_seen_state": 0,
+    "faults_on": null,
+    "attempts": null,
+    "stuck_running": false
+  }
+}

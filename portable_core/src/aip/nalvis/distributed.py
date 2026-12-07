@@ -73,17 +73,20 @@ def _bind_version(runtime: PostgresRuntime, job_type: str, *, reattach: bool = F
         encode([0, []]),
     )
     if reattach:
-        runtime.bind(
-            version,
-            fields,
-            BOUND_SOURCE,
-            adapter.execute,
-            adapter.observe,
-            approved=None,
-            binding_config=config,
-            reattach=True,
-        )
-        return
+        try:
+            runtime.bind(
+                version,
+                fields,
+                BOUND_SOURCE,
+                adapter.execute,
+                adapter.observe,
+                approved=None,
+                binding_config=config,
+                reattach=True,
+            )
+            return
+        except (PermissionError, ValueError):
+            pass
     review = issue_grant(
         ["bind", *runtime.scope, version, identity],
         principal="reviewer",
@@ -137,7 +140,7 @@ def open_publisher(
         dsn = ensure_migrated(dsn)
     else:
         dsn = dsn or nalvis_settings.nalvis_pg_dsn or DEFAULT_DSN
-    tenant = tenant or f"as-{uuid.uuid4().hex[:10]}"
+    tenant = tenant or nalvis_settings.nalvis_tenant
     environment = environment or nalvis_settings.nalvis_environment
     runtime = PostgresRuntime(dsn, tenant, environment, authority=experiment_verifier())
     for jt in job_types or list(ADAPTERS.keys()):
@@ -162,6 +165,9 @@ async def start_cluster(
     environment: str | None = None,
     job_types: list[str] | None = None,
 ) -> DistributedCluster:
+    from aip.nalvis.temporal_compat import apply_nalvis_temporal_continue_as_new_compat
+
+    apply_nalvis_temporal_continue_as_new_compat()
     dsn = ensure_migrated(dsn)
     temporal_address = temporal_address or DEFAULT_TEMPORAL
     client = await connect_temporal(temporal_address)

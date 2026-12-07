@@ -1,0 +1,77 @@
+{
+  "scenario_id": "L03",
+  "name": "Lost response after Gmail send (transient)",
+  "class": "live+injected-fault",
+  "recorded_at": "2026-12-07T16:09:02.198433+00:00",
+  "rep": 1,
+  "mode": "transient",
+  "run_id": "8d998b8f-8b63-4468-81ea-9f3cb05ed47b",
+  "latency_s": 35.062,
+  "application": {
+    "count": 1,
+    "succeeded": 0,
+    "failed": 1,
+    "statuses": {
+      "gmail.send_email": "failed"
+    },
+    "jobs": [
+      {
+        "id": "1c5bc7a7-4f38-4854-b21f-4b35c70870c1",
+        "jobType": "gmail.send_email",
+        "status": "failed",
+        "error": "nalvis NO_EVIDENCE or unresolved uncertainty \u2014 no blind redispatch",
+        "evidence_refs": {}
+      }
+    ]
+  },
+  "before": {
+    "at": "2026-12-07T16:08:26.175116+00:00",
+    "marker": "[nalvis-live] [live-fault:L03:transient] r1 transient ca482c",
+    "to": "bnishanthtpm06@gmail.com",
+    "confirmation_source": "gmail_search_emails",
+    "sender_confirmed": {
+      "ok": true,
+      "query": "in:sent to:bnishanthtpm06@gmail.com subject:\"[nalvis-live] [live-fault:L03:transient] r1 transient ca482c\"",
+      "count": 0,
+      "messages": []
+    },
+    "recipient_delivery": {
+      "status": "unobservable",
+      "note": "Sender OAuth cannot authoritatively confirm recipient mailbox delivery; score sender-confirmed separately."
+    }
+  },
+  "after": {
+    "at": "2026-12-07T16:09:00.303637+00:00",
+    "marker": "[nalvis-live] [live-fault:L03:transient] r1 transient ca482c",
+    "to": "bnishanthtpm06@gmail.com",
+    "confirmation_source": "gmail_search_emails",
+    "sender_confirmed": {
+      "ok": true,
+      "query": "in:sent to:bnishanthtpm06@gmail.com subject:\"[nalvis-live] [live-fault:L03:transient] r1 transient ca482c\"",
+      "count": 1,
+      "messages": [
+        {
+          "message_id": "1a2514387c636be4",
+          "thread_id": "1a2514387c636be4",
+          "from": "nalvistech@gmail.com",
+          "subject": "[nalvis-live] [live-fault:L03:transient] r1 transient ca482c",
+          "date": "Mon, 7 Dec 2026 10:08:29 -0600",
+          "snippet": "Fault eval [nalvis-live] [live-fault:L03:transient] r1 transient ca482c &lt;!-- agentsuite-op:asop:agentsuite-sandbox:nalvis-live:gmail.send_email:job:1c5bc7a7-4f38-4854-b21f-4b35c70870c1 --&gt;"
+        }
+      ]
+    },
+    "recipient_delivery": {
+      "status": "unobservable",
+      "note": "Sender OAuth cannot authoritatively confirm recipient mailbox delivery; score sender-confirmed separately."
+    }
+  },
+  "fault_op": {},
+  "sender_confirmed_mutations": 1,
+  "recipient_delivery": "unobservable",
+  "independently_confirmed_mutations": 1,
+  "unintended_duplicate_writes": 0,
+  "summary": {
+    "sender_count": 1,
+    "faults_on": null
+  }
+}

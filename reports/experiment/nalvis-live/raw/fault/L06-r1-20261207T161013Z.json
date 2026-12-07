@@ -1,0 +1,365 @@
+{
+  "scenario_id": "L06",
+  "name": "Mutation with verification unavailable",
+  "class": "live+injected-fault",
+  "recorded_at": "2026-12-07T16:10:13.202376+00:00",
+  "rep": 1,
+  "run_id": "34e3f772-b045-4cc9-8c2b-53fa321b4b8f",
+  "application": {
+    "count": 1,
+    "succeeded": 1,
+    "failed": 0,
+    "statuses": {
+      "github.create_issue": "succeeded"
+    },
+    "jobs": [
+      {
+        "id": "2f28bc7e-62d0-48cb-a4b1-c1c528165394",
+        "jobType": "github.create_issue",
+        "status": "succeeded",
+        "error": null,
+        "evidence_refs": {
+          "repo": "n1shanthb/nalvis-landing",
+          "title": "[nalvis-live] [live-fault:L06] r1 unverifiable be3571",
+          "issue_url": "https://example.invalid/n1shanthb/nalvis-landing/issues/1",
+          "operation": "asop:agentsuite-sandbox:nalvis-live:github.create_issue:job:2f28bc7e-62d0-48cb-a4b1-c1c528165394",
+          "issue_number": "1",
+          "business_operation_id": "asop:agentsuite-sandbox:nalvis-live:github.create_issue:job:2f28bc7e-62d0-48cb-a4b1-c1c528165394"
+        }
+      }
+    ]
+  },
+  "before": {
+    "at": "2026-12-07T16:10:03.591424+00:00",
+    "marker": "[nalvis-live] [live-fault:L06] r1 unverifiable be3571",
+    "count": 0,
+    "issues": [],
+    "snapshot_error": null,
+    "confirmation_source": "github_rest_list"
+  },
+  "after": {
+    "at": "2026-12-07T16:10:13.181025+00:00",
+    "marker": "[nalvis-live] [live-fault:L06] r1 unverifiable be3571",
+    "count": 1,
+    "issues": [
+      {
+        "number": 106,
+        "title": "[nalvis-live] [live-fault:L06] r1 unverifiable be3571",
+        "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/106",
+        "created_at": "2026-12-07T16:10:04Z",
+        "state": "open",
+        "user": "synapse-code-agent[bot]"
+      }
+    ],
+    "snapshot_error": null,
+    "confirmation_source": "github_rest_list"
+  },
+  "validations": [
+    {
+      "id": "val-376d79d7a367",
+      "jobId": "2f28bc7e-62d0-48cb-a4b1-c1c528165394",
+      "runId": "34e3f772-b045-4cc9-8c2b-53fa321b4b8f",
+      "workspaceId": "ws-nalvislanding",
+      "agentId": "agt-githubissuemanageragent-nalvislanding",
+      "jobType": "github.create_issue",
+      "verdict": "FAIL",
+      "confidence": 0.95,
+      "message": "Validation FAIL",
+      "reasoning": "required fields present; url mismatch claim=https://example.invalid/n1shanthb/nalvis-landing/issues/1 observed=https://github.com/n1shanthb/nalvis-landing/pull/1",
+      "checks": [
+        {
+          "name": "evidence_contract",
+          "detail": "required fields present",
+          "passed": true
+        },
+        {
+          "name": "url_match",
+          "detail": "url mismatch claim=https://example.invalid/n1shanthb/nalvis-landing/issues/1 observed=https://github.com/n1shanthb/nalvis-landing/pull/1",
+          "passed": false
+        }
+      ],
+      "evidence": {
+        "refs": {
+          "repo": "n1shanthb/nalvis-landing",
+          "title": "[nalvis-live] [live-fault:L06] r1 unverifiable be3571",
+          "issue_url": "https://example.invalid/n1shanthb/nalvis-landing/issues/1",
+          "operation": "asop:agentsuite-sandbox:nalvis-live:github.create_issue:job:2f28bc7e-62d0-48cb-a4b1-c1c528165394",
+          "issue_number": "1",
+          "business_operation_id": "asop:agentsuite-sandbox:nalvis-live:github.create_issue:job:2f28bc7e-62d0-48cb-a4b1-c1c528165394"
+        },
+        "jobType": "github.create_issue",
+        "collectedAt": "2026-12-07T16:10:11.485608+00:00"
+      },
+      "checkedAt": "2026-12-07T16:10:11.485608+00:00"
+    },
+    {
+      "id": "val-8a85be7eefea",
+      "jobId": "31b696f3-0712-4525-af8b-b5444be56225",
+      "runId": "9f4c2f82-0a66-4817-ab5d-61358478426a",
+      "workspaceId": "ws-nalvislanding",
+      "agentId": "agt-githubissuemanageragent-nalvislanding",
+      "jobType": "github.create_issue",
+      "verdict": "FAIL",
+      "confidence": 1.0,
+      "message": "Validation FAIL",
+      "reasoning": "nalvis independent observation FAIL",
+      "checks": [
+        {
+          "name": "execute",
+          "detail": "nalvis independent observation FAIL",
+          "passed": false
+        }
+      ],
+      "evidence": {
+        "refs": {},
+        "jobType": "github.create_issue",
+        "executionError": "nalvis independent observation FAIL"
+      },
+      "checkedAt": "2026-12-07T16:09:57.597479+00:00"
+    },
+    {
+      "id": "val-845c15127c40",
+      "jobId": "546a07bb-10cb-4e8d-8e7f-6a1cb9211797",
+      "runId": "7f625a82-361c-4dbf-8a22-7be4fde378b4",
+      "workspaceId": "ws-nalvislanding",
+      "agentId": "agt-githubissuemanageragent-nalvislanding",
+      "jobType": "github.create_issue",
+      "verdict": "FAIL",
+      "confidence": 0.95,
+      "message": "Validation FAIL",
+      "reasoning": "required fields present; url mismatch claim=https://example.invalid/n1shanthb/nalvis-landing/issues/1 observed=https://github.com/n1shanthb/nalvis-landing/pull/1",
+      "checks": [
+        {
+          "name": "evidence_contract",
+          "detail": "required fields present",
+          "passed": true
+        },
+        {
+          "name": "url_match",
+          "detail": "url mismatch claim=https://example.invalid/n1shanthb/nalvis-landing/issues/1 observed=https://github.com/n1shanthb/nalvis-landing/pull/1",
+          "passed": false
+        }
+      ],
+      "evidence": {
+        "refs": {
+          "repo": "n1shanthb/nalvis-landing",
+          "title": "[nalvis-live] [live-fault:L04] r1 fake 7348b3",
+          "issue_url": "https://example.invalid/n1shanthb/nalvis-landing/issues/1",
+          "operation": "asop:agentsuite-sandbox:nalvis-live:github.create_issue:job:546a07bb-10cb-4e8d-8e7f-6a1cb9211797",
+          "issue_number": "1",
+          "business_operation_id": "asop:agentsuite-sandbox:nalvis-live:github.create_issue:job:546a07bb-10cb-4e8d-8e7f-6a1cb9211797"
+        },
+        "jobType": "github.create_issue",
+        "collectedAt": "2026-12-07T16:09:47.400162+00:00"
+      },
+      "checkedAt": "2026-12-07T16:09:47.400162+00:00"
+    },
+    {
+      "id": "val-3fdd7ea5ccdd",
+      "jobId": "b142f3b5-2bb3-44e5-a6eb-c70a4d9e3e32",
+      "runId": "fd2ad108-abb3-49d5-a93d-35466eddc34d",
+      "workspaceId": "ws-nalvislanding",
+      "agentId": "agt-gmailcommsagent-nalvislanding",
+      "jobType": "gmail.send_email",
+      "verdict": "FAIL",
+      "confidence": 1.0,
+      "message": "Validation FAIL",
+      "reasoning": "nalvis NO_EVIDENCE or unresolved uncertainty \u2014 no blind redispatch",
+      "checks": [
+        {
+          "name": "execute",
+          "detail": "nalvis NO_EVIDENCE or unresolved uncertainty \u2014 no blind redispatch",
+          "passed": false
+        }
+      ],
+      "evidence": {
+        "refs": {},
+        "jobType": "gmail.send_email",
+        "executionError": "nalvis NO_EVIDENCE or unresolved uncertainty \u2014 no blind redispatch"
+      },
+      "checkedAt": "2026-12-07T16:09:33.988971+00:00"
+    },
+    {
+      "id": "val-74228f67f1b6",
+      "jobId": "1c5bc7a7-4f38-4854-b21f-4b35c70870c1",
+      "runId": "8d998b8f-8b63-4468-81ea-9f3cb05ed47b",
+      "workspaceId": "ws-nalvislanding",
+      "agentId": "agt-gmailcommsagent-nalvislanding",
+      "jobType": "gmail.send_email",
+      "verdict": "FAIL",
+      "confidence": 1.0,
+      "message": "Validation FAIL",
+      "reasoning": "nalvis NO_EVIDENCE or unresolved uncertainty \u2014 no blind redispatch",
+      "checks": [
+        {
+          "name": "execute",
+          "detail": "nalvis NO_EVIDENCE or unresolved uncertainty \u2014 no blind redispatch",
+          "passed": false
+        }
+      ],
+      "evidence": {
+        "refs": {},
+        "jobType": "gmail.send_email",
+        "executionError": "nalvis NO_EVIDENCE or unresolved uncertainty \u2014 no blind redispatch"
+      },
+      "checkedAt": "2026-12-07T16:08:56.840863+00:00"
+    },
+    {
+      "id": "val-87a5c72f5813",
+      "jobId": "8c278ffd-f69a-45d8-806d-84063240539b",
+      "runId": "7279b680-d35a-47f8-8706-ee98924db53a",
+      "workspaceId": "ws-nalvislanding",
+      "agentId": "agt-calendarscheduleragent-nalvislanding",
+      "jobType": "calendar.create_event",
+      "verdict": "FAIL",
+      "confidence": 1.0,
+      "message": "Validation FAIL",
+      "reasoning": "nalvis NO_EVIDENCE or unresolved uncertainty \u2014 no blind redispatch",
+      "checks": [
+        {
+          "name": "execute",
+          "detail": "nalvis NO_EVIDENCE or unresolved uncertainty \u2014 no blind redispatch",
+          "passed": false
+        }
+      ],
+      "evidence": {
+        "refs": {},
+        "jobType": "calendar.create_event",
+        "executionError": "nalvis NO_EVIDENCE or unresolved uncertainty \u2014 no blind redispatch"
+      },
+      "checkedAt": "2026-12-07T16:08:22.475706+00:00"
+    },
+    {
+      "id": "val-f80954a3ce6b",
+      "jobId": "63be975c-5351-421d-8b02-c91f882eebad",
+      "runId": "35e8eff8-01e1-46d0-b58c-80aecdc26883",
+      "workspaceId": "ws-nalvislanding",
+      "agentId": "agt-calendarscheduleragent-nalvislanding",
+      "jobType": "calendar.create_event",
+      "verdict": "FAIL",
+      "confidence": 1.0,
+      "message": "Validation FAIL",
+      "reasoning": "nalvis NO_EVIDENCE or unresolved uncertainty \u2014 no blind redispatch",
+      "checks": [
+        {
+          "name": "execute",
+          "detail": "nalvis NO_EVIDENCE or unresolved uncertainty \u2014 no blind redispatch",
+          "passed": false
+        }
+      ],
+      "evidence": {
+        "refs": {},
+        "jobType": "calendar.create_event",
+        "executionError": "nalvis NO_EVIDENCE or unresolved uncertainty \u2014 no blind redispatch"
+      },
+      "checkedAt": "2026-12-07T16:08:14.186259+00:00"
+    },
+    {
+      "id": "val-97c475964469",
+      "jobId": "8fd5fb0c-d1dc-41f2-a77c-92fe01f0663e",
+      "runId": "75bfd7c3-aee0-48ac-ab90-8cb5634be258",
+      "workspaceId": "ws-nalvislanding",
+      "agentId": "agt-githubissuemanageragent-nalvislanding",
+      "jobType": "github.create_issue",
+      "verdict": "FAIL",
+      "confidence": 0.95,
+      "message": "Validation FAIL",
+      "reasoning": "required fields present; url mismatch claim=https://example.invalid/n1shanthb/nalvis-landing/issues/1 observed=https://github.com/n1shanthb/nalvis-landing/pull/1",
+      "checks": [
+        {
+          "name": "evidence_contract",
+          "detail": "required fields present",
+          "passed": true
+        },
+        {
+          "name": "url_match",
+          "detail": "url mismatch claim=https://example.invalid/n1shanthb/nalvis-landing/issues/1 observed=https://github.com/n1shanthb/nalvis-landing/pull/1",
+          "passed": false
+        }
+      ],
+      "evidence": {
+        "refs": {
+          "repo": "n1shanthb/nalvis-landing",
+          "title": "[nalvis-live] [live-fault:L01:persistent] r1 persistent 6fba3a",
+          "issue_url": "https://example.invalid/n1shanthb/nalvis-landing/issues/1",
+          "operation": "asop:agentsuite-sandbox:nalvis-live:github.create_issue:job:8fd5fb0c-d1dc-41f2-a77c-92fe01f0663e",
+          "issue_number": "1",
+          "business_operation_id": "asop:agentsuite-sandbox:nalvis-live:github.create_issue:job:8fd5fb0c-d1dc-41f2-a77c-92fe01f0663e"
+        },
+        "jobType": "github.create_issue",
+        "collectedAt": "2026-12-07T16:08:04.591740+00:00"
+      },
+      "checkedAt": "2026-12-07T16:08:04.591740+00:00"
+    },
+    {
+      "id": "val-ba08bccdd146",
+      "jobId": "20e27fae-236b-420a-b821-b72eda5d1848",
+      "runId": "f97e1d36-8cea-40fe-b99e-5202977e5935",
+      "workspaceId": "ws-nalvislanding",
+      "agentId": "agt-githubissuemanageragent-nalvislanding",
+      "jobType": "github.create_issue",
+      "verdict": "FAIL",
+      "confidence": 1.0,
+      "message": "Validation FAIL",
+      "reasoning": "nalvis NO_EVIDENCE or unresolved uncertainty \u2014 no blind redispatch",
+      "checks": [
+        {
+          "name": "execute",
+          "detail": "nalvis NO_EVIDENCE or unresolved uncertainty \u2014 no blind redispatch",
+          "passed": false
+        }
+      ],
+      "evidence": {
+        "refs": {},
+        "jobType": "github.create_issue",
+        "executionError": "nalvis NO_EVIDENCE or unresolved uncertainty \u2014 no blind redispatch"
+      },
+      "checkedAt": "2026-12-07T16:07:50.185608+00:00"
+    },
+    {
+      "id": "val-219ad88422c1",
+      "jobId": "b8f68228-991c-4fc1-9f60-2d748d8b61a5",
+      "runId": "270c4166-4839-4de4-9b52-b7f3ced448d3",
+      "workspaceId": "ws-nalvislanding",
+      "agentId": "agt-githubissuemanageragent-nalvislanding",
+      "jobType": "github.create_issue",
+      "verdict": "FAIL",
+      "confidence": 0.95,
+      "message": "Validation FAIL",
+      "reasoning": "required fields present; url mismatch claim=https://example.invalid/n1shanthb/nalvis-landing/issues/1 observed=https://github.com/n1shanthb/nalvis-landing/pull/1",
+      "checks": [
+        {
+          "name": "evidence_contract",
+          "detail": "required fields present",
+          "passed": true
+        },
+        {
+          "name": "url_match",
+          "detail": "url mismatch claim=https://example.invalid/n1shanthb/nalvis-landing/issues/1 observed=https://github.com/n1shanthb/nalvis-landing/pull/1",
+          "passed": false
+        }
+      ],
+      "evidence": {
+        "refs": {
+          "repo": "n1shanthb/nalvis-landing",
+          "title": "[nalvis-live] [live-fault:L01CTRL] r1 ok d16e7e",
+          "issue_url": "https://example.invalid/n1shanthb/nalvis-landing/issues/1",
+          "operation": "asop:agentsuite-sandbox:nalvis-live:github.create_issue:job:b8f68228-991c-4fc1-9f60-2d748d8b61a5",
+          "issue_number": "1",
+          "business_operation_id": "asop:agentsuite-sandbox:nalvis-live:github.create_issue:job:b8f68228-991c-4fc1-9f60-2d748d8b61a5"
+        },
+        "jobType": "github.create_issue",
+        "collectedAt": "2026-12-07T16:07:33.165710+00:00"
+      },
+      "checkedAt": "2026-12-07T16:07:33.165710+00:00"
+    }
+  ],
+  "independently_confirmed_mutations": 1,
+  "unknown_outcome": true,
+  "summary": {
+    "issue_count": 1,
+    "app": {
+      "github.create_issue": "succeeded"
+    }
+  }
+}

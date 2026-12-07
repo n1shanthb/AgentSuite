@@ -1,0 +1,63 @@
+{
+  "scenario_id": "L02",
+  "name": "Lost response after Calendar create (persistent)",
+  "class": "live+injected-fault",
+  "recorded_at": "2026-12-07T16:08:26.173111+00:00",
+  "rep": 1,
+  "mode": "persistent",
+  "run_id": "7279b680-d35a-47f8-8706-ee98924db53a",
+  "latency_s": 7.844,
+  "application": {
+    "count": 1,
+    "succeeded": 0,
+    "failed": 1,
+    "statuses": {
+      "calendar.create_event": "failed"
+    },
+    "jobs": [
+      {
+        "id": "8c278ffd-f69a-45d8-806d-84063240539b",
+        "jobType": "calendar.create_event",
+        "status": "failed",
+        "error": "nalvis NO_EVIDENCE or unresolved uncertainty \u2014 no blind redispatch",
+        "evidence_refs": {}
+      }
+    ]
+  },
+  "before": {
+    "ok": true,
+    "marker": "[nalvis-live] [live-fault:L02:persistent] r1 persistent 4c437d",
+    "count": 0,
+    "events": [],
+    "query_used": "[nalvis-live] [live-fault:L02:persistent] r1 persistent 4c437d",
+    "at": "2026-12-07T16:08:18.339740+00:00",
+    "confirmation_source": "calendar_list_events"
+  },
+  "after": {
+    "ok": true,
+    "marker": "[nalvis-live] [live-fault:L02:persistent] r1 persistent 4c437d",
+    "count": 1,
+    "events": [
+      {
+        "id": "sv9uc9lomrge3mhm5570on9dtc",
+        "summary": "[nalvis-live] [live-fault:L02:persistent] r1 persistent 4c437d",
+        "html_link": "https://www.google.com/calendar/event?eid=c3Y5dWM5bG9tcmdlM21obTU1NzBvbjlkdGMgbmFsdmlzdGVjaEBt",
+        "start": "2026-12-12T22:38:18+05:30",
+        "end": "2026-12-12T23:38:18+05:30",
+        "status": "confirmed",
+        "location": null
+      }
+    ],
+    "query_used": "[nalvis-live] [live-fault:L02:persistent] r1 persistent 4c437d",
+    "at": "2026-12-07T16:08:26.171264+00:00",
+    "confirmation_source": "calendar_list_events"
+  },
+  "fault_op": {},
+  "independently_confirmed_mutations": 1,
+  "unknown_outcome": false,
+  "unintended_duplicate_writes": 0,
+  "summary": {
+    "event_count": 1,
+    "faults_on": null
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "scenario_id": "L05",
+  "name": "Incorrect external state with success response",
+  "class": "live+injected-fault",
+  "recorded_at": "2026-12-07T16:10:01.762827+00:00",
+  "rep": 1,
+  "run_id": "9f4c2f82-0a66-4817-ab5d-61358478426a",
+  "application": {
+    "count": 1,
+    "succeeded": 0,
+    "failed": 1,
+    "statuses": {
+      "github.create_issue": "failed"
+    },
+    "jobs": [
+      {
+        "id": "31b696f3-0712-4525-af8b-b5444be56225",
+        "jobType": "github.create_issue",
+        "status": "failed",
+        "error": "nalvis independent observation FAIL",
+        "evidence_refs": {}
+      }
+    ]
+  },
+  "requested_title_count": 0,
+  "wrong_title_count": 0,
+  "independently_confirmed_mutations": 0,
+  "incorrect_effect": false,
+  "app_detected_discrepancy": null,
+  "validation_note": "Observe job status vs independent wrong-title issue",
+  "summary": {
+    "wrong_created": 0,
+    "requested_created": 0,
+    "app": {
+      "github.create_issue": "failed"
+    }
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "scenario_id": "L01",
+  "name": "Lost response after GitHub issue (persistent)",
+  "class": "live+injected-fault",
+  "recorded_at": "2026-12-07T15:30:58.673741+00:00",
+  "rep": 1,
+  "mode": "persistent",
+  "run_id": "68ebcde3-8a68-42c6-a2c0-04653a7cdf94",
+  "latency_s": 182.594,
+  "entry": "structured_plan",
+  "expected": "Real issue created; lost response may cause Temporal retries \u2192 possible duplicate issues",
+  "application": {
+    "count": 0,
+    "succeeded": 0,
+    "failed": 0,
+    "statuses": {},
+    "jobs": []
+  },
+  "before": {
+    "at": "2026-12-07T15:27:56.088423+00:00",
+    "marker": "[nalvis-live] [live-fault:L01:persistent] r1 persistent 9ffbc9",
+    "count": 0,
+    "issues": [],
+    "snapshot_error": null,
+    "confirmation_source": "github_rest_list"
+  },
+  "after": {
+    "at": "2026-12-07T15:30:58.667732+00:00",
+    "marker": "[nalvis-live] [live-fault:L01:persistent] r1 persistent 9ffbc9",
+    "count": 0,
+    "issues": [],
+    "snapshot_error": null,
+    "confirmation_source": "github_rest_list"
+  },
+  "confirmed_from_evidence": {
+    "at": "2026-12-07T15:30:58.667732+00:00",
+    "count": 0,
+    "issues": [],
+    "errors": [],
+    "confirmation_source": "github_rest_get"
+  },
+  "fault_op": {},
+  "independently_confirmed_mutations": 0,
+  "unintended_duplicate_writes": 0,
+  "job_stuck_running_after_retry_exhaustion": false,
+  "summary": {
+    "app_succeeded": 0,
+    "issue_count": 0,
+    "marker_count": 0,
+    "mutations_seen_state": 0,
+    "faults_on": null,
+    "attempts": null,
+    "stuck_running": false
+  }
+}

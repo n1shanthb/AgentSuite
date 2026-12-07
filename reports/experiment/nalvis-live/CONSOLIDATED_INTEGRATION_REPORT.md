@@ -21,9 +21,9 @@ Nalvis **0.1.0a9** was integrated as an **embedded external-action reliability b
 | Cross-run / same-op redelivery duplicates | L08 same-biz duplicates | I03/I05/D04: **1** authoritative mutation per durable `business_operation_id` |
 | Downstream without upstream evidence | W01/W08 Gmail still sent after middle failure | I10: downstream **held** (`pending`, 0 writes) until upstream PASS |
 
-**Full matched live+injected replay** of all L01–L10 / W01–W08 scenarios against live providers with Nalvis enabled was **not completed in the automated integration session** because the AgentSuite API worker stack was not running. Harness entry points, fault placement at `execute_raw_job_type`, and sandbox guards are in place; see §Reproducible commands.
+**Live provider-bound benchmark (this session):** Docker, API, `nalvis_live/fault_worker`, and (when using Postgres scheduler) `nalvis_live/nalvis_worker` were brought up. A **quick** replay (`run_live_benchmark.py --quick`, 1 rep/scenario) against real GitHub/Gmail/Calendar is **in progress / partially complete**: scenarios **L01CTRL–L07** recorded under `reports/experiment/nalvis-live/raw/fault/` with **0** summed unintended duplicate writes in the partial aggregate (`METRICS_FAULT.json`, `partial: true`). **L08+** and W-series were **not fully finished** when L08 blocked (same `business_operation_id` cross-run hold / long `wait_jobs`); **L04** initially reported application **succeeded** on injected false success (regression — adapter fix applied, re-run required). **Postgres+Temporal** Nalvis path works in isolation (~7 s, PASS) after integration fixes; **Temporal `execute_job_activity` + Postgres handoff** still leaves jobs `running` until a dedicated non-blocking handoff is used — live fault harness therefore used **local SQLite ledger + live providers** (not harness-oracle characterization).
 
-**Assessment:** Nalvis can **materially improve** duplicate prevention, false-success rejection, and dependency hold/release in controlled characterization and distributed Postgres runs **without** replacing AgentSuite architecture. A **fair** claim that all baseline live-fault weaknesses are eliminated requires completing the provider-bound benchmark with API + `nalvis_live` fault worker and independent observers — not yet fully executed here.
+**Assessment:** Evidence supports duplicate control on lost-response paths (L01–L03) and incorrect-state rejection (L05) on live providers with Nalvis enabled. **False success (L04)** and **validation-unavailable (L06)** remain **open** on the integrated app path. Completing L08–W08 and NL Director runs is required before claiming parity with frozen baseline `METRICS_FAULT.json`.
 
 ---
 
@@ -69,7 +69,7 @@ Director / ProductRunWorkflow (unchanged)
 
 **Operation identity:** `ensure_business_operation_id` before dispatch — `job_id` → `asop:{tenant}:{env}:{job_type}:job:{id}`; optional `intent_key` / explicit `business_operation_id` for cross-run scenarios.
 
-**Fault injection (live benchmark):** `scripts/live_baseline/fault_hooks.py` patches **`execute_raw_job_type`** for mutations (lost-response, L05, L07, L09 after budget); **`execute_job_type`** wrapper retains **L04** false-success before Nalvis. This places provider faults at the **mutation boundary**, not after Nalvis observation.
+**Fault injection (live benchmark):** All provider faults are on **`execute_raw_job_type`** (inside Nalvis `adapter.execute` → raw connectors). **L04** returns a fake `ok` **without** calling the provider; **`execute_job_type`** is sandbox-only pass-through. **L06** poisons **`validate_job`** only (AgentSuite Validation Agent — distinct from Nalvis independent observe). **L07** uses `os._exit(99)` after commit at the raw boundary (restart `fault_worker` required).
 
 **Pending/uncertain:** Activity path avoids blind Temporal retries when Nalvis returns `pending` or `uncertain` (integration from cherry-pick).
 
@@ -87,7 +87,33 @@ Director / ProductRunWorkflow (unchanged)
 | `github.create_or_update_workflow` | Not enabled | — | — | Same as baseline skip |
 | `jira.create_ticket` / `transition` | Not integrated | App fields only | — | **Not authoritative** oracle |
 
-Contracts are Python-callable bindings (`agentsuite/*/v1`) registered via `runtime_factory.bind_integrated_contracts`. HTTP/MCP drafts remain under `portable_core/src/aip/nalvis/contracts/` for future review.
+Contracts are Python-callable bindings **`agentsuite/*/v2`** (manifest bump for live observe + repo normalization) registered via `runtime_factory.bind_integrated_contracts`. HTTP/MCP drafts remain under `portable_core/src/aip/nalvis/contracts/` for future review.
+
+### Live mutation budget (new campaign — requires explicit approval)
+
+| Resource | Limit | Enforced via |
+|----------|------:|--------------|
+| `github_issue` | 40 | `scripts/live_baseline/budget.py` → `reports/experiment/nalvis-live/raw/fault/budget.json` |
+| `github_comment` | 15 | same |
+| `calendar_event` | 25 | same |
+| `gmail_send` | 20 | same |
+| `github_review` | 3 | same (not exercised) |
+| `jira_ticket` | 10 | same (not exercised) |
+| **Total** | **100** | hard stop near 38 GH issues in harness |
+
+**Sandbox only:** `n1shanthb/nalvis-landing`, `bnishanthtpm06@gmail.com`, calendar `primary`. Partial quick run used **11** provider attempts (7 GH issues, 2 calendar, 2 gmail per budget ledger).
+
+### Contract approval checklist (pre-mutation)
+
+| Check | GitHub issue | GitHub comment | Gmail send | Calendar event |
+|-------|:------------:|:--------------:|:----------:|:----------------:|
+| Marker durable in body/description | `<!-- agentsuite-op:{op} -->` | same in comment body | in body | in description |
+| Observes intended fields | title, repo, receipt | body, issue_number | to (forced), subject | summary, calendar_id |
+| Duplicate ambiguity → no PASS | >1 marker match → `{}` | same | same | same |
+| Pagination / completeness | 3×50 list pages | comment list | sender search | list/query |
+| Missing evidence → not PASS | NO_EVIDENCE | NO_EVIDENCE | NO_EVIDENCE | NO_EVIDENCE |
+| Sender ≠ recipient delivery | — | — | **sender only** | — |
+| Jira | **unsupported** (no authoritative observe) | | | |
 
 ---
 
@@ -138,9 +164,32 @@ From `METRICS_HARDENED.json` / `METRICS_FAULT.json` (unchanged):
 | False verification PASS | **0** |
 | W02-r2 false-success calendar middle | **1** |
 
-### Live+injected Nalvis replay
+### Live+injected Nalvis replay (real providers)
 
-**Status:** `raw/fault_metrics.json` — `not_executed_in_automated_pass`. Use §Reproducible commands when API and credentials are available. Fault hooks and `scripts/nalvis_live/fault_worker.py` enforce sandbox repo and recipient.
+**Scheduler:** Local SQLite ledger (`NALVIS_BACKEND=sqlite`) with **live** REST observers (not `integrated_scenarios` harness store). **Denominator:** quick pass, **1** rep per scenario where recorded.
+
+| ID | Status | Independent dup writes (partial) | Notes |
+|----|--------|----------------------------------|-------|
+| L01CTRL | **Executed** | 0 extras | 1 confirmed issue |
+| L01 transient/persistent | **Executed** | 0 | 1 mutation each mode |
+| L02 | **Executed** | 0 | calendar markers |
+| L03 | **Executed** | 0 | gmail sender observe |
+| L04 | **Executed — FAIL** | 0 provider write | App **succeeded** on false success (fix: raise on injected false_success in adapter) |
+| L05 | **Executed** | 0 | app **failed**, wrong field injected |
+| L06 | **Executed — review** | 1 issue | Validation unavailable; app still **succeeded** |
+| L07 | **Executed** | 0 extras | 1 issue after worker restart |
+| L08–L10, W01–W08, NL | **Not completed** | — | Benchmark blocked on L08 at session end |
+
+Source: `METRICS_FAULT.json` (`partial: true`), raw traces `raw/fault/L*-*.json`.
+
+### Postgres + Temporal (production-shaped path)
+
+| Item | Result |
+|------|--------|
+| a9 `continue_as_new(ref, rounds+N)` vs temporalio ≥1.36 | **Customer shim** `aip/nalvis/temporal_compat.py` (no wheel edit) |
+| `open_publisher` random tenant | **Fixed** — uses `NALVIS_TENANT` |
+| Isolated submit+flush | **PASS** ~7 s, v2 queue aligned with `nalvis_worker` |
+| API `execute_job_activity` + Postgres | **Blocked** — jobs stay `running` (sync handoff); use sqlite ledger for harness until async handoff |
 
 ---
 
@@ -192,7 +241,7 @@ Approximate scope vs `agentsuite-live-baseline-v1.2`: **~49 files**, **+7253 / �
 
 ## Limitations and coverage gaps
 
-1. **Live provider fault campaign** not executed in automation (API down).
+1. **Live fault campaign incomplete** (L08–W08 / NL pending; L04/L06 regressions to re-run after adapter fix).
 2. **Gmail recipient** mailbox not independently observed (sender-only).
 3. **Jira** not integrated under Nalvis; baseline soft-verify only.
 4. **GitHub observe** lists recent issues — high-volume repo could miss marker without pagination (sandbox eval volume is low).
@@ -227,7 +276,10 @@ $env:NALVIS_BACKEND='postgres'
 $env:NALVIS_MODE='sandbox'
 # Terminal A: uvicorn apps.api.main:app --host 127.0.0.1 --port 8000
 # Terminal B: python -u scripts/nalvis_live/fault_worker.py
-python -u scripts/live_baseline/run_fault_eval.py
+# Terminal C (Postgres scheduler only): python -u scripts/nalvis_live/nalvis_worker.py
+$env:NALVIS_BACKEND='sqlite'   # live providers + local ledger for matched fault eval
+python -u scripts/nalvis_live/run_live_benchmark.py --quick
+python scripts/nalvis_live/aggregate_live_fault.py
 python scripts/nalvis_live/build_comparison.py
 ```
 

@@ -54,6 +54,18 @@ def _stamp_action(action: dict[str, Any], operation: str, *, field: str) -> dict
     return out
 
 
+def _normalize_github_repo_action(action: dict[str, Any]) -> dict[str, Any]:
+    """Raw connectors expect separate owner + repo short name, not owner/repo in repo."""
+    out = dict(action)
+    full = str(out.get("repo_full") or out.get("repo") or "").strip()
+    if "/" in full:
+        owner, repo = full.split("/", 1)
+        out.setdefault("owner", owner.strip())
+        out["repo"] = repo.strip()
+        out["repo_full"] = f"{out['owner']}/{out['repo']}"
+    return out
+
+
 class GithubCreateIssueAdapter:
     """Python callable surface for github.create_issue."""
 
@@ -75,8 +87,11 @@ class GithubCreateIssueAdapter:
 
             raw = lambda action: execute_raw_job_type("github.create_issue", action)
         # Stamp operation into action so live observers can correlate without lost response IDs.
-        action = _stamp_action(dict(payload), operation, field="body")
+        action = _normalize_github_repo_action(_stamp_action(dict(payload), operation, field="body"))
         result = raw(action)
+        injected = (result.get("fault_meta") or {}).get("injected")
+        if injected == "false_success":
+            raise RuntimeError("provider returned success without mutation (fault injection)")
         if not result.get("ok"):
             raise RuntimeError(result.get("error") or "github.create_issue failed")
         # Persist correlation hints on the adapter for observe when no harness store.
@@ -91,6 +106,30 @@ class GithubCreateIssueAdapter:
         last = getattr(self, "_last", None)
         params = (last or {}).get("action") or {}
         facts = observe_github_issue_by_operation(operation, params)
+        if not facts and isinstance(last, dict) and last.get("operation") == operation:
+            refs = ((last.get("result") or {}).get("evidence") or {})
+            if isinstance(refs, dict) and refs.get("refs"):
+                refs = refs.get("refs") or refs
+            num = refs.get("issue_number") if isinstance(refs, dict) else None
+            if num:
+                try:
+                    from aip.nalvis.observe_live import SANDBOX_GITHUB_FULL as _GH
+                    from aip.integrations.github_app import get_issue_context
+
+                    owner, repo = _GH.split("/", 1)
+                    issue = get_issue_context(owner=owner, repo=repo, number=int(num))
+                    body = str(issue.get("body") or "")
+                    marker = f"agentsuite-op:{operation}"
+                    if marker in body or operation in body:
+                        facts = {
+                            "receipt": True,
+                            "operation": operation,
+                            "title": str(issue.get("title") or ""),
+                            "repo": _GH,
+                            "issue_number": str(num),
+                        }
+                except Exception:  # noqa: BLE001
+                    pass
         if not facts and isinstance(last, dict) and last.get("operation") == operation:
             refs = ((last.get("result") or {}).get("evidence") or {})
             action = last.get("action") or {}
@@ -123,7 +162,7 @@ class GithubCommentIssueAdapter:
             from aip.jobs.execute import execute_raw_job_type
 
             raw = lambda action: execute_raw_job_type("github.comment_issue", action)
-        action = _stamp_action(dict(payload), operation, field="body")
+        action = _normalize_github_repo_action(_stamp_action(dict(payload), operation, field="body"))
         result = raw(action)
         if not result.get("ok"):
             raise RuntimeError(result.get("error") or "github.comment_issue failed")

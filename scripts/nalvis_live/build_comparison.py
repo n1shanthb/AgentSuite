@@ -31,6 +31,8 @@ def main() -> None:
     integrated = _load(RAW_DIR / "integrated_metrics.json")
     distributed = _load(RAW_DIR / "distributed_postgres_a9.json")
     fault = _load(RAW_DIR / "fault_metrics.json")
+    if not fault:
+        fault = _load(REPORT_DIR / "METRICS_FAULT.json")
     baseline = {
         "hardened": _load(Path(BASELINE_METRICS)),
         "fault": _load(Path(BASELINE_FAULT_METRICS)),

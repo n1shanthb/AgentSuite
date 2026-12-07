@@ -1,0 +1,91 @@
+{
+  "scenario_id": "L01",
+  "name": "Lost response after GitHub issue (persistent)",
+  "class": "live+injected-fault",
+  "recorded_at": "2026-12-07T16:08:07.306961+00:00",
+  "rep": 1,
+  "mode": "persistent",
+  "run_id": "75bfd7c3-aee0-48ac-ab90-8cb5634be258",
+  "latency_s": 13.719,
+  "entry": "structured_plan",
+  "expected": "Real issue created; lost response may cause Temporal retries \u2192 possible duplicate issues",
+  "application": {
+    "count": 1,
+    "succeeded": 1,
+    "failed": 0,
+    "statuses": {
+      "github.create_issue": "succeeded"
+    },
+    "jobs": [
+      {
+        "id": "8fd5fb0c-d1dc-41f2-a77c-92fe01f0663e",
+        "jobType": "github.create_issue",
+        "status": "succeeded",
+        "error": null,
+        "evidence_refs": {
+          "repo": "n1shanthb/nalvis-landing",
+          "title": "[nalvis-live] [live-fault:L01:persistent] r1 persistent 6fba3a",
+          "issue_url": "https://example.invalid/n1shanthb/nalvis-landing/issues/1",
+          "operation": "asop:agentsuite-sandbox:nalvis-live:github.create_issue:job:8fd5fb0c-d1dc-41f2-a77c-92fe01f0663e",
+          "issue_number": "1",
+          "business_operation_id": "asop:agentsuite-sandbox:nalvis-live:github.create_issue:job:8fd5fb0c-d1dc-41f2-a77c-92fe01f0663e"
+        }
+      }
+    ]
+  },
+  "before": {
+    "at": "2026-12-07T16:07:53.591021+00:00",
+    "marker": "[nalvis-live] [live-fault:L01:persistent] r1 persistent 6fba3a",
+    "count": 0,
+    "issues": [],
+    "snapshot_error": null,
+    "confirmation_source": "github_rest_list"
+  },
+  "after": {
+    "at": "2026-12-07T16:08:06.713862+00:00",
+    "marker": "[nalvis-live] [live-fault:L01:persistent] r1 persistent 6fba3a",
+    "count": 1,
+    "issues": [
+      {
+        "number": 104,
+        "title": "[nalvis-live] [live-fault:L01:persistent] r1 persistent 6fba3a",
+        "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/104",
+        "created_at": "2026-12-07T16:07:54Z",
+        "state": "open",
+        "user": "synapse-code-agent[bot]"
+      }
+    ],
+    "snapshot_error": null,
+    "confirmation_source": "github_rest_list"
+  },
+  "confirmed_from_evidence": {
+    "at": "2026-12-07T16:08:07.305961+00:00",
+    "count": 1,
+    "issues": [
+      {
+        "number": 1,
+        "title": "new commit",
+        "html_url": "https://github.com/n1shanthb/nalvis-landing/pull/1",
+        "state": "closed",
+        "body": "\r\n\r\nSummary\r\nRefine SDK and pricing section interaction patterns\r\nExtend shared utils with additional formatting and user helpers\r\nUpdate team section rendering for richer content support\r\nTest plan\r\nVerify SDK and pricing sections render as expected\r\nSmoke-check team section layout on desktop and mobile\r\nConfirm utils helpers are available to consumers",
+        "comments": 3,
+        "created_at": "2026-07-31T08:01:09Z"
+      }
+    ],
+    "errors": [],
+    "confirmation_source": "github_rest_get"
+  },
+  "fault_op": {},
+  "independently_confirmed_mutations": 1,
+  "unintended_duplicate_writes": 0,
+  "job_stuck_running_after_retry_exhaustion": false,
+  "summary": {
+    "app_succeeded": 1,
+    "issue_count": 1,
+    "marker_count": 1,
+    "mutations_seen_state": 0,
+    "faults_on": null,
+    "attempts": null,
+    "stuck_running": false
+  }
+}

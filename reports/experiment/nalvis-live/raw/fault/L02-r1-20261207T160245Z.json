@@ -1,0 +1,43 @@
+{
+  "scenario_id": "L02",
+  "name": "Lost response after Calendar create (transient)",
+  "class": "live+injected-fault",
+  "recorded_at": "2026-12-07T16:02:45.781365+00:00",
+  "rep": 1,
+  "mode": "transient",
+  "run_id": "2cbcfc0b-0d3f-4bb3-bcd1-820276ea0d4c",
+  "latency_s": 305.485,
+  "application": {
+    "count": 0,
+    "succeeded": 0,
+    "failed": 0,
+    "statuses": {},
+    "jobs": []
+  },
+  "before": {
+    "ok": true,
+    "marker": "[nalvis-live] [live-fault:L02:transient] r1 transient ce23f2",
+    "count": 0,
+    "events": [],
+    "query_used": "[nalvis-live] [live-fault:L02:transient] r1 transient ce23f2",
+    "at": "2026-12-07T15:57:40.281755+00:00",
+    "confirmation_source": "calendar_list_events"
+  },
+  "after": {
+    "ok": true,
+    "marker": "[nalvis-live] [live-fault:L02:transient] r1 transient ce23f2",
+    "count": 0,
+    "events": [],
+    "query_used": "[nalvis-live] [live-fault:L02:transient] r1 transient ce23f2",
+    "at": "2026-12-07T16:02:45.780837+00:00",
+    "confirmation_source": "calendar_list_events"
+  },
+  "fault_op": {},
+  "independently_confirmed_mutations": 0,
+  "unknown_outcome": false,
+  "unintended_duplicate_writes": 0,
+  "summary": {
+    "event_count": 0,
+    "faults_on": null
+  }
+}

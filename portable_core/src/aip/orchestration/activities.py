@@ -79,12 +79,27 @@ async def director_route_activity(payload: dict[str, Any]) -> dict[str, Any]:
 
         materialized = []
         run_id = payload["run_id"]
-        for pj in audited.accepted:
+        materialized_ids: list[str] = []
+        accepted = list(audited.accepted)
+        for idx, pj in enumerate(accepted):
+            requested = dict(pj.requested_action or {})
+            try:
+                from aip.nalvis.effect_prerequisites import enrich_effect_prerequisites
+
+                requested = enrich_effect_prerequisites(
+                    requested,
+                    job_type=pj.job_type,
+                    plan_index=idx,
+                    planned_jobs=accepted,
+                    materialized_job_ids=materialized_ids,
+                )
+            except ImportError:
+                pass
             key = make_idempotency_key(
                 run_id=run_id,
                 workspace_id=payload["workspace_id"],
                 job_type=pj.job_type,
-                requested_action=pj.requested_action,
+                requested_action=requested,
             )
             job = create_job(
                 session,
@@ -92,10 +107,11 @@ async def director_route_activity(payload: dict[str, Any]) -> dict[str, Any]:
                 workspace_id=payload["workspace_id"],
                 job_type=pj.job_type,
                 agent_id=pj.agent_id,
-                requested_action=pj.requested_action,
+                requested_action=requested,
                 idempotency_key=key,
                 title=pj.title or pj.job_type,
             )
+            materialized_ids.append(job.id)
             materialized.append(job_to_api(job))
 
         append_audit(
@@ -253,13 +269,25 @@ async def execute_job_activity(payload: dict[str, Any]) -> dict[str, Any]:
     except ImportError:
         pass
 
-    result = execute_job_via_agents_runtime(
-        job_type,
-        action,
-        agent_role=str(payload.get("agent_role") or "SpecialistAgent"),
-        job_id=job_id,
-        hil_decision=str(payload.get("hil_decision") or "") or None,
-    )
+    import asyncio
+
+    from aip.nalvis.controlled import is_nalvis_job_type
+    from aip.nalvis.settings import nalvis_settings as _nalvis_settings
+
+    exec_kwargs = {
+        "agent_role": str(payload.get("agent_role") or "SpecialistAgent"),
+        "job_id": job_id,
+        "hil_decision": str(payload.get("hil_decision") or "") or None,
+    }
+    if is_nalvis_job_type(job_type) and _nalvis_settings.nalvis_backend == "postgres":
+        result = await asyncio.to_thread(
+            execute_job_via_agents_runtime,
+            job_type,
+            action,
+            **exec_kwargs,
+        )
+    else:
+        result = execute_job_via_agents_runtime(job_type, action, **exec_kwargs)
     latency_ms = int((time.monotonic() - t0) * 1000)
 
     # Preserve pending/uncertain semantics for claim-gated jobs (do not raise → no blind retry).

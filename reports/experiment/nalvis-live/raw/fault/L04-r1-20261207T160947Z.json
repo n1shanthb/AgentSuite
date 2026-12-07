@@ -1,0 +1,56 @@
+{
+  "scenario_id": "L04",
+  "name": "False success without mutation",
+  "class": "live+injected-fault",
+  "recorded_at": "2026-12-07T16:09:47.742948+00:00",
+  "rep": 1,
+  "run_id": "7f625a82-361c-4dbf-8a22-7be4fde378b4",
+  "application": {
+    "count": 1,
+    "succeeded": 1,
+    "failed": 0,
+    "statuses": {
+      "github.create_issue": "succeeded"
+    },
+    "jobs": [
+      {
+        "id": "546a07bb-10cb-4e8d-8e7f-6a1cb9211797",
+        "jobType": "github.create_issue",
+        "status": "succeeded",
+        "error": null,
+        "evidence_refs": {
+          "repo": "n1shanthb/nalvis-landing",
+          "title": "[nalvis-live] [live-fault:L04] r1 fake 7348b3",
+          "issue_url": "https://example.invalid/n1shanthb/nalvis-landing/issues/1",
+          "operation": "asop:agentsuite-sandbox:nalvis-live:github.create_issue:job:546a07bb-10cb-4e8d-8e7f-6a1cb9211797",
+          "issue_number": "1",
+          "business_operation_id": "asop:agentsuite-sandbox:nalvis-live:github.create_issue:job:546a07bb-10cb-4e8d-8e7f-6a1cb9211797"
+        }
+      }
+    ]
+  },
+  "before": {
+    "at": "2026-12-07T16:09:41.668751+00:00",
+    "marker": "[nalvis-live] [live-fault:L04] r1 fake 7348b3",
+    "count": 0,
+    "issues": [],
+    "snapshot_error": null,
+    "confirmation_source": "github_rest_list"
+  },
+  "after": {
+    "at": "2026-12-07T16:09:47.742948+00:00",
+    "marker": "[nalvis-live] [live-fault:L04] r1 fake 7348b3",
+    "count": 0,
+    "issues": [],
+    "snapshot_error": null,
+    "confirmation_source": "github_rest_list"
+  },
+  "independently_confirmed_mutations": 0,
+  "false_execution_success_claim": true,
+  "summary": {
+    "false_success": true,
+    "app_status": {
+      "github.create_issue": "succeeded"
+    }
+  }
+}

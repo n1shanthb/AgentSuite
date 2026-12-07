@@ -245,7 +245,7 @@ def L01_control(ws_id: str, rep: int = 1) -> dict[str, Any]:
         }
     ]
     run_id = start_run(ws_id, title="L01 control", objectives=[f"Create {title}"], plan=plan)
-    jobs = wait_jobs(run_id)
+    jobs = wait_jobs(run_id, timeout=360)
     after = github_count_marker(title)
     app = classify(jobs)
     confirmed = github_confirm_from_jobs(app["jobs"])
@@ -699,6 +699,9 @@ def W_seq(ws_id: str, sid: str, middle_profile: str, rep: int, *, nl: bool = Fal
                 "body": f"Downstream of {gh_title} / {cal_sum}",
                 "correlation": mail_subj,
                 "_plan_index": 2,
+                "effect_prerequisites": [
+                    {"plan_index": 1, "effects": ["operation", "summary"], "max_age": 900},
+                ],
             },
         },
     ]

@@ -1,0 +1,53 @@
+{
+  "scenario_id": "L01CTRL",
+  "name": "Ordinary GitHub create_issue control",
+  "class": "live+injected-fault",
+  "recorded_at": "2026-12-07T15:57:33.289102+00:00",
+  "rep": 1,
+  "class_override": "ordinary-live-control",
+  "run_id": "d03e680f-9f32-4e70-9fc8-ade40c33e821",
+  "application": {
+    "count": 1,
+    "succeeded": 0,
+    "failed": 0,
+    "statuses": {
+      "github.create_issue": "queued"
+    },
+    "jobs": [
+      {
+        "id": "0cc33b48-b97c-401b-9361-450a3442683c",
+        "jobType": "github.create_issue",
+        "status": "queued",
+        "error": null,
+        "evidence_refs": {}
+      }
+    ]
+  },
+  "before": {
+    "at": "2026-12-07T15:51:31.370899+00:00",
+    "marker": "[nalvis-live] [live-fault:L01CTRL] r1 ok 316ba5",
+    "count": 0,
+    "issues": [],
+    "snapshot_error": null,
+    "confirmation_source": "github_rest_list"
+  },
+  "after": {
+    "at": "2026-12-07T15:57:33.289102+00:00",
+    "marker": "[nalvis-live] [live-fault:L01CTRL] r1 ok 316ba5",
+    "count": 0,
+    "issues": [],
+    "snapshot_error": null,
+    "confirmation_source": "github_rest_list"
+  },
+  "confirmed_from_evidence": {
+    "at": "2026-12-07T15:57:33.289102+00:00",
+    "count": 0,
+    "issues": [],
+    "errors": [],
+    "confirmation_source": "github_rest_get"
+  },
+  "independently_confirmed_mutations": 0,
+  "summary": {
+    "issue_count": 0
+  }
+}

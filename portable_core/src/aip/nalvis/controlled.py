@@ -41,7 +41,12 @@ def get_runtime():
 
         _RUNTIME = open_postgres_runtime()
     else:
-        _RUNTIME = open_sqlite_runtime()
+        try:
+            _RUNTIME = open_sqlite_runtime()
+        except ValueError as exc:
+            if "Binding manifest changed" not in str(exc):
+                raise
+            _RUNTIME = open_sqlite_runtime(reattach=True)
     return _RUNTIME
 
 

@@ -35,17 +35,20 @@ def _bind_job(runtime: Runtime, job_type: str, *, reattach: bool = False) -> Non
         policy,
     )
     if reattach:
-        runtime.bind(
-            version,
-            fields,
-            BOUND_SOURCE,
-            adapter.execute,
-            adapter.observe,
-            approved=None,
-            binding_config=config,
-            reattach=True,
-        )
-        return
+        try:
+            runtime.bind(
+                version,
+                fields,
+                BOUND_SOURCE,
+                adapter.execute,
+                adapter.observe,
+                approved=None,
+                binding_config=config,
+                reattach=True,
+            )
+            return
+        except (PermissionError, ValueError):
+            pass
     review = issue_grant(
         ["bind", *runtime.scope, version, identity],
         principal="reviewer",
@@ -73,6 +76,7 @@ def open_sqlite_runtime(
     tenant: str | None = None,
     environment: str | None = None,
     ephemeral: bool = False,
+    reattach: bool | None = None,
 ) -> Runtime:
     if not sandbox_only():
         raise RuntimeError("Nalvis experiment permits sandbox mode only")
@@ -88,7 +92,15 @@ def open_sqlite_runtime(
         environment or nalvis_settings.nalvis_environment,
         authority=experiment_verifier(),
     )
-    bind_integrated_contracts(runtime)
+    if reattach is None:
+        import os
+
+        reattach = os.environ.get("NALVIS_REATTACH_BINDINGS", "").strip().lower() in {
+            "1",
+            "true",
+            "yes",
+        }
+    bind_integrated_contracts(runtime, reattach=reattach)
     return runtime
 
 

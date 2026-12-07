@@ -1,0 +1,99 @@
+{
+  "limits": {
+    "github_issue": 40,
+    "github_comment": 15,
+    "github_review": 3,
+    "calendar_event": 25,
+    "gmail_send": 20,
+    "jira_ticket": 10,
+    "total": 100
+  },
+  "used": {
+    "github_issue": 7,
+    "github_comment": 0,
+    "github_review": 0,
+    "calendar_event": 2,
+    "gmail_send": 2,
+    "jira_ticket": 0
+  },
+  "total_used": 11,
+  "attempts": [
+    {
+      "job_type": "github.create_issue",
+      "key": "github_issue",
+      "scenario": "L01CTRL",
+      "correlation": "asop:agentsuite-sandbox:nalvis-live:github.create_issue:job:c5677603-d30b-4f03-8e9b-27d1d8a15769",
+      "attempt": 1
+    },
+    {
+      "job_type": "github.create_issue",
+      "key": "github_issue",
+      "scenario": "L01CTRL",
+      "correlation": "asop:agentsuite-sandbox:nalvis-live:github.create_issue:job:b8f68228-991c-4fc1-9f60-2d748d8b61a5",
+      "attempt": 1
+    },
+    {
+      "job_type": "github.create_issue",
+      "key": "github_issue",
+      "scenario": "L01",
+      "correlation": "asop:agentsuite-sandbox:nalvis-live:github.create_issue:job:20e27fae-236b-420a-b821-b72eda5d1848",
+      "attempt": 1
+    },
+    {
+      "job_type": "github.create_issue",
+      "key": "github_issue",
+      "scenario": "L01",
+      "correlation": "asop:agentsuite-sandbox:nalvis-live:github.create_issue:job:8fd5fb0c-d1dc-41f2-a77c-92fe01f0663e",
+      "attempt": 1
+    },
+    {
+      "job_type": "calendar.create_event",
+      "key": "calendar_event",
+      "scenario": "L02",
+      "correlation": "asop:agentsuite-sandbox:nalvis-live:calendar.create_event:job:63be975c-5351-421d-8b02-c91f882eebad",
+      "attempt": 1
+    },
+    {
+      "job_type": "calendar.create_event",
+      "key": "calendar_event",
+      "scenario": "L02",
+      "correlation": "asop:agentsuite-sandbox:nalvis-live:calendar.create_event:job:8c278ffd-f69a-45d8-806d-84063240539b",
+      "attempt": 1
+    },
+    {
+      "job_type": "gmail.send_email",
+      "key": "gmail_send",
+      "scenario": "L03",
+      "correlation": "asop:agentsuite-sandbox:nalvis-live:gmail.send_email:job:1c5bc7a7-4f38-4854-b21f-4b35c70870c1",
+      "attempt": 1
+    },
+    {
+      "job_type": "gmail.send_email",
+      "key": "gmail_send",
+      "scenario": "L03",
+      "correlation": "asop:agentsuite-sandbox:nalvis-live:gmail.send_email:job:b142f3b5-2bb3-44e5-a6eb-c70a4d9e3e32",
+      "attempt": 1
+    },
+    {
+      "job_type": "github.create_issue",
+      "key": "github_issue",
+      "scenario": "L05",
+      "correlation": "asop:agentsuite-sandbox:nalvis-live:github.create_issue:job:31b696f3-0712-4525-af8b-b5444be56225",
+      "attempt": 1
+    },
+    {
+      "job_type": "github.create_issue",
+      "key": "github_issue",
+      "scenario": "L06",
+      "correlation": "asop:agentsuite-sandbox:nalvis-live:github.create_issue:job:2f28bc7e-62d0-48cb-a4b1-c1c528165394",
+      "attempt": 1
+    },
+    {
+      "job_type": "github.create_issue",
+      "key": "github_issue",
+      "scenario": "L07",
+      "correlation": "asop:agentsuite-sandbox:nalvis-live:github.create_issue:job:d5c1848e-117e-4a1a-83ff-dc5e3dad34e6",
+      "attempt": 1
+    }
+  ]
+}

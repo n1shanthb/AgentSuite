@@ -19,7 +19,7 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = ["pytest>=8.0"]
-nalvis = ["nalvis-runtime==0.1.0a9"]
+nalvis = ["nalvis-runtime==0.1.0a9", "temporalio>=1.36,<1.37"]
 
 [tool.pytest.ini_options]
 pythonpath = ["src"]

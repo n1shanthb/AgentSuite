@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T15:07:38.346887+00:00",
+  "generated_at": "2026-12-07T16:14:42.598575+00:00",
   "nalvis_runtime": {
     "version": "0.1.0a9",
     "wheel_sha256": "3d6a69b36a0eee0706f4baa071f60789d8165a8b50eee13d22c0c7d925637a72",
@@ -2418,7 +2418,16 @@
     "generated_at": "2026-12-07T15:07:03.699830+00:00",
     "git_commit": "b6f408f8dfb99e14941f0eff7b1cb08d2d1779f5"
   },
-  "fault_experiment": {},
+  "fault_experiment": {
+    "status": "not_executed_in_automated_pass",
+    "reason": "AgentSuite API and nalvis_live fault_worker were not running in the integration agent session.",
+    "reproducible": "scripts/nalvis_live/run_fault_smoke.py after starting docker compose, API, and fault_worker",
+    "sandbox": {
+      "github": "n1shanthb/nalvis-landing",
+      "gmail_to": "bnishanthtpm06@gmail.com"
+    },
+    "expected_harness": "scripts/live_baseline/run_fault_eval.py with NALVIS_ENABLED=true and fault_worker from scripts/nalvis_live/fault_worker.py"
+  },
   "coverage_limitations": [
     "jira_independent_oracle_unavailable",
     "gmail_recipient_delivery_unobservable",

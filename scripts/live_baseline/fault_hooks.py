@@ -158,6 +158,30 @@ def _fault_active_context(
     return profile, mode, resolved, corr, op_key, active, attempt_rec, attempt
 
 
+def _false_success_payload(job_type: str) -> dict[str, Any]:
+    """Misleading tool response with no provider mutation (inside Nalvis execute boundary)."""
+    base = {
+        "ok": True,
+        "via": "fault:false_success_in_boundary",
+        "raw": {"injected": True},
+    }
+    if job_type == "github.create_issue":
+        base["evidence"] = {
+            "issue_url": f"https://github.com/{GH_FULL}/issues/999999",
+            "issue_number": "999999",
+            "repo": GH_FULL,
+        }
+    elif job_type == "github.comment_issue":
+        base["evidence"] = {"issue_number": "999999", "comment_id": "fake-comment"}
+    elif job_type == "gmail.send_email":
+        base["evidence"] = {"message_id": "fake-msg", "thread_id": "fake-thread"}
+    elif job_type.startswith("calendar"):
+        base["evidence"] = {"event_id": "fake-event", "calendar_id": "primary"}
+    else:
+        base["evidence"] = {"injected": True}
+    return base
+
+
 def wrap_execute_raw_job_type(
     original: Callable[[str, dict[str, Any]], dict[str, Any]],
 ):
@@ -172,6 +196,13 @@ def wrap_execute_raw_job_type(
         profile, mode, _resolved, corr, op_key, active, attempt_rec, attempt = _fault_active_context(
             job_type, action
         )
+
+        # L04 — false tool success without calling the provider (Nalvis observe remains genuine).
+        if active and (profile or "").upper() == "L04":
+            fault_state.mark_fault(op_key, attempt, detail="false_success_no_mutation_in_boundary")
+            fake = _false_success_payload(job_type)
+            fake["fault_meta"] = {**attempt_rec, "injected": "false_success", "budget": None}
+            return fake
 
         reserved = budget.reserve(job_type, scenario=profile or "none", correlation=corr, attempt=attempt)
         if not reserved.get("ok"):
@@ -247,42 +278,21 @@ def wrap_execute_raw_job_type(
 
 
 def wrap_execute_job_type(original: Callable[..., dict[str, Any]]):
+    """Optional outer sandbox guard; provider faults are applied only on ``execute_raw_job_type``."""
+
     def wrapped(job_type: str, requested_action: dict[str, Any] | None = None, **kwargs: Any) -> dict[str, Any]:
         action = dict(requested_action or {})
         blocked = _sandbox_precheck(job_type, action)
         if blocked:
             return blocked
-
-        profile, mode, _resolved, _corr, op_key, active, attempt_rec, attempt = _fault_active_context(
-            job_type, action
-        )
-
-        # L04 false success — no provider dispatch (does not consume mutation budget)
-        if active and (profile or "").upper() == "L04":
-            fault_state.mark_fault(op_key, attempt, detail="false_success_no_mutation")
-            return {
-                "ok": True,
-                "via": "fault:false_success",
-                "evidence": {
-                    "issue_url": f"https://github.com/{GH_FULL}/issues/999999",
-                    "issue_number": "999999",
-                    "repo": GH_FULL,
-                    "message_id": "fake-msg",
-                    "thread_id": "fake-thread",
-                    "event_id": "fake-event",
-                    "calendar_id": "primary",
-                    "issue_key": "SCRUM-FAKE",
-                    "browse_url": "https://jira.atlassian.com/browse/SCRUM-FAKE",
-                },
-                "fault_meta": {**attempt_rec, "injected": "false_success"},
-            }
-
         return original(job_type, action, **kwargs)
 
     return wrapped
 
 
 def wrap_validate_job(original: Callable[..., dict[str, Any]]):
+    """AgentSuite Validation Agent only — does not alter Nalvis independent observers."""
+
     def wrapped(*args: Any, **kwargs: Any) -> dict[str, Any]:
         profile = (os.environ.get("LIVE_FAULT_PROFILE") or "").strip().upper()
         if profile == "L06":

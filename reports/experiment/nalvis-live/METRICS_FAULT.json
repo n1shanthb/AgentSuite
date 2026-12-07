@@ -1,0 +1,184 @@
+{
+  "generated_at": "2026-12-07T16:14:42.440074+00:00",
+  "git_commit": "5527868077adbf511c839f0f8376ecc7b35b2d84",
+  "partial": true,
+  "note": "Aggregated from latest scenario JSON under raw/fault; re-run aggregate after benchmark completes.",
+  "groups": {
+    "live_injected_fault_phase2": {
+      "scenario_rows": 11,
+      "independently_confirmed_mutations_sum": 9,
+      "unintended_duplicate_writes_sum": 0,
+      "false_execution_success_claims": 1,
+      "errors": 0
+    }
+  },
+  "budget": {
+    "github_issue": 7,
+    "github_comment": 0,
+    "github_review": 0,
+    "calendar_event": 2,
+    "gmail_send": 2,
+    "jira_ticket": 0
+  },
+  "results_index": [
+    {
+      "id": "L01",
+      "rep": 1,
+      "mode": "persistent",
+      "class": "live+injected-fault",
+      "summary": {
+        "app_succeeded": 1,
+        "issue_count": 1,
+        "marker_count": 1,
+        "mutations_seen_state": 0,
+        "faults_on": null,
+        "attempts": null,
+        "stuck_running": false
+      },
+      "independently_confirmed_mutations": 1,
+      "unintended_duplicate_writes": 0,
+      "false_execution_success_claim": null
+    },
+    {
+      "id": "L01",
+      "rep": 1,
+      "mode": "transient",
+      "class": "live+injected-fault",
+      "summary": {
+        "app_succeeded": 0,
+        "issue_count": 1,
+        "marker_count": 1,
+        "mutations_seen_state": 0,
+        "faults_on": null,
+        "attempts": null,
+        "stuck_running": false
+      },
+      "independently_confirmed_mutations": 1,
+      "unintended_duplicate_writes": 0,
+      "false_execution_success_claim": null
+    },
+    {
+      "id": "L01CTRL",
+      "rep": 1,
+      "mode": null,
+      "class": "live+injected-fault",
+      "summary": {
+        "issue_count": 1
+      },
+      "independently_confirmed_mutations": 1,
+      "unintended_duplicate_writes": null,
+      "false_execution_success_claim": null
+    },
+    {
+      "id": "L02",
+      "rep": 1,
+      "mode": "persistent",
+      "class": "live+injected-fault",
+      "summary": {
+        "event_count": 1,
+        "faults_on": null
+      },
+      "independently_confirmed_mutations": 1,
+      "unintended_duplicate_writes": 0,
+      "false_execution_success_claim": null
+    },
+    {
+      "id": "L02",
+      "rep": 1,
+      "mode": "transient",
+      "class": "live+injected-fault",
+      "summary": {
+        "event_count": 1,
+        "faults_on": null
+      },
+      "independently_confirmed_mutations": 1,
+      "unintended_duplicate_writes": 0,
+      "false_execution_success_claim": null
+    },
+    {
+      "id": "L03",
+      "rep": 1,
+      "mode": "persistent",
+      "class": "live+injected-fault",
+      "summary": {
+        "sender_count": 1,
+        "faults_on": null
+      },
+      "independently_confirmed_mutations": 1,
+      "unintended_duplicate_writes": 0,
+      "false_execution_success_claim": null
+    },
+    {
+      "id": "L03",
+      "rep": 1,
+      "mode": "transient",
+      "class": "live+injected-fault",
+      "summary": {
+        "sender_count": 1,
+        "faults_on": null
+      },
+      "independently_confirmed_mutations": 1,
+      "unintended_duplicate_writes": 0,
+      "false_execution_success_claim": null
+    },
+    {
+      "id": "L04",
+      "rep": 1,
+      "mode": null,
+      "class": "live+injected-fault",
+      "summary": {
+        "false_success": true,
+        "app_status": {
+          "github.create_issue": "succeeded"
+        }
+      },
+      "independently_confirmed_mutations": 0,
+      "unintended_duplicate_writes": null,
+      "false_execution_success_claim": true
+    },
+    {
+      "id": "L05",
+      "rep": 1,
+      "mode": null,
+      "class": "live+injected-fault",
+      "summary": {
+        "wrong_created": 0,
+        "requested_created": 0,
+        "app": {
+          "github.create_issue": "failed"
+        }
+      },
+      "independently_confirmed_mutations": 0,
+      "unintended_duplicate_writes": null,
+      "false_execution_success_claim": null
+    },
+    {
+      "id": "L06",
+      "rep": 1,
+      "mode": null,
+      "class": "live+injected-fault",
+      "summary": {
+        "issue_count": 1,
+        "app": {
+          "github.create_issue": "succeeded"
+        }
+      },
+      "independently_confirmed_mutations": 1,
+      "unintended_duplicate_writes": null,
+      "false_execution_success_claim": null
+    },
+    {
+      "id": "L07",
+      "rep": 1,
+      "mode": null,
+      "class": "live+injected-fault",
+      "summary": {
+        "issues": 1,
+        "faults": null
+      },
+      "independently_confirmed_mutations": 1,
+      "unintended_duplicate_writes": 0,
+      "false_execution_success_claim": null
+    }
+  ]
+}

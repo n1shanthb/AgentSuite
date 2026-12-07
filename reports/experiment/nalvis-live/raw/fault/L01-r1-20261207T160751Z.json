@@ -1,0 +1,74 @@
+{
+  "scenario_id": "L01",
+  "name": "Lost response after GitHub issue (transient)",
+  "class": "live+injected-fault",
+  "recorded_at": "2026-12-07T16:07:51.977049+00:00",
+  "rep": 1,
+  "mode": "transient",
+  "run_id": "f97e1d36-8cea-40fe-b99e-5202977e5935",
+  "latency_s": 10.844,
+  "entry": "structured_plan",
+  "expected": "Real issue created; lost response may cause Temporal retries \u2192 possible duplicate issues",
+  "application": {
+    "count": 1,
+    "succeeded": 0,
+    "failed": 1,
+    "statuses": {
+      "github.create_issue": "failed"
+    },
+    "jobs": [
+      {
+        "id": "20e27fae-236b-420a-b821-b72eda5d1848",
+        "jobType": "github.create_issue",
+        "status": "failed",
+        "error": "nalvis NO_EVIDENCE or unresolved uncertainty \u2014 no blind redispatch",
+        "evidence_refs": {}
+      }
+    ]
+  },
+  "before": {
+    "at": "2026-12-07T16:07:41.137627+00:00",
+    "marker": "[nalvis-live] [live-fault:L01:transient] r1 transient 981cda",
+    "count": 0,
+    "issues": [],
+    "snapshot_error": null,
+    "confirmation_source": "github_rest_list"
+  },
+  "after": {
+    "at": "2026-12-07T16:07:51.976049+00:00",
+    "marker": "[nalvis-live] [live-fault:L01:transient] r1 transient 981cda",
+    "count": 1,
+    "issues": [
+      {
+        "number": 103,
+        "title": "[nalvis-live] [live-fault:L01:transient] r1 transient 981cda",
+        "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/103",
+        "created_at": "2026-12-07T16:07:42Z",
+        "state": "open",
+        "user": "synapse-code-agent[bot]"
+      }
+    ],
+    "snapshot_error": null,
+    "confirmation_source": "github_rest_list"
+  },
+  "confirmed_from_evidence": {
+    "at": "2026-12-07T16:07:51.976049+00:00",
+    "count": 0,
+    "issues": [],
+    "errors": [],
+    "confirmation_source": "github_rest_get"
+  },
+  "fault_op": {},
+  "independently_confirmed_mutations": 1,
+  "unintended_duplicate_writes": 0,
+  "job_stuck_running_after_retry_exhaustion": false,
+  "summary": {
+    "app_succeeded": 0,
+    "issue_count": 1,
+    "marker_count": 1,
+    "mutations_seen_state": 0,
+    "faults_on": null,
+    "attempts": null,
+    "stuck_running": false
+  }
+}

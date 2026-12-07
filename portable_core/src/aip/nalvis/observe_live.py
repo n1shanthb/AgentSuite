@@ -38,30 +38,58 @@ def observe_github_issue_by_operation(operation: str, params: dict[str, Any]) ->
         if not token:
             return {}
         owner, repo = SANDBOX_GITHUB_FULL.split("/", 1)
-        q = urllib.parse.urlencode({"state": "all", "per_page": "40", "sort": "created", "direction": "desc"})
-        url = f"https://api.github.com/repos/{owner}/{repo}/issues?{q}"
-        req = urllib.request.Request(
-            url,
-            headers={
-                "Authorization": f"Bearer {token}",
-                "Accept": "application/vnd.github+json",
-                "X-GitHub-Api-Version": "2022-11-28",
-            },
-        )
-        with urllib.request.urlopen(req, timeout=45) as resp:
-            issues = json.loads(resp.read().decode())
-        for issue in issues:
-            if issue.get("pull_request"):
-                continue
-            body = str((issue or {}).get("body") or "")
-            if marker in body or operation in body:
-                return {
-                    "receipt": True,
-                    "operation": operation,
-                    "title": str(issue.get("title") or ""),
-                    "repo": SANDBOX_GITHUB_FULL,
-                    "issue_number": str(issue.get("number") or ""),
+        matches: list[dict[str, Any]] = []
+        page = 1
+        while page <= 3:
+            q = urllib.parse.urlencode(
+                {
+                    "state": "all",
+                    "per_page": "50",
+                    "page": str(page),
+                    "sort": "created",
+                    "direction": "desc",
                 }
+            )
+            url = f"https://api.github.com/repos/{owner}/{repo}/issues?{q}"
+            req = urllib.request.Request(
+                url,
+                headers={
+                    "Authorization": f"Bearer {token}",
+                    "Accept": "application/vnd.github+json",
+                    "X-GitHub-Api-Version": "2022-11-28",
+                },
+            )
+            with urllib.request.urlopen(req, timeout=45) as resp:
+                issues = json.loads(resp.read().decode())
+            if not issues:
+                break
+            for issue in issues:
+                if issue.get("pull_request"):
+                    continue
+                body = str((issue or {}).get("body") or "")
+                title = str((issue or {}).get("title") or "")
+                if marker in body:
+                    matches.append(issue)
+                elif f"agentsuite-op:{operation}" in title:
+                    matches.append(issue)
+            if len(issues) < 50:
+                break
+            page += 1
+        if len(matches) > 1:
+            # Ambiguous — do not silently PASS on the first row.
+            return {}
+        if len(matches) == 1:
+            issue = matches[0]
+            body = str(issue.get("body") or "")
+            if marker not in body and f"agentsuite-op:{operation}" not in body:
+                return {}
+            return {
+                "receipt": True,
+                "operation": operation,
+                "title": str(issue.get("title") or ""),
+                "repo": SANDBOX_GITHUB_FULL,
+                "issue_number": str(issue.get("number") or ""),
+            }
     except Exception:  # noqa: BLE001
         return {}
     return {}

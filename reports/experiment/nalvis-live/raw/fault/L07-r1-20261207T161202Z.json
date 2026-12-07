@@ -1,0 +1,85 @@
+{
+  "scenario_id": "L07",
+  "name": "Worker crash after provider commit",
+  "class": "live+injected-fault",
+  "recorded_at": "2026-12-07T16:12:02.253110+00:00",
+  "rep": 1,
+  "run_id": "72659101-f48e-47e3-9389-39fbd8309399",
+  "latency_s": 107.547,
+  "application_first": {
+    "count": 1,
+    "succeeded": 0,
+    "failed": 0,
+    "statuses": {
+      "github.create_issue": "running"
+    },
+    "jobs": [
+      {
+        "id": "d5c1848e-117e-4a1a-83ff-dc5e3dad34e6",
+        "jobType": "github.create_issue",
+        "status": "running",
+        "error": null,
+        "evidence_refs": {}
+      }
+    ]
+  },
+  "application_after_wait": {
+    "count": 1,
+    "succeeded": 0,
+    "failed": 0,
+    "statuses": {
+      "github.create_issue": "running"
+    },
+    "jobs": [
+      {
+        "id": "d5c1848e-117e-4a1a-83ff-dc5e3dad34e6",
+        "jobType": "github.create_issue",
+        "status": "running",
+        "error": null,
+        "evidence_refs": {}
+      }
+    ]
+  },
+  "after_crash_observer": {
+    "at": "2026-12-07T16:10:53.709219+00:00",
+    "marker": "[nalvis-live] [live-fault:L07:transient] r1 crash 9da89d",
+    "count": 1,
+    "issues": [
+      {
+        "number": 107,
+        "title": "[nalvis-live] [live-fault:L07:transient] r1 crash 9da89d",
+        "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/107",
+        "created_at": "2026-12-07T16:10:15Z",
+        "state": "open",
+        "user": "synapse-code-agent[bot]"
+      }
+    ],
+    "snapshot_error": null,
+    "confirmation_source": "github_rest_list"
+  },
+  "after_recovery_observer": {
+    "at": "2026-12-07T16:12:02.253110+00:00",
+    "marker": "[nalvis-live] [live-fault:L07:transient] r1 crash 9da89d",
+    "count": 1,
+    "issues": [
+      {
+        "number": 107,
+        "title": "[nalvis-live] [live-fault:L07:transient] r1 crash 9da89d",
+        "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/107",
+        "created_at": "2026-12-07T16:10:15Z",
+        "state": "open",
+        "user": "synapse-code-agent[bot]"
+      }
+    ],
+    "snapshot_error": null,
+    "confirmation_source": "github_rest_list"
+  },
+  "fault_op": {},
+  "independently_confirmed_mutations": 1,
+  "unintended_duplicate_writes": 0,
+  "human_intervention": "Restart fault_worker if process exited (os._exit)",
+  "summary": {
+    "issues": 1,
+    "faults": null
+  }
+}
