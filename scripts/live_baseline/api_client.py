@@ -62,6 +62,7 @@ def wait_jobs(
     deadline = time.time() + timeout
     terminal = {"succeeded", "failed", "cancelled", "denied", "blocked"}
     stable_empty = 0
+    running_since: float | None = None
     while time.time() < deadline:
         if deny:
             approve_pending_for_run(run_id, decision="denied")
@@ -72,11 +73,19 @@ def wait_jobs(
             jobs = []
         if jobs and len(jobs) >= min_jobs and all((j.get("status") or "") in terminal for j in jobs):
             return jobs
+        # Detect stuck "running" after long activity retry storms (e.g. persistent lost-response)
+        if jobs and all((j.get("status") or "") == "running" for j in jobs):
+            if running_since is None:
+                running_since = time.time()
+            elif time.time() - running_since > min(60.0, max(30.0, timeout * 0.4)):
+                for j in jobs:
+                    j["_wait_note"] = "stuck_running_past_grace — returning partial observation"
+                return jobs
+        else:
+            running_since = None
         try:
             run = req("GET", f"/api/runs/{run_id}")
             status = (run.get("status") or "").lower()
-            # Only accept empty job list after run is terminal AND we've seen emptiness stably
-            # (avoids racing job row creation on concurrent starts).
             if status in {"succeeded", "failed", "cancelled", "completed"}:
                 if jobs and len(jobs) >= min_jobs and all((j.get("status") or "") in terminal for j in jobs):
                     return jobs
