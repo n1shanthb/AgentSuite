@@ -82,9 +82,10 @@ Transient markers show fault on attempt **1** only, then normal success on attem
 
 ## Independent evidence caveats
 
-- **Gmail:** distinguish **sender confirmed** (when `messages.get` / evidence id works) vs **recipient delivery** (mailbox not observed → **unobservable**).
-- **Calendar list / Gmail search** helpers hit signature mismatches in this environment → many counts `null`. Do **not** classify null as success or failure; prefer `evidence_refs`, budget attempts, and `fault_state.mutations_seen`.
-- **Jira:** independent verify unavailable → outcomes that would rely on Jira alone are **unobservable** (Jira not used as sole oracle in L/W).
+- **Gmail:** distinguish **sender confirmed** vs **recipient delivery** (mailbox not observed → **unobservable**).
+- **v1.1 observer fix:** Calendar/Gmail tools take a **dict** input; signature mismatches from Phase 2 scoring are corrected. Retrospective inventory: see `evidence/hardened/` and `METRICS_HARDENED.json`. **Do not** treat `budget.reserve` / `fault_state.mutations_seen` as independent confirmation.
+- **Jira:** independent verify unavailable → **unobservable** as sole oracle.
+- **Downstream mail bodies (W01/W01NL/W02/W03/W08):** fetched in `evidence/hardened/downstream_emails.json`. Structured templates remain independent of middle failure; NL bodies do not clearly report calendar failure.
 
 ---
 

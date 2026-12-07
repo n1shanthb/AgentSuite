@@ -33,3 +33,13 @@ python -u scripts/live_baseline/run_fault_eval.py
 ```
 
 Evidence: `reports/live-baseline/raw/fault/` · Metrics: `METRICS_FAULT.json` · Tags: `agentsuite-live-baseline-phase1`, `agentsuite-live-baseline-v1`.
+
+## Evidence hardening (v1.1) — read-only
+
+```powershell
+python -u scripts/live_baseline/recover_evidence.py
+python -u scripts/live_baseline/build_benchmark_manifest.py
+```
+
+Outputs: `reports/live-baseline/evidence/hardened/` · `METRICS_HARDENED.json` · `benchmark/manifest.json` · `BENCHMARK_READINESS.md`  
+Tag: `agentsuite-live-baseline-v1.1` (preserves `v1`).

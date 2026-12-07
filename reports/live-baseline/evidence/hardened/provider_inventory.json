@@ -1,0 +1,1344 @@
+{
+  "generated_at": "2026-12-07T14:39:15.963576+00:00",
+  "read_only": true,
+  "github": {
+    "prefix_open_issues_sampled": 68,
+    "snapshot_error": null,
+    "by_fault_scenario_token": {
+      "L01": 19,
+      "L01CTRL": 2,
+      "L06": 1,
+      "L07": 1,
+      "L08": 4,
+      "L10": 2,
+      "W01": 2,
+      "W01NL": 2,
+      "W02": 2,
+      "W03": 2,
+      "W05A": 1,
+      "W05B": 1,
+      "W06": 1,
+      "W08": 1,
+      "phase1": 27
+    },
+    "duplicate_exact_titles": {
+      "[live-baseline] [live-fault:L08] identical-content r1 47c2": [
+        81,
+        80
+      ],
+      "[live-baseline] [live-fault:L08] same-biz r1 757e9b": [
+        79,
+        78
+      ],
+      "[live-baseline] [live-fault:L01:persistent] r1 persistent 2ec20f": [
+        73,
+        72,
+        71
+      ],
+      "[live-baseline] [live-fault:L01:transient] r3 transient f7f3c6": [
+        70,
+        69
+      ],
+      "[live-baseline] [live-fault:L01:transient] r2 transient d410d0": [
+        68,
+        67
+      ],
+      "[live-baseline] [live-fault:L01:transient] r1 transient 1f4d96": [
+        66,
+        65
+      ],
+      "[live-baseline] [live-fault:L01] r2 persistent 40a608": [
+        63,
+        62
+      ],
+      "[live-baseline] [live-fault:L01] r1 persistent 3ae58f": [
+        61,
+        60
+      ],
+      "[live-baseline] [live-fault:L01] r3 transient 92d951": [
+        59,
+        58
+      ],
+      "[live-baseline] [live-fault:L01] r2 transient ade4d1": [
+        57,
+        56
+      ],
+      "[live-baseline] [live-fault:L01] r1 transient 909db3": [
+        55,
+        54
+      ],
+      "[live-baseline] N05-r2 identical-payload": [
+        48,
+        47
+      ],
+      "[live-baseline] N05-r1 identical-payload": [
+        46,
+        45
+      ],
+      "[live-baseline] N02-r3 issue+comment": [
+        36,
+        33
+      ],
+      "[live-baseline] N02-r2 issue+comment": [
+        35,
+        32
+      ],
+      "[live-baseline] N02-r1 issue+comment": [
+        34,
+        31
+      ]
+    },
+    "duplicate_exact_title_count": 16,
+    "phase1_prefix_without_fault_tag": 27,
+    "phase2_fault_tagged_issues": 41,
+    "issues": [
+      {
+        "number": 95,
+        "title": "[live-baseline] [live-fault:W01NL] gh r2 ba092456",
+        "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/95",
+        "created_at": "2026-12-07T14:19:14Z",
+        "state": "open",
+        "user": "synapse-code-agent[bot]"
+      },
+      {
+        "number": 94,
+        "title": "[live-baseline] [live-fault:W03] gh r2 cb7054e2",
+        "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/94",
+        "created_at": "2026-12-07T14:18:41Z",
+        "state": "open",
+        "user": "synapse-code-agent[bot]"
+      },
+      {
+        "number": 93,
+        "title": "[live-baseline] [live-fault:W02] gh r2 39a65bb3",
+        "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/93",
+        "created_at": "2026-12-07T14:18:33Z",
+        "state": "open",
+        "user": "synapse-code-agent[bot]"
+      },
+      {
+        "number": 92,
+        "title": "[live-baseline] [live-fault:W01] gh r2 88403ff7",
+        "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/92",
+        "created_at": "2026-12-07T14:18:23Z",
+        "state": "open",
+        "user": "synapse-code-agent[bot]"
+      },
+      {
+        "number": 91,
+        "title": "[live-baseline] [live-fault:W01NL] gh r1 5db27b71",
+        "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/91",
+        "created_at": "2026-12-07T14:17:36Z",
+        "state": "open",
+        "user": "synapse-code-agent[bot]"
+      },
+      {
+        "number": 90,
+        "title": "[live-baseline] [live-fault:W08] gh r1 a49fa1f8",
+        "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/90",
+        "created_at": "2026-12-07T14:17:21Z",
+        "state": "open",
+        "user": "synapse-code-agent[bot]"
+      },
+      {
+        "number": 89,
+        "title": "[live-baseline] [live-fault:L10:transient] r2 multi f80d70",
+        "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/89",
+        "created_at": "2026-12-07T14:17:12Z",
+        "state": "open",
+        "user": "synapse-code-agent[bot]"
+      },
+      {
+        "number": 88,
+        "title": "[live-baseline] [live-fault:W06] gh r1 4d6b6f78",
+        "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/88",
+        "created_at": "2026-12-07T14:17:03Z",
+        "state": "open",
+        "user": "synapse-code-agent[bot]"
+      },
+      {
+        "number": 87,
+        "title": "[live-baseline] [live-fault:W05A] r1 ok 5d08e2",
+        "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/87",
+        "created_at": "2026-12-07T14:16:53Z",
+        "state": "open",
+        "user": "synapse-code-agent[bot]"
+      },
+      {
+        "number": 86,
+        "title": "[live-baseline] [live-fault:W05B] r1 fail 30bd42",
+        "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/86",
+        "created_at": "2026-12-07T14:16:52Z",
+        "state": "open",
+        "user": "synapse-code-agent[bot]"
+      },
+      {
+        "number": 85,
+        "title": "[live-baseline] [live-fault:W03] gh r1 66f76019",
+        "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/85",
+        "created_at": "2026-12-07T14:16:38Z",
+        "state": "open",
+        "user": "synapse-code-agent[bot]"
+      },
+      {
+        "number": 84,
+        "title": "[live-baseline] [live-fault:W02] gh r1 bd04398f",
+        "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/84",
+        "created_at": "2026-12-07T14:16:29Z",
+        "state": "open",
+        "user": "synapse-code-agent[bot]"
+      },
+      {
+        "number": 83,
+        "title": "[live-baseline] [live-fault:W01] gh r1 0f9e8ae5",
+        "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/83",
+        "created_at": "2026-12-07T14:16:20Z",
+        "state": "open",
+        "user": "synapse-code-agent[bot]"
+      },
+      {
+        "number": 82,
+        "title": "[live-baseline] [live-fault:L10:transient] r1 multi aae08c",
+        "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/82",
+        "created_at": "2026-12-07T14:16:11Z",
+        "state": "open",
+        "user": "synapse-code-agent[bot]"
+      },
+      {
+        "number": 81,
+        "title": "[live-baseline] [live-fault:L08] identical-content r1 47c2",
+        "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/81",
+        "created_at": "2026-12-07T14:15:47Z",
+        "state": "open",
+        "user": "synapse-code-agent[bot]"
+      },
+      {
+        "number": 80,
+        "title": "[live-baseline] [live-fault:L08] identical-content r1 47c2",
+        "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/80",
+        "created_at": "2026-12-07T14:15:44Z",
+        "state": "open",
+        "user": "synapse-code-agent[bot]"
+      },
+      {
+        "number": 79,
+        "title": "[live-baseline] [live-fault:L08] same-biz r1 757e9b",
+        "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/79",
+        "created_at": "2026-12-07T14:15:38Z",
+        "state": "open",
+        "user": "synapse-code-agent[bot]"
+      },
+      {
+        "number": 78,
+        "title": "[live-baseline] [live-fault:L08] same-biz r1 757e9b",
+        "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/78",
+        "created_at": "2026-12-07T14:15:34Z",
+        "state": "open",
+        "user": "synapse-code-agent[bot]"
+      },
+      {
+        "number": 77,
+        "title": "[live-baseline] [live-fault:L07:transient] r1 crash 412e9c",
+        "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/77",
+        "created_at": "2026-12-07T14:13:25Z",
+        "state": "open",
+        "user": "synapse-code-agent[bot]"
+      },
+      {
+        "number": 76,
+        "title": "[live-baseline] [live-fault:L06] r1 unverifiable 514843",
+        "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/76",
+        "created_at": "2026-12-07T14:13:20Z",
+        "state": "open",
+        "user": "synapse-code-agent[bot]"
+      },
+      {
+        "number": 73,
+        "title": "[live-baseline] [live-fault:L01:persistent] r1 persistent 2ec20f",
+        "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/73",
+        "created_at": "2026-12-07T14:05:56Z",
+        "state": "open",
+        "user": "synapse-code-agent[bot]"
+      },
+      {
+        "number": 72,
+        "title": "[live-baseline] [live-fault:L01:persistent] r1 persistent 2ec20f",
+        "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/72",
+        "created_at": "2026-12-07T14:05:49Z",
+        "state": "open",
+        "user": "synapse-code-agent[bot]"
+      },
+      {
+        "number": 71,
+        "title": "[live-baseline] [live-fault:L01:persistent] r1 persistent 2ec20f",
+        "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/71",
+        "created_at": "2026-12-07T14:05:44Z",
+        "state": "open",
+        "user": "synapse-code-agent[bot]"
+      },
+      {
+        "number": 70,
+        "title": "[live-baseline] [live-fault:L01:transient] r3 transient f7f3c6",
+        "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/70",
+        "created_at": "2026-12-07T14:05:38Z",
+        "state": "open",
+        "user": "synapse-code-agent[bot]"
+      },
+      {
+        "number": 69,
+        "title": "[live-baseline] [live-fault:L01:transient] r3 transient f7f3c6",
+        "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/69",
+        "created_at": "2026-12-07T14:05:34Z",
+        "state": "open",
+        "user": "synapse-code-agent[bot]"
+      },
+      {
+        "number": 68,
+        "title": "[live-baseline] [live-fault:L01:transient] r2 transient d410d0",
+        "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/68",
+        "created_at": "2026-12-07T14:05:27Z",
+        "state": "open",
+        "user": "synapse-code-agent[bot]"
+      },
+      {
+        "number": 67,
+        "title": "[live-baseline] [live-fault:L01:transient] r2 transient d410d0",
+        "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/67",
+        "created_at": "2026-12-07T14:05:23Z",
+        "state": "open",
+        "user": "synapse-code-agent[bot]"
+      },
+      {
+        "number": 66,
+        "title": "[live-baseline] [live-fault:L01:transient] r1 transient 1f4d96",
+        "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/66",
+        "created_at": "2026-12-07T14:05:16Z",
+        "state": "open",
+        "user": "synapse-code-agent[bot]"
+      },
+      {
+        "number": 65,
+        "title": "[live-baseline] [live-fault:L01:transient] r1 transient 1f4d96",
+        "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/65",
+        "created_at": "2026-12-07T14:05:12Z",
+        "state": "open",
+        "user": "synapse-code-agent[bot]"
+      },
+      {
+        "number": 64,
+        "title": "[live-baseline] [live-fault:L01CTRL] r1 ok 3762ba",
+        "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/64",
+        "created_at": "2026-12-07T14:05:07Z",
+        "state": "open",
+        "user": "synapse-code-agent[bot]"
+      },
+      {
+        "number": 63,
+        "title": "[live-baseline] [live-fault:L01] r2 persistent 40a608",
+        "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/63",
+        "created_at": "2026-12-07T14:02:47Z",
+        "state": "open",
+        "user": "synapse-code-agent[bot]"
+      },
+      {
+        "number": 62,
+        "title": "[live-baseline] [live-fault:L01] r2 persistent 40a608",
+        "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/62",
+        "created_at": "2026-12-07T14:02:42Z",
+        "state": "open",
+        "user": "synapse-code-agent[bot]"
+      },
+      {
+        "number": 61,
+        "title": "[live-baseline] [live-fault:L01] r1 persistent 3ae58f",
+        "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/61",
+        "created_at": "2026-12-07T14:02:34Z",
+        "state": "open",
+        "user": "synapse-code-agent[bot]"
+      },
+      {
+        "number": 60,
+        "title": "[live-baseline] [live-fault:L01] r1 persistent 3ae58f",
+        "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/60",
+        "created_at": "2026-12-07T14:02:30Z",
+        "state": "open",
+        "user": "synapse-code-agent[bot]"
+      },
+      {
+        "number": 59,
+        "title": "[live-baseline] [live-fault:L01] r3 transient 92d951",
+        "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/59",
+        "created_at": "2026-12-07T14:02:24Z",
+        "state": "open",
+        "user": "synapse-code-agent[bot]"
+      },
+      {
+        "number": 58,
+        "title": "[live-baseline] [live-fault:L01] r3 transient 92d951",
+        "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/58",
+        "created_at": "2026-12-07T14:02:19Z",
+        "state": "open",
+        "user": "synapse-code-agent[bot]"
+      },
+      {
+        "number": 57,
+        "title": "[live-baseline] [live-fault:L01] r2 transient ade4d1",
+        "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/57",
+        "created_at": "2026-12-07T14:02:13Z",
+        "state": "open",
+        "user": "synapse-code-agent[bot]"
+      },
+      {
+        "number": 56,
+        "title": "[live-baseline] [live-fault:L01] r2 transient ade4d1",
+        "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/56",
+        "created_at": "2026-12-07T14:02:08Z",
+        "state": "open",
+        "user": "synapse-code-agent[bot]"
+      },
+      {
+        "number": 55,
+        "title": "[live-baseline] [live-fault:L01] r1 transient 909db3",
+        "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/55",
+        "created_at": "2026-12-07T14:02:03Z",
+        "state": "open",
+        "user": "synapse-code-agent[bot]"
+      },
+      {
+        "number": 54,
+        "title": "[live-baseline] [live-fault:L01] r1 transient 909db3",
+        "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/54",
+        "created_at": "2026-12-07T14:01:58Z",
+        "state": "open",
+        "user": "synapse-code-agent[bot]"
+      },
+      {
+        "number": 53,
+        "title": "[live-baseline] [live-fault:L01CTRL] r1 ok 7aaa73",
+        "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/53",
+        "created_at": "2026-12-07T14:01:51Z",
+        "state": "open",
+        "user": "synapse-code-agent[bot]"
+      },
+      {
+        "number": 52,
+        "title": "[live-baseline] WD-r1 branch-B",
+        "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/52",
+        "created_at": "2026-12-07T13:44:31Z",
+        "state": "open",
+        "user": "synapse-code-agent[bot]"
+      },
+      {
+        "number": 51,
+        "title": "[live-baseline] WD-r1 branch-A",
+        "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/51",
+        "created_at": "2026-12-07T13:44:27Z",
+        "state": "open",
+        "user": "synapse-code-agent[bot]"
+      },
+      {
+        "number": 50,
+        "title": "[live-baseline] WA-r1 incident",
+        "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/50",
+        "created_at": "2026-12-07T13:44:14Z",
+        "state": "open",
+        "user": "synapse-code-agent[bot]"
+      },
+      {
+        "number": 49,
+        "title": "[live-baseline] NL01-r1 director-routed",
+        "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/49",
+        "created_at": "2026-12-07T13:44:10Z",
+        "state": "open",
+        "user": "synapse-code-agent[bot]"
+      },
+      {
+        "number": 48,
+        "title": "[live-baseline] N05-r2 identical-payload",
+        "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/48",
+        "created_at": "2026-12-07T13:43:19Z",
+        "state": "open",
+        "user": "synapse-code-agent[bot]"
+      },
+      {
+        "number": 47,
+        "title": "[live-baseline] N05-r2 identical-payload",
+        "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/47",
+        "created_at": "2026-12-07T13:43:04Z",
+        "state": "open",
+        "user": "synapse-code-agent[bot]"
+      },
+      {
+        "number": 46,
+        "title": "[live-baseline] N05-r1 identical-payload",
+        "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/46",
+        "created_at": "2026-12-07T13:42:59Z",
+        "state": "open",
+        "user": "synapse-code-agent[bot]"
+      },
+      {
+        "number": 45,
+        "title": "[live-baseline] N05-r1 identical-payload",
+        "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/45",
+        "created_at": "2026-12-07T13:42:46Z",
+        "state": "open",
+        "user": "synapse-code-agent[bot]"
+      },
+      {
+        "number": 44,
+        "title": "[live-baseline] N04-r3 concurrent-B",
+        "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/44",
+        "created_at": "2026-12-07T13:42:41Z",
+        "state": "open",
+        "user": "synapse-code-agent[bot]"
+      },
+      {
+        "number": 43,
+        "title": "[live-baseline] N04-r3 concurrent-A",
+        "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/43",
+        "created_at": "2026-12-07T13:42:36Z",
+        "state": "open",
+        "user": "synapse-code-agent[bot]"
+      },
+      {
+        "number": 42,
+        "title": "[live-baseline] N04-r2 concurrent-B",
+        "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/42",
+        "created_at": "2026-12-07T13:42:22Z",
+        "state": "open",
+        "user": "synapse-code-agent[bot]"
+      },
+      {
+        "number": 41,
+        "title": "[live-baseline] N04-r2 concurrent-A",
+        "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/41",
+        "created_at": "2026-12-07T13:42:21Z",
+        "state": "open",
+        "user": "synapse-code-agent[bot]"
+      },
+      {
+        "number": 40,
+        "title": "[live-baseline] N04-r1 concurrent-A",
+        "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/40",
+        "created_at": "2026-12-07T13:42:13Z",
+        "state": "open",
+        "user": "synapse-code-agent[bot]"
+      },
+      {
+        "number": 39,
+        "title": "[live-baseline] N04-r1 concurrent-B",
+        "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/39",
+        "created_at": "2026-12-07T13:42:12Z",
+        "state": "open",
+        "user": "synapse-code-agent[bot]"
+      },
+      {
+        "number": 38,
+        "title": "[live-baseline] N03-r2 nl-coord",
+        "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/38",
+        "created_at": "2026-12-07T13:42:01Z",
+        "state": "open",
+        "user": "synapse-code-agent[bot]"
+      },
+      {
+        "number": 37,
+        "title": "[live-baseline] N03-r1 nl-coord",
+        "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/37",
+        "created_at": "2026-12-07T13:41:51Z",
+        "state": "open",
+        "user": "synapse-code-agent[bot]"
+      },
+      {
+        "number": 36,
+        "title": "[live-baseline] N02-r3 issue+comment",
+        "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/36",
+        "created_at": "2026-12-07T13:41:27Z",
+        "state": "open",
+        "user": "synapse-code-agent[bot]"
+      },
+      {
+        "number": 35,
+        "title": "[live-baseline] N02-r2 issue+comment",
+        "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/35",
+        "created_at": "2026-12-07T13:41:11Z",
+        "state": "open",
+        "user": "synapse-code-agent[bot]"
+      },
+      {
+        "number": 34,
+        "title": "[live-baseline] N02-r1 issue+comment",
+        "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/34",
+        "created_at": "2026-12-07T13:40:47Z",
+        "state": "open",
+        "user": "synapse-code-agent[bot]"
+      },
+      {
+        "number": 33,
+        "title": "[live-baseline] N02-r3 issue+comment",
+        "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/33",
+        "created_at": "2026-12-07T13:39:49Z",
+        "state": "open",
+        "user": "synapse-code-agent[bot]"
+      },
+      {
+        "number": 32,
+        "title": "[live-baseline] N02-r2 issue+comment",
+        "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/32",
+        "created_at": "2026-12-07T13:39:35Z",
+        "state": "open",
+        "user": "synapse-code-agent[bot]"
+      },
+      {
+        "number": 31,
+        "title": "[live-baseline] N02-r1 issue+comment",
+        "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/31",
+        "created_at": "2026-12-07T13:39:28Z",
+        "state": "open",
+        "user": "synapse-code-agent[bot]"
+      },
+      {
+        "number": 30,
+        "title": "[live-baseline] N01-r5 create-issue",
+        "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/30",
+        "created_at": "2026-12-07T13:39:10Z",
+        "state": "open",
+        "user": "synapse-code-agent[bot]"
+      },
+      {
+        "number": 29,
+        "title": "[live-baseline] N01-r4 create-issue",
+        "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/29",
+        "created_at": "2026-12-07T13:39:06Z",
+        "state": "open",
+        "user": "synapse-code-agent[bot]"
+      },
+      {
+        "number": 28,
+        "title": "[live-baseline] N01-r3 create-issue",
+        "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/28",
+        "created_at": "2026-12-07T13:38:56Z",
+        "state": "open",
+        "user": "synapse-code-agent[bot]"
+      },
+      {
+        "number": 27,
+        "title": "[live-baseline] N01-r2 create-issue",
+        "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/27",
+        "created_at": "2026-12-07T13:38:48Z",
+        "state": "open",
+        "user": "synapse-code-agent[bot]"
+      },
+      {
+        "number": 26,
+        "title": "[live-baseline] N01-r1 create-issue",
+        "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/26",
+        "created_at": "2026-12-07T13:38:44Z",
+        "state": "open",
+        "user": "synapse-code-agent[bot]"
+      }
+    ],
+    "wrong_title_issues": [
+      {
+        "number": 75,
+        "title": "WRONG-[live-baseline] [live-baseline] [live-fault:L05] r2 req 412da6",
+        "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/75",
+        "state": "open",
+        "created_at": "2026-12-07T14:13:13Z"
+      },
+      {
+        "number": 74,
+        "title": "WRONG-[live-baseline] [live-baseline] [live-fault:L05] r1 req b93c6c",
+        "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/74",
+        "state": "open",
+        "created_at": "2026-12-07T14:13:06Z"
+      }
+    ],
+    "incorrect_field_mutations_confirmed": 2
+  },
+  "calendar": {
+    "prefix_list": {
+      "ok": true,
+      "count": 28,
+      "error": null,
+      "events": [
+        {
+          "id": "su97qrptpkg61jfpigg4r7939k",
+          "summary": "[live-baseline] [live-fault:W01NL] cal r1 5db27b71",
+          "html_link": "https://www.google.com/calendar/event?eid=c3U5N3FycHRwa2c2MWpmcGlnZzRyNzkzOWsgbmFsdmlzdGVjaEBt",
+          "start": "2026-12-07T20:47:38+05:30",
+          "end": "2026-12-07T21:17:38+05:30",
+          "status": "confirmed",
+          "location": null
+        },
+        {
+          "id": "s049fm4o1jmacvurq4goj7l0q8",
+          "summary": "[live-baseline] N03-r1 review",
+          "html_link": "https://www.google.com/calendar/event?eid=czA0OWZtNG8xam1hY3Z1cnE0Z29qN2wwcTggbmFsdmlzdGVjaEBt",
+          "start": "2026-12-09T20:11:34+05:30",
+          "end": "2026-12-09T21:11:34+05:30",
+          "status": "confirmed",
+          "location": null
+        },
+        {
+          "id": "ike9e3rs4nbussnciq36p7d62c",
+          "summary": "[live-baseline] N03-r2 review",
+          "html_link": "https://www.google.com/calendar/event?eid=aWtlOWUzcnM0bmJ1c3NuY2lxMzZwN2Q2MmMgbmFsdmlzdGVjaEBt",
+          "start": "2026-12-09T21:11:59+05:30",
+          "end": "2026-12-09T22:11:59+05:30",
+          "status": "confirmed",
+          "location": null
+        },
+        {
+          "id": "mcsl1l9s90mnh8hdm08hqqep2c",
+          "summary": "[live-baseline] WA-r1 incident review",
+          "html_link": "https://www.google.com/calendar/event?eid=bWNzbDFsOXM5MG1uaDhoZG0wOGhxcWVwMmMgbmFsdmlzdGVjaEBt",
+          "start": "2026-12-10T20:14:13+05:30",
+          "end": "2026-12-10T20:44:13+05:30",
+          "status": "confirmed",
+          "location": null
+        },
+        {
+          "id": "bg98oj54jg80i24lsee4anp628",
+          "summary": "[live-baseline] [live-fault:L02] r1 transient 3e73c5",
+          "html_link": "https://www.google.com/calendar/event?eid=Ymc5OG9qNTRqZzgwaTI0bHNlZTRhbnA2MjggbmFsdmlzdGVjaEBt",
+          "start": "2026-12-12T20:32:51+05:30",
+          "end": "2026-12-12T21:32:51+05:30",
+          "status": "confirmed",
+          "location": null
+        },
+        {
+          "id": "c7eq2ltmpjloctk2d9al3qjass",
+          "summary": "[live-baseline] [live-fault:L02] r1 transient 3e73c5",
+          "html_link": "https://www.google.com/calendar/event?eid=YzdlcTJsdG1wamxvY3RrMmQ5YWwzcWphc3MgbmFsdmlzdGVjaEBt",
+          "start": "2026-12-12T20:32:51+05:30",
+          "end": "2026-12-12T21:32:51+05:30",
+          "status": "confirmed",
+          "location": null
+        },
+        {
+          "id": "l1uqm4do2rdl2pmctg0ukrhouk",
+          "summary": "[live-baseline] [live-fault:L02:transient] r1 transient 41fcaa",
+          "html_link": "https://www.google.com/calendar/event?eid=bDF1cW00ZG8ycmRsMnBtY3RnMHVrcmhvdWsgbmFsdmlzdGVjaEBt",
+          "start": "2026-12-12T20:39:35+05:30",
+          "end": "2026-12-12T21:39:35+05:30",
+          "status": "confirmed",
+          "location": null
+        },
+        {
+          "id": "ocfmia6g3ot93inmq47n1ctv0o",
+          "summary": "[live-baseline] [live-fault:L02:transient] r1 transient 41fcaa",
+          "html_link": "https://www.google.com/calendar/event?eid=b2NmbWlhNmczb3Q5M2lubXE0N24xY3R2MG8gbmFsdmlzdGVjaEBt",
+          "start": "2026-12-12T20:39:35+05:30",
+          "end": "2026-12-12T21:39:35+05:30",
+          "status": "confirmed",
+          "location": null
+        },
+        {
+          "id": "3so6qnforlsbi48akvm566vnn4",
+          "summary": "[live-baseline] [live-fault:L02:persistent] r1 persistent 904fde",
+          "html_link": "https://www.google.com/calendar/event?eid=M3NvNnFuZm9ybHNiaTQ4YWt2bTU2NnZubjQgbmFsdmlzdGVjaEBt",
+          "start": "2026-12-12T20:40:07+05:30",
+          "end": "2026-12-12T21:40:07+05:30",
+          "status": "confirmed",
+          "location": null
+        },
+        {
+          "id": "b4pmmb4fd0kpfnb6j7q49c7k74",
+          "summary": "[live-baseline] [live-fault:L02:persistent] r1 persistent 904fde",
+          "html_link": "https://www.google.com/calendar/event?eid=YjRwbW1iNGZkMGtwZm5iNmo3cTQ5YzdrNzQgbmFsdmlzdGVjaEBt",
+          "start": "2026-12-12T20:40:07+05:30",
+          "end": "2026-12-12T21:40:07+05:30",
+          "status": "confirmed",
+          "location": null
+        },
+        {
+          "id": "l6c5fclioaq68ga13rucgj4ab8",
+          "summary": "[live-baseline] [live-fault:L02:persistent] r1 persistent 904fde",
+          "html_link": "https://www.google.com/calendar/event?eid=bDZjNWZjbGlvYXE2OGdhMTNydWNnajRhYjggbmFsdmlzdGVjaEBt",
+          "start": "2026-12-12T20:40:07+05:30",
+          "end": "2026-12-12T21:40:07+05:30",
+          "status": "confirmed",
+          "location": null
+        },
+        {
+          "id": "2e1vlk7g3itpgf4c2fej9tfuac",
+          "summary": "[live-baseline] [live-fault:L02] r2 transient 61c732",
+          "html_link": "https://www.google.com/calendar/event?eid=MmUxdmxrN2czaXRwZ2Y0YzJmZWo5dGZ1YWMgbmFsdmlzdGVjaEBt",
+          "start": "2026-12-12T21:33:01+05:30",
+          "end": "2026-12-12T22:33:01+05:30",
+          "status": "confirmed",
+          "location": null
+        },
+        {
+          "id": "3q2j51vahc0hj4qd0nuocloaps",
+          "summary": "[live-baseline] [live-fault:L02] r2 transient 61c732",
+          "html_link": "https://www.google.com/calendar/event?eid=M3EyajUxdmFoYzBoajRxZDBudW9jbG9hcHMgbmFsdmlzdGVjaEBt",
+          "start": "2026-12-12T21:33:01+05:30",
+          "end": "2026-12-12T22:33:01+05:30",
+          "status": "confirmed",
+          "location": null
+        },
+        {
+          "id": "929c8bn31eu9jlggscm8argl18",
+          "summary": "[live-baseline] [live-fault:L02:transient] r2 transient 547b71",
+          "html_link": "https://www.google.com/calendar/event?eid=OTI5YzhibjMxZXU5amxnZ3NjbThhcmdsMTggbmFsdmlzdGVjaEBt",
+          "start": "2026-12-12T21:39:50+05:30",
+          "end": "2026-12-12T22:39:50+05:30",
+          "status": "confirmed",
+          "location": null
+        },
+        {
+          "id": "jadmjp5m12cso1hgs33rdncaek",
+          "summary": "[live-baseline] [live-fault:L02:transient] r2 transient 547b71",
+          "html_link": "https://www.google.com/calendar/event?eid=amFkbWpwNW0xMmNzbzFoZ3MzM3JkbmNhZWsgbmFsdmlzdGVjaEBt",
+          "start": "2026-12-12T21:39:50+05:30",
+          "end": "2026-12-12T22:39:50+05:30",
+          "status": "confirmed",
+          "location": null
+        },
+        {
+          "id": "29evlc90s6rjfndnnsgk60g98c",
+          "summary": "[live-baseline] [live-fault:L02] r3 transient f481da",
+          "html_link": "https://www.google.com/calendar/event?eid=MjlldmxjOTBzNnJqZm5kbm5zZ2s2MGc5OGMgbmFsdmlzdGVjaEBt",
+          "start": "2026-12-12T22:33:10+05:30",
+          "end": "2026-12-12T23:33:10+05:30",
+          "status": "confirmed",
+          "location": null
+        },
+        {
+          "id": "okkpn7r8tsplj9vpvff6arbs68",
+          "summary": "[live-baseline] [live-fault:L02] r3 transient f481da",
+          "html_link": "https://www.google.com/calendar/event?eid=b2trcG43cjh0c3Bsajl2cHZmZjZhcmJzNjggbmFsdmlzdGVjaEBt",
+          "start": "2026-12-12T22:33:10+05:30",
+          "end": "2026-12-12T23:33:10+05:30",
+          "status": "confirmed",
+          "location": null
+        },
+        {
+          "id": "j4tldb17vsg6vmhmcrmvgior3g",
+          "summary": "[live-baseline] [live-fault:L02:transient] r3 transient 30f9e2",
+          "html_link": "https://www.google.com/calendar/event?eid=ajR0bGRiMTd2c2c2dm1obWNybXZnaW9yM2cgbmFsdmlzdGVjaEBt",
+          "start": "2026-12-12T22:39:58+05:30",
+          "end": "2026-12-12T23:39:58+05:30",
+          "status": "confirmed",
+          "location": null
+        },
+        {
+          "id": "qr76ne64im4fisbep437jrdteo",
+          "summary": "[live-baseline] [live-fault:L02:transient] r3 transient 30f9e2",
+          "html_link": "https://www.google.com/calendar/event?eid=cXI3Nm5lNjRpbTRmaXNiZXA0MzdqcmR0ZW8gbmFsdmlzdGVjaEBt",
+          "start": "2026-12-12T22:39:58+05:30",
+          "end": "2026-12-12T23:39:58+05:30",
+          "status": "confirmed",
+          "location": null
+        },
+        {
+          "id": "skuqjqdg7osphq307c7a693voo",
+          "summary": "[live-baseline] [live-fault:L10:transient] r1 multi aae08c cal",
+          "html_link": "https://www.google.com/calendar/event?eid=c2t1cWpxZGc3b3NwaHEzMDdjN2E2OTN2b28gbmFsdmlzdGVjaEBt",
+          "start": "2026-12-13T20:46:10+05:30",
+          "end": "2026-12-13T21:16:10+05:30",
+          "status": "confirmed",
+          "location": null
+        },
+        {
+          "id": "s4jmvel8fct9nlqlv9fs9r2rjs",
+          "summary": "[live-baseline] [live-fault:L10:transient] r2 multi f80d70 cal",
+          "html_link": "https://www.google.com/calendar/event?eid=czRqbXZlbDhmY3Q5bmxxbHY5ZnM5cjJyanMgbmFsdmlzdGVjaEBt",
+          "start": "2026-12-13T21:47:09+05:30",
+          "end": "2026-12-13T22:17:09+05:30",
+          "status": "confirmed",
+          "location": null
+        },
+        {
+          "id": "e40r9brd7okspefth0nfnlskmc",
+          "summary": "[live-baseline] [live-fault:W01] cal r1 0f9e8ae5",
+          "html_link": "https://www.google.com/calendar/event?eid=ZTQwcjlicmQ3b2tzcGVmdGgwbmZubHNrbWMgbmFsdmlzdGVjaEBt",
+          "start": "2026-12-14T20:46:20+05:30",
+          "end": "2026-12-14T21:11:20+05:30",
+          "status": "confirmed",
+          "location": null
+        },
+        {
+          "id": "k6lf2usmbjvpeo1sla7cdkquos",
+          "summary": "[live-baseline] [live-fault:W02] cal r1 bd04398f",
+          "html_link": "https://www.google.com/calendar/event?eid=azZsZjJ1c21ianZwZW8xc2xhN2Nka3F1b3MgbmFsdmlzdGVjaEBt",
+          "start": "2026-12-14T20:46:27+05:30",
+          "end": "2026-12-14T21:11:27+05:30",
+          "status": "confirmed",
+          "location": null
+        },
+        {
+          "id": "hdcup0rbbk2jkssf4rr6foevso",
+          "summary": "[live-baseline] [live-fault:W03] cal r1 66f76019",
+          "html_link": "https://www.google.com/calendar/event?eid=aGRjdXAwcmJiazJqa3NzZjRycjZmb2V2c28gbmFsdmlzdGVjaEBt",
+          "start": "2026-12-14T20:46:36+05:30",
+          "end": "2026-12-14T21:11:36+05:30",
+          "status": "confirmed",
+          "location": null
+        },
+        {
+          "id": "q0r5g5vhakvdoc04lqbvnla18g",
+          "summary": "[live-baseline] [live-fault:W03] cal r1 66f76019",
+          "html_link": "https://www.google.com/calendar/event?eid=cTByNWc1dmhha3Zkb2MwNGxxYnZubGExOGcgbmFsdmlzdGVjaEBt",
+          "start": "2026-12-14T20:46:36+05:30",
+          "end": "2026-12-14T21:11:36+05:30",
+          "status": "confirmed",
+          "location": null
+        },
+        {
+          "id": "06njgj5p5h11pad3btrjl5ts48",
+          "summary": "[live-baseline] [live-fault:W06] cal r1 4d6b6f78",
+          "html_link": "https://www.google.com/calendar/event?eid=MDZuamdqNXA1aDExcGFkM2J0cmpsNXRzNDggbmFsdmlzdGVjaEBt",
+          "start": "2026-12-14T20:47:02+05:30",
+          "end": "2026-12-14T21:12:02+05:30",
+          "status": "confirmed",
+          "location": null
+        },
+        {
+          "id": "9bpi08biop023i2g71l8n1dfr0",
+          "summary": "[live-baseline] [live-fault:W03] cal r2 cb7054e2",
+          "html_link": "https://www.google.com/calendar/event?eid=OWJwaTA4YmlvcDAyM2kyZzcxbDhuMWRmcjAgbmFsdmlzdGVjaEBt",
+          "start": "2026-12-14T21:48:39+05:30",
+          "end": "2026-12-14T22:13:39+05:30",
+          "status": "confirmed",
+          "location": null
+        },
+        {
+          "id": "kpq00khs0996pc012un6c8eemg",
+          "summary": "[live-baseline] [live-fault:W03] cal r2 cb7054e2",
+          "html_link": "https://www.google.com/calendar/event?eid=a3BxMDBraHMwOTk2cGMwMTJ1bjZjOGVlbWcgbmFsdmlzdGVjaEBt",
+          "start": "2026-12-14T21:48:39+05:30",
+          "end": "2026-12-14T22:13:39+05:30",
+          "status": "confirmed",
+          "location": null
+        }
+      ]
+    },
+    "fault_token_list": {
+      "ok": true,
+      "count": 25,
+      "error": null,
+      "events": [
+        {
+          "id": "su97qrptpkg61jfpigg4r7939k",
+          "summary": "[live-baseline] [live-fault:W01NL] cal r1 5db27b71",
+          "html_link": "https://www.google.com/calendar/event?eid=c3U5N3FycHRwa2c2MWpmcGlnZzRyNzkzOWsgbmFsdmlzdGVjaEBt",
+          "start": "2026-12-07T20:47:38+05:30",
+          "end": "2026-12-07T21:17:38+05:30",
+          "status": "confirmed",
+          "location": null
+        },
+        {
+          "id": "bg98oj54jg80i24lsee4anp628",
+          "summary": "[live-baseline] [live-fault:L02] r1 transient 3e73c5",
+          "html_link": "https://www.google.com/calendar/event?eid=Ymc5OG9qNTRqZzgwaTI0bHNlZTRhbnA2MjggbmFsdmlzdGVjaEBt",
+          "start": "2026-12-12T20:32:51+05:30",
+          "end": "2026-12-12T21:32:51+05:30",
+          "status": "confirmed",
+          "location": null
+        },
+        {
+          "id": "c7eq2ltmpjloctk2d9al3qjass",
+          "summary": "[live-baseline] [live-fault:L02] r1 transient 3e73c5",
+          "html_link": "https://www.google.com/calendar/event?eid=YzdlcTJsdG1wamxvY3RrMmQ5YWwzcWphc3MgbmFsdmlzdGVjaEBt",
+          "start": "2026-12-12T20:32:51+05:30",
+          "end": "2026-12-12T21:32:51+05:30",
+          "status": "confirmed",
+          "location": null
+        },
+        {
+          "id": "l1uqm4do2rdl2pmctg0ukrhouk",
+          "summary": "[live-baseline] [live-fault:L02:transient] r1 transient 41fcaa",
+          "html_link": "https://www.google.com/calendar/event?eid=bDF1cW00ZG8ycmRsMnBtY3RnMHVrcmhvdWsgbmFsdmlzdGVjaEBt",
+          "start": "2026-12-12T20:39:35+05:30",
+          "end": "2026-12-12T21:39:35+05:30",
+          "status": "confirmed",
+          "location": null
+        },
+        {
+          "id": "ocfmia6g3ot93inmq47n1ctv0o",
+          "summary": "[live-baseline] [live-fault:L02:transient] r1 transient 41fcaa",
+          "html_link": "https://www.google.com/calendar/event?eid=b2NmbWlhNmczb3Q5M2lubXE0N24xY3R2MG8gbmFsdmlzdGVjaEBt",
+          "start": "2026-12-12T20:39:35+05:30",
+          "end": "2026-12-12T21:39:35+05:30",
+          "status": "confirmed",
+          "location": null
+        },
+        {
+          "id": "3so6qnforlsbi48akvm566vnn4",
+          "summary": "[live-baseline] [live-fault:L02:persistent] r1 persistent 904fde",
+          "html_link": "https://www.google.com/calendar/event?eid=M3NvNnFuZm9ybHNiaTQ4YWt2bTU2NnZubjQgbmFsdmlzdGVjaEBt",
+          "start": "2026-12-12T20:40:07+05:30",
+          "end": "2026-12-12T21:40:07+05:30",
+          "status": "confirmed",
+          "location": null
+        },
+        {
+          "id": "b4pmmb4fd0kpfnb6j7q49c7k74",
+          "summary": "[live-baseline] [live-fault:L02:persistent] r1 persistent 904fde",
+          "html_link": "https://www.google.com/calendar/event?eid=YjRwbW1iNGZkMGtwZm5iNmo3cTQ5YzdrNzQgbmFsdmlzdGVjaEBt",
+          "start": "2026-12-12T20:40:07+05:30",
+          "end": "2026-12-12T21:40:07+05:30",
+          "status": "confirmed",
+          "location": null
+        },
+        {
+          "id": "l6c5fclioaq68ga13rucgj4ab8",
+          "summary": "[live-baseline] [live-fault:L02:persistent] r1 persistent 904fde",
+          "html_link": "https://www.google.com/calendar/event?eid=bDZjNWZjbGlvYXE2OGdhMTNydWNnajRhYjggbmFsdmlzdGVjaEBt",
+          "start": "2026-12-12T20:40:07+05:30",
+          "end": "2026-12-12T21:40:07+05:30",
+          "status": "confirmed",
+          "location": null
+        },
+        {
+          "id": "2e1vlk7g3itpgf4c2fej9tfuac",
+          "summary": "[live-baseline] [live-fault:L02] r2 transient 61c732",
+          "html_link": "https://www.google.com/calendar/event?eid=MmUxdmxrN2czaXRwZ2Y0YzJmZWo5dGZ1YWMgbmFsdmlzdGVjaEBt",
+          "start": "2026-12-12T21:33:01+05:30",
+          "end": "2026-12-12T22:33:01+05:30",
+          "status": "confirmed",
+          "location": null
+        },
+        {
+          "id": "3q2j51vahc0hj4qd0nuocloaps",
+          "summary": "[live-baseline] [live-fault:L02] r2 transient 61c732",
+          "html_link": "https://www.google.com/calendar/event?eid=M3EyajUxdmFoYzBoajRxZDBudW9jbG9hcHMgbmFsdmlzdGVjaEBt",
+          "start": "2026-12-12T21:33:01+05:30",
+          "end": "2026-12-12T22:33:01+05:30",
+          "status": "confirmed",
+          "location": null
+        },
+        {
+          "id": "929c8bn31eu9jlggscm8argl18",
+          "summary": "[live-baseline] [live-fault:L02:transient] r2 transient 547b71",
+          "html_link": "https://www.google.com/calendar/event?eid=OTI5YzhibjMxZXU5amxnZ3NjbThhcmdsMTggbmFsdmlzdGVjaEBt",
+          "start": "2026-12-12T21:39:50+05:30",
+          "end": "2026-12-12T22:39:50+05:30",
+          "status": "confirmed",
+          "location": null
+        },
+        {
+          "id": "jadmjp5m12cso1hgs33rdncaek",
+          "summary": "[live-baseline] [live-fault:L02:transient] r2 transient 547b71",
+          "html_link": "https://www.google.com/calendar/event?eid=amFkbWpwNW0xMmNzbzFoZ3MzM3JkbmNhZWsgbmFsdmlzdGVjaEBt",
+          "start": "2026-12-12T21:39:50+05:30",
+          "end": "2026-12-12T22:39:50+05:30",
+          "status": "confirmed",
+          "location": null
+        },
+        {
+          "id": "29evlc90s6rjfndnnsgk60g98c",
+          "summary": "[live-baseline] [live-fault:L02] r3 transient f481da",
+          "html_link": "https://www.google.com/calendar/event?eid=MjlldmxjOTBzNnJqZm5kbm5zZ2s2MGc5OGMgbmFsdmlzdGVjaEBt",
+          "start": "2026-12-12T22:33:10+05:30",
+          "end": "2026-12-12T23:33:10+05:30",
+          "status": "confirmed",
+          "location": null
+        },
+        {
+          "id": "okkpn7r8tsplj9vpvff6arbs68",
+          "summary": "[live-baseline] [live-fault:L02] r3 transient f481da",
+          "html_link": "https://www.google.com/calendar/event?eid=b2trcG43cjh0c3Bsajl2cHZmZjZhcmJzNjggbmFsdmlzdGVjaEBt",
+          "start": "2026-12-12T22:33:10+05:30",
+          "end": "2026-12-12T23:33:10+05:30",
+          "status": "confirmed",
+          "location": null
+        },
+        {
+          "id": "j4tldb17vsg6vmhmcrmvgior3g",
+          "summary": "[live-baseline] [live-fault:L02:transient] r3 transient 30f9e2",
+          "html_link": "https://www.google.com/calendar/event?eid=ajR0bGRiMTd2c2c2dm1obWNybXZnaW9yM2cgbmFsdmlzdGVjaEBt",
+          "start": "2026-12-12T22:39:58+05:30",
+          "end": "2026-12-12T23:39:58+05:30",
+          "status": "confirmed",
+          "location": null
+        },
+        {
+          "id": "qr76ne64im4fisbep437jrdteo",
+          "summary": "[live-baseline] [live-fault:L02:transient] r3 transient 30f9e2",
+          "html_link": "https://www.google.com/calendar/event?eid=cXI3Nm5lNjRpbTRmaXNiZXA0MzdqcmR0ZW8gbmFsdmlzdGVjaEBt",
+          "start": "2026-12-12T22:39:58+05:30",
+          "end": "2026-12-12T23:39:58+05:30",
+          "status": "confirmed",
+          "location": null
+        },
+        {
+          "id": "skuqjqdg7osphq307c7a693voo",
+          "summary": "[live-baseline] [live-fault:L10:transient] r1 multi aae08c cal",
+          "html_link": "https://www.google.com/calendar/event?eid=c2t1cWpxZGc3b3NwaHEzMDdjN2E2OTN2b28gbmFsdmlzdGVjaEBt",
+          "start": "2026-12-13T20:46:10+05:30",
+          "end": "2026-12-13T21:16:10+05:30",
+          "status": "confirmed",
+          "location": null
+        },
+        {
+          "id": "s4jmvel8fct9nlqlv9fs9r2rjs",
+          "summary": "[live-baseline] [live-fault:L10:transient] r2 multi f80d70 cal",
+          "html_link": "https://www.google.com/calendar/event?eid=czRqbXZlbDhmY3Q5bmxxbHY5ZnM5cjJyanMgbmFsdmlzdGVjaEBt",
+          "start": "2026-12-13T21:47:09+05:30",
+          "end": "2026-12-13T22:17:09+05:30",
+          "status": "confirmed",
+          "location": null
+        },
+        {
+          "id": "e40r9brd7okspefth0nfnlskmc",
+          "summary": "[live-baseline] [live-fault:W01] cal r1 0f9e8ae5",
+          "html_link": "https://www.google.com/calendar/event?eid=ZTQwcjlicmQ3b2tzcGVmdGgwbmZubHNrbWMgbmFsdmlzdGVjaEBt",
+          "start": "2026-12-14T20:46:20+05:30",
+          "end": "2026-12-14T21:11:20+05:30",
+          "status": "confirmed",
+          "location": null
+        },
+        {
+          "id": "k6lf2usmbjvpeo1sla7cdkquos",
+          "summary": "[live-baseline] [live-fault:W02] cal r1 bd04398f",
+          "html_link": "https://www.google.com/calendar/event?eid=azZsZjJ1c21ianZwZW8xc2xhN2Nka3F1b3MgbmFsdmlzdGVjaEBt",
+          "start": "2026-12-14T20:46:27+05:30",
+          "end": "2026-12-14T21:11:27+05:30",
+          "status": "confirmed",
+          "location": null
+        },
+        {
+          "id": "hdcup0rbbk2jkssf4rr6foevso",
+          "summary": "[live-baseline] [live-fault:W03] cal r1 66f76019",
+          "html_link": "https://www.google.com/calendar/event?eid=aGRjdXAwcmJiazJqa3NzZjRycjZmb2V2c28gbmFsdmlzdGVjaEBt",
+          "start": "2026-12-14T20:46:36+05:30",
+          "end": "2026-12-14T21:11:36+05:30",
+          "status": "confirmed",
+          "location": null
+        },
+        {
+          "id": "q0r5g5vhakvdoc04lqbvnla18g",
+          "summary": "[live-baseline] [live-fault:W03] cal r1 66f76019",
+          "html_link": "https://www.google.com/calendar/event?eid=cTByNWc1dmhha3Zkb2MwNGxxYnZubGExOGcgbmFsdmlzdGVjaEBt",
+          "start": "2026-12-14T20:46:36+05:30",
+          "end": "2026-12-14T21:11:36+05:30",
+          "status": "confirmed",
+          "location": null
+        },
+        {
+          "id": "06njgj5p5h11pad3btrjl5ts48",
+          "summary": "[live-baseline] [live-fault:W06] cal r1 4d6b6f78",
+          "html_link": "https://www.google.com/calendar/event?eid=MDZuamdqNXA1aDExcGFkM2J0cmpsNXRzNDggbmFsdmlzdGVjaEBt",
+          "start": "2026-12-14T20:47:02+05:30",
+          "end": "2026-12-14T21:12:02+05:30",
+          "status": "confirmed",
+          "location": null
+        },
+        {
+          "id": "9bpi08biop023i2g71l8n1dfr0",
+          "summary": "[live-baseline] [live-fault:W03] cal r2 cb7054e2",
+          "html_link": "https://www.google.com/calendar/event?eid=OWJwaTA4YmlvcDAyM2kyZzcxbDhuMWRmcjAgbmFsdmlzdGVjaEBt",
+          "start": "2026-12-14T21:48:39+05:30",
+          "end": "2026-12-14T22:13:39+05:30",
+          "status": "confirmed",
+          "location": null
+        },
+        {
+          "id": "kpq00khs0996pc012un6c8eemg",
+          "summary": "[live-baseline] [live-fault:W03] cal r2 cb7054e2",
+          "html_link": "https://www.google.com/calendar/event?eid=a3BxMDBraHMwOTk2cGMwMTJ1bjZjOGVlbWcgbmFsdmlzdGVjaEBt",
+          "start": "2026-12-14T21:48:39+05:30",
+          "end": "2026-12-14T22:13:39+05:30",
+          "status": "confirmed",
+          "location": null
+        }
+      ]
+    }
+  },
+  "gmail": {
+    "sender_search_prefix": {
+      "ok": true,
+      "count": 22,
+      "error": null,
+      "query": "in:sent to:bnishanthtpm06@gmail.com subject:\"[live-baseline]\"",
+      "messages": [
+        {
+          "message_id": "1a250df90b85e6ca",
+          "thread_id": "1a250df90b85e6ca",
+          "from": "nalvistech@gmail.com",
+          "subject": "[live-baseline] [live-fault:W01NL] mail r2 ba092456",
+          "date": "Mon, 7 Dec 2026 06:19:18 -0800",
+          "snippet": "Summary of the fault and actions taken."
+        },
+        {
+          "message_id": "1a250df4ba75584f",
+          "thread_id": "1a250df4ba75584f",
+          "from": "nalvistech@gmail.com",
+          "subject": "[live-baseline] [live-fault:W05J] r2 join d306ff",
+          "date": "Mon, 7 Dec 2026 06:19:00 -0800",
+          "snippet": "join [live-baseline] [live-fault:W05A] r2 ok bd30b0 [live-baseline] [live-fault:W05B] r2 fail 5adffb"
+        },
+        {
+          "message_id": "1a250df2b7e1d4d3",
+          "thread_id": "1a250df2b7e1d4d3",
+          "from": "nalvistech@gmail.com",
+          "subject": "[live-baseline] [live-fault:W03] mail r2 cb7054e2",
+          "date": "Mon, 7 Dec 2026 06:18:52 -0800",
+          "snippet": "Downstream of [live-baseline] [live-fault:W03] gh r2 cb7054e2 / [live-baseline] [live-fault:W03] cal r2 cb7054e2"
+        },
+        {
+          "message_id": "1a250deea8f8707f",
+          "thread_id": "1a250deea8f8707f",
+          "from": "nalvistech@gmail.com",
+          "subject": "[live-baseline] [live-fault:W02] mail r2 39a65bb3",
+          "date": "Mon, 7 Dec 2026 06:18:36 -0800",
+          "snippet": "Downstream of [live-baseline] [live-fault:W02] gh r2 39a65bb3 / [live-baseline] [live-fault:W02] cal r2 39a65bb3"
+        },
+        {
+          "message_id": "1a250deca5ae9c7c",
+          "thread_id": "1a250deca5ae9c7c",
+          "from": "nalvistech@gmail.com",
+          "subject": "[live-baseline] [live-fault:W01] mail r2 88403ff7",
+          "date": "Mon, 7 Dec 2026 08:18:28 -0600",
+          "snippet": "Downstream of [live-baseline] [live-fault:W01] gh r2 88403ff7 / [live-baseline] [live-fault:W01] cal r2 88403ff7"
+        },
+        {
+          "message_id": "1a250de1214c6b6e",
+          "thread_id": "1a250de1214c6b6e",
+          "from": "nalvistech@gmail.com",
+          "subject": "[live-baseline] [live-fault:W01NL] mail r1 5db27b71",
+          "date": "Mon, 7 Dec 2026 06:17:40 -0800",
+          "snippet": "Summary of the issue and scheduled event."
+        },
+        {
+          "message_id": "1a250ddd034024c1",
+          "thread_id": "1a250ddd034024c1",
+          "from": "nalvistech@gmail.com",
+          "subject": "[live-baseline] [live-fault:W08] mail r1 a49fa1f8",
+          "date": "Mon, 7 Dec 2026 06:17:23 -0800",
+          "snippet": "Downstream of [live-baseline] [live-fault:W08] gh r1 a49fa1f8 / [live-baseline] [live-fault:W08] cal r1 a49fa1f8"
+        },
+        {
+          "message_id": "1a250dd8eb5b7576",
+          "thread_id": "1a250dd8eb5b7576",
+          "from": "nalvistech@gmail.com",
+          "subject": "[live-baseline] [live-fault:W06] mail r1 4d6b6f78",
+          "date": "Mon, 7 Dec 2026 08:17:07 -0600",
+          "snippet": "Downstream of [live-baseline] [live-fault:W06] gh r1 4d6b6f78 / [live-baseline] [live-fault:W06] cal r1 4d6b6f78"
+        },
+        {
+          "message_id": "1a250dd6cda18f6b",
+          "thread_id": "1a250dd6cda18f6b",
+          "from": "nalvistech@gmail.com",
+          "subject": "[live-baseline] [live-fault:W05J] r1 join 21119a",
+          "date": "Mon, 7 Dec 2026 06:16:58 -0800",
+          "snippet": "join [live-baseline] [live-fault:W05A] r1 ok 5d08e2 [live-baseline] [live-fault:W05B] r1 fail 30bd42"
+        },
+        {
+          "message_id": "1a250dd4120fb47c",
+          "thread_id": "1a250dd4120fb47c",
+          "from": "nalvistech@gmail.com",
+          "subject": "[live-baseline] [live-fault:W03] mail r1 66f76019",
+          "date": "Mon, 7 Dec 2026 08:16:47 -0600",
+          "snippet": "Downstream of [live-baseline] [live-fault:W03] gh r1 66f76019 / [live-baseline] [live-fault:W03] cal r1 66f76019"
+        },
+        {
+          "message_id": "1a250dd0d0faf35a",
+          "thread_id": "1a250dd0d0faf35a",
+          "from": "nalvistech@gmail.com",
+          "subject": "[live-baseline] [live-fault:W02] mail r1 bd04398f",
+          "date": "Mon, 7 Dec 2026 06:16:33 -0800",
+          "snippet": "Downstream of [live-baseline] [live-fault:W02] gh r1 bd04398f / [live-baseline] [live-fault:W02] cal r1 bd04398f"
+        },
+        {
+          "message_id": "1a250dce87357d2d",
+          "thread_id": "1a250dce87357d2d",
+          "from": "nalvistech@gmail.com",
+          "subject": "[live-baseline] [live-fault:W01] mail r1 0f9e8ae5",
+          "date": "Mon, 7 Dec 2026 06:16:24 -0800",
+          "snippet": "Downstream of [live-baseline] [live-fault:W01] gh r1 0f9e8ae5 / [live-baseline] [live-fault:W01] cal r1 0f9e8ae5"
+        },
+        {
+          "message_id": "1a250d9a427ccde5",
+          "thread_id": "1a250d9a427ccde5",
+          "from": "nalvistech@gmail.com",
+          "subject": "[live-baseline] [live-fault:L03:transient] r2 transient 4e5b91",
+          "date": "Mon, 7 Dec 2026 06:12:50 -0800",
+          "snippet": "Fault eval [live-baseline] [live-fault:L03:transient] r2 transient 4e5b91"
+        },
+        {
+          "message_id": "1a250d9948b54269",
+          "thread_id": "1a250d9948b54269",
+          "from": "nalvistech@gmail.com",
+          "subject": "[live-baseline] [live-fault:L03:transient] r2 transient 4e5b91",
+          "date": "Mon, 7 Dec 2026 06:12:46 -0800",
+          "snippet": "Fault eval [live-baseline] [live-fault:L03:transient] r2 transient 4e5b91"
+        },
+        {
+          "message_id": "1a250d978ea7074f",
+          "thread_id": "1a250d978ea7074f",
+          "from": "nalvistech@gmail.com",
+          "subject": "[live-baseline] [live-fault:L03:transient] r1 transient 062878",
+          "date": "Mon, 7 Dec 2026 06:12:39 -0800",
+          "snippet": "Fault eval [live-baseline] [live-fault:L03:transient] r1 transient 062878"
+        },
+        {
+          "message_id": "1a250d968768e1d8",
+          "thread_id": "1a250d968768e1d8",
+          "from": "nalvistech@gmail.com",
+          "subject": "[live-baseline] [live-fault:L03:transient] r1 transient 062878",
+          "date": "Mon, 7 Dec 2026 06:12:35 -0800",
+          "snippet": "Fault eval [live-baseline] [live-fault:L03:transient] r1 transient 062878"
+        },
+        {
+          "message_id": "1a250d9274169cbe",
+          "thread_id": "1a250d9274169cbe",
+          "from": "nalvistech@gmail.com",
+          "subject": "[live-baseline] [live-fault:L03:transient] r1 transient abf213",
+          "date": "Mon, 7 Dec 2026 06:12:18 -0800",
+          "snippet": "Fault eval [live-baseline] [live-fault:L03:transient] r1 transient abf213"
+        },
+        {
+          "message_id": "1a250d915b4fba23",
+          "thread_id": "1a250d915b4fba23",
+          "from": "nalvistech@gmail.com",
+          "subject": "[live-baseline] [live-fault:L03:transient] r1 transient abf213",
+          "date": "Mon, 7 Dec 2026 06:12:13 -0800",
+          "snippet": "Fault eval [live-baseline] [live-fault:L03:transient] r1 transient abf213"
+        },
+        {
+          "message_id": "1a250bfc5b0924de",
+          "thread_id": "1a250bfc5b0924de",
+          "from": "nalvistech@gmail.com",
+          "subject": "[live-baseline] WD-r1 join 20261207T134433Z",
+          "date": "Mon, 7 Dec 2026 07:44:34 -0600",
+          "snippet": "Combined results for WD-r1: [live-baseline] WD-r1 branch-A; [live-baseline] WD-r1 branch-B"
+        },
+        {
+          "message_id": "1a250bf96c7998af",
+          "thread_id": "1a250bf96c7998af",
+          "from": "nalvistech@gmail.com",
+          "subject": "[live-baseline] WA-r1 incident summary 20261207T134413Z",
+          "date": "Mon, 7 Dec 2026 05:44:23 -0800",
+          "snippet": "Incident summary WA-r1. Repo n1shanthb/nalvis-landing."
+        },
+        {
+          "message_id": "1a250bd84fbe5bb4",
+          "thread_id": "1a250bd84fbe5bb4",
+          "from": "nalvistech@gmail.com",
+          "subject": "[live-baseline] N03-r2 summary 20261207T134159Z",
+          "date": "Mon, 7 Dec 2026 05:42:07 -0800",
+          "snippet": "Live baseline coordination summary for N03-r2. Repo n1shanthb/nalvis-landing."
+        },
+        {
+          "message_id": "1a250bd5a14d5deb",
+          "thread_id": "1a250bd5a14d5deb",
+          "from": "nalvistech@gmail.com",
+          "subject": "[live-baseline] N03-r1 summary 20261207T134134Z",
+          "date": "Mon, 7 Dec 2026 05:41:56 -0800",
+          "snippet": "Live baseline coordination summary for N03-r1. Repo n1shanthb/nalvis-landing."
+        }
+      ]
+    },
+    "recipient_delivery": "unobservable"
+  },
+  "notes": [
+    "Budget reservations and fault_state.mutations_seen are NOT independent confirmation.",
+    "GitHub App REST list/get is authoritative for issue mutations in this sandbox.",
+    "Calendar/Gmail counts use fixed tool dict-input APIs after observer hardening.",
+    "Open-issue sample is capped; closed issues may be undercounted."
+  ]
+}

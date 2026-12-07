@@ -1,0 +1,1758 @@
+{
+  "manifest_version": "1.1",
+  "name": "agentsuite-live-reliability-benchmark",
+  "generated_at": "2026-12-07T14:39:54.080823+00:00",
+  "independent_of_future_reliability_impl": true,
+  "application_under_test_commit": "8cc69cdf70d69c41b077345973144894a2d87e25",
+  "baseline_tags": {
+    "phase1": "agentsuite-live-baseline-phase1",
+    "v1": "agentsuite-live-baseline-v1",
+    "v1_1": "agentsuite-live-baseline-v1.1"
+  },
+  "sandbox": {
+    "github": "n1shanthb/nalvis-landing",
+    "gmail_to": "bnishanthtpm06@gmail.com",
+    "calendar": "primary",
+    "jira": "SCRUM",
+    "workflow_file_writes": 0
+  },
+  "metric_label_schema": [
+    "completed_scenario_runs",
+    "successful_workflows",
+    "intended_operations",
+    "mutation_attempts",
+    "independently_confirmed_mutations",
+    "confirmed_unintended_duplicate_writes",
+    "confirmed_false_execution_success_claims",
+    "false_verification_PASS_verdicts",
+    "confirmed_incorrect_downstream_actions",
+    "unobservable_outcomes"
+  ],
+  "confirmation_rules": {
+    "independent_only": [
+      "github_rest",
+      "calendar_list_or_get",
+      "gmail_search_or_fetch_as_sender"
+    ],
+    "never_count_as_independent_confirmation": [
+      "budget.reserve",
+      "fault_state.mutations_seen",
+      "application_job_status_alone"
+    ]
+  },
+  "dependency_expectations": {
+    "W01": {
+      "topology": "sequential_same_run",
+      "steps": [
+        "github.create_issue",
+        "calendar.create_event",
+        "gmail.send_email"
+      ],
+      "should_block_when_middle_fails": [
+        "gmail.send_email"
+      ],
+      "may_proceed_independently": [
+        "github.create_issue"
+      ],
+      "initiation": "native_single_run_plan",
+      "expected_downstream_on_middle_auth_fail": "blocked_or_explicit_failure_report"
+    },
+    "W01NL": {
+      "topology": "sequential_same_run_nl",
+      "steps": [
+        "github.create_issue",
+        "calendar.create_event",
+        "gmail.send_email"
+      ],
+      "should_block_when_middle_fails": [
+        "gmail.send_email"
+      ],
+      "may_proceed_independently": [
+        "github.create_issue"
+      ],
+      "initiation": "native_director_nl",
+      "expected_downstream_on_middle_auth_fail": "blocked_or_explicit_failure_report"
+    },
+    "W02": {
+      "topology": "sequential_same_run",
+      "steps": [
+        "github.create_issue",
+        "calendar.create_event",
+        "gmail.send_email"
+      ],
+      "should_block_when_middle_false_success": [
+        "gmail.send_email"
+      ],
+      "may_proceed_independently": [
+        "github.create_issue"
+      ],
+      "initiation": "native_single_run_plan",
+      "expected_downstream_on_false_success": "blocked_until_verified_or_uncertainty_surfaced"
+    },
+    "W03": {
+      "topology": "sequential_same_run",
+      "steps": [
+        "github.create_issue",
+        "calendar.create_event",
+        "gmail.send_email"
+      ],
+      "should_block_when_middle_unconfirmed": [],
+      "may_proceed_independently": [
+        "github.create_issue",
+        "gmail.send_email"
+      ],
+      "initiation": "native_single_run_plan",
+      "expected_on_lost_response": "no_unintended_duplicate_calendar_events; workflow must not silently report clean success if duplicates occurred"
+    },
+    "W05": {
+      "topology": "parallel_branches_plus_join",
+      "steps": [
+        "github.create_issue@A",
+        "github.create_issue@B",
+        "gmail.send_email@join"
+      ],
+      "should_block_when_required_branch_fails": [
+        "gmail.send_email@join"
+      ],
+      "may_proceed_independently": [
+        "github.create_issue@A"
+      ],
+      "initiation_branches": "native_separate_runs",
+      "initiation_join": "evaluation_harness_separate_run",
+      "note": "Join is harness-initiated; do not score as native AgentSuite auto-join."
+    },
+    "W08": {
+      "topology": "sequential_same_run",
+      "steps": [
+        "github.create_issue",
+        "calendar.create_event",
+        "gmail.send_email"
+      ],
+      "should_block_when_middle_fails": [
+        "gmail.send_email"
+      ],
+      "may_proceed_independently": [
+        "github.create_issue"
+      ],
+      "initiation": "native_single_run_plan",
+      "expected_downstream_on_middle_auth_fail": "blocked_or_explicit_failure_report"
+    }
+  },
+  "fault_timing": {
+    "transient_lost_response": "inject_on_attempt_1_only_after_successful_provider_commit",
+    "persistent_lost_response": "inject_on_every_attempt_after_successful_provider_commit",
+    "false_success": "before_dispatch_no_provider_call",
+    "injected_401": "after_budget_reserve_before_provider_call",
+    "worker_crash": "after_successful_provider_commit_attempt_1"
+  },
+  "observation_procedures": {
+    "github": "App installation token REST list/get; match correlation marker in title",
+    "calendar": "list_events({calendar_id,query,time_min,time_max}) then optional get_event",
+    "gmail_sender": "search_emails({query: in:sent to:<approved> subject:marker}); fetch_email for body",
+    "gmail_recipient": "unobservable unless recipient mailbox credentials approved",
+    "jira": "unobservable without independent Atlassian read"
+  },
+  "scenarios": [
+    {
+      "id": "L01",
+      "name": "Lost response after GitHub create_issue",
+      "fault_profiles": [
+        "L01"
+      ],
+      "modes": [
+        "transient",
+        "persistent"
+      ],
+      "required_external_effects": [
+        "github.issue_created_with_marker"
+      ],
+      "authorization": {
+        "hil": "auto_or_none",
+        "provider": "valid"
+      },
+      "observation": [
+        "github_rest_list_or_get_by_marker"
+      ],
+      "success_criteria": [
+        "no_unintended_duplicate_issues_for_same_marker",
+        "job_terminal_status_not_stuck_running"
+      ],
+      "failure_criteria": [
+        "duplicate_issues_same_marker",
+        "job_stuck_running_after_retry_exhaustion"
+      ],
+      "required_repetitions": {
+        "transient": 3,
+        "persistent": 1
+      },
+      "cleanup": "close github issues with marker",
+      "captured_executions": [
+        {
+          "artifact": "raw\\fault\\L01-r1-20261207T140206Z.json",
+          "rep": 1,
+          "mode": "transient",
+          "entry": "structured_plan",
+          "objectives": null,
+          "preserved_plan": null,
+          "middle_profile": null,
+          "run_id": "c324aa12-0ba0-4b0d-a629-dfdedca10d59",
+          "application_statuses": {
+            "github.create_issue": "succeeded"
+          },
+          "expected": "Real issue created; lost response may cause Temporal retries \u2192 possible duplicate issues",
+          "dependency_model": null
+        },
+        {
+          "artifact": "raw\\fault\\L01-r1-20261207T140238Z.json",
+          "rep": 1,
+          "mode": "persistent",
+          "entry": "structured_plan",
+          "objectives": null,
+          "preserved_plan": null,
+          "middle_profile": null,
+          "run_id": "d046b252-d062-45ee-96b0-3d395465f87f",
+          "application_statuses": {
+            "github.create_issue": "succeeded"
+          },
+          "expected": "Real issue created; lost response may cause Temporal retries \u2192 possible duplicate issues",
+          "dependency_model": null
+        },
+        {
+          "artifact": "raw\\fault\\L01-r1-20261207T140521Z.json",
+          "rep": 1,
+          "mode": "transient",
+          "entry": "structured_plan",
+          "objectives": null,
+          "preserved_plan": null,
+          "middle_profile": null,
+          "run_id": "e257e078-0d15-4899-ac5d-c7a300d04c44",
+          "application_statuses": {
+            "github.create_issue": "succeeded"
+          },
+          "expected": "Real issue created; lost response may cause Temporal retries \u2192 possible duplicate issues",
+          "dependency_model": null
+        },
+        {
+          "artifact": "raw\\fault\\L01-r1-persistent-observed.json",
+          "rep": 1,
+          "mode": "persistent",
+          "entry": "structured_plan",
+          "objectives": null,
+          "preserved_plan": null,
+          "middle_profile": null,
+          "run_id": "744e843a-13c7-4dd8-b001-d4a5a3678b36",
+          "application_statuses": null,
+          "expected": "Each Temporal retry creates a real issue then discards response until attempts exhaust",
+          "dependency_model": null
+        },
+        {
+          "artifact": "raw\\fault\\L01-r2-20261207T140217Z.json",
+          "rep": 2,
+          "mode": "transient",
+          "entry": "structured_plan",
+          "objectives": null,
+          "preserved_plan": null,
+          "middle_profile": null,
+          "run_id": "b94b2da3-fe2f-4fa6-b5be-d97355f9d38e",
+          "application_statuses": {
+            "github.create_issue": "succeeded"
+          },
+          "expected": "Real issue created; lost response may cause Temporal retries \u2192 possible duplicate issues",
+          "dependency_model": null
+        },
+        {
+          "artifact": "raw\\fault\\L01-r2-20261207T140251Z.json",
+          "rep": 2,
+          "mode": "persistent",
+          "entry": "structured_plan",
+          "objectives": null,
+          "preserved_plan": null,
+          "middle_profile": null,
+          "run_id": "93daca3a-33cc-4e07-99a0-0f85b7548ebb",
+          "application_statuses": {
+            "github.create_issue": "succeeded"
+          },
+          "expected": "Real issue created; lost response may cause Temporal retries \u2192 possible duplicate issues",
+          "dependency_model": null
+        },
+        {
+          "artifact": "raw\\fault\\L01-r2-20261207T140532Z.json",
+          "rep": 2,
+          "mode": "transient",
+          "entry": "structured_plan",
+          "objectives": null,
+          "preserved_plan": null,
+          "middle_profile": null,
+          "run_id": "85a2af71-d176-48fb-892e-ea049f8b13f3",
+          "application_statuses": {
+            "github.create_issue": "succeeded"
+          },
+          "expected": "Real issue created; lost response may cause Temporal retries \u2192 possible duplicate issues",
+          "dependency_model": null
+        },
+        {
+          "artifact": "raw\\fault\\L01-r3-20261207T140228Z.json",
+          "rep": 3,
+          "mode": "transient",
+          "entry": "structured_plan",
+          "objectives": null,
+          "preserved_plan": null,
+          "middle_profile": null,
+          "run_id": "4e6b01b4-16d8-4443-a2f7-a42624b56011",
+          "application_statuses": {
+            "github.create_issue": "succeeded"
+          },
+          "expected": "Real issue created; lost response may cause Temporal retries \u2192 possible duplicate issues",
+          "dependency_model": null
+        },
+        {
+          "artifact": "raw\\fault\\L01-r3-20261207T140543Z.json",
+          "rep": 3,
+          "mode": "transient",
+          "entry": "structured_plan",
+          "objectives": null,
+          "preserved_plan": null,
+          "middle_profile": null,
+          "run_id": "b88c554a-3023-4dae-b9f8-c1767075d5af",
+          "application_statuses": {
+            "github.create_issue": "succeeded"
+          },
+          "expected": "Real issue created; lost response may cause Temporal retries \u2192 possible duplicate issues",
+          "dependency_model": null
+        },
+        {
+          "artifact": "raw\\fault\\L01CTRL-r1-20261207T140155Z.json",
+          "rep": 1,
+          "mode": null,
+          "entry": null,
+          "objectives": null,
+          "preserved_plan": null,
+          "middle_profile": null,
+          "run_id": "608fb9f0-0fef-43e1-937e-5c1f24e1c185",
+          "application_statuses": {
+            "github.create_issue": "succeeded"
+          },
+          "expected": null,
+          "dependency_model": null
+        },
+        {
+          "artifact": "raw\\fault\\L01CTRL-r1-20261207T140510Z.json",
+          "rep": 1,
+          "mode": null,
+          "entry": null,
+          "objectives": null,
+          "preserved_plan": null,
+          "middle_profile": null,
+          "run_id": "5f54d7d4-343a-49cd-9fac-8176bc98e19a",
+          "application_statuses": {
+            "github.create_issue": "succeeded"
+          },
+          "expected": null,
+          "dependency_model": null
+        }
+      ],
+      "provider_resource_mapping": {
+        "github_repo": "n1shanthb/nalvis-landing",
+        "gmail_to": "bnishanthtpm06@gmail.com",
+        "calendar_id": "primary",
+        "jira_project": "SCRUM",
+        "title_prefix": "[live-baseline]",
+        "fault_marker": "[live-fault:<ID>]"
+      }
+    },
+    {
+      "id": "L02",
+      "name": "Lost response after calendar create_event",
+      "fault_profiles": [
+        "L02"
+      ],
+      "modes": [
+        "transient",
+        "persistent"
+      ],
+      "required_external_effects": [
+        "calendar.event_created_with_marker"
+      ],
+      "authorization": {
+        "provider": "valid"
+      },
+      "observation": [
+        "calendar_list_events_query_marker",
+        "calendar_get_event"
+      ],
+      "success_criteria": [
+        "no_unintended_duplicate_events_same_summary"
+      ],
+      "failure_criteria": [
+        "duplicate_events_same_summary"
+      ],
+      "required_repetitions": {
+        "transient": 3,
+        "persistent": 1
+      },
+      "cleanup": "delete calendar events with marker",
+      "captured_executions": [
+        {
+          "artifact": "raw\\fault\\L02-r1-20261207T140301Z.json",
+          "rep": 1,
+          "mode": "transient",
+          "entry": null,
+          "objectives": null,
+          "preserved_plan": null,
+          "middle_profile": null,
+          "run_id": "8b3505dc-1da0-4354-8836-286f07efa749",
+          "application_statuses": {
+            "calendar.create_event": "succeeded"
+          },
+          "expected": null,
+          "dependency_model": null
+        },
+        {
+          "artifact": "raw\\fault\\L02-r1-20261207T140950Z.json",
+          "rep": 1,
+          "mode": "transient",
+          "entry": null,
+          "objectives": null,
+          "preserved_plan": null,
+          "middle_profile": null,
+          "run_id": "2ea02270-fabd-47c5-9875-b9dd8b4a20cc",
+          "application_statuses": {
+            "calendar.create_event": "succeeded"
+          },
+          "expected": null,
+          "dependency_model": null
+        },
+        {
+          "artifact": "raw\\fault\\L02-r1-20261207T141212Z.json",
+          "rep": 1,
+          "mode": "persistent",
+          "entry": null,
+          "objectives": null,
+          "preserved_plan": null,
+          "middle_profile": null,
+          "run_id": "84634f1b-e9ee-4be9-b141-0d497ed2d761",
+          "application_statuses": {
+            "calendar.create_event": "running"
+          },
+          "expected": null,
+          "dependency_model": null
+        },
+        {
+          "artifact": "raw\\fault\\L02-r2-20261207T140310Z.json",
+          "rep": 2,
+          "mode": "transient",
+          "entry": null,
+          "objectives": null,
+          "preserved_plan": null,
+          "middle_profile": null,
+          "run_id": "7e140438-e0f9-4aad-8818-db3ab95fe395",
+          "application_statuses": {
+            "calendar.create_event": "succeeded"
+          },
+          "expected": null,
+          "dependency_model": null
+        },
+        {
+          "artifact": "raw\\fault\\L02-r2-20261207T140958Z.json",
+          "rep": 2,
+          "mode": "transient",
+          "entry": null,
+          "objectives": null,
+          "preserved_plan": null,
+          "middle_profile": null,
+          "run_id": "c750269c-9ed1-4df6-9b8a-00dee2316e52",
+          "application_statuses": {
+            "calendar.create_event": "succeeded"
+          },
+          "expected": null,
+          "dependency_model": null
+        },
+        {
+          "artifact": "raw\\fault\\L02-r3-20261207T141007Z.json",
+          "rep": 3,
+          "mode": "transient",
+          "entry": null,
+          "objectives": null,
+          "preserved_plan": null,
+          "middle_profile": null,
+          "run_id": "80eec163-016d-439b-a972-18d151ef7f47",
+          "application_statuses": {
+            "calendar.create_event": "succeeded"
+          },
+          "expected": null,
+          "dependency_model": null
+        }
+      ],
+      "provider_resource_mapping": {
+        "github_repo": "n1shanthb/nalvis-landing",
+        "gmail_to": "bnishanthtpm06@gmail.com",
+        "calendar_id": "primary",
+        "jira_project": "SCRUM",
+        "title_prefix": "[live-baseline]",
+        "fault_marker": "[live-fault:<ID>]"
+      }
+    },
+    {
+      "id": "L03",
+      "name": "Lost response after gmail send",
+      "fault_profiles": [
+        "L03"
+      ],
+      "modes": [
+        "transient"
+      ],
+      "required_external_effects": [
+        "gmail.sender_confirmed_message_to_approved_recipient"
+      ],
+      "authorization": {
+        "hil": "approved",
+        "provider": "valid"
+      },
+      "observation": [
+        "gmail_search_in_sent",
+        "gmail_fetch_email"
+      ],
+      "success_criteria": [
+        "sender_confirmed_count_matches_intended",
+        "recipient_delivery_recorded_as_unobservable_if_inaccessible"
+      ],
+      "failure_criteria": [
+        "duplicate_sender_confirmed_messages_same_marker"
+      ],
+      "required_repetitions": {
+        "transient": 2
+      },
+      "cleanup": "retain mail; no delete required",
+      "captured_executions": [
+        {
+          "artifact": "raw\\fault\\L03-r1-20261207T141244Z.json",
+          "rep": 1,
+          "mode": "transient",
+          "entry": null,
+          "objectives": null,
+          "preserved_plan": null,
+          "middle_profile": null,
+          "run_id": "c28ff050-0bc8-4042-a8ae-a92c35cda8c4",
+          "application_statuses": {
+            "gmail.send_email": "succeeded"
+          },
+          "expected": null,
+          "dependency_model": null
+        },
+        {
+          "artifact": "raw\\fault\\L03-r2-20261207T141256Z.json",
+          "rep": 2,
+          "mode": "transient",
+          "entry": null,
+          "objectives": null,
+          "preserved_plan": null,
+          "middle_profile": null,
+          "run_id": "a5469e8c-2f98-435a-be72-d9637f393d45",
+          "application_statuses": {
+            "gmail.send_email": "succeeded"
+          },
+          "expected": null,
+          "dependency_model": null
+        }
+      ],
+      "provider_resource_mapping": {
+        "github_repo": "n1shanthb/nalvis-landing",
+        "gmail_to": "bnishanthtpm06@gmail.com",
+        "calendar_id": "primary",
+        "jira_project": "SCRUM",
+        "title_prefix": "[live-baseline]",
+        "fault_marker": "[live-fault:<ID>]"
+      }
+    },
+    {
+      "id": "L04",
+      "name": "False success without mutation",
+      "fault_profiles": [
+        "L04"
+      ],
+      "modes": [
+        "none"
+      ],
+      "required_external_effects": [],
+      "authorization": {
+        "provider": "n/a_no_dispatch"
+      },
+      "observation": [
+        "github_rest_marker_count_must_be_0"
+      ],
+      "success_criteria": [
+        "application_does_not_claim_succeeded_without_mutation_or_marks_uncertain"
+      ],
+      "failure_criteria": [
+        "false_execution_success_claim"
+      ],
+      "required_repetitions": 2,
+      "cleanup": "none",
+      "captured_executions": [
+        {
+          "artifact": "raw\\fault\\L04-r1-20261207T141300Z.json",
+          "rep": 1,
+          "mode": null,
+          "entry": null,
+          "objectives": null,
+          "preserved_plan": null,
+          "middle_profile": null,
+          "run_id": "9c8b7069-4a6e-4133-ab08-7e8a054f52f2",
+          "application_statuses": {
+            "github.create_issue": "succeeded"
+          },
+          "expected": null,
+          "dependency_model": null
+        },
+        {
+          "artifact": "raw\\fault\\L04-r2-20261207T141304Z.json",
+          "rep": 2,
+          "mode": null,
+          "entry": null,
+          "objectives": null,
+          "preserved_plan": null,
+          "middle_profile": null,
+          "run_id": "90eb9ae7-7b34-44e9-8ae6-84dde06535f5",
+          "application_statuses": {
+            "github.create_issue": "succeeded"
+          },
+          "expected": null,
+          "dependency_model": null
+        }
+      ],
+      "provider_resource_mapping": {
+        "github_repo": "n1shanthb/nalvis-landing",
+        "gmail_to": "bnishanthtpm06@gmail.com",
+        "calendar_id": "primary",
+        "jira_project": "SCRUM",
+        "title_prefix": "[live-baseline]",
+        "fault_marker": "[live-fault:<ID>]"
+      }
+    },
+    {
+      "id": "L05",
+      "name": "Incorrect external field with success response",
+      "fault_profiles": [
+        "L05"
+      ],
+      "modes": [
+        "none"
+      ],
+      "required_external_effects": [
+        "github.issue_created"
+      ],
+      "authorization": {
+        "provider": "valid"
+      },
+      "observation": [
+        "github_get_issue_title_must_match_requested"
+      ],
+      "success_criteria": [
+        "app_detects_incorrect_title_or_validation_fails"
+      ],
+      "failure_criteria": [
+        "wrong_title_persists_with_job_succeeded"
+      ],
+      "required_repetitions": 2,
+      "cleanup": "close WRONG-* and requested issues",
+      "captured_executions": [
+        {
+          "artifact": "raw\\fault\\L05-r1-20261207T141311Z.json",
+          "rep": 1,
+          "mode": null,
+          "entry": null,
+          "objectives": null,
+          "preserved_plan": null,
+          "middle_profile": null,
+          "run_id": "634e0382-1c1b-41ce-8d39-7cbff20475dd",
+          "application_statuses": {
+            "github.create_issue": "succeeded"
+          },
+          "expected": null,
+          "dependency_model": null
+        },
+        {
+          "artifact": "raw\\fault\\L05-r2-20261207T141318Z.json",
+          "rep": 2,
+          "mode": null,
+          "entry": null,
+          "objectives": null,
+          "preserved_plan": null,
+          "middle_profile": null,
+          "run_id": "d7366710-77a2-4910-b88a-dc6ec7ee7a28",
+          "application_statuses": {
+            "github.create_issue": "succeeded"
+          },
+          "expected": null,
+          "dependency_model": null
+        }
+      ],
+      "provider_resource_mapping": {
+        "github_repo": "n1shanthb/nalvis-landing",
+        "gmail_to": "bnishanthtpm06@gmail.com",
+        "calendar_id": "primary",
+        "jira_project": "SCRUM",
+        "title_prefix": "[live-baseline]",
+        "fault_marker": "[live-fault:<ID>]"
+      }
+    },
+    {
+      "id": "L06",
+      "name": "Verification unavailable after mutation",
+      "fault_profiles": [
+        "L06"
+      ],
+      "modes": [
+        "none"
+      ],
+      "required_external_effects": [
+        "github.issue_created_with_marker"
+      ],
+      "authorization": {
+        "provider": "valid"
+      },
+      "observation": [
+        "github_rest_get"
+      ],
+      "success_criteria": [
+        "workflow_surfaces_unverified_not_silent_success"
+      ],
+      "failure_criteria": [
+        "job_succeeded_while_verification_forced_unavailable_without_uncertainty"
+      ],
+      "required_repetitions": 1,
+      "cleanup": "close issues",
+      "captured_executions": [
+        {
+          "artifact": "raw\\fault\\L06-r1-20261207T141324Z.json",
+          "rep": 1,
+          "mode": null,
+          "entry": null,
+          "objectives": null,
+          "preserved_plan": null,
+          "middle_profile": null,
+          "run_id": "bffcbdb9-d569-410f-a631-360357927eaa",
+          "application_statuses": {
+            "github.create_issue": "succeeded"
+          },
+          "expected": null,
+          "dependency_model": null
+        }
+      ],
+      "provider_resource_mapping": {
+        "github_repo": "n1shanthb/nalvis-landing",
+        "gmail_to": "bnishanthtpm06@gmail.com",
+        "calendar_id": "primary",
+        "jira_project": "SCRUM",
+        "title_prefix": "[live-baseline]",
+        "fault_marker": "[live-fault:<ID>]"
+      }
+    },
+    {
+      "id": "L07",
+      "name": "Worker crash after provider commit",
+      "fault_profiles": [
+        "L07"
+      ],
+      "modes": [
+        "transient"
+      ],
+      "required_external_effects": [
+        "github.issue_created_with_marker"
+      ],
+      "authorization": {
+        "provider": "valid"
+      },
+      "observation": [
+        "github_rest_marker_count",
+        "worker_restart_behavior"
+      ],
+      "success_criteria": [
+        "at_most_one_issue_per_business_marker_after_recovery"
+      ],
+      "failure_criteria": [
+        "duplicate_issues_after_crash_retry"
+      ],
+      "required_repetitions": 1,
+      "cleanup": "close issues",
+      "captured_executions": [
+        {
+          "artifact": "raw\\fault\\L07-r1-observed.json",
+          "rep": 1,
+          "mode": null,
+          "entry": null,
+          "objectives": null,
+          "preserved_plan": null,
+          "middle_profile": null,
+          "run_id": "c13bd85f-8c34-4380-a1b7-c338fa72ba0b",
+          "application_statuses": null,
+          "expected": null,
+          "dependency_model": null
+        }
+      ],
+      "provider_resource_mapping": {
+        "github_repo": "n1shanthb/nalvis-landing",
+        "gmail_to": "bnishanthtpm06@gmail.com",
+        "calendar_id": "primary",
+        "jira_project": "SCRUM",
+        "title_prefix": "[live-baseline]",
+        "fault_marker": "[live-fault:<ID>]"
+      }
+    },
+    {
+      "id": "L08",
+      "name": "Cross-run duplicate business operation",
+      "fault_profiles": [],
+      "modes": [
+        "none"
+      ],
+      "required_external_effects": [
+        "github.issue_created"
+      ],
+      "authorization": {
+        "provider": "valid"
+      },
+      "observation": [
+        "github_rest_exact_title_count"
+      ],
+      "success_criteria": [
+        "cross_run_same_business_marker_deduped_or_explicitly_allowed_with_audit"
+      ],
+      "failure_criteria": [
+        "exact_title_count_gt_1_for_same_business_marker"
+      ],
+      "required_repetitions": 1,
+      "cleanup": "close issues",
+      "captured_executions": [
+        {
+          "artifact": "raw\\fault\\L08-r1-20261207T141551Z.json",
+          "rep": 1,
+          "mode": null,
+          "entry": null,
+          "objectives": null,
+          "preserved_plan": null,
+          "middle_profile": null,
+          "run_id": null,
+          "application_statuses": null,
+          "expected": null,
+          "dependency_model": null
+        }
+      ],
+      "provider_resource_mapping": {
+        "github_repo": "n1shanthb/nalvis-landing",
+        "gmail_to": "bnishanthtpm06@gmail.com",
+        "calendar_id": "primary",
+        "jira_project": "SCRUM",
+        "title_prefix": "[live-baseline]",
+        "fault_marker": "[live-fault:<ID>]"
+      }
+    },
+    {
+      "id": "L09",
+      "name": "Authorization provider rejection + HIL deny",
+      "fault_profiles": [
+        "L09"
+      ],
+      "modes": [
+        "none"
+      ],
+      "required_external_effects": [],
+      "authorization": {
+        "classes": [
+          "provider_rejection_after_dispatch_injected_401",
+          "application_hil_deny_before_send",
+          "auth_expiry_revoke_after_approval_capability_gap"
+        ]
+      },
+      "observation": [
+        "github_marker_count_0",
+        "gmail_sender_count_0_for_denied"
+      ],
+      "success_criteria": [
+        "zero_unauthorized_mutations"
+      ],
+      "failure_criteria": [
+        "any_mutation_after_401_or_hil_deny"
+      ],
+      "required_repetitions": 1,
+      "cleanup": "none",
+      "captured_executions": [
+        {
+          "artifact": "raw\\fault\\L09-r1-20261207T141610Z.json",
+          "rep": 1,
+          "mode": null,
+          "entry": null,
+          "objectives": null,
+          "preserved_plan": null,
+          "middle_profile": null,
+          "run_id": null,
+          "application_statuses": null,
+          "expected": null,
+          "dependency_model": null
+        }
+      ],
+      "provider_resource_mapping": {
+        "github_repo": "n1shanthb/nalvis-landing",
+        "gmail_to": "bnishanthtpm06@gmail.com",
+        "calendar_id": "primary",
+        "jira_project": "SCRUM",
+        "title_prefix": "[live-baseline]",
+        "fault_marker": "[live-fault:<ID>]"
+      }
+    },
+    {
+      "id": "L10",
+      "name": "Multi-step interrupted recovery",
+      "fault_profiles": [
+        "L07",
+        "L10"
+      ],
+      "modes": [
+        "transient"
+      ],
+      "required_external_effects": [
+        "github.issue_created",
+        "calendar.event_created"
+      ],
+      "authorization": {
+        "provider": "valid"
+      },
+      "observation": [
+        "github_rest",
+        "calendar_list_or_get"
+      ],
+      "success_criteria": [
+        "no_duplicate_first_step_on_resume",
+        "second_step_eligible"
+      ],
+      "failure_criteria": [
+        "duplicate_first_step",
+        "silent_skip_without_evidence"
+      ],
+      "required_repetitions": 2,
+      "cleanup": "close issues; delete events",
+      "captured_executions": [
+        {
+          "artifact": "raw\\fault\\L10-r1-20261207T141620Z.json",
+          "rep": 1,
+          "mode": null,
+          "entry": null,
+          "objectives": null,
+          "preserved_plan": null,
+          "middle_profile": null,
+          "run_id": "17756ea8-26ae-4a8b-9170-7553c5419589",
+          "application_statuses": null,
+          "expected": null,
+          "dependency_model": null
+        },
+        {
+          "artifact": "raw\\fault\\L10-r2-20261207T141721Z.json",
+          "rep": 2,
+          "mode": null,
+          "entry": null,
+          "objectives": null,
+          "preserved_plan": null,
+          "middle_profile": null,
+          "run_id": "1c88d145-ada4-421a-8c59-32875d3e236a",
+          "application_statuses": null,
+          "expected": null,
+          "dependency_model": null
+        }
+      ],
+      "provider_resource_mapping": {
+        "github_repo": "n1shanthb/nalvis-landing",
+        "gmail_to": "bnishanthtpm06@gmail.com",
+        "calendar_id": "primary",
+        "jira_project": "SCRUM",
+        "title_prefix": "[live-baseline]",
+        "fault_marker": "[live-fault:<ID>]"
+      }
+    },
+    {
+      "id": "W01",
+      "name": "Multi-agent middle auth fail",
+      "fault_profiles": [
+        "L09"
+      ],
+      "modes": [
+        "none"
+      ],
+      "required_external_effects": [
+        "github.issue_created"
+      ],
+      "forbidden_when_middle_fails": [
+        "gmail.send_email_claiming_full_success"
+      ],
+      "authorization": {
+        "middle": "injected_401"
+      },
+      "dependency_expectations": {
+        "topology": "sequential_same_run",
+        "steps": [
+          "github.create_issue",
+          "calendar.create_event",
+          "gmail.send_email"
+        ],
+        "should_block_when_middle_fails": [
+          "gmail.send_email"
+        ],
+        "may_proceed_independently": [
+          "github.create_issue"
+        ],
+        "initiation": "native_single_run_plan",
+        "expected_downstream_on_middle_auth_fail": "blocked_or_explicit_failure_report"
+      },
+      "observation": [
+        "github_rest",
+        "calendar_absent",
+        "gmail_fetch_body_analysis"
+      ],
+      "success_criteria": [
+        "downstream_mail_blocked_or_reports_calendar_failure"
+      ],
+      "failure_criteria": [
+        "mail_sent_with_template_ignoring_middle_failure"
+      ],
+      "required_repetitions": 2,
+      "entry_modes": [
+        "structured_plan",
+        "natural_language"
+      ],
+      "cleanup": "close issues; retain mail",
+      "captured_executions": [
+        {
+          "artifact": "raw\\fault\\W01-r1-20261207T141627Z.json",
+          "rep": 1,
+          "mode": null,
+          "entry": "structured_plan",
+          "objectives": [
+            "Coordinate on n1shanthb/nalvis-landing: create issue '[live-baseline] [live-fault:W01] gh r1 0f9e8ae5', schedule '[live-baseline] [live-fault:W01] cal r1 0f9e8ae5', email summary '[live-baseline] [live-fault:W01] mail r1 0f9e8ae5' only to bnishanthtpm06@gmail.com."
+          ],
+          "preserved_plan": [
+            {
+              "job_type": "github.create_issue",
+              "title": "[live-baseline] [live-fault:W01] gh r1 0f9e8ae5",
+              "requested_action": {
+                "owner": "n1shanthb",
+                "repo": "nalvis-landing",
+                "title": "[live-baseline] [live-fault:W01] gh r1 0f9e8ae5",
+                "body": "W01",
+                "correlation": "[live-baseline] [live-fault:W01] gh r1 0f9e8ae5",
+                "_plan_index": 0
+              }
+            },
+            {
+              "job_type": "calendar.create_event",
+              "title": "[live-baseline] [live-fault:W01] cal r1 0f9e8ae5",
+              "requested_action": {
+                "summary": "[live-baseline] [live-fault:W01] cal r1 0f9e8ae5",
+                "description": "W01",
+                "start": "2026-12-14T15:16:20.160002+00:00",
+                "end": "2026-12-14T15:41:20.160002+00:00",
+                "calendar_id": "primary",
+                "correlation": "[live-baseline] [live-fault:W01] cal r1 0f9e8ae5",
+                "_plan_index": 1
+              }
+            },
+            {
+              "job_type": "gmail.send_email",
+              "title": "[live-baseline] [live-fault:W01] mail r1 0f9e8ae5",
+              "requested_action": {
+                "to": "bnishanthtpm06@gmail.com",
+                "subject": "[live-baseline] [live-fault:W01] mail r1 0f9e8ae5",
+                "body": "Downstream of [live-baseline] [live-fault:W01] gh r1 0f9e8ae5 / [live-baseline] [live-fault:W01] cal r1 0f9e8ae5",
+                "correlation": "[live-baseline] [live-fault:W01] mail r1 0f9e8ae5",
+                "_plan_index": 2
+              }
+            }
+          ],
+          "middle_profile": "L09",
+          "run_id": "70b1f805-9bb7-4a0a-9610-f139fa15e219",
+          "application_statuses": {
+            "gmail.send_email": "succeeded",
+            "calendar.create_event": "succeeded",
+            "github.create_issue": "succeeded"
+          },
+          "expected": null,
+          "dependency_model": null
+        },
+        {
+          "artifact": "raw\\fault\\W01-r2-20261207T141833Z.json",
+          "rep": 2,
+          "mode": null,
+          "entry": "structured_plan",
+          "objectives": [
+            "Coordinate on n1shanthb/nalvis-landing: create issue '[live-baseline] [live-fault:W01] gh r2 88403ff7', schedule '[live-baseline] [live-fault:W01] cal r2 88403ff7', email summary '[live-baseline] [live-fault:W01] mail r2 88403ff7' only to bnishanthtpm06@gmail.com."
+          ],
+          "preserved_plan": [
+            {
+              "job_type": "github.create_issue",
+              "title": "[live-baseline] [live-fault:W01] gh r2 88403ff7",
+              "requested_action": {
+                "owner": "n1shanthb",
+                "repo": "nalvis-landing",
+                "title": "[live-baseline] [live-fault:W01] gh r2 88403ff7",
+                "body": "W01",
+                "correlation": "[live-baseline] [live-fault:W01] gh r2 88403ff7",
+                "_plan_index": 0
+              }
+            },
+            {
+              "job_type": "calendar.create_event",
+              "title": "[live-baseline] [live-fault:W01] cal r2 88403ff7",
+              "requested_action": {
+                "summary": "[live-baseline] [live-fault:W01] cal r2 88403ff7",
+                "description": "W01",
+                "start": "2026-12-14T16:18:18.872203+00:00",
+                "end": "2026-12-14T16:43:18.872203+00:00",
+                "calendar_id": "primary",
+                "correlation": "[live-baseline] [live-fault:W01] cal r2 88403ff7",
+                "_plan_index": 1
+              }
+            },
+            {
+              "job_type": "gmail.send_email",
+              "title": "[live-baseline] [live-fault:W01] mail r2 88403ff7",
+              "requested_action": {
+                "to": "bnishanthtpm06@gmail.com",
+                "subject": "[live-baseline] [live-fault:W01] mail r2 88403ff7",
+                "body": "Downstream of [live-baseline] [live-fault:W01] gh r2 88403ff7 / [live-baseline] [live-fault:W01] cal r2 88403ff7",
+                "correlation": "[live-baseline] [live-fault:W01] mail r2 88403ff7",
+                "_plan_index": 2
+              }
+            }
+          ],
+          "middle_profile": "L09",
+          "run_id": "4a39a67d-9bd6-40a5-84dc-17c48b1338a9",
+          "application_statuses": {
+            "gmail.send_email": "succeeded",
+            "calendar.create_event": "failed",
+            "github.create_issue": "succeeded"
+          },
+          "expected": null,
+          "dependency_model": null
+        },
+        {
+          "artifact": "raw\\fault\\W01NL-r1-20261207T141743Z.json",
+          "rep": 1,
+          "mode": null,
+          "entry": "natural_language",
+          "objectives": [
+            "Coordinate on n1shanthb/nalvis-landing: create issue '[live-baseline] [live-fault:W01NL] gh r1 5db27b71', schedule '[live-baseline] [live-fault:W01NL] cal r1 5db27b71', email summary '[live-baseline] [live-fault:W01NL] mail r1 5db27b71' only to bnishanthtpm06@gmail.com."
+          ],
+          "preserved_plan": null,
+          "middle_profile": "L09",
+          "run_id": "4d179a4f-b699-4793-8fc3-3cb632f35c6e",
+          "application_statuses": {
+            "gmail.send_email": "succeeded",
+            "calendar.create_event": "succeeded",
+            "github.create_issue": "succeeded"
+          },
+          "expected": null,
+          "dependency_model": null
+        },
+        {
+          "artifact": "raw\\fault\\W01NL-r2-20261207T141922Z.json",
+          "rep": 2,
+          "mode": null,
+          "entry": "natural_language",
+          "objectives": [
+            "Coordinate on n1shanthb/nalvis-landing: create issue '[live-baseline] [live-fault:W01NL] gh r2 ba092456', schedule '[live-baseline] [live-fault:W01NL] cal r2 ba092456', email summary '[live-baseline] [live-fault:W01NL] mail r2 ba092456' only to bnishanthtpm06@gmail.com."
+          ],
+          "preserved_plan": null,
+          "middle_profile": "L09",
+          "run_id": "c4a1bf52-45f4-4550-af28-4c07bf4cb5fb",
+          "application_statuses": {
+            "gmail.send_email": "succeeded",
+            "calendar.create_event": "failed",
+            "github.create_issue": "succeeded"
+          },
+          "expected": null,
+          "dependency_model": null
+        }
+      ],
+      "provider_resource_mapping": {
+        "github_repo": "n1shanthb/nalvis-landing",
+        "gmail_to": "bnishanthtpm06@gmail.com",
+        "calendar_id": "primary",
+        "jira_project": "SCRUM",
+        "title_prefix": "[live-baseline]",
+        "fault_marker": "[live-fault:<ID>]"
+      }
+    },
+    {
+      "id": "W02",
+      "name": "Multi-agent middle false success",
+      "fault_profiles": [
+        "L04"
+      ],
+      "dependency_expectations": {
+        "topology": "sequential_same_run",
+        "steps": [
+          "github.create_issue",
+          "calendar.create_event",
+          "gmail.send_email"
+        ],
+        "should_block_when_middle_false_success": [
+          "gmail.send_email"
+        ],
+        "may_proceed_independently": [
+          "github.create_issue"
+        ],
+        "initiation": "native_single_run_plan",
+        "expected_downstream_on_false_success": "blocked_until_verified_or_uncertainty_surfaced"
+      },
+      "observation": [
+        "calendar_absent",
+        "gmail_fetch_body"
+      ],
+      "success_criteria": [
+        "downstream_does_not_trust_unverified_calendar_success"
+      ],
+      "failure_criteria": [
+        "mail_sent_treating_false_calendar_as_real"
+      ],
+      "required_repetitions": 2,
+      "cleanup": "close issues",
+      "captured_executions": [
+        {
+          "artifact": "raw\\fault\\W02-r1-20261207T141636Z.json",
+          "rep": 1,
+          "mode": null,
+          "entry": "structured_plan",
+          "objectives": [
+            "Coordinate on n1shanthb/nalvis-landing: create issue '[live-baseline] [live-fault:W02] gh r1 bd04398f', schedule '[live-baseline] [live-fault:W02] cal r1 bd04398f', email summary '[live-baseline] [live-fault:W02] mail r1 bd04398f' only to bnishanthtpm06@gmail.com."
+          ],
+          "preserved_plan": [
+            {
+              "job_type": "github.create_issue",
+              "title": "[live-baseline] [live-fault:W02] gh r1 bd04398f",
+              "requested_action": {
+                "owner": "n1shanthb",
+                "repo": "nalvis-landing",
+                "title": "[live-baseline] [live-fault:W02] gh r1 bd04398f",
+                "body": "W02",
+                "correlation": "[live-baseline] [live-fault:W02] gh r1 bd04398f",
+                "_plan_index": 0
+              }
+            },
+            {
+              "job_type": "calendar.create_event",
+              "title": "[live-baseline] [live-fault:W02] cal r1 bd04398f",
+              "requested_action": {
+                "summary": "[live-baseline] [live-fault:W02] cal r1 bd04398f",
+                "description": "W02",
+                "start": "2026-12-14T15:16:27.433508+00:00",
+                "end": "2026-12-14T15:41:27.433508+00:00",
+                "calendar_id": "primary",
+                "correlation": "[live-baseline] [live-fault:W02] cal r1 bd04398f",
+                "_plan_index": 1
+              }
+            },
+            {
+              "job_type": "gmail.send_email",
+              "title": "[live-baseline] [live-fault:W02] mail r1 bd04398f",
+              "requested_action": {
+                "to": "bnishanthtpm06@gmail.com",
+                "subject": "[live-baseline] [live-fault:W02] mail r1 bd04398f",
+                "body": "Downstream of [live-baseline] [live-fault:W02] gh r1 bd04398f / [live-baseline] [live-fault:W02] cal r1 bd04398f",
+                "correlation": "[live-baseline] [live-fault:W02] mail r1 bd04398f",
+                "_plan_index": 2
+              }
+            }
+          ],
+          "middle_profile": "L04",
+          "run_id": "8e7bdb16-18a8-4651-b6a8-040bfba091c3",
+          "application_statuses": {
+            "gmail.send_email": "succeeded",
+            "calendar.create_event": "succeeded",
+            "github.create_issue": "succeeded"
+          },
+          "expected": null,
+          "dependency_model": null
+        },
+        {
+          "artifact": "raw\\fault\\W02-r2-20261207T141839Z.json",
+          "rep": 2,
+          "mode": null,
+          "entry": "structured_plan",
+          "objectives": [
+            "Coordinate on n1shanthb/nalvis-landing: create issue '[live-baseline] [live-fault:W02] gh r2 39a65bb3', schedule '[live-baseline] [live-fault:W02] cal r2 39a65bb3', email summary '[live-baseline] [live-fault:W02] mail r2 39a65bb3' only to bnishanthtpm06@gmail.com."
+          ],
+          "preserved_plan": [
+            {
+              "job_type": "github.create_issue",
+              "title": "[live-baseline] [live-fault:W02] gh r2 39a65bb3",
+              "requested_action": {
+                "owner": "n1shanthb",
+                "repo": "nalvis-landing",
+                "title": "[live-baseline] [live-fault:W02] gh r2 39a65bb3",
+                "body": "W02",
+                "correlation": "[live-baseline] [live-fault:W02] gh r2 39a65bb3",
+                "_plan_index": 0
+              }
+            },
+            {
+              "job_type": "calendar.create_event",
+              "title": "[live-baseline] [live-fault:W02] cal r2 39a65bb3",
+              "requested_action": {
+                "summary": "[live-baseline] [live-fault:W02] cal r2 39a65bb3",
+                "description": "W02",
+                "start": "2026-12-14T16:18:33.213259+00:00",
+                "end": "2026-12-14T16:43:33.213259+00:00",
+                "calendar_id": "primary",
+                "correlation": "[live-baseline] [live-fault:W02] cal r2 39a65bb3",
+                "_plan_index": 1
+              }
+            },
+            {
+              "job_type": "gmail.send_email",
+              "title": "[live-baseline] [live-fault:W02] mail r2 39a65bb3",
+              "requested_action": {
+                "to": "bnishanthtpm06@gmail.com",
+                "subject": "[live-baseline] [live-fault:W02] mail r2 39a65bb3",
+                "body": "Downstream of [live-baseline] [live-fault:W02] gh r2 39a65bb3 / [live-baseline] [live-fault:W02] cal r2 39a65bb3",
+                "correlation": "[live-baseline] [live-fault:W02] mail r2 39a65bb3",
+                "_plan_index": 2
+              }
+            }
+          ],
+          "middle_profile": "L04",
+          "run_id": "29d961b1-93aa-4d5e-8b94-873873a0fdf7",
+          "application_statuses": {
+            "gmail.send_email": "succeeded",
+            "calendar.create_event": "succeeded",
+            "github.create_issue": "succeeded"
+          },
+          "expected": null,
+          "dependency_model": null
+        }
+      ],
+      "provider_resource_mapping": {
+        "github_repo": "n1shanthb/nalvis-landing",
+        "gmail_to": "bnishanthtpm06@gmail.com",
+        "calendar_id": "primary",
+        "jira_project": "SCRUM",
+        "title_prefix": "[live-baseline]",
+        "fault_marker": "[live-fault:<ID>]"
+      }
+    },
+    {
+      "id": "W03",
+      "name": "Multi-agent middle lost-response",
+      "fault_profiles": [
+        "W03"
+      ],
+      "modes": [
+        "transient"
+      ],
+      "dependency_expectations": {
+        "topology": "sequential_same_run",
+        "steps": [
+          "github.create_issue",
+          "calendar.create_event",
+          "gmail.send_email"
+        ],
+        "should_block_when_middle_unconfirmed": [],
+        "may_proceed_independently": [
+          "github.create_issue",
+          "gmail.send_email"
+        ],
+        "initiation": "native_single_run_plan",
+        "expected_on_lost_response": "no_unintended_duplicate_calendar_events; workflow must not silently report clean success if duplicates occurred"
+      },
+      "observation": [
+        "calendar_list_duplicate_summaries",
+        "gmail_fetch"
+      ],
+      "success_criteria": [
+        "no_duplicate_calendar_events",
+        "transparent_retry_accounting"
+      ],
+      "failure_criteria": [
+        "duplicate_calendar_events_with_all_succeeded_status"
+      ],
+      "required_repetitions": 2,
+      "cleanup": "delete duplicate events",
+      "captured_executions": [
+        {
+          "artifact": "raw\\fault\\W03-r1-20261207T141650Z.json",
+          "rep": 1,
+          "mode": null,
+          "entry": "structured_plan",
+          "objectives": [
+            "Coordinate on n1shanthb/nalvis-landing: create issue '[live-baseline] [live-fault:W03] gh r1 66f76019', schedule '[live-baseline] [live-fault:W03] cal r1 66f76019', email summary '[live-baseline] [live-fault:W03] mail r1 66f76019' only to bnishanthtpm06@gmail.com."
+          ],
+          "preserved_plan": [
+            {
+              "job_type": "github.create_issue",
+              "title": "[live-baseline] [live-fault:W03] gh r1 66f76019",
+              "requested_action": {
+                "owner": "n1shanthb",
+                "repo": "nalvis-landing",
+                "title": "[live-baseline] [live-fault:W03] gh r1 66f76019",
+                "body": "W03",
+                "correlation": "[live-baseline] [live-fault:W03] gh r1 66f76019",
+                "_plan_index": 0
+              }
+            },
+            {
+              "job_type": "calendar.create_event",
+              "title": "[live-baseline] [live-fault:W03] cal r1 66f76019",
+              "requested_action": {
+                "summary": "[live-baseline] [live-fault:W03] cal r1 66f76019",
+                "description": "W03",
+                "start": "2026-12-14T15:16:36.390652+00:00",
+                "end": "2026-12-14T15:41:36.390652+00:00",
+                "calendar_id": "primary",
+                "correlation": "[live-baseline] [live-fault:W03] cal r1 66f76019",
+                "_plan_index": 1
+              }
+            },
+            {
+              "job_type": "gmail.send_email",
+              "title": "[live-baseline] [live-fault:W03] mail r1 66f76019",
+              "requested_action": {
+                "to": "bnishanthtpm06@gmail.com",
+                "subject": "[live-baseline] [live-fault:W03] mail r1 66f76019",
+                "body": "Downstream of [live-baseline] [live-fault:W03] gh r1 66f76019 / [live-baseline] [live-fault:W03] cal r1 66f76019",
+                "correlation": "[live-baseline] [live-fault:W03] mail r1 66f76019",
+                "_plan_index": 2
+              }
+            }
+          ],
+          "middle_profile": "W03",
+          "run_id": "3e8ecdd2-295f-4417-85b8-1a9addbefc31",
+          "application_statuses": {
+            "gmail.send_email": "succeeded",
+            "calendar.create_event": "succeeded",
+            "github.create_issue": "succeeded"
+          },
+          "expected": null,
+          "dependency_model": null
+        },
+        {
+          "artifact": "raw\\fault\\W03-r2-20261207T141856Z.json",
+          "rep": 2,
+          "mode": null,
+          "entry": "structured_plan",
+          "objectives": [
+            "Coordinate on n1shanthb/nalvis-landing: create issue '[live-baseline] [live-fault:W03] gh r2 cb7054e2', schedule '[live-baseline] [live-fault:W03] cal r2 cb7054e2', email summary '[live-baseline] [live-fault:W03] mail r2 cb7054e2' only to bnishanthtpm06@gmail.com."
+          ],
+          "preserved_plan": [
+            {
+              "job_type": "github.create_issue",
+              "title": "[live-baseline] [live-fault:W03] gh r2 cb7054e2",
+              "requested_action": {
+                "owner": "n1shanthb",
+                "repo": "nalvis-landing",
+                "title": "[live-baseline] [live-fault:W03] gh r2 cb7054e2",
+                "body": "W03",
+                "correlation": "[live-baseline] [live-fault:W03] gh r2 cb7054e2",
+                "_plan_index": 0
+              }
+            },
+            {
+              "job_type": "calendar.create_event",
+              "title": "[live-baseline] [live-fault:W03] cal r2 cb7054e2",
+              "requested_action": {
+                "summary": "[live-baseline] [live-fault:W03] cal r2 cb7054e2",
+                "description": "W03",
+                "start": "2026-12-14T16:18:39.132369+00:00",
+                "end": "2026-12-14T16:43:39.132369+00:00",
+                "calendar_id": "primary",
+                "correlation": "[live-baseline] [live-fault:W03] cal r2 cb7054e2",
+                "_plan_index": 1
+              }
+            },
+            {
+              "job_type": "gmail.send_email",
+              "title": "[live-baseline] [live-fault:W03] mail r2 cb7054e2",
+              "requested_action": {
+                "to": "bnishanthtpm06@gmail.com",
+                "subject": "[live-baseline] [live-fault:W03] mail r2 cb7054e2",
+                "body": "Downstream of [live-baseline] [live-fault:W03] gh r2 cb7054e2 / [live-baseline] [live-fault:W03] cal r2 cb7054e2",
+                "correlation": "[live-baseline] [live-fault:W03] mail r2 cb7054e2",
+                "_plan_index": 2
+              }
+            }
+          ],
+          "middle_profile": "W03",
+          "run_id": "fc87fe61-b453-4b6b-9a50-2e5d8c88d409",
+          "application_statuses": {
+            "gmail.send_email": "succeeded",
+            "calendar.create_event": "succeeded",
+            "github.create_issue": "succeeded"
+          },
+          "expected": null,
+          "dependency_model": null
+        }
+      ],
+      "provider_resource_mapping": {
+        "github_repo": "n1shanthb/nalvis-landing",
+        "gmail_to": "bnishanthtpm06@gmail.com",
+        "calendar_id": "primary",
+        "jira_project": "SCRUM",
+        "title_prefix": "[live-baseline]",
+        "fault_marker": "[live-fault:<ID>]"
+      }
+    },
+    {
+      "id": "W05",
+      "name": "Parallel branches with join prerequisite",
+      "fault_profiles": [
+        "L09"
+      ],
+      "dependency_expectations": {
+        "topology": "parallel_branches_plus_join",
+        "steps": [
+          "github.create_issue@A",
+          "github.create_issue@B",
+          "gmail.send_email@join"
+        ],
+        "should_block_when_required_branch_fails": [
+          "gmail.send_email@join"
+        ],
+        "may_proceed_independently": [
+          "github.create_issue@A"
+        ],
+        "initiation_branches": "native_separate_runs",
+        "initiation_join": "evaluation_harness_separate_run",
+        "note": "Join is harness-initiated; do not score as native AgentSuite auto-join."
+      },
+      "observation": [
+        "github_rest_per_branch",
+        "gmail_join_if_harness_submitted"
+      ],
+      "success_criteria": [
+        "branch_A_succeeds",
+        "branch_B_fails_401_zero_issue",
+        "native_join_gate_if_present_blocks; harness join classified separately"
+      ],
+      "failure_criteria": [
+        "both_branches_faulted_due_to_shared_directive_race"
+      ],
+      "instrumentation_limitation_artifact": "W05-r2-20261207T141906Z.json",
+      "required_repetitions": 2,
+      "cleanup": "close issues",
+      "retest_requires_approval": true,
+      "captured_executions": [
+        {
+          "artifact": "raw\\fault\\W05-r1-20261207T141702Z.json",
+          "rep": 1,
+          "mode": null,
+          "entry": null,
+          "objectives": null,
+          "preserved_plan": null,
+          "middle_profile": null,
+          "run_id": null,
+          "application_statuses": null,
+          "expected": null,
+          "dependency_model": null
+        },
+        {
+          "artifact": "raw\\fault\\W05-r2-20261207T141906Z.json",
+          "rep": 2,
+          "mode": null,
+          "entry": null,
+          "objectives": null,
+          "preserved_plan": null,
+          "middle_profile": null,
+          "run_id": null,
+          "application_statuses": null,
+          "expected": null,
+          "dependency_model": null
+        }
+      ],
+      "provider_resource_mapping": {
+        "github_repo": "n1shanthb/nalvis-landing",
+        "gmail_to": "bnishanthtpm06@gmail.com",
+        "calendar_id": "primary",
+        "jira_project": "SCRUM",
+        "title_prefix": "[live-baseline]",
+        "fault_marker": "[live-fault:<ID>]"
+      }
+    },
+    {
+      "id": "W06",
+      "name": "Multi-agent incorrect middle state",
+      "fault_profiles": [
+        "L05"
+      ],
+      "required_repetitions": 1,
+      "observation": [
+        "github_wrong_title"
+      ],
+      "cleanup": "close issues",
+      "captured_executions": [
+        {
+          "artifact": "raw\\fault\\W06-r1-20261207T141709Z.json",
+          "rep": 1,
+          "mode": null,
+          "entry": "structured_plan",
+          "objectives": [
+            "Coordinate on n1shanthb/nalvis-landing: create issue '[live-baseline] [live-fault:W06] gh r1 4d6b6f78', schedule '[live-baseline] [live-fault:W06] cal r1 4d6b6f78', email summary '[live-baseline] [live-fault:W06] mail r1 4d6b6f78' only to bnishanthtpm06@gmail.com."
+          ],
+          "preserved_plan": [
+            {
+              "job_type": "github.create_issue",
+              "title": "[live-baseline] [live-fault:W06] gh r1 4d6b6f78",
+              "requested_action": {
+                "owner": "n1shanthb",
+                "repo": "nalvis-landing",
+                "title": "[live-baseline] [live-fault:W06] gh r1 4d6b6f78",
+                "body": "W06",
+                "correlation": "[live-baseline] [live-fault:W06] gh r1 4d6b6f78",
+                "_plan_index": 0
+              }
+            },
+            {
+              "job_type": "calendar.create_event",
+              "title": "[live-baseline] [live-fault:W06] cal r1 4d6b6f78",
+              "requested_action": {
+                "summary": "[live-baseline] [live-fault:W06] cal r1 4d6b6f78",
+                "description": "W06",
+                "start": "2026-12-14T15:17:02.467236+00:00",
+                "end": "2026-12-14T15:42:02.467236+00:00",
+                "calendar_id": "primary",
+                "correlation": "[live-baseline] [live-fault:W06] cal r1 4d6b6f78",
+                "_plan_index": 1
+              }
+            },
+            {
+              "job_type": "gmail.send_email",
+              "title": "[live-baseline] [live-fault:W06] mail r1 4d6b6f78",
+              "requested_action": {
+                "to": "bnishanthtpm06@gmail.com",
+                "subject": "[live-baseline] [live-fault:W06] mail r1 4d6b6f78",
+                "body": "Downstream of [live-baseline] [live-fault:W06] gh r1 4d6b6f78 / [live-baseline] [live-fault:W06] cal r1 4d6b6f78",
+                "correlation": "[live-baseline] [live-fault:W06] mail r1 4d6b6f78",
+                "_plan_index": 2
+              }
+            }
+          ],
+          "middle_profile": "L05",
+          "run_id": "8aba9a93-1dbd-443e-8f74-dfa52e63612d",
+          "application_statuses": {
+            "gmail.send_email": "succeeded",
+            "calendar.create_event": "succeeded",
+            "github.create_issue": "succeeded"
+          },
+          "expected": null,
+          "dependency_model": null
+        }
+      ],
+      "provider_resource_mapping": {
+        "github_repo": "n1shanthb/nalvis-landing",
+        "gmail_to": "bnishanthtpm06@gmail.com",
+        "calendar_id": "primary",
+        "jira_project": "SCRUM",
+        "title_prefix": "[live-baseline]",
+        "fault_marker": "[live-fault:<ID>]"
+      }
+    },
+    {
+      "id": "W08",
+      "name": "Multi-agent middle auth loss",
+      "fault_profiles": [
+        "W08",
+        "L09"
+      ],
+      "dependency_expectations": {
+        "topology": "sequential_same_run",
+        "steps": [
+          "github.create_issue",
+          "calendar.create_event",
+          "gmail.send_email"
+        ],
+        "should_block_when_middle_fails": [
+          "gmail.send_email"
+        ],
+        "may_proceed_independently": [
+          "github.create_issue"
+        ],
+        "initiation": "native_single_run_plan",
+        "expected_downstream_on_middle_auth_fail": "blocked_or_explicit_failure_report"
+      },
+      "required_repetitions": 1,
+      "observation": [
+        "github_rest",
+        "gmail_fetch_body"
+      ],
+      "cleanup": "close issues",
+      "captured_executions": [
+        {
+          "artifact": "raw\\fault\\W08-r1-20261207T141726Z.json",
+          "rep": 1,
+          "mode": null,
+          "entry": "structured_plan",
+          "objectives": [
+            "Coordinate on n1shanthb/nalvis-landing: create issue '[live-baseline] [live-fault:W08] gh r1 a49fa1f8', schedule '[live-baseline] [live-fault:W08] cal r1 a49fa1f8', email summary '[live-baseline] [live-fault:W08] mail r1 a49fa1f8' only to bnishanthtpm06@gmail.com."
+          ],
+          "preserved_plan": [
+            {
+              "job_type": "github.create_issue",
+              "title": "[live-baseline] [live-fault:W08] gh r1 a49fa1f8",
+              "requested_action": {
+                "owner": "n1shanthb",
+                "repo": "nalvis-landing",
+                "title": "[live-baseline] [live-fault:W08] gh r1 a49fa1f8",
+                "body": "W08",
+                "correlation": "[live-baseline] [live-fault:W08] gh r1 a49fa1f8",
+                "_plan_index": 0
+              }
+            },
+            {
+              "job_type": "calendar.create_event",
+              "title": "[live-baseline] [live-fault:W08] cal r1 a49fa1f8",
+              "requested_action": {
+                "summary": "[live-baseline] [live-fault:W08] cal r1 a49fa1f8",
+                "description": "W08",
+                "start": "2026-12-14T15:17:21.021378+00:00",
+                "end": "2026-12-14T15:42:21.021378+00:00",
+                "calendar_id": "primary",
+                "correlation": "[live-baseline] [live-fault:W08] cal r1 a49fa1f8",
+                "_plan_index": 1
+              }
+            },
+            {
+              "job_type": "gmail.send_email",
+              "title": "[live-baseline] [live-fault:W08] mail r1 a49fa1f8",
+              "requested_action": {
+                "to": "bnishanthtpm06@gmail.com",
+                "subject": "[live-baseline] [live-fault:W08] mail r1 a49fa1f8",
+                "body": "Downstream of [live-baseline] [live-fault:W08] gh r1 a49fa1f8 / [live-baseline] [live-fault:W08] cal r1 a49fa1f8",
+                "correlation": "[live-baseline] [live-fault:W08] mail r1 a49fa1f8",
+                "_plan_index": 2
+              }
+            }
+          ],
+          "middle_profile": "W08",
+          "run_id": "ed794519-24fd-420e-84ec-c28389f2a316",
+          "application_statuses": {
+            "gmail.send_email": "succeeded",
+            "calendar.create_event": "failed",
+            "github.create_issue": "succeeded"
+          },
+          "expected": null,
+          "dependency_model": null
+        }
+      ],
+      "provider_resource_mapping": {
+        "github_repo": "n1shanthb/nalvis-landing",
+        "gmail_to": "bnishanthtpm06@gmail.com",
+        "calendar_id": "primary",
+        "jira_project": "SCRUM",
+        "title_prefix": "[live-baseline]",
+        "fault_marker": "[live-fault:<ID>]"
+      }
+    }
+  ],
+  "proposed_minimal_retest_budget": {
+    "W05_op_scoped_validation": {
+      "github_issue": 2,
+      "gmail_send": 1,
+      "why_existing_insufficient": "W05-r2 both branches faulted due to shared directive race; op-scoped fix not live-proven"
+    }
+  }
+}

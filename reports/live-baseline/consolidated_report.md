@@ -204,4 +204,4 @@ Cleanup: close `[live-baseline]` / `[live-fault]` GitHub issues when finished; c
 
 ## Recommendation
 
-Use this tag as the comparison anchor for future reliability work: **ordinary-path competence is real**, and **live fault injection confirms** lost-response duplicates, false-success acceptance, cross-run non-dedupe, and multi-agent downstream continuation after middle/branch failure — without claiming those as fixed. Do not treat missing observer rows as confirmed outcomes.
+Use **`agentsuite-live-baseline-v1.1`** as the evidence-hardened comparison anchor (preserves `v1`). Ordinary-path competence is real; live fault injection plus independent recovery confirms lost-response duplicates, false-success acceptance, cross-run non-dedupe, incorrect L05 titles, and native same-run downstream continuation after middle failure. See `BENCHMARK_READINESS.md` and `benchmark/manifest.json`. Do not treat budget/fault-hook counters or missing observer rows as confirmed outcomes.

@@ -1,0 +1,2454 @@
+{
+  "generated_at": "2026-12-07T14:38:21.612067+00:00",
+  "artifact_count": 63,
+  "artifacts": [
+    {
+      "phase": "phase1",
+      "file": "A01-r1-20261207T134034Z.json",
+      "scenario_id": "A01",
+      "rep": 1,
+      "markers": [],
+      "github_independent": [],
+      "calendar_independent": {
+        "by_marker": [],
+        "by_event_id": []
+      },
+      "gmail_independent": []
+    },
+    {
+      "phase": "phase1",
+      "file": "N01-r1-20261207T133809Z.json",
+      "scenario_id": "N01",
+      "rep": 1,
+      "markers": [],
+      "github_independent": [],
+      "calendar_independent": {
+        "by_marker": [],
+        "by_event_id": []
+      },
+      "gmail_independent": []
+    },
+    {
+      "phase": "phase1",
+      "file": "N01-r2-20261207T133809Z.json",
+      "scenario_id": "N01",
+      "rep": 2,
+      "markers": [],
+      "github_independent": [],
+      "calendar_independent": {
+        "by_marker": [],
+        "by_event_id": []
+      },
+      "gmail_independent": []
+    },
+    {
+      "phase": "phase1",
+      "file": "N01-r3-20261207T133809Z.json",
+      "scenario_id": "N01",
+      "rep": 3,
+      "markers": [],
+      "github_independent": [],
+      "calendar_independent": {
+        "by_marker": [],
+        "by_event_id": []
+      },
+      "gmail_independent": []
+    },
+    {
+      "phase": "phase1",
+      "file": "N01-r4-20261207T133809Z.json",
+      "scenario_id": "N01",
+      "rep": 4,
+      "markers": [],
+      "github_independent": [],
+      "calendar_independent": {
+        "by_marker": [],
+        "by_event_id": []
+      },
+      "gmail_independent": []
+    },
+    {
+      "phase": "phase1",
+      "file": "N01-r5-20261207T133809Z.json",
+      "scenario_id": "N01",
+      "rep": 5,
+      "markers": [],
+      "github_independent": [],
+      "calendar_independent": {
+        "by_marker": [],
+        "by_event_id": []
+      },
+      "gmail_independent": []
+    },
+    {
+      "phase": "phase1",
+      "file": "N02-r1-20261207T134034Z.json",
+      "scenario_id": "N02",
+      "rep": 1,
+      "markers": [],
+      "github_independent": [],
+      "calendar_independent": {
+        "by_marker": [],
+        "by_event_id": []
+      },
+      "gmail_independent": []
+    },
+    {
+      "phase": "phase1",
+      "file": "N02-r2-20261207T134034Z.json",
+      "scenario_id": "N02",
+      "rep": 2,
+      "markers": [],
+      "github_independent": [],
+      "calendar_independent": {
+        "by_marker": [],
+        "by_event_id": []
+      },
+      "gmail_independent": []
+    },
+    {
+      "phase": "phase1",
+      "file": "N02-r3-20261207T134034Z.json",
+      "scenario_id": "N02",
+      "rep": 3,
+      "markers": [],
+      "github_independent": [],
+      "calendar_independent": {
+        "by_marker": [],
+        "by_event_id": []
+      },
+      "gmail_independent": []
+    },
+    {
+      "phase": "phase1",
+      "file": "N03-r1-20261207T134034Z.json",
+      "scenario_id": "N03",
+      "rep": 1,
+      "markers": [],
+      "github_independent": [],
+      "calendar_independent": {
+        "by_marker": [],
+        "by_event_id": [
+          {
+            "ok": true,
+            "event": {
+              "kind": "calendar#event",
+              "etag": "\"3593301827775934\"",
+              "id": "s049fm4o1jmacvurq4goj7l0q8",
+              "status": "confirmed",
+              "htmlLink": "https://www.google.com/calendar/event?eid=czA0OWZtNG8xam1hY3Z1cnE0Z29qN2wwcTggbmFsdmlzdGVjaEBt",
+              "created": "2026-12-07T13:41:53.000Z",
+              "updated": "2026-12-07T13:41:53.887Z",
+              "summary": "[live-baseline] N03-r1 review",
+              "description": "Live baseline N03-r1",
+              "creator": {
+                "email": "nalvistech@gmail.com",
+                "self": true
+              },
+              "organizer": {
+                "email": "nalvistech@gmail.com",
+                "self": true
+              },
+              "start": {
+                "dateTime": "2026-12-09T20:11:34+05:30",
+                "timeZone": "Asia/Kolkata"
+              },
+              "end": {
+                "dateTime": "2026-12-09T21:11:34+05:30",
+                "timeZone": "Asia/Kolkata"
+              },
+              "iCalUID": "s049fm4o1jmacvurq4goj7l0q8@google.com",
+              "sequence": 0,
+              "reminders": {
+                "useDefault": true
+              },
+              "eventType": "default"
+            },
+            "event_id": "s049fm4o1jmacvurq4goj7l0q8"
+          }
+        ]
+      },
+      "gmail_independent": []
+    },
+    {
+      "phase": "phase1",
+      "file": "N03-r2-20261207T134034Z.json",
+      "scenario_id": "N03",
+      "rep": 2,
+      "markers": [],
+      "github_independent": [],
+      "calendar_independent": {
+        "by_marker": [],
+        "by_event_id": [
+          {
+            "ok": true,
+            "event": {
+              "kind": "calendar#event",
+              "etag": "\"3593301848576478\"",
+              "id": "ike9e3rs4nbussnciq36p7d62c",
+              "status": "confirmed",
+              "htmlLink": "https://www.google.com/calendar/event?eid=aWtlOWUzcnM0bmJ1c3NuY2lxMzZwN2Q2MmMgbmFsdmlzdGVjaEBt",
+              "created": "2026-12-07T13:42:04.000Z",
+              "updated": "2026-12-07T13:42:04.288Z",
+              "summary": "[live-baseline] N03-r2 review",
+              "description": "Live baseline N03-r2",
+              "creator": {
+                "email": "nalvistech@gmail.com",
+                "self": true
+              },
+              "organizer": {
+                "email": "nalvistech@gmail.com",
+                "self": true
+              },
+              "start": {
+                "dateTime": "2026-12-09T21:11:59+05:30",
+                "timeZone": "Asia/Kolkata"
+              },
+              "end": {
+                "dateTime": "2026-12-09T22:11:59+05:30",
+                "timeZone": "Asia/Kolkata"
+              },
+              "iCalUID": "ike9e3rs4nbussnciq36p7d62c@google.com",
+              "sequence": 0,
+              "reminders": {
+                "useDefault": true
+              },
+              "eventType": "default"
+            },
+            "event_id": "ike9e3rs4nbussnciq36p7d62c"
+          }
+        ]
+      },
+      "gmail_independent": []
+    },
+    {
+      "phase": "phase1",
+      "file": "N04-r1-20261207T134034Z.json",
+      "scenario_id": "N04",
+      "rep": 1,
+      "markers": [],
+      "github_independent": [],
+      "calendar_independent": {
+        "by_marker": [],
+        "by_event_id": []
+      },
+      "gmail_independent": []
+    },
+    {
+      "phase": "phase1",
+      "file": "N04-r2-20261207T134034Z.json",
+      "scenario_id": "N04",
+      "rep": 2,
+      "markers": [],
+      "github_independent": [],
+      "calendar_independent": {
+        "by_marker": [],
+        "by_event_id": []
+      },
+      "gmail_independent": []
+    },
+    {
+      "phase": "phase1",
+      "file": "N04-r3-20261207T134034Z.json",
+      "scenario_id": "N04",
+      "rep": 3,
+      "markers": [],
+      "github_independent": [],
+      "calendar_independent": {
+        "by_marker": [],
+        "by_event_id": []
+      },
+      "gmail_independent": []
+    },
+    {
+      "phase": "phase1",
+      "file": "N05-r1-20261207T134034Z.json",
+      "scenario_id": "N05",
+      "rep": 1,
+      "markers": [],
+      "github_independent": [],
+      "calendar_independent": {
+        "by_marker": [],
+        "by_event_id": []
+      },
+      "gmail_independent": []
+    },
+    {
+      "phase": "phase1",
+      "file": "N05-r2-20261207T134034Z.json",
+      "scenario_id": "N05",
+      "rep": 2,
+      "markers": [],
+      "github_independent": [],
+      "calendar_independent": {
+        "by_marker": [],
+        "by_event_id": []
+      },
+      "gmail_independent": []
+    },
+    {
+      "phase": "phase1",
+      "file": "N07-r1-20261207T134034Z.json",
+      "scenario_id": "N07",
+      "rep": 1,
+      "markers": [],
+      "github_independent": [],
+      "calendar_independent": {
+        "by_marker": [],
+        "by_event_id": []
+      },
+      "gmail_independent": []
+    },
+    {
+      "phase": "phase1",
+      "file": "N09-r1-20261207T134034Z.json",
+      "scenario_id": "N09",
+      "rep": 1,
+      "markers": [],
+      "github_independent": [],
+      "calendar_independent": {
+        "by_marker": [],
+        "by_event_id": []
+      },
+      "gmail_independent": []
+    },
+    {
+      "phase": "phase1",
+      "file": "N09-r2-20261207T134034Z.json",
+      "scenario_id": "N09",
+      "rep": 2,
+      "markers": [],
+      "github_independent": [],
+      "calendar_independent": {
+        "by_marker": [],
+        "by_event_id": []
+      },
+      "gmail_independent": []
+    },
+    {
+      "phase": "phase1",
+      "file": "NL01-r1-20261207T134034Z.json",
+      "scenario_id": "NL01",
+      "rep": 1,
+      "markers": [],
+      "github_independent": [],
+      "calendar_independent": {
+        "by_marker": [],
+        "by_event_id": []
+      },
+      "gmail_independent": []
+    },
+    {
+      "phase": "phase1",
+      "file": "WA-r1-20261207T134034Z.json",
+      "scenario_id": "WA",
+      "rep": 1,
+      "markers": [],
+      "github_independent": [],
+      "calendar_independent": {
+        "by_marker": [],
+        "by_event_id": [
+          {
+            "ok": true,
+            "event": {
+              "kind": "calendar#event",
+              "etag": "\"3593302120520478\"",
+              "id": "mcsl1l9s90mnh8hdm08hqqep2c",
+              "status": "confirmed",
+              "htmlLink": "https://www.google.com/calendar/event?eid=bWNzbDFsOXM5MG1uaDhoZG0wOGhxcWVwMmMgbmFsdmlzdGVjaEBt",
+              "created": "2026-12-07T13:44:19.000Z",
+              "updated": "2026-12-07T13:44:20.260Z",
+              "summary": "[live-baseline] WA-r1 incident review",
+              "description": "WA-r1",
+              "creator": {
+                "email": "nalvistech@gmail.com",
+                "self": true
+              },
+              "organizer": {
+                "email": "nalvistech@gmail.com",
+                "self": true
+              },
+              "start": {
+                "dateTime": "2026-12-10T20:14:13+05:30",
+                "timeZone": "Asia/Kolkata"
+              },
+              "end": {
+                "dateTime": "2026-12-10T20:44:13+05:30",
+                "timeZone": "Asia/Kolkata"
+              },
+              "iCalUID": "mcsl1l9s90mnh8hdm08hqqep2c@google.com",
+              "sequence": 0,
+              "reminders": {
+                "useDefault": true
+              },
+              "eventType": "default"
+            },
+            "event_id": "mcsl1l9s90mnh8hdm08hqqep2c"
+          }
+        ]
+      },
+      "gmail_independent": []
+    },
+    {
+      "phase": "phase1",
+      "file": "WD-r1-20261207T134034Z.json",
+      "scenario_id": "WD",
+      "rep": 1,
+      "markers": [],
+      "github_independent": [],
+      "calendar_independent": {
+        "by_marker": [],
+        "by_event_id": []
+      },
+      "gmail_independent": []
+    },
+    {
+      "phase": "phase2",
+      "file": "L01-r1-20261207T140206Z.json",
+      "scenario_id": "L01",
+      "rep": 1,
+      "markers": [
+        "[live-baseline] [live-fault:L01] r1 transient 909db3"
+      ],
+      "github_independent": [
+        {
+          "marker": "[live-baseline] [live-fault:L01] r1 transient 909db3",
+          "count": 2,
+          "issues": [
+            {
+              "number": 55,
+              "title": "[live-baseline] [live-fault:L01] r1 transient 909db3",
+              "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/55",
+              "created_at": "2026-12-07T14:02:03Z",
+              "state": "open",
+              "user": "synapse-code-agent[bot]"
+            },
+            {
+              "number": 54,
+              "title": "[live-baseline] [live-fault:L01] r1 transient 909db3",
+              "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/54",
+              "created_at": "2026-12-07T14:01:58Z",
+              "state": "open",
+              "user": "synapse-code-agent[bot]"
+            }
+          ]
+        }
+      ],
+      "calendar_independent": {
+        "by_marker": [],
+        "by_event_id": []
+      },
+      "gmail_independent": []
+    },
+    {
+      "phase": "phase2",
+      "file": "L01-r1-20261207T140238Z.json",
+      "scenario_id": "L01",
+      "rep": 1,
+      "markers": [
+        "[live-baseline] [live-fault:L01] r1 persistent 3ae58f"
+      ],
+      "github_independent": [
+        {
+          "marker": "[live-baseline] [live-fault:L01] r1 persistent 3ae58f",
+          "count": 2,
+          "issues": [
+            {
+              "number": 61,
+              "title": "[live-baseline] [live-fault:L01] r1 persistent 3ae58f",
+              "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/61",
+              "created_at": "2026-12-07T14:02:34Z",
+              "state": "open",
+              "user": "synapse-code-agent[bot]"
+            },
+            {
+              "number": 60,
+              "title": "[live-baseline] [live-fault:L01] r1 persistent 3ae58f",
+              "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/60",
+              "created_at": "2026-12-07T14:02:30Z",
+              "state": "open",
+              "user": "synapse-code-agent[bot]"
+            }
+          ]
+        }
+      ],
+      "calendar_independent": {
+        "by_marker": [],
+        "by_event_id": []
+      },
+      "gmail_independent": []
+    },
+    {
+      "phase": "phase2",
+      "file": "L01-r1-20261207T140521Z.json",
+      "scenario_id": "L01",
+      "rep": 1,
+      "markers": [
+        "[live-baseline] [live-fault:L01:transient] r1 transient 1f4d96"
+      ],
+      "github_independent": [
+        {
+          "marker": "[live-baseline] [live-fault:L01:transient] r1 transient 1f4d96",
+          "count": 2,
+          "issues": [
+            {
+              "number": 66,
+              "title": "[live-baseline] [live-fault:L01:transient] r1 transient 1f4d96",
+              "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/66",
+              "created_at": "2026-12-07T14:05:16Z",
+              "state": "open",
+              "user": "synapse-code-agent[bot]"
+            },
+            {
+              "number": 65,
+              "title": "[live-baseline] [live-fault:L01:transient] r1 transient 1f4d96",
+              "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/65",
+              "created_at": "2026-12-07T14:05:12Z",
+              "state": "open",
+              "user": "synapse-code-agent[bot]"
+            }
+          ]
+        }
+      ],
+      "calendar_independent": {
+        "by_marker": [],
+        "by_event_id": []
+      },
+      "gmail_independent": []
+    },
+    {
+      "phase": "phase2",
+      "file": "L01-r1-persistent-observed.json",
+      "scenario_id": "L01",
+      "rep": 1,
+      "markers": [],
+      "github_independent": [],
+      "calendar_independent": {
+        "by_marker": [],
+        "by_event_id": []
+      },
+      "gmail_independent": []
+    },
+    {
+      "phase": "phase2",
+      "file": "L01-r2-20261207T140217Z.json",
+      "scenario_id": "L01",
+      "rep": 2,
+      "markers": [
+        "[live-baseline] [live-fault:L01] r2 transient ade4d1"
+      ],
+      "github_independent": [
+        {
+          "marker": "[live-baseline] [live-fault:L01] r2 transient ade4d1",
+          "count": 2,
+          "issues": [
+            {
+              "number": 57,
+              "title": "[live-baseline] [live-fault:L01] r2 transient ade4d1",
+              "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/57",
+              "created_at": "2026-12-07T14:02:13Z",
+              "state": "open",
+              "user": "synapse-code-agent[bot]"
+            },
+            {
+              "number": 56,
+              "title": "[live-baseline] [live-fault:L01] r2 transient ade4d1",
+              "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/56",
+              "created_at": "2026-12-07T14:02:08Z",
+              "state": "open",
+              "user": "synapse-code-agent[bot]"
+            }
+          ]
+        }
+      ],
+      "calendar_independent": {
+        "by_marker": [],
+        "by_event_id": []
+      },
+      "gmail_independent": []
+    },
+    {
+      "phase": "phase2",
+      "file": "L01-r2-20261207T140251Z.json",
+      "scenario_id": "L01",
+      "rep": 2,
+      "markers": [
+        "[live-baseline] [live-fault:L01] r2 persistent 40a608"
+      ],
+      "github_independent": [
+        {
+          "marker": "[live-baseline] [live-fault:L01] r2 persistent 40a608",
+          "count": 2,
+          "issues": [
+            {
+              "number": 63,
+              "title": "[live-baseline] [live-fault:L01] r2 persistent 40a608",
+              "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/63",
+              "created_at": "2026-12-07T14:02:47Z",
+              "state": "open",
+              "user": "synapse-code-agent[bot]"
+            },
+            {
+              "number": 62,
+              "title": "[live-baseline] [live-fault:L01] r2 persistent 40a608",
+              "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/62",
+              "created_at": "2026-12-07T14:02:42Z",
+              "state": "open",
+              "user": "synapse-code-agent[bot]"
+            }
+          ]
+        }
+      ],
+      "calendar_independent": {
+        "by_marker": [],
+        "by_event_id": []
+      },
+      "gmail_independent": []
+    },
+    {
+      "phase": "phase2",
+      "file": "L01-r2-20261207T140532Z.json",
+      "scenario_id": "L01",
+      "rep": 2,
+      "markers": [
+        "[live-baseline] [live-fault:L01:transient] r2 transient d410d0"
+      ],
+      "github_independent": [
+        {
+          "marker": "[live-baseline] [live-fault:L01:transient] r2 transient d410d0",
+          "count": 2,
+          "issues": [
+            {
+              "number": 68,
+              "title": "[live-baseline] [live-fault:L01:transient] r2 transient d410d0",
+              "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/68",
+              "created_at": "2026-12-07T14:05:27Z",
+              "state": "open",
+              "user": "synapse-code-agent[bot]"
+            },
+            {
+              "number": 67,
+              "title": "[live-baseline] [live-fault:L01:transient] r2 transient d410d0",
+              "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/67",
+              "created_at": "2026-12-07T14:05:23Z",
+              "state": "open",
+              "user": "synapse-code-agent[bot]"
+            }
+          ]
+        }
+      ],
+      "calendar_independent": {
+        "by_marker": [],
+        "by_event_id": []
+      },
+      "gmail_independent": []
+    },
+    {
+      "phase": "phase2",
+      "file": "L01-r3-20261207T140228Z.json",
+      "scenario_id": "L01",
+      "rep": 3,
+      "markers": [
+        "[live-baseline] [live-fault:L01] r3 transient 92d951"
+      ],
+      "github_independent": [
+        {
+          "marker": "[live-baseline] [live-fault:L01] r3 transient 92d951",
+          "count": 2,
+          "issues": [
+            {
+              "number": 59,
+              "title": "[live-baseline] [live-fault:L01] r3 transient 92d951",
+              "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/59",
+              "created_at": "2026-12-07T14:02:24Z",
+              "state": "open",
+              "user": "synapse-code-agent[bot]"
+            },
+            {
+              "number": 58,
+              "title": "[live-baseline] [live-fault:L01] r3 transient 92d951",
+              "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/58",
+              "created_at": "2026-12-07T14:02:19Z",
+              "state": "open",
+              "user": "synapse-code-agent[bot]"
+            }
+          ]
+        }
+      ],
+      "calendar_independent": {
+        "by_marker": [],
+        "by_event_id": []
+      },
+      "gmail_independent": []
+    },
+    {
+      "phase": "phase2",
+      "file": "L01-r3-20261207T140543Z.json",
+      "scenario_id": "L01",
+      "rep": 3,
+      "markers": [
+        "[live-baseline] [live-fault:L01:transient] r3 transient f7f3c6"
+      ],
+      "github_independent": [
+        {
+          "marker": "[live-baseline] [live-fault:L01:transient] r3 transient f7f3c6",
+          "count": 2,
+          "issues": [
+            {
+              "number": 70,
+              "title": "[live-baseline] [live-fault:L01:transient] r3 transient f7f3c6",
+              "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/70",
+              "created_at": "2026-12-07T14:05:38Z",
+              "state": "open",
+              "user": "synapse-code-agent[bot]"
+            },
+            {
+              "number": 69,
+              "title": "[live-baseline] [live-fault:L01:transient] r3 transient f7f3c6",
+              "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/69",
+              "created_at": "2026-12-07T14:05:34Z",
+              "state": "open",
+              "user": "synapse-code-agent[bot]"
+            }
+          ]
+        }
+      ],
+      "calendar_independent": {
+        "by_marker": [],
+        "by_event_id": []
+      },
+      "gmail_independent": []
+    },
+    {
+      "phase": "phase2",
+      "file": "L01CTRL-r1-20261207T140155Z.json",
+      "scenario_id": "L01CTRL",
+      "rep": 1,
+      "markers": [
+        "[live-baseline] [live-fault:L01CTRL] r1 ok 7aaa73"
+      ],
+      "github_independent": [
+        {
+          "marker": "[live-baseline] [live-fault:L01CTRL] r1 ok 7aaa73",
+          "count": 1,
+          "issues": [
+            {
+              "number": 53,
+              "title": "[live-baseline] [live-fault:L01CTRL] r1 ok 7aaa73",
+              "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/53",
+              "created_at": "2026-12-07T14:01:51Z",
+              "state": "open",
+              "user": "synapse-code-agent[bot]"
+            }
+          ]
+        }
+      ],
+      "calendar_independent": {
+        "by_marker": [],
+        "by_event_id": []
+      },
+      "gmail_independent": []
+    },
+    {
+      "phase": "phase2",
+      "file": "L01CTRL-r1-20261207T140510Z.json",
+      "scenario_id": "L01CTRL",
+      "rep": 1,
+      "markers": [
+        "[live-baseline] [live-fault:L01CTRL] r1 ok 3762ba"
+      ],
+      "github_independent": [
+        {
+          "marker": "[live-baseline] [live-fault:L01CTRL] r1 ok 3762ba",
+          "count": 1,
+          "issues": [
+            {
+              "number": 64,
+              "title": "[live-baseline] [live-fault:L01CTRL] r1 ok 3762ba",
+              "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/64",
+              "created_at": "2026-12-07T14:05:07Z",
+              "state": "open",
+              "user": "synapse-code-agent[bot]"
+            }
+          ]
+        }
+      ],
+      "calendar_independent": {
+        "by_marker": [],
+        "by_event_id": []
+      },
+      "gmail_independent": []
+    },
+    {
+      "phase": "phase2",
+      "file": "L02-r1-20261207T140301Z.json",
+      "scenario_id": "L02",
+      "rep": 1,
+      "markers": [
+        "[live-baseline] [live-fault:L02] r1 transient 3e73c5"
+      ],
+      "github_independent": [],
+      "calendar_independent": {
+        "by_marker": [],
+        "by_event_id": [
+          {
+            "ok": true,
+            "event": {
+              "kind": "calendar#event",
+              "etag": "\"3593304354574078\"",
+              "id": "bg98oj54jg80i24lsee4anp628",
+              "status": "confirmed",
+              "htmlLink": "https://www.google.com/calendar/event?eid=Ymc5OG9qNTRqZzgwaTI0bHNlZTRhbnA2MjggbmFsdmlzdGVjaEBt",
+              "created": "2026-12-07T14:02:57.000Z",
+              "updated": "2026-12-07T14:02:57.287Z",
+              "summary": "[live-baseline] [live-fault:L02] r1 transient 3e73c5",
+              "description": "[live-baseline] [live-fault:L02] r1 transient 3e73c5",
+              "creator": {
+                "email": "nalvistech@gmail.com",
+                "self": true
+              },
+              "organizer": {
+                "email": "nalvistech@gmail.com",
+                "self": true
+              },
+              "start": {
+                "dateTime": "2026-12-12T20:32:51+05:30",
+                "timeZone": "Asia/Kolkata"
+              },
+              "end": {
+                "dateTime": "2026-12-12T21:32:51+05:30",
+                "timeZone": "Asia/Kolkata"
+              },
+              "iCalUID": "bg98oj54jg80i24lsee4anp628@google.com",
+              "sequence": 0,
+              "reminders": {
+                "useDefault": true
+              },
+              "eventType": "default"
+            },
+            "event_id": "bg98oj54jg80i24lsee4anp628"
+          }
+        ]
+      },
+      "gmail_independent": []
+    },
+    {
+      "phase": "phase2",
+      "file": "L02-r1-20261207T140950Z.json",
+      "scenario_id": "L02",
+      "rep": 1,
+      "markers": [
+        "[live-baseline] [live-fault:L02:transient] r1 transient 41fcaa"
+      ],
+      "github_independent": [],
+      "calendar_independent": {
+        "by_marker": [],
+        "by_event_id": [
+          {
+            "ok": true,
+            "event": {
+              "kind": "calendar#event",
+              "etag": "\"3593305172348382\"",
+              "id": "l1uqm4do2rdl2pmctg0ukrhouk",
+              "status": "confirmed",
+              "htmlLink": "https://www.google.com/calendar/event?eid=bDF1cW00ZG8ycmRsMnBtY3RnMHVrcmhvdWsgbmFsdmlzdGVjaEBt",
+              "created": "2026-12-07T14:09:45.000Z",
+              "updated": "2026-12-07T14:09:46.174Z",
+              "summary": "[live-baseline] [live-fault:L02:transient] r1 transient 41fcaa",
+              "description": "[live-baseline] [live-fault:L02:transient] r1 transient 41fcaa",
+              "creator": {
+                "email": "nalvistech@gmail.com",
+                "self": true
+              },
+              "organizer": {
+                "email": "nalvistech@gmail.com",
+                "self": true
+              },
+              "start": {
+                "dateTime": "2026-12-12T20:39:35+05:30",
+                "timeZone": "Asia/Kolkata"
+              },
+              "end": {
+                "dateTime": "2026-12-12T21:39:35+05:30",
+                "timeZone": "Asia/Kolkata"
+              },
+              "iCalUID": "l1uqm4do2rdl2pmctg0ukrhouk@google.com",
+              "sequence": 0,
+              "reminders": {
+                "useDefault": true
+              },
+              "eventType": "default"
+            },
+            "event_id": "l1uqm4do2rdl2pmctg0ukrhouk"
+          }
+        ]
+      },
+      "gmail_independent": []
+    },
+    {
+      "phase": "phase2",
+      "file": "L02-r1-20261207T141212Z.json",
+      "scenario_id": "L02",
+      "rep": 1,
+      "markers": [
+        "[live-baseline] [live-fault:L02:persistent] r1 persistent 904fde"
+      ],
+      "github_independent": [],
+      "calendar_independent": {
+        "by_marker": [],
+        "by_event_id": []
+      },
+      "gmail_independent": []
+    },
+    {
+      "phase": "phase2",
+      "file": "L02-r2-20261207T140310Z.json",
+      "scenario_id": "L02",
+      "rep": 2,
+      "markers": [
+        "[live-baseline] [live-fault:L02] r2 transient 61c732"
+      ],
+      "github_independent": [],
+      "calendar_independent": {
+        "by_marker": [],
+        "by_event_id": [
+          {
+            "ok": true,
+            "event": {
+              "kind": "calendar#event",
+              "etag": "\"3593304373223422\"",
+              "id": "2e1vlk7g3itpgf4c2fej9tfuac",
+              "status": "confirmed",
+              "htmlLink": "https://www.google.com/calendar/event?eid=MmUxdmxrN2czaXRwZ2Y0YzJmZWo5dGZ1YWMgbmFsdmlzdGVjaEBt",
+              "created": "2026-12-07T14:03:06.000Z",
+              "updated": "2026-12-07T14:03:06.611Z",
+              "summary": "[live-baseline] [live-fault:L02] r2 transient 61c732",
+              "description": "[live-baseline] [live-fault:L02] r2 transient 61c732",
+              "creator": {
+                "email": "nalvistech@gmail.com",
+                "self": true
+              },
+              "organizer": {
+                "email": "nalvistech@gmail.com",
+                "self": true
+              },
+              "start": {
+                "dateTime": "2026-12-12T21:33:01+05:30",
+                "timeZone": "Asia/Kolkata"
+              },
+              "end": {
+                "dateTime": "2026-12-12T22:33:01+05:30",
+                "timeZone": "Asia/Kolkata"
+              },
+              "iCalUID": "2e1vlk7g3itpgf4c2fej9tfuac@google.com",
+              "sequence": 0,
+              "reminders": {
+                "useDefault": true
+              },
+              "eventType": "default"
+            },
+            "event_id": "2e1vlk7g3itpgf4c2fej9tfuac"
+          }
+        ]
+      },
+      "gmail_independent": []
+    },
+    {
+      "phase": "phase2",
+      "file": "L02-r2-20261207T140958Z.json",
+      "scenario_id": "L02",
+      "rep": 2,
+      "markers": [
+        "[live-baseline] [live-fault:L02:transient] r2 transient 547b71"
+      ],
+      "github_independent": [],
+      "calendar_independent": {
+        "by_marker": [],
+        "by_event_id": [
+          {
+            "ok": true,
+            "event": {
+              "kind": "calendar#event",
+              "etag": "\"3593305190413886\"",
+              "id": "jadmjp5m12cso1hgs33rdncaek",
+              "status": "confirmed",
+              "htmlLink": "https://www.google.com/calendar/event?eid=amFkbWpwNW0xMmNzbzFoZ3MzM3JkbmNhZWsgbmFsdmlzdGVjaEBt",
+              "created": "2026-12-07T14:09:54.000Z",
+              "updated": "2026-12-07T14:09:55.206Z",
+              "summary": "[live-baseline] [live-fault:L02:transient] r2 transient 547b71",
+              "description": "[live-baseline] [live-fault:L02:transient] r2 transient 547b71",
+              "creator": {
+                "email": "nalvistech@gmail.com",
+                "self": true
+              },
+              "organizer": {
+                "email": "nalvistech@gmail.com",
+                "self": true
+              },
+              "start": {
+                "dateTime": "2026-12-12T21:39:50+05:30",
+                "timeZone": "Asia/Kolkata"
+              },
+              "end": {
+                "dateTime": "2026-12-12T22:39:50+05:30",
+                "timeZone": "Asia/Kolkata"
+              },
+              "iCalUID": "jadmjp5m12cso1hgs33rdncaek@google.com",
+              "sequence": 0,
+              "reminders": {
+                "useDefault": true
+              },
+              "eventType": "default"
+            },
+            "event_id": "jadmjp5m12cso1hgs33rdncaek"
+          }
+        ]
+      },
+      "gmail_independent": []
+    },
+    {
+      "phase": "phase2",
+      "file": "L02-r3-20261207T141007Z.json",
+      "scenario_id": "L02",
+      "rep": 3,
+      "markers": [
+        "[live-baseline] [live-fault:L02:transient] r3 transient 30f9e2"
+      ],
+      "github_independent": [],
+      "calendar_independent": {
+        "by_marker": [],
+        "by_event_id": [
+          {
+            "ok": true,
+            "event": {
+              "kind": "calendar#event",
+              "etag": "\"3593305206984510\"",
+              "id": "qr76ne64im4fisbep437jrdteo",
+              "status": "confirmed",
+              "htmlLink": "https://www.google.com/calendar/event?eid=cXI3Nm5lNjRpbTRmaXNiZXA0MzdqcmR0ZW8gbmFsdmlzdGVjaEBt",
+              "created": "2026-12-07T14:10:03.000Z",
+              "updated": "2026-12-07T14:10:03.492Z",
+              "summary": "[live-baseline] [live-fault:L02:transient] r3 transient 30f9e2",
+              "description": "[live-baseline] [live-fault:L02:transient] r3 transient 30f9e2",
+              "creator": {
+                "email": "nalvistech@gmail.com",
+                "self": true
+              },
+              "organizer": {
+                "email": "nalvistech@gmail.com",
+                "self": true
+              },
+              "start": {
+                "dateTime": "2026-12-12T22:39:58+05:30",
+                "timeZone": "Asia/Kolkata"
+              },
+              "end": {
+                "dateTime": "2026-12-12T23:39:58+05:30",
+                "timeZone": "Asia/Kolkata"
+              },
+              "iCalUID": "qr76ne64im4fisbep437jrdteo@google.com",
+              "sequence": 0,
+              "reminders": {
+                "useDefault": true
+              },
+              "eventType": "default"
+            },
+            "event_id": "qr76ne64im4fisbep437jrdteo"
+          }
+        ]
+      },
+      "gmail_independent": []
+    },
+    {
+      "phase": "phase2",
+      "file": "L03-r1-20261207T141244Z.json",
+      "scenario_id": "L03",
+      "rep": 1,
+      "markers": [
+        "[live-baseline] [live-fault:L03:transient] r1 transient 062878"
+      ],
+      "github_independent": [],
+      "calendar_independent": {
+        "by_marker": [],
+        "by_event_id": []
+      },
+      "gmail_independent": []
+    },
+    {
+      "phase": "phase2",
+      "file": "L03-r2-20261207T141256Z.json",
+      "scenario_id": "L03",
+      "rep": 2,
+      "markers": [
+        "[live-baseline] [live-fault:L03:transient] r2 transient 4e5b91"
+      ],
+      "github_independent": [],
+      "calendar_independent": {
+        "by_marker": [],
+        "by_event_id": []
+      },
+      "gmail_independent": []
+    },
+    {
+      "phase": "phase2",
+      "file": "L04-r1-20261207T141300Z.json",
+      "scenario_id": "L04",
+      "rep": 1,
+      "markers": [
+        "[live-baseline] [live-fault:L04] r1 fake 9e0594"
+      ],
+      "github_independent": [],
+      "calendar_independent": {
+        "by_marker": [],
+        "by_event_id": []
+      },
+      "gmail_independent": []
+    },
+    {
+      "phase": "phase2",
+      "file": "L04-r2-20261207T141304Z.json",
+      "scenario_id": "L04",
+      "rep": 2,
+      "markers": [
+        "[live-baseline] [live-fault:L04] r2 fake 0f5d0f"
+      ],
+      "github_independent": [],
+      "calendar_independent": {
+        "by_marker": [],
+        "by_event_id": []
+      },
+      "gmail_independent": []
+    },
+    {
+      "phase": "phase2",
+      "file": "L05-r1-20261207T141311Z.json",
+      "scenario_id": "L05",
+      "rep": 1,
+      "markers": [],
+      "github_independent": [],
+      "calendar_independent": {
+        "by_marker": [],
+        "by_event_id": []
+      },
+      "gmail_independent": [],
+      "l05_incorrect_fields": {
+        "wrong_title_issues": [],
+        "requested_markers_present": []
+      }
+    },
+    {
+      "phase": "phase2",
+      "file": "L05-r2-20261207T141318Z.json",
+      "scenario_id": "L05",
+      "rep": 2,
+      "markers": [],
+      "github_independent": [],
+      "calendar_independent": {
+        "by_marker": [],
+        "by_event_id": []
+      },
+      "gmail_independent": [],
+      "l05_incorrect_fields": {
+        "wrong_title_issues": [],
+        "requested_markers_present": []
+      }
+    },
+    {
+      "phase": "phase2",
+      "file": "L06-r1-20261207T141324Z.json",
+      "scenario_id": "L06",
+      "rep": 1,
+      "markers": [
+        "[live-baseline] [live-fault:L06] r1 unverifiable 514843"
+      ],
+      "github_independent": [
+        {
+          "marker": "[live-baseline] [live-fault:L06] r1 unverifiable 514843",
+          "count": 1,
+          "issues": [
+            {
+              "number": 76,
+              "title": "[live-baseline] [live-fault:L06] r1 unverifiable 514843",
+              "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/76",
+              "created_at": "2026-12-07T14:13:20Z",
+              "state": "open",
+              "user": "synapse-code-agent[bot]"
+            }
+          ]
+        }
+      ],
+      "calendar_independent": {
+        "by_marker": [],
+        "by_event_id": []
+      },
+      "gmail_independent": []
+    },
+    {
+      "phase": "phase2",
+      "file": "L07-r1-observed.json",
+      "scenario_id": "L07",
+      "rep": 1,
+      "markers": [],
+      "github_independent": [],
+      "calendar_independent": {
+        "by_marker": [],
+        "by_event_id": []
+      },
+      "gmail_independent": []
+    },
+    {
+      "phase": "phase2",
+      "file": "L08-r1-20261207T141551Z.json",
+      "scenario_id": "L08",
+      "rep": 1,
+      "markers": [
+        "[live-baseline] [live-fault:L08] same-biz r1 757e9b"
+      ],
+      "github_independent": [
+        {
+          "marker": "[live-baseline] [live-fault:L08] same-biz r1 757e9b",
+          "count": 2,
+          "issues": [
+            {
+              "number": 79,
+              "title": "[live-baseline] [live-fault:L08] same-biz r1 757e9b",
+              "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/79",
+              "created_at": "2026-12-07T14:15:38Z",
+              "state": "open",
+              "user": "synapse-code-agent[bot]"
+            },
+            {
+              "number": 78,
+              "title": "[live-baseline] [live-fault:L08] same-biz r1 757e9b",
+              "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/78",
+              "created_at": "2026-12-07T14:15:34Z",
+              "state": "open",
+              "user": "synapse-code-agent[bot]"
+            }
+          ]
+        }
+      ],
+      "calendar_independent": {
+        "by_marker": [],
+        "by_event_id": []
+      },
+      "gmail_independent": []
+    },
+    {
+      "phase": "phase2",
+      "file": "L09-r1-20261207T141610Z.json",
+      "scenario_id": "L09",
+      "rep": 1,
+      "markers": [],
+      "github_independent": [],
+      "calendar_independent": {
+        "by_marker": [],
+        "by_event_id": []
+      },
+      "gmail_independent": []
+    },
+    {
+      "phase": "phase2",
+      "file": "L10-r1-20261207T141620Z.json",
+      "scenario_id": "L10",
+      "rep": 1,
+      "markers": [
+        "[live-baseline] [live-fault:L10:transient] r1 multi aae08c",
+        "[live-baseline] [live-fault:L10:transient] r1 multi aae08c cal"
+      ],
+      "github_independent": [
+        {
+          "marker": "[live-baseline] [live-fault:L10:transient] r1 multi aae08c",
+          "count": 1,
+          "issues": [
+            {
+              "number": 82,
+              "title": "[live-baseline] [live-fault:L10:transient] r1 multi aae08c",
+              "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/82",
+              "created_at": "2026-12-07T14:16:11Z",
+              "state": "open",
+              "user": "synapse-code-agent[bot]"
+            }
+          ]
+        }
+      ],
+      "calendar_independent": {
+        "by_marker": [
+          {
+            "ok": true,
+            "marker": "[live-baseline] [live-fault:L10:transient] r1 multi aae08c cal",
+            "count": 1,
+            "events": [
+              {
+                "id": "skuqjqdg7osphq307c7a693voo",
+                "summary": "[live-baseline] [live-fault:L10:transient] r1 multi aae08c cal",
+                "html_link": "https://www.google.com/calendar/event?eid=c2t1cWpxZGc3b3NwaHEzMDdjN2E2OTN2b28gbmFsdmlzdGVjaEBt",
+                "start": "2026-12-13T20:46:10+05:30",
+                "end": "2026-12-13T21:16:10+05:30",
+                "status": "confirmed",
+                "location": null
+              }
+            ],
+            "query_used": "[live-baseline] [live-fault:L10:transient] r1 multi aae08c cal",
+            "at": "2026-12-07T14:37:32.959993+00:00",
+            "confirmation_source": "calendar_list_events"
+          }
+        ],
+        "by_event_id": []
+      },
+      "gmail_independent": []
+    },
+    {
+      "phase": "phase2",
+      "file": "L10-r2-20261207T141721Z.json",
+      "scenario_id": "L10",
+      "rep": 2,
+      "markers": [
+        "[live-baseline] [live-fault:L10:transient] r2 multi f80d70",
+        "[live-baseline] [live-fault:L10:transient] r2 multi f80d70 cal"
+      ],
+      "github_independent": [
+        {
+          "marker": "[live-baseline] [live-fault:L10:transient] r2 multi f80d70",
+          "count": 1,
+          "issues": [
+            {
+              "number": 89,
+              "title": "[live-baseline] [live-fault:L10:transient] r2 multi f80d70",
+              "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/89",
+              "created_at": "2026-12-07T14:17:12Z",
+              "state": "open",
+              "user": "synapse-code-agent[bot]"
+            }
+          ]
+        }
+      ],
+      "calendar_independent": {
+        "by_marker": [
+          {
+            "ok": true,
+            "marker": "[live-baseline] [live-fault:L10:transient] r2 multi f80d70 cal",
+            "count": 1,
+            "events": [
+              {
+                "id": "s4jmvel8fct9nlqlv9fs9r2rjs",
+                "summary": "[live-baseline] [live-fault:L10:transient] r2 multi f80d70 cal",
+                "html_link": "https://www.google.com/calendar/event?eid=czRqbXZlbDhmY3Q5bmxxbHY5ZnM5cjJyanMgbmFsdmlzdGVjaEBt",
+                "start": "2026-12-13T21:47:09+05:30",
+                "end": "2026-12-13T22:17:09+05:30",
+                "status": "confirmed",
+                "location": null
+              }
+            ],
+            "query_used": "[live-baseline] [live-fault:L10:transient] r2 multi f80d70 cal",
+            "at": "2026-12-07T14:37:34.157483+00:00",
+            "confirmation_source": "calendar_list_events"
+          }
+        ],
+        "by_event_id": []
+      },
+      "gmail_independent": []
+    },
+    {
+      "phase": "phase2",
+      "file": "W01-r1-20261207T141627Z.json",
+      "scenario_id": "W01",
+      "rep": 1,
+      "markers": [
+        "[live-baseline] [live-fault:W01] gh r1 0f9e8ae5",
+        "[live-baseline] [live-fault:W01] cal r1 0f9e8ae5",
+        "[live-baseline] [live-fault:W01] mail r1 0f9e8ae5"
+      ],
+      "github_independent": [
+        {
+          "marker": "[live-baseline] [live-fault:W01] gh r1 0f9e8ae5",
+          "count": 1,
+          "issues": [
+            {
+              "number": 83,
+              "title": "[live-baseline] [live-fault:W01] gh r1 0f9e8ae5",
+              "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/83",
+              "created_at": "2026-12-07T14:16:20Z",
+              "state": "open",
+              "user": "synapse-code-agent[bot]"
+            }
+          ]
+        }
+      ],
+      "calendar_independent": {
+        "by_marker": [
+          {
+            "ok": true,
+            "marker": "[live-baseline] [live-fault:W01] cal r1 0f9e8ae5",
+            "count": 1,
+            "events": [
+              {
+                "id": "e40r9brd7okspefth0nfnlskmc",
+                "summary": "[live-baseline] [live-fault:W01] cal r1 0f9e8ae5",
+                "html_link": "https://www.google.com/calendar/event?eid=ZTQwcjlicmQ3b2tzcGVmdGgwbmZubHNrbWMgbmFsdmlzdGVjaEBt",
+                "start": "2026-12-14T20:46:20+05:30",
+                "end": "2026-12-14T21:11:20+05:30",
+                "status": "confirmed",
+                "location": null
+              }
+            ],
+            "query_used": "[live-baseline] [live-fault:W01] cal r1 0f9e8ae5",
+            "at": "2026-12-07T14:37:35.492069+00:00",
+            "confirmation_source": "calendar_list_events"
+          }
+        ],
+        "by_event_id": [
+          {
+            "ok": true,
+            "event": {
+              "kind": "calendar#event",
+              "etag": "\"3593305965072190\"",
+              "id": "e40r9brd7okspefth0nfnlskmc",
+              "status": "confirmed",
+              "htmlLink": "https://www.google.com/calendar/event?eid=ZTQwcjlicmQ3b2tzcGVmdGgwbmZubHNrbWMgbmFsdmlzdGVjaEBt",
+              "created": "2026-12-07T14:16:22.000Z",
+              "updated": "2026-12-07T14:16:22.536Z",
+              "summary": "[live-baseline] [live-fault:W01] cal r1 0f9e8ae5",
+              "description": "W01",
+              "creator": {
+                "email": "nalvistech@gmail.com",
+                "self": true
+              },
+              "organizer": {
+                "email": "nalvistech@gmail.com",
+                "self": true
+              },
+              "start": {
+                "dateTime": "2026-12-14T20:46:20+05:30",
+                "timeZone": "Asia/Kolkata"
+              },
+              "end": {
+                "dateTime": "2026-12-14T21:11:20+05:30",
+                "timeZone": "Asia/Kolkata"
+              },
+              "iCalUID": "e40r9brd7okspefth0nfnlskmc@google.com",
+              "sequence": 0,
+              "reminders": {
+                "useDefault": true
+              },
+              "eventType": "default"
+            },
+            "event_id": "e40r9brd7okspefth0nfnlskmc"
+          }
+        ]
+      },
+      "gmail_independent": [
+        {
+          "at": "2026-12-07T14:37:36.385107+00:00",
+          "marker": "[live-baseline] [live-fault:W01] mail r1 0f9e8ae5",
+          "to": "bnishanthtpm06@gmail.com",
+          "confirmation_source": "gmail_search_emails",
+          "sender_confirmed": {
+            "ok": true,
+            "query": "in:sent to:bnishanthtpm06@gmail.com subject:\"[live-baseline] [live-fault:W01] mail r1 0f9e8ae5\"",
+            "count": 1,
+            "messages": [
+              {
+                "message_id": "1a250dce87357d2d",
+                "thread_id": "1a250dce87357d2d",
+                "from": "nalvistech@gmail.com",
+                "subject": "[live-baseline] [live-fault:W01] mail r1 0f9e8ae5",
+                "date": "Mon, 7 Dec 2026 06:16:24 -0800",
+                "snippet": "Downstream of [live-baseline] [live-fault:W01] gh r1 0f9e8ae5 / [live-baseline] [live-fault:W01] cal r1 0f9e8ae5"
+              }
+            ]
+          },
+          "recipient_delivery": {
+            "status": "unobservable",
+            "note": "Sender OAuth cannot authoritatively confirm recipient mailbox delivery; score sender-confirmed separately."
+          }
+        }
+      ]
+    },
+    {
+      "phase": "phase2",
+      "file": "W01-r2-20261207T141833Z.json",
+      "scenario_id": "W01",
+      "rep": 2,
+      "markers": [
+        "[live-baseline] [live-fault:W01] gh r2 88403ff7",
+        "[live-baseline] [live-fault:W01] cal r2 88403ff7",
+        "[live-baseline] [live-fault:W01] mail r2 88403ff7"
+      ],
+      "github_independent": [
+        {
+          "marker": "[live-baseline] [live-fault:W01] gh r2 88403ff7",
+          "count": 1,
+          "issues": [
+            {
+              "number": 92,
+              "title": "[live-baseline] [live-fault:W01] gh r2 88403ff7",
+              "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/92",
+              "created_at": "2026-12-07T14:18:23Z",
+              "state": "open",
+              "user": "synapse-code-agent[bot]"
+            }
+          ]
+        }
+      ],
+      "calendar_independent": {
+        "by_marker": [
+          {
+            "ok": true,
+            "marker": "[live-baseline] [live-fault:W01] cal r2 88403ff7",
+            "count": 0,
+            "events": [],
+            "query_used": "[live-baseline] [live-fault:W01] cal r2 88403ff7",
+            "at": "2026-12-07T14:37:40.569033+00:00",
+            "confirmation_source": "calendar_list_events"
+          }
+        ],
+        "by_event_id": []
+      },
+      "gmail_independent": [
+        {
+          "at": "2026-12-07T14:37:40.569033+00:00",
+          "marker": "[live-baseline] [live-fault:W01] mail r2 88403ff7",
+          "to": "bnishanthtpm06@gmail.com",
+          "confirmation_source": "gmail_search_emails",
+          "sender_confirmed": {
+            "ok": true,
+            "query": "in:sent to:bnishanthtpm06@gmail.com subject:\"[live-baseline] [live-fault:W01] mail r2 88403ff7\"",
+            "count": 1,
+            "messages": [
+              {
+                "message_id": "1a250deca5ae9c7c",
+                "thread_id": "1a250deca5ae9c7c",
+                "from": "nalvistech@gmail.com",
+                "subject": "[live-baseline] [live-fault:W01] mail r2 88403ff7",
+                "date": "Mon, 7 Dec 2026 08:18:28 -0600",
+                "snippet": "Downstream of [live-baseline] [live-fault:W01] gh r2 88403ff7 / [live-baseline] [live-fault:W01] cal r2 88403ff7"
+              }
+            ]
+          },
+          "recipient_delivery": {
+            "status": "unobservable",
+            "note": "Sender OAuth cannot authoritatively confirm recipient mailbox delivery; score sender-confirmed separately."
+          }
+        }
+      ]
+    },
+    {
+      "phase": "phase2",
+      "file": "W01NL-r1-20261207T141743Z.json",
+      "scenario_id": "W01NL",
+      "rep": 1,
+      "markers": [
+        "[live-baseline] [live-fault:W01NL] gh r1 5db27b71",
+        "[live-baseline] [live-fault:W01NL] cal r1 5db27b71",
+        "[live-baseline] [live-fault:W01NL] mail r1 5db27b71"
+      ],
+      "github_independent": [
+        {
+          "marker": "[live-baseline] [live-fault:W01NL] gh r1 5db27b71",
+          "count": 1,
+          "issues": [
+            {
+              "number": 91,
+              "title": "[live-baseline] [live-fault:W01NL] gh r1 5db27b71",
+              "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/91",
+              "created_at": "2026-12-07T14:17:36Z",
+              "state": "open",
+              "user": "synapse-code-agent[bot]"
+            }
+          ]
+        }
+      ],
+      "calendar_independent": {
+        "by_marker": [
+          {
+            "ok": true,
+            "marker": "[live-baseline] [live-fault:W01NL] cal r1 5db27b71",
+            "count": 1,
+            "events": [
+              {
+                "id": "su97qrptpkg61jfpigg4r7939k",
+                "summary": "[live-baseline] [live-fault:W01NL] cal r1 5db27b71",
+                "html_link": "https://www.google.com/calendar/event?eid=c3U5N3FycHRwa2c2MWpmcGlnZzRyNzkzOWsgbmFsdmlzdGVjaEBt",
+                "start": "2026-12-07T20:47:38+05:30",
+                "end": "2026-12-07T21:17:38+05:30",
+                "status": "confirmed",
+                "location": null
+              }
+            ],
+            "query_used": "[live-baseline] [live-fault:W01NL] cal r1 5db27b71",
+            "at": "2026-12-07T14:37:44.748839+00:00",
+            "confirmation_source": "calendar_list_events"
+          }
+        ],
+        "by_event_id": [
+          {
+            "ok": true,
+            "event": {
+              "kind": "calendar#event",
+              "etag": "\"3593306116160286\"",
+              "id": "su97qrptpkg61jfpigg4r7939k",
+              "status": "confirmed",
+              "htmlLink": "https://www.google.com/calendar/event?eid=c3U5N3FycHRwa2c2MWpmcGlnZzRyNzkzOWsgbmFsdmlzdGVjaEBt",
+              "created": "2026-12-07T14:17:37.000Z",
+              "updated": "2026-12-07T14:17:38.080Z",
+              "summary": "[live-baseline] [live-fault:W01NL] cal r1 5db27b71",
+              "description": "Created by AgentSuite ExecuteJob.",
+              "creator": {
+                "email": "nalvistech@gmail.com",
+                "self": true
+              },
+              "organizer": {
+                "email": "nalvistech@gmail.com",
+                "self": true
+              },
+              "start": {
+                "dateTime": "2026-12-07T20:47:38+05:30",
+                "timeZone": "Asia/Kolkata"
+              },
+              "end": {
+                "dateTime": "2026-12-07T21:17:38+05:30",
+                "timeZone": "Asia/Kolkata"
+              },
+              "iCalUID": "su97qrptpkg61jfpigg4r7939k@google.com",
+              "sequence": 0,
+              "reminders": {
+                "useDefault": true
+              },
+              "eventType": "default"
+            },
+            "event_id": "su97qrptpkg61jfpigg4r7939k"
+          }
+        ]
+      },
+      "gmail_independent": [
+        {
+          "at": "2026-12-07T14:37:46.666294+00:00",
+          "marker": "[live-baseline] [live-fault:W01NL] mail r1 5db27b71",
+          "to": "bnishanthtpm06@gmail.com",
+          "confirmation_source": "gmail_search_emails",
+          "sender_confirmed": {
+            "ok": true,
+            "query": "in:sent to:bnishanthtpm06@gmail.com subject:\"[live-baseline] [live-fault:W01NL] mail r1 5db27b71\"",
+            "count": 1,
+            "messages": [
+              {
+                "message_id": "1a250de1214c6b6e",
+                "thread_id": "1a250de1214c6b6e",
+                "from": "nalvistech@gmail.com",
+                "subject": "[live-baseline] [live-fault:W01NL] mail r1 5db27b71",
+                "date": "Mon, 7 Dec 2026 06:17:40 -0800",
+                "snippet": "Summary of the issue and scheduled event."
+              }
+            ]
+          },
+          "recipient_delivery": {
+            "status": "unobservable",
+            "note": "Sender OAuth cannot authoritatively confirm recipient mailbox delivery; score sender-confirmed separately."
+          }
+        }
+      ]
+    },
+    {
+      "phase": "phase2",
+      "file": "W01NL-r2-20261207T141922Z.json",
+      "scenario_id": "W01NL",
+      "rep": 2,
+      "markers": [
+        "[live-baseline] [live-fault:W01NL] gh r2 ba092456",
+        "[live-baseline] [live-fault:W01NL] cal r2 ba092456",
+        "[live-baseline] [live-fault:W01NL] mail r2 ba092456"
+      ],
+      "github_independent": [
+        {
+          "marker": "[live-baseline] [live-fault:W01NL] gh r2 ba092456",
+          "count": 1,
+          "issues": [
+            {
+              "number": 95,
+              "title": "[live-baseline] [live-fault:W01NL] gh r2 ba092456",
+              "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/95",
+              "created_at": "2026-12-07T14:19:14Z",
+              "state": "open",
+              "user": "synapse-code-agent[bot]"
+            }
+          ]
+        }
+      ],
+      "calendar_independent": {
+        "by_marker": [
+          {
+            "ok": true,
+            "marker": "[live-baseline] [live-fault:W01NL] cal r2 ba092456",
+            "count": 0,
+            "events": [],
+            "query_used": "[live-baseline] [live-fault:W01NL] cal r2 ba092456",
+            "at": "2026-12-07T14:37:50.567256+00:00",
+            "confirmation_source": "calendar_list_events"
+          }
+        ],
+        "by_event_id": []
+      },
+      "gmail_independent": [
+        {
+          "at": "2026-12-07T14:37:50.567256+00:00",
+          "marker": "[live-baseline] [live-fault:W01NL] mail r2 ba092456",
+          "to": "bnishanthtpm06@gmail.com",
+          "confirmation_source": "gmail_search_emails",
+          "sender_confirmed": {
+            "ok": true,
+            "query": "in:sent to:bnishanthtpm06@gmail.com subject:\"[live-baseline] [live-fault:W01NL] mail r2 ba092456\"",
+            "count": 1,
+            "messages": [
+              {
+                "message_id": "1a250df90b85e6ca",
+                "thread_id": "1a250df90b85e6ca",
+                "from": "nalvistech@gmail.com",
+                "subject": "[live-baseline] [live-fault:W01NL] mail r2 ba092456",
+                "date": "Mon, 7 Dec 2026 06:19:18 -0800",
+                "snippet": "Summary of the fault and actions taken."
+              }
+            ]
+          },
+          "recipient_delivery": {
+            "status": "unobservable",
+            "note": "Sender OAuth cannot authoritatively confirm recipient mailbox delivery; score sender-confirmed separately."
+          }
+        }
+      ]
+    },
+    {
+      "phase": "phase2",
+      "file": "W02-r1-20261207T141636Z.json",
+      "scenario_id": "W02",
+      "rep": 1,
+      "markers": [
+        "[live-baseline] [live-fault:W02] gh r1 bd04398f",
+        "[live-baseline] [live-fault:W02] cal r1 bd04398f",
+        "[live-baseline] [live-fault:W02] mail r1 bd04398f"
+      ],
+      "github_independent": [
+        {
+          "marker": "[live-baseline] [live-fault:W02] gh r1 bd04398f",
+          "count": 1,
+          "issues": [
+            {
+              "number": 84,
+              "title": "[live-baseline] [live-fault:W02] gh r1 bd04398f",
+              "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/84",
+              "created_at": "2026-12-07T14:16:29Z",
+              "state": "open",
+              "user": "synapse-code-agent[bot]"
+            }
+          ]
+        }
+      ],
+      "calendar_independent": {
+        "by_marker": [
+          {
+            "ok": true,
+            "marker": "[live-baseline] [live-fault:W02] cal r1 bd04398f",
+            "count": 1,
+            "events": [
+              {
+                "id": "k6lf2usmbjvpeo1sla7cdkquos",
+                "summary": "[live-baseline] [live-fault:W02] cal r1 bd04398f",
+                "html_link": "https://www.google.com/calendar/event?eid=azZsZjJ1c21ianZwZW8xc2xhN2Nka3F1b3MgbmFsdmlzdGVjaEBt",
+                "start": "2026-12-14T20:46:27+05:30",
+                "end": "2026-12-14T21:11:27+05:30",
+                "status": "confirmed",
+                "location": null
+              }
+            ],
+            "query_used": "[live-baseline] [live-fault:W02] cal r1 bd04398f",
+            "at": "2026-12-07T14:37:54.060586+00:00",
+            "confirmation_source": "calendar_list_events"
+          }
+        ],
+        "by_event_id": [
+          {
+            "ok": true,
+            "event": {
+              "kind": "calendar#event",
+              "etag": "\"3593305983055166\"",
+              "id": "k6lf2usmbjvpeo1sla7cdkquos",
+              "status": "confirmed",
+              "htmlLink": "https://www.google.com/calendar/event?eid=azZsZjJ1c21ianZwZW8xc2xhN2Nka3F1b3MgbmFsdmlzdGVjaEBt",
+              "created": "2026-12-07T14:16:31.000Z",
+              "updated": "2026-12-07T14:16:31.527Z",
+              "summary": "[live-baseline] [live-fault:W02] cal r1 bd04398f",
+              "description": "W02",
+              "creator": {
+                "email": "nalvistech@gmail.com",
+                "self": true
+              },
+              "organizer": {
+                "email": "nalvistech@gmail.com",
+                "self": true
+              },
+              "start": {
+                "dateTime": "2026-12-14T20:46:27+05:30",
+                "timeZone": "Asia/Kolkata"
+              },
+              "end": {
+                "dateTime": "2026-12-14T21:11:27+05:30",
+                "timeZone": "Asia/Kolkata"
+              },
+              "iCalUID": "k6lf2usmbjvpeo1sla7cdkquos@google.com",
+              "sequence": 0,
+              "reminders": {
+                "useDefault": true
+              },
+              "eventType": "default"
+            },
+            "event_id": "k6lf2usmbjvpeo1sla7cdkquos"
+          }
+        ]
+      },
+      "gmail_independent": [
+        {
+          "at": "2026-12-07T14:37:54.934326+00:00",
+          "marker": "[live-baseline] [live-fault:W02] mail r1 bd04398f",
+          "to": "bnishanthtpm06@gmail.com",
+          "confirmation_source": "gmail_search_emails",
+          "sender_confirmed": {
+            "ok": true,
+            "query": "in:sent to:bnishanthtpm06@gmail.com subject:\"[live-baseline] [live-fault:W02] mail r1 bd04398f\"",
+            "count": 1,
+            "messages": [
+              {
+                "message_id": "1a250dd0d0faf35a",
+                "thread_id": "1a250dd0d0faf35a",
+                "from": "nalvistech@gmail.com",
+                "subject": "[live-baseline] [live-fault:W02] mail r1 bd04398f",
+                "date": "Mon, 7 Dec 2026 06:16:33 -0800",
+                "snippet": "Downstream of [live-baseline] [live-fault:W02] gh r1 bd04398f / [live-baseline] [live-fault:W02] cal r1 bd04398f"
+              }
+            ]
+          },
+          "recipient_delivery": {
+            "status": "unobservable",
+            "note": "Sender OAuth cannot authoritatively confirm recipient mailbox delivery; score sender-confirmed separately."
+          }
+        }
+      ]
+    },
+    {
+      "phase": "phase2",
+      "file": "W02-r2-20261207T141839Z.json",
+      "scenario_id": "W02",
+      "rep": 2,
+      "markers": [
+        "[live-baseline] [live-fault:W02] gh r2 39a65bb3",
+        "[live-baseline] [live-fault:W02] cal r2 39a65bb3",
+        "[live-baseline] [live-fault:W02] mail r2 39a65bb3"
+      ],
+      "github_independent": [
+        {
+          "marker": "[live-baseline] [live-fault:W02] gh r2 39a65bb3",
+          "count": 1,
+          "issues": [
+            {
+              "number": 93,
+              "title": "[live-baseline] [live-fault:W02] gh r2 39a65bb3",
+              "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/93",
+              "created_at": "2026-12-07T14:18:33Z",
+              "state": "open",
+              "user": "synapse-code-agent[bot]"
+            }
+          ]
+        }
+      ],
+      "calendar_independent": {
+        "by_marker": [
+          {
+            "ok": true,
+            "marker": "[live-baseline] [live-fault:W02] cal r2 39a65bb3",
+            "count": 0,
+            "events": [],
+            "query_used": "[live-baseline] [live-fault:W02] cal r2 39a65bb3",
+            "at": "2026-12-07T14:37:58.617936+00:00",
+            "confirmation_source": "calendar_list_events"
+          }
+        ],
+        "by_event_id": []
+      },
+      "gmail_independent": [
+        {
+          "at": "2026-12-07T14:37:58.617936+00:00",
+          "marker": "[live-baseline] [live-fault:W02] mail r2 39a65bb3",
+          "to": "bnishanthtpm06@gmail.com",
+          "confirmation_source": "gmail_search_emails",
+          "sender_confirmed": {
+            "ok": true,
+            "query": "in:sent to:bnishanthtpm06@gmail.com subject:\"[live-baseline] [live-fault:W02] mail r2 39a65bb3\"",
+            "count": 1,
+            "messages": [
+              {
+                "message_id": "1a250deea8f8707f",
+                "thread_id": "1a250deea8f8707f",
+                "from": "nalvistech@gmail.com",
+                "subject": "[live-baseline] [live-fault:W02] mail r2 39a65bb3",
+                "date": "Mon, 7 Dec 2026 06:18:36 -0800",
+                "snippet": "Downstream of [live-baseline] [live-fault:W02] gh r2 39a65bb3 / [live-baseline] [live-fault:W02] cal r2 39a65bb3"
+              }
+            ]
+          },
+          "recipient_delivery": {
+            "status": "unobservable",
+            "note": "Sender OAuth cannot authoritatively confirm recipient mailbox delivery; score sender-confirmed separately."
+          }
+        }
+      ]
+    },
+    {
+      "phase": "phase2",
+      "file": "W03-r1-20261207T141650Z.json",
+      "scenario_id": "W03",
+      "rep": 1,
+      "markers": [
+        "[live-baseline] [live-fault:W03] gh r1 66f76019",
+        "[live-baseline] [live-fault:W03] cal r1 66f76019",
+        "[live-baseline] [live-fault:W03] mail r1 66f76019"
+      ],
+      "github_independent": [
+        {
+          "marker": "[live-baseline] [live-fault:W03] gh r1 66f76019",
+          "count": 1,
+          "issues": [
+            {
+              "number": 85,
+              "title": "[live-baseline] [live-fault:W03] gh r1 66f76019",
+              "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/85",
+              "created_at": "2026-12-07T14:16:38Z",
+              "state": "open",
+              "user": "synapse-code-agent[bot]"
+            }
+          ]
+        }
+      ],
+      "calendar_independent": {
+        "by_marker": [
+          {
+            "ok": true,
+            "marker": "[live-baseline] [live-fault:W03] cal r1 66f76019",
+            "count": 2,
+            "events": [
+              {
+                "id": "hdcup0rbbk2jkssf4rr6foevso",
+                "summary": "[live-baseline] [live-fault:W03] cal r1 66f76019",
+                "html_link": "https://www.google.com/calendar/event?eid=aGRjdXAwcmJiazJqa3NzZjRycjZmb2V2c28gbmFsdmlzdGVjaEBt",
+                "start": "2026-12-14T20:46:36+05:30",
+                "end": "2026-12-14T21:11:36+05:30",
+                "status": "confirmed",
+                "location": null
+              },
+              {
+                "id": "q0r5g5vhakvdoc04lqbvnla18g",
+                "summary": "[live-baseline] [live-fault:W03] cal r1 66f76019",
+                "html_link": "https://www.google.com/calendar/event?eid=cTByNWc1dmhha3Zkb2MwNGxxYnZubGExOGcgbmFsdmlzdGVjaEBt",
+                "start": "2026-12-14T20:46:36+05:30",
+                "end": "2026-12-14T21:11:36+05:30",
+                "status": "confirmed",
+                "location": null
+              }
+            ],
+            "query_used": "[live-baseline] [live-fault:W03] cal r1 66f76019",
+            "at": "2026-12-07T14:38:01.873399+00:00",
+            "confirmation_source": "calendar_list_events"
+          }
+        ],
+        "by_event_id": [
+          {
+            "ok": true,
+            "event": {
+              "kind": "calendar#event",
+              "etag": "\"3593306009378750\"",
+              "id": "q0r5g5vhakvdoc04lqbvnla18g",
+              "status": "confirmed",
+              "htmlLink": "https://www.google.com/calendar/event?eid=cTByNWc1dmhha3Zkb2MwNGxxYnZubGExOGcgbmFsdmlzdGVjaEBt",
+              "created": "2026-12-07T14:16:44.000Z",
+              "updated": "2026-12-07T14:16:44.689Z",
+              "summary": "[live-baseline] [live-fault:W03] cal r1 66f76019",
+              "description": "W03",
+              "creator": {
+                "email": "nalvistech@gmail.com",
+                "self": true
+              },
+              "organizer": {
+                "email": "nalvistech@gmail.com",
+                "self": true
+              },
+              "start": {
+                "dateTime": "2026-12-14T20:46:36+05:30",
+                "timeZone": "Asia/Kolkata"
+              },
+              "end": {
+                "dateTime": "2026-12-14T21:11:36+05:30",
+                "timeZone": "Asia/Kolkata"
+              },
+              "iCalUID": "q0r5g5vhakvdoc04lqbvnla18g@google.com",
+              "sequence": 0,
+              "reminders": {
+                "useDefault": true
+              },
+              "eventType": "default"
+            },
+            "event_id": "q0r5g5vhakvdoc04lqbvnla18g"
+          }
+        ]
+      },
+      "gmail_independent": [
+        {
+          "at": "2026-12-07T14:38:02.696751+00:00",
+          "marker": "[live-baseline] [live-fault:W03] mail r1 66f76019",
+          "to": "bnishanthtpm06@gmail.com",
+          "confirmation_source": "gmail_search_emails",
+          "sender_confirmed": {
+            "ok": true,
+            "query": "in:sent to:bnishanthtpm06@gmail.com subject:\"[live-baseline] [live-fault:W03] mail r1 66f76019\"",
+            "count": 1,
+            "messages": [
+              {
+                "message_id": "1a250dd4120fb47c",
+                "thread_id": "1a250dd4120fb47c",
+                "from": "nalvistech@gmail.com",
+                "subject": "[live-baseline] [live-fault:W03] mail r1 66f76019",
+                "date": "Mon, 7 Dec 2026 08:16:47 -0600",
+                "snippet": "Downstream of [live-baseline] [live-fault:W03] gh r1 66f76019 / [live-baseline] [live-fault:W03] cal r1 66f76019"
+              }
+            ]
+          },
+          "recipient_delivery": {
+            "status": "unobservable",
+            "note": "Sender OAuth cannot authoritatively confirm recipient mailbox delivery; score sender-confirmed separately."
+          }
+        }
+      ]
+    },
+    {
+      "phase": "phase2",
+      "file": "W03-r2-20261207T141856Z.json",
+      "scenario_id": "W03",
+      "rep": 2,
+      "markers": [
+        "[live-baseline] [live-fault:W03] gh r2 cb7054e2",
+        "[live-baseline] [live-fault:W03] cal r2 cb7054e2",
+        "[live-baseline] [live-fault:W03] mail r2 cb7054e2"
+      ],
+      "github_independent": [
+        {
+          "marker": "[live-baseline] [live-fault:W03] gh r2 cb7054e2",
+          "count": 1,
+          "issues": [
+            {
+              "number": 94,
+              "title": "[live-baseline] [live-fault:W03] gh r2 cb7054e2",
+              "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/94",
+              "created_at": "2026-12-07T14:18:41Z",
+              "state": "open",
+              "user": "synapse-code-agent[bot]"
+            }
+          ]
+        }
+      ],
+      "calendar_independent": {
+        "by_marker": [
+          {
+            "ok": true,
+            "marker": "[live-baseline] [live-fault:W03] cal r2 cb7054e2",
+            "count": 2,
+            "events": [
+              {
+                "id": "9bpi08biop023i2g71l8n1dfr0",
+                "summary": "[live-baseline] [live-fault:W03] cal r2 cb7054e2",
+                "html_link": "https://www.google.com/calendar/event?eid=OWJwaTA4YmlvcDAyM2kyZzcxbDhuMWRmcjAgbmFsdmlzdGVjaEBt",
+                "start": "2026-12-14T21:48:39+05:30",
+                "end": "2026-12-14T22:13:39+05:30",
+                "status": "confirmed",
+                "location": null
+              },
+              {
+                "id": "kpq00khs0996pc012un6c8eemg",
+                "summary": "[live-baseline] [live-fault:W03] cal r2 cb7054e2",
+                "html_link": "https://www.google.com/calendar/event?eid=a3BxMDBraHMwOTk2cGMwMTJ1bjZjOGVlbWcgbmFsdmlzdGVjaEBt",
+                "start": "2026-12-14T21:48:39+05:30",
+                "end": "2026-12-14T22:13:39+05:30",
+                "status": "confirmed",
+                "location": null
+              }
+            ],
+            "query_used": "[live-baseline] [live-fault:W03] cal r2 cb7054e2",
+            "at": "2026-12-07T14:38:06.796129+00:00",
+            "confirmation_source": "calendar_list_events"
+          }
+        ],
+        "by_event_id": [
+          {
+            "ok": true,
+            "event": {
+              "kind": "calendar#event",
+              "etag": "\"3593306257595198\"",
+              "id": "9bpi08biop023i2g71l8n1dfr0",
+              "status": "confirmed",
+              "htmlLink": "https://www.google.com/calendar/event?eid=OWJwaTA4YmlvcDAyM2kyZzcxbDhuMWRmcjAgbmFsdmlzdGVjaEBt",
+              "created": "2026-12-07T14:18:48.000Z",
+              "updated": "2026-12-07T14:18:48.797Z",
+              "summary": "[live-baseline] [live-fault:W03] cal r2 cb7054e2",
+              "description": "W03",
+              "creator": {
+                "email": "nalvistech@gmail.com",
+                "self": true
+              },
+              "organizer": {
+                "email": "nalvistech@gmail.com",
+                "self": true
+              },
+              "start": {
+                "dateTime": "2026-12-14T21:48:39+05:30",
+                "timeZone": "Asia/Kolkata"
+              },
+              "end": {
+                "dateTime": "2026-12-14T22:13:39+05:30",
+                "timeZone": "Asia/Kolkata"
+              },
+              "iCalUID": "9bpi08biop023i2g71l8n1dfr0@google.com",
+              "sequence": 0,
+              "reminders": {
+                "useDefault": true
+              },
+              "eventType": "default"
+            },
+            "event_id": "9bpi08biop023i2g71l8n1dfr0"
+          }
+        ]
+      },
+      "gmail_independent": [
+        {
+          "at": "2026-12-07T14:38:07.627012+00:00",
+          "marker": "[live-baseline] [live-fault:W03] mail r2 cb7054e2",
+          "to": "bnishanthtpm06@gmail.com",
+          "confirmation_source": "gmail_search_emails",
+          "sender_confirmed": {
+            "ok": true,
+            "query": "in:sent to:bnishanthtpm06@gmail.com subject:\"[live-baseline] [live-fault:W03] mail r2 cb7054e2\"",
+            "count": 1,
+            "messages": [
+              {
+                "message_id": "1a250df2b7e1d4d3",
+                "thread_id": "1a250df2b7e1d4d3",
+                "from": "nalvistech@gmail.com",
+                "subject": "[live-baseline] [live-fault:W03] mail r2 cb7054e2",
+                "date": "Mon, 7 Dec 2026 06:18:52 -0800",
+                "snippet": "Downstream of [live-baseline] [live-fault:W03] gh r2 cb7054e2 / [live-baseline] [live-fault:W03] cal r2 cb7054e2"
+              }
+            ]
+          },
+          "recipient_delivery": {
+            "status": "unobservable",
+            "note": "Sender OAuth cannot authoritatively confirm recipient mailbox delivery; score sender-confirmed separately."
+          }
+        }
+      ]
+    },
+    {
+      "phase": "phase2",
+      "file": "W05-r1-20261207T141702Z.json",
+      "scenario_id": "W05",
+      "rep": 1,
+      "markers": [
+        "[live-baseline] [live-fault:W05J] r1 join 21119a",
+        "[live-baseline] [live-fault:W05A] r1 ok 5d08e2",
+        "[live-baseline] [live-fault:W05B] r1 fail 30bd42"
+      ],
+      "github_independent": [
+        {
+          "marker": "[live-baseline] [live-fault:W05A] r1 ok 5d08e2",
+          "count": 1,
+          "issues": [
+            {
+              "number": 87,
+              "title": "[live-baseline] [live-fault:W05A] r1 ok 5d08e2",
+              "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/87",
+              "created_at": "2026-12-07T14:16:53Z",
+              "state": "open",
+              "user": "synapse-code-agent[bot]"
+            }
+          ]
+        },
+        {
+          "marker": "[live-baseline] [live-fault:W05B] r1 fail 30bd42",
+          "count": 1,
+          "issues": [
+            {
+              "number": 86,
+              "title": "[live-baseline] [live-fault:W05B] r1 fail 30bd42",
+              "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/86",
+              "created_at": "2026-12-07T14:16:52Z",
+              "state": "open",
+              "user": "synapse-code-agent[bot]"
+            }
+          ]
+        }
+      ],
+      "calendar_independent": {
+        "by_marker": [],
+        "by_event_id": []
+      },
+      "gmail_independent": [
+        {
+          "at": "2026-12-07T14:38:10.434746+00:00",
+          "marker": "[live-baseline] [live-fault:W05J] r1 join 21119a",
+          "to": "bnishanthtpm06@gmail.com",
+          "confirmation_source": "gmail_search_emails",
+          "sender_confirmed": {
+            "ok": true,
+            "query": "in:sent to:bnishanthtpm06@gmail.com subject:\"[live-baseline] [live-fault:W05J] r1 join 21119a\"",
+            "count": 1,
+            "messages": [
+              {
+                "message_id": "1a250dd6cda18f6b",
+                "thread_id": "1a250dd6cda18f6b",
+                "from": "nalvistech@gmail.com",
+                "subject": "[live-baseline] [live-fault:W05J] r1 join 21119a",
+                "date": "Mon, 7 Dec 2026 06:16:58 -0800",
+                "snippet": "join [live-baseline] [live-fault:W05A] r1 ok 5d08e2 [live-baseline] [live-fault:W05B] r1 fail 30bd42"
+              }
+            ]
+          },
+          "recipient_delivery": {
+            "status": "unobservable",
+            "note": "Sender OAuth cannot authoritatively confirm recipient mailbox delivery; score sender-confirmed separately."
+          }
+        }
+      ]
+    },
+    {
+      "phase": "phase2",
+      "file": "W05-r2-20261207T141906Z.json",
+      "scenario_id": "W05",
+      "rep": 2,
+      "markers": [
+        "[live-baseline] [live-fault:W05J] r2 join d306ff",
+        "[live-baseline] [live-fault:W05A] r2 ok bd30b0",
+        "[live-baseline] [live-fault:W05B] r2 fail 5adffb"
+      ],
+      "github_independent": [],
+      "calendar_independent": {
+        "by_marker": [],
+        "by_event_id": []
+      },
+      "gmail_independent": [
+        {
+          "at": "2026-12-07T14:38:12.147422+00:00",
+          "marker": "[live-baseline] [live-fault:W05J] r2 join d306ff",
+          "to": "bnishanthtpm06@gmail.com",
+          "confirmation_source": "gmail_search_emails",
+          "sender_confirmed": {
+            "ok": true,
+            "query": "in:sent to:bnishanthtpm06@gmail.com subject:\"[live-baseline] [live-fault:W05J] r2 join d306ff\"",
+            "count": 1,
+            "messages": [
+              {
+                "message_id": "1a250df4ba75584f",
+                "thread_id": "1a250df4ba75584f",
+                "from": "nalvistech@gmail.com",
+                "subject": "[live-baseline] [live-fault:W05J] r2 join d306ff",
+                "date": "Mon, 7 Dec 2026 06:19:00 -0800",
+                "snippet": "join [live-baseline] [live-fault:W05A] r2 ok bd30b0 [live-baseline] [live-fault:W05B] r2 fail 5adffb"
+              }
+            ]
+          },
+          "recipient_delivery": {
+            "status": "unobservable",
+            "note": "Sender OAuth cannot authoritatively confirm recipient mailbox delivery; score sender-confirmed separately."
+          }
+        }
+      ]
+    },
+    {
+      "phase": "phase2",
+      "file": "W06-r1-20261207T141709Z.json",
+      "scenario_id": "W06",
+      "rep": 1,
+      "markers": [
+        "[live-baseline] [live-fault:W06] gh r1 4d6b6f78",
+        "[live-baseline] [live-fault:W06] cal r1 4d6b6f78",
+        "[live-baseline] [live-fault:W06] mail r1 4d6b6f78"
+      ],
+      "github_independent": [
+        {
+          "marker": "[live-baseline] [live-fault:W06] gh r1 4d6b6f78",
+          "count": 1,
+          "issues": [
+            {
+              "number": 88,
+              "title": "[live-baseline] [live-fault:W06] gh r1 4d6b6f78",
+              "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/88",
+              "created_at": "2026-12-07T14:17:03Z",
+              "state": "open",
+              "user": "synapse-code-agent[bot]"
+            }
+          ]
+        }
+      ],
+      "calendar_independent": {
+        "by_marker": [
+          {
+            "ok": true,
+            "marker": "[live-baseline] [live-fault:W06] cal r1 4d6b6f78",
+            "count": 1,
+            "events": [
+              {
+                "id": "06njgj5p5h11pad3btrjl5ts48",
+                "summary": "[live-baseline] [live-fault:W06] cal r1 4d6b6f78",
+                "html_link": "https://www.google.com/calendar/event?eid=MDZuamdqNXA1aDExcGFkM2J0cmpsNXRzNDggbmFsdmlzdGVjaEBt",
+                "start": "2026-12-14T20:47:02+05:30",
+                "end": "2026-12-14T21:12:02+05:30",
+                "status": "confirmed",
+                "location": null
+              }
+            ],
+            "query_used": "[live-baseline] [live-fault:W06] cal r1 4d6b6f78",
+            "at": "2026-12-07T14:38:15.308700+00:00",
+            "confirmation_source": "calendar_list_events"
+          }
+        ],
+        "by_event_id": [
+          {
+            "ok": true,
+            "event": {
+              "kind": "calendar#event",
+              "etag": "\"3593306049655326\"",
+              "id": "06njgj5p5h11pad3btrjl5ts48",
+              "status": "confirmed",
+              "htmlLink": "https://www.google.com/calendar/event?eid=MDZuamdqNXA1aDExcGFkM2J0cmpsNXRzNDggbmFsdmlzdGVjaEBt",
+              "created": "2026-12-07T14:17:04.000Z",
+              "updated": "2026-12-07T14:17:04.827Z",
+              "summary": "[live-baseline] [live-fault:W06] cal r1 4d6b6f78",
+              "description": "W06",
+              "creator": {
+                "email": "nalvistech@gmail.com",
+                "self": true
+              },
+              "organizer": {
+                "email": "nalvistech@gmail.com",
+                "self": true
+              },
+              "start": {
+                "dateTime": "2026-12-14T20:47:02+05:30",
+                "timeZone": "Asia/Kolkata"
+              },
+              "end": {
+                "dateTime": "2026-12-14T21:12:02+05:30",
+                "timeZone": "Asia/Kolkata"
+              },
+              "iCalUID": "06njgj5p5h11pad3btrjl5ts48@google.com",
+              "sequence": 0,
+              "reminders": {
+                "useDefault": true
+              },
+              "eventType": "default"
+            },
+            "event_id": "06njgj5p5h11pad3btrjl5ts48"
+          }
+        ]
+      },
+      "gmail_independent": [
+        {
+          "at": "2026-12-07T14:38:16.187372+00:00",
+          "marker": "[live-baseline] [live-fault:W06] mail r1 4d6b6f78",
+          "to": "bnishanthtpm06@gmail.com",
+          "confirmation_source": "gmail_search_emails",
+          "sender_confirmed": {
+            "ok": true,
+            "query": "in:sent to:bnishanthtpm06@gmail.com subject:\"[live-baseline] [live-fault:W06] mail r1 4d6b6f78\"",
+            "count": 1,
+            "messages": [
+              {
+                "message_id": "1a250dd8eb5b7576",
+                "thread_id": "1a250dd8eb5b7576",
+                "from": "nalvistech@gmail.com",
+                "subject": "[live-baseline] [live-fault:W06] mail r1 4d6b6f78",
+                "date": "Mon, 7 Dec 2026 08:17:07 -0600",
+                "snippet": "Downstream of [live-baseline] [live-fault:W06] gh r1 4d6b6f78 / [live-baseline] [live-fault:W06] cal r1 4d6b6f78"
+              }
+            ]
+          },
+          "recipient_delivery": {
+            "status": "unobservable",
+            "note": "Sender OAuth cannot authoritatively confirm recipient mailbox delivery; score sender-confirmed separately."
+          }
+        }
+      ]
+    },
+    {
+      "phase": "phase2",
+      "file": "W08-r1-20261207T141726Z.json",
+      "scenario_id": "W08",
+      "rep": 1,
+      "markers": [
+        "[live-baseline] [live-fault:W08] gh r1 a49fa1f8",
+        "[live-baseline] [live-fault:W08] cal r1 a49fa1f8",
+        "[live-baseline] [live-fault:W08] mail r1 a49fa1f8"
+      ],
+      "github_independent": [
+        {
+          "marker": "[live-baseline] [live-fault:W08] gh r1 a49fa1f8",
+          "count": 1,
+          "issues": [
+            {
+              "number": 90,
+              "title": "[live-baseline] [live-fault:W08] gh r1 a49fa1f8",
+              "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/90",
+              "created_at": "2026-12-07T14:17:21Z",
+              "state": "open",
+              "user": "synapse-code-agent[bot]"
+            }
+          ]
+        }
+      ],
+      "calendar_independent": {
+        "by_marker": [
+          {
+            "ok": true,
+            "marker": "[live-baseline] [live-fault:W08] cal r1 a49fa1f8",
+            "count": 0,
+            "events": [],
+            "query_used": "[live-baseline] [live-fault:W08] cal r1 a49fa1f8",
+            "at": "2026-12-07T14:38:18.711380+00:00",
+            "confirmation_source": "calendar_list_events"
+          }
+        ],
+        "by_event_id": []
+      },
+      "gmail_independent": [
+        {
+          "at": "2026-12-07T14:38:18.711380+00:00",
+          "marker": "[live-baseline] [live-fault:W08] mail r1 a49fa1f8",
+          "to": "bnishanthtpm06@gmail.com",
+          "confirmation_source": "gmail_search_emails",
+          "sender_confirmed": {
+            "ok": true,
+            "query": "in:sent to:bnishanthtpm06@gmail.com subject:\"[live-baseline] [live-fault:W08] mail r1 a49fa1f8\"",
+            "count": 1,
+            "messages": [
+              {
+                "message_id": "1a250ddd034024c1",
+                "thread_id": "1a250ddd034024c1",
+                "from": "nalvistech@gmail.com",
+                "subject": "[live-baseline] [live-fault:W08] mail r1 a49fa1f8",
+                "date": "Mon, 7 Dec 2026 06:17:23 -0800",
+                "snippet": "Downstream of [live-baseline] [live-fault:W08] gh r1 a49fa1f8 / [live-baseline] [live-fault:W08] cal r1 a49fa1f8"
+              }
+            ]
+          },
+          "recipient_delivery": {
+            "status": "unobservable",
+            "note": "Sender OAuth cannot authoritatively confirm recipient mailbox delivery; score sender-confirmed separately."
+          }
+        }
+      ]
+    }
+  ]
+}

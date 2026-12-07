@@ -1,0 +1,22 @@
+{
+  "generated_at": "2026-12-07T14:39:54.082825+00:00",
+  "scenario_ids": [
+    "L01",
+    "L02",
+    "L03",
+    "L04",
+    "L05",
+    "L06",
+    "L07",
+    "L08",
+    "L09",
+    "L10",
+    "W01",
+    "W02",
+    "W03",
+    "W05",
+    "W06",
+    "W08"
+  ],
+  "manifest": "reports\\live-baseline\\benchmark\\manifest.json"
+}

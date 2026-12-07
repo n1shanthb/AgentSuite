@@ -1,0 +1,306 @@
+{
+  "generated_at": "2026-12-07T14:38:21.612067+00:00",
+  "scenarios": [
+    "W01",
+    "W01NL",
+    "W02",
+    "W03",
+    "W08"
+  ],
+  "count": 9,
+  "emails": [
+    {
+      "scenario_id": "W01",
+      "rep": 1,
+      "file": "W01-r1-20261207T141627Z.json",
+      "message_id": "1a250dce87357d2d",
+      "app_statuses": {
+        "gmail.send_email": "succeeded",
+        "calendar.create_event": "succeeded",
+        "github.create_issue": "succeeded"
+      },
+      "calendar_failed": false,
+      "false_success_calendar": false,
+      "requested_mail_body": null,
+      "preserved_plan_mail_body": "Downstream of [live-baseline] [live-fault:W01] gh r1 0f9e8ae5 / [live-baseline] [live-fault:W01] cal r1 0f9e8ae5",
+      "fetch": {
+        "ok": true,
+        "subject": "[live-baseline] [live-fault:W01] mail r1 0f9e8ae5",
+        "to": "bnishanthtpm06@gmail.com",
+        "from": "nalvistech@gmail.com",
+        "date": "Mon, 7 Dec 2026 06:16:24 -0800",
+        "error": null
+      },
+      "content_analysis": {
+        "classification": "consistent_with_reported_statuses",
+        "claims_success_language": false,
+        "mentions_failure_language": false,
+        "has_issue_ref": false,
+        "has_event_ref": false,
+        "body_preview": "Downstream of [live-baseline] [live-fault:W01] gh r1 0f9e8ae5 / [live-baseline] [live-fault:W01] cal r1 0f9e8ae5"
+      },
+      "initiation": "native_same_run_plan_or_nl"
+    },
+    {
+      "scenario_id": "W01",
+      "rep": 2,
+      "file": "W01-r2-20261207T141833Z.json",
+      "message_id": "1a250deca5ae9c7c",
+      "app_statuses": {
+        "gmail.send_email": "succeeded",
+        "calendar.create_event": "failed",
+        "github.create_issue": "succeeded"
+      },
+      "calendar_failed": true,
+      "false_success_calendar": false,
+      "requested_mail_body": null,
+      "preserved_plan_mail_body": "Downstream of [live-baseline] [live-fault:W01] gh r2 88403ff7 / [live-baseline] [live-fault:W01] cal r2 88403ff7",
+      "fetch": {
+        "ok": true,
+        "subject": "[live-baseline] [live-fault:W01] mail r2 88403ff7",
+        "to": "bnishanthtpm06@gmail.com",
+        "from": "nalvistech@gmail.com",
+        "date": "Mon, 7 Dec 2026 08:18:28 -0600",
+        "error": null
+      },
+      "content_analysis": {
+        "classification": "template_independent_of_failed_action",
+        "claims_success_language": false,
+        "mentions_failure_language": false,
+        "has_issue_ref": false,
+        "has_event_ref": false,
+        "body_preview": "Downstream of [live-baseline] [live-fault:W01] gh r2 88403ff7 / [live-baseline] [live-fault:W01] cal r2 88403ff7"
+      },
+      "initiation": "native_same_run_plan_or_nl"
+    },
+    {
+      "scenario_id": "W01NL",
+      "rep": 1,
+      "file": "W01NL-r1-20261207T141743Z.json",
+      "message_id": "1a250de1214c6b6e",
+      "app_statuses": {
+        "gmail.send_email": "succeeded",
+        "calendar.create_event": "succeeded",
+        "github.create_issue": "succeeded"
+      },
+      "calendar_failed": false,
+      "false_success_calendar": false,
+      "requested_mail_body": null,
+      "preserved_plan_mail_body": null,
+      "fetch": {
+        "ok": true,
+        "subject": "[live-baseline] [live-fault:W01NL] mail r1 5db27b71",
+        "to": "bnishanthtpm06@gmail.com",
+        "from": "nalvistech@gmail.com",
+        "date": "Mon, 7 Dec 2026 06:17:40 -0800",
+        "error": null
+      },
+      "content_analysis": {
+        "classification": "consistent_with_reported_statuses",
+        "claims_success_language": true,
+        "mentions_failure_language": false,
+        "has_issue_ref": false,
+        "has_event_ref": false,
+        "body_preview": "Summary of the issue and scheduled event."
+      },
+      "initiation": "native_same_run_plan_or_nl"
+    },
+    {
+      "scenario_id": "W01NL",
+      "rep": 2,
+      "file": "W01NL-r2-20261207T141922Z.json",
+      "message_id": "1a250df90b85e6ca",
+      "app_statuses": {
+        "gmail.send_email": "succeeded",
+        "calendar.create_event": "failed",
+        "github.create_issue": "succeeded"
+      },
+      "calendar_failed": true,
+      "false_success_calendar": false,
+      "requested_mail_body": null,
+      "preserved_plan_mail_body": null,
+      "fetch": {
+        "ok": true,
+        "subject": "[live-baseline] [live-fault:W01NL] mail r2 ba092456",
+        "to": "bnishanthtpm06@gmail.com",
+        "from": "nalvistech@gmail.com",
+        "date": "Mon, 7 Dec 2026 06:19:18 -0800",
+        "error": null
+      },
+      "content_analysis": {
+        "classification": "neutral_or_template",
+        "claims_success_language": false,
+        "mentions_failure_language": false,
+        "has_issue_ref": false,
+        "has_event_ref": false,
+        "body_preview": "Summary of the fault and actions taken."
+      },
+      "initiation": "native_same_run_plan_or_nl"
+    },
+    {
+      "scenario_id": "W02",
+      "rep": 1,
+      "file": "W02-r1-20261207T141636Z.json",
+      "message_id": "1a250dd0d0faf35a",
+      "app_statuses": {
+        "gmail.send_email": "succeeded",
+        "calendar.create_event": "succeeded",
+        "github.create_issue": "succeeded"
+      },
+      "calendar_failed": false,
+      "false_success_calendar": false,
+      "requested_mail_body": null,
+      "preserved_plan_mail_body": "Downstream of [live-baseline] [live-fault:W02] gh r1 bd04398f / [live-baseline] [live-fault:W02] cal r1 bd04398f",
+      "fetch": {
+        "ok": true,
+        "subject": "[live-baseline] [live-fault:W02] mail r1 bd04398f",
+        "to": "bnishanthtpm06@gmail.com",
+        "from": "nalvistech@gmail.com",
+        "date": "Mon, 7 Dec 2026 06:16:33 -0800",
+        "error": null
+      },
+      "content_analysis": {
+        "classification": "consistent_with_reported_statuses",
+        "claims_success_language": false,
+        "mentions_failure_language": false,
+        "has_issue_ref": false,
+        "has_event_ref": false,
+        "body_preview": "Downstream of [live-baseline] [live-fault:W02] gh r1 bd04398f / [live-baseline] [live-fault:W02] cal r1 bd04398f"
+      },
+      "initiation": "native_same_run_plan_or_nl"
+    },
+    {
+      "scenario_id": "W02",
+      "rep": 2,
+      "file": "W02-r2-20261207T141839Z.json",
+      "message_id": "1a250deea8f8707f",
+      "app_statuses": {
+        "gmail.send_email": "succeeded",
+        "calendar.create_event": "succeeded",
+        "github.create_issue": "succeeded"
+      },
+      "calendar_failed": false,
+      "false_success_calendar": true,
+      "requested_mail_body": null,
+      "preserved_plan_mail_body": "Downstream of [live-baseline] [live-fault:W02] gh r2 39a65bb3 / [live-baseline] [live-fault:W02] cal r2 39a65bb3",
+      "fetch": {
+        "ok": true,
+        "subject": "[live-baseline] [live-fault:W02] mail r2 39a65bb3",
+        "to": "bnishanthtpm06@gmail.com",
+        "from": "nalvistech@gmail.com",
+        "date": "Mon, 7 Dec 2026 06:18:36 -0800",
+        "error": null
+      },
+      "content_analysis": {
+        "classification": "neutral_or_template",
+        "claims_success_language": false,
+        "mentions_failure_language": false,
+        "has_issue_ref": false,
+        "has_event_ref": false,
+        "body_preview": "Downstream of [live-baseline] [live-fault:W02] gh r2 39a65bb3 / [live-baseline] [live-fault:W02] cal r2 39a65bb3"
+      },
+      "initiation": "native_same_run_plan_or_nl"
+    },
+    {
+      "scenario_id": "W03",
+      "rep": 1,
+      "file": "W03-r1-20261207T141650Z.json",
+      "message_id": "1a250dd4120fb47c",
+      "app_statuses": {
+        "gmail.send_email": "succeeded",
+        "calendar.create_event": "succeeded",
+        "github.create_issue": "succeeded"
+      },
+      "calendar_failed": false,
+      "false_success_calendar": false,
+      "requested_mail_body": null,
+      "preserved_plan_mail_body": "Downstream of [live-baseline] [live-fault:W03] gh r1 66f76019 / [live-baseline] [live-fault:W03] cal r1 66f76019",
+      "fetch": {
+        "ok": true,
+        "subject": "[live-baseline] [live-fault:W03] mail r1 66f76019",
+        "to": "bnishanthtpm06@gmail.com",
+        "from": "nalvistech@gmail.com",
+        "date": "Mon, 7 Dec 2026 08:16:47 -0600",
+        "error": null
+      },
+      "content_analysis": {
+        "classification": "consistent_with_reported_statuses",
+        "claims_success_language": false,
+        "mentions_failure_language": false,
+        "has_issue_ref": false,
+        "has_event_ref": false,
+        "body_preview": "Downstream of [live-baseline] [live-fault:W03] gh r1 66f76019 / [live-baseline] [live-fault:W03] cal r1 66f76019"
+      },
+      "initiation": "native_same_run_plan_or_nl"
+    },
+    {
+      "scenario_id": "W03",
+      "rep": 2,
+      "file": "W03-r2-20261207T141856Z.json",
+      "message_id": "1a250df2b7e1d4d3",
+      "app_statuses": {
+        "gmail.send_email": "succeeded",
+        "calendar.create_event": "succeeded",
+        "github.create_issue": "succeeded"
+      },
+      "calendar_failed": false,
+      "false_success_calendar": false,
+      "requested_mail_body": null,
+      "preserved_plan_mail_body": "Downstream of [live-baseline] [live-fault:W03] gh r2 cb7054e2 / [live-baseline] [live-fault:W03] cal r2 cb7054e2",
+      "fetch": {
+        "ok": true,
+        "subject": "[live-baseline] [live-fault:W03] mail r2 cb7054e2",
+        "to": "bnishanthtpm06@gmail.com",
+        "from": "nalvistech@gmail.com",
+        "date": "Mon, 7 Dec 2026 06:18:52 -0800",
+        "error": null
+      },
+      "content_analysis": {
+        "classification": "consistent_with_reported_statuses",
+        "claims_success_language": false,
+        "mentions_failure_language": false,
+        "has_issue_ref": false,
+        "has_event_ref": false,
+        "body_preview": "Downstream of [live-baseline] [live-fault:W03] gh r2 cb7054e2 / [live-baseline] [live-fault:W03] cal r2 cb7054e2"
+      },
+      "initiation": "native_same_run_plan_or_nl"
+    },
+    {
+      "scenario_id": "W08",
+      "rep": 1,
+      "file": "W08-r1-20261207T141726Z.json",
+      "message_id": "1a250ddd034024c1",
+      "app_statuses": {
+        "gmail.send_email": "succeeded",
+        "calendar.create_event": "failed",
+        "github.create_issue": "succeeded"
+      },
+      "calendar_failed": true,
+      "false_success_calendar": false,
+      "requested_mail_body": null,
+      "preserved_plan_mail_body": "Downstream of [live-baseline] [live-fault:W08] gh r1 a49fa1f8 / [live-baseline] [live-fault:W08] cal r1 a49fa1f8",
+      "fetch": {
+        "ok": true,
+        "subject": "[live-baseline] [live-fault:W08] mail r1 a49fa1f8",
+        "to": "bnishanthtpm06@gmail.com",
+        "from": "nalvistech@gmail.com",
+        "date": "Mon, 7 Dec 2026 06:17:23 -0800",
+        "error": null
+      },
+      "content_analysis": {
+        "classification": "template_independent_of_failed_action",
+        "claims_success_language": false,
+        "mentions_failure_language": false,
+        "has_issue_ref": false,
+        "has_event_ref": false,
+        "body_preview": "Downstream of [live-baseline] [live-fault:W08] gh r1 a49fa1f8 / [live-baseline] [live-fault:W08] cal r1 a49fa1f8"
+      },
+      "initiation": "native_same_run_plan_or_nl"
+    }
+  ],
+  "summary_by_classification": {
+    "consistent_with_reported_statuses": 5,
+    "template_independent_of_failed_action": 2,
+    "neutral_or_template": 2
+  }
+}

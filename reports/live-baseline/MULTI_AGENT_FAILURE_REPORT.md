@@ -90,6 +90,28 @@ Worker crash after commit → process restart → Temporal activity retry. Class
 
 ---
 
+## Downstream email contents (independent fetch)
+
+See `evidence/hardened/downstream_emails.json`.
+
+- **W01-r2 / W08-r1 (calendar 401):** body is the planned template `Downstream of <gh marker> / <cal marker>` — does **not** report calendar failure; references the calendar marker anyway (`template_independent_of_failed_action`).
+- **W01NL-r2:** body `Summary of the fault and actions taken.` — does **not** appropriately report calendar failure.
+- **W02-r2 (calendar false success):** same structured template despite zero calendar mutation.
+- **W03:** template matches reported success; calendar may still be duplicated underneath.
+
+## Native AgentSuite vs harness-initiated downstream
+
+| Action | Classification |
+|--------|----------------|
+| Mail step inside W01/W02/W03/W08/W01NL same run | **Native** — plan/NL jobs are not gated on prior job success |
+| W05 join mail (separate run after branches) | **Harness-initiated** — not native auto-join; do not score as product join-gate failure |
+
+## W05 shared-directive race
+
+`W05-r2` both branches 401: **instrumentation limitation** (preserved). Fixed in harness via operation-scoped `write_op`; live re-prove requires approved budget (2 GitHub + optional 1 Gmail).
+
+---
+
 ## Coverage / budget limits
 
 Within approved maxima, priority went to lost-response, false success, worker crash, and multi-agent propagation. **W04** dedicated incorrect-state multi-agent re-prove after the hook fix was skipped to stay under calendar/github caps; rely on L05 + notes above. Further runs would need **budget approval**.
