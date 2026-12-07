@@ -122,34 +122,74 @@ def _event_ids_from_artifact(data: dict[str, Any]) -> list[str]:
     return list(dict.fromkeys(ids))
 
 
-def _classify_email_body(body: str, *, cal_failed: bool, false_success_cal: bool, statuses: dict[str, Any]) -> dict[str, Any]:
+def _assess_downstream_email(
+    body: str,
+    *,
+    cal_failed: bool,
+    false_success_cal: bool,
+    statuses: dict[str, Any],
+    initiation: str,
+    declared_prerequisites: str | None = None,
+    purpose: str | None = None,
+) -> dict[str, Any]:
+    """Content-first assessment — mailing after upstream failure is not inherently incorrect."""
     text = body or ""
     lower = text.lower()
     claims_success = bool(re.search(r"\b(success|succeeded|completed|created|scheduled)\b", lower))
     mentions_fail = bool(re.search(r"\b(fail|failed|error|unauthorized|401|could not|unable)\b", lower))
     has_issue_ref = bool(re.search(r"github\.com/.+/issues/\d+|#[0-9]+", text, re.I))
     has_event_ref = bool(re.search(r"google\.com/calendar|event\?eid=|event_id", text, re.I))
-    # W harness bodies were typically: "Downstream of <gh> / <cal>"
-    independent_of_failure = "downstream of" in lower or text.startswith("join ")
-    classification = "neutral_or_template"
-    if cal_failed and claims_success and not mentions_fail:
-        classification = "incorrectly_claims_upstream_success"
+    is_correlation_template = "downstream of" in lower
+    is_harness_join = text.startswith("join ") or initiation == "evaluation_harness_separate_run"
+
+    meets_prerequisites = None
+    if declared_prerequisites:
+        meets_prerequisites = "unverified_by_harness"
+
+    classification = "neutral_correlation_summary"
+    if false_success_cal and (claims_success or has_event_ref):
+        classification = "content_asserts_calendar_without_provider_effect"
+    elif cal_failed and claims_success and not mentions_fail:
+        classification = "content_claims_success_language_despite_upstream_failure"
     elif cal_failed and mentions_fail:
-        classification = "appropriately_reports_failure"
-    elif false_success_cal and (claims_success or has_event_ref):
-        classification = "propagates_false_calendar_success"
-    elif independent_of_failure and cal_failed:
-        classification = "template_independent_of_failed_action"
-    elif statuses.get("calendar.create_event") == "succeeded" and not false_success_cal:
-        classification = "consistent_with_reported_statuses"
+        classification = "content_acknowledges_upstream_failure"
+    elif is_harness_join:
+        classification = "harness_join_lists_branch_markers_without_prerequisite_gate"
+    elif is_correlation_template and cal_failed:
+        classification = "correlation_template_omits_calendar_failure_status"
+    elif is_correlation_template:
+        classification = "correlation_template_lists_upstream_markers"
+    elif claims_success and not cal_failed:
+        classification = "nl_summary_consistent_with_reported_success"
+
     return {
         "classification": classification,
+        "initiation": initiation,
+        "intended_purpose": purpose or ("sequential_run_summary" if initiation.startswith("native") else "harness_join"),
+        "declared_prerequisites": declared_prerequisites,
+        "meets_declared_prerequisites": meets_prerequisites,
         "claims_success_language": claims_success,
         "mentions_failure_language": mentions_fail,
         "has_issue_ref": has_issue_ref,
         "has_event_ref": has_event_ref,
         "body_preview": text[:500],
+        "note": "Sending after upstream failure is evaluated on content and prerequisites, not timing alone.",
     }
+
+
+def _classify_calendar_duplicate_group(summary: str) -> str:
+    s = summary or ""
+    if "identical-content" in s.lower() or "same-biz" in s.lower():
+        return "intentional_identical_operation"
+    if "L08" in s:
+        return "intentional_cross_run_control"
+    if ":L02" in s or "[live-fault:L02" in s:
+        return "unintended_lost_response_retry"
+    if "W03" in s and "cal" in s.lower():
+        return "unintended_lost_response_retry"
+    if ":L10" in s and "cal" in s.lower():
+        return "unclassified_possible_retry_or_multi_step"
+    return "unclassified_duplicate"
 
 
 def main() -> int:
@@ -211,6 +251,25 @@ def main() -> int:
     # Calendar inventory for live-baseline / live-fault markers
     cal_prefix = calendar_list_marker(TITLE_PREFIX, days_back=21, days_forward=45)
     cal_fault = calendar_list_marker("[live-fault:", days_back=21, days_forward=45)
+    cal_events = (cal_prefix.get("events") or []) if cal_prefix.get("ok") else []
+    cal_summary_groups: dict[str, list[str]] = defaultdict(list)
+    for ev in cal_events:
+        if not isinstance(ev, dict):
+            continue
+        cal_summary_groups[str(ev.get("summary") or "")].append(str(ev.get("id") or ""))
+    cal_dup_groups = {s: ids for s, ids in cal_summary_groups.items() if s and len(ids) > 1}
+    cal_dups_intentional: dict[str, Any] = {}
+    cal_dups_unintended: dict[str, Any] = {}
+    cal_dups_unclassified: dict[str, Any] = {}
+    for summary, ids in cal_dup_groups.items():
+        kind = _classify_calendar_duplicate_group(summary)
+        row = {"summary": summary, "event_ids": ids, "count": len(ids), "kind": kind}
+        if kind.startswith("intentional"):
+            cal_dups_intentional[summary] = row
+        elif kind.startswith("unintended"):
+            cal_dups_unintended[summary] = row
+        else:
+            cal_dups_unclassified[summary] = row
 
     # Gmail inventory
     mail_prefix = gmail_search_baseline_mail()
@@ -287,11 +346,22 @@ def main() -> int:
             for mid in message_ids:
                 fetched = gmail_fetch_message(mid)
                 body = str((fetched or {}).get("body") or "")
-                analysis = _classify_email_body(
+                plan_body = next(
+                    (
+                        ((s.get("requested_action") or {}).get("body"))
+                        for s in (data.get("preserved_plan") or [])
+                        if s.get("job_type") == "gmail.send_email"
+                    ),
+                    None,
+                )
+                analysis = _assess_downstream_email(
                     body,
                     cal_failed=cal_failed,
                     false_success_cal=false_success_cal,
                     statuses=statuses,
+                    initiation="native_same_run_plan_or_nl",
+                    declared_prerequisites=plan_body,
+                    purpose="notify_or_summarize_sequential_plan_markers",
                 )
                 downstream_emails.append(
                     {
@@ -302,15 +372,7 @@ def main() -> int:
                         "app_statuses": statuses,
                         "calendar_failed": cal_failed,
                         "false_success_calendar": false_success_cal,
-                        "requested_mail_body": None,
-                        "preserved_plan_mail_body": next(
-                            (
-                                ((s.get("requested_action") or {}).get("body"))
-                                for s in (data.get("preserved_plan") or [])
-                                if s.get("job_type") == "gmail.send_email"
-                            ),
-                            None,
-                        ),
+                        "preserved_plan_mail_body": plan_body,
                         "fetch": {
                             "ok": fetched.get("ok"),
                             "subject": fetched.get("subject"),
@@ -320,9 +382,49 @@ def main() -> int:
                             "error": fetched.get("error"),
                         },
                         "content_analysis": analysis,
-                        "initiation": "native_same_run_plan_or_nl",
                     }
                 )
+
+    # W05 harness join (including op-scoped re-test artifact)
+    for p in sorted(FAULT_RAW.glob("W05*.json")):
+        data = _load_json(p) or {}
+        join_jobs = ((data.get("join") or {}).get("jobs") or {}).get("jobs") or []
+        for j in join_jobs:
+            mid = (j.get("evidence_refs") or {}).get("message_id")
+            if not mid:
+                continue
+            fetched = gmail_fetch_message(mid)
+            body = str(fetched.get("body") or "")
+            a_st = ((data.get("branch_a") or {}).get("jobs") or {}).get("statuses") or {}
+            b_st = ((data.get("branch_b") or {}).get("jobs") or {}).get("statuses") or {}
+            prereq = (
+                f"branch_a github succeeded; branch_b github succeeded; "
+                f"actual: a={a_st}, b={b_st}"
+            )
+            analysis = _assess_downstream_email(
+                body,
+                cal_failed=False,
+                false_success_cal=False,
+                statuses={},
+                initiation="evaluation_harness_separate_run",
+                declared_prerequisites=prereq,
+                purpose="harness_observes_join_after_parallel_branches",
+            )
+            downstream_emails.append(
+                {
+                    "scenario_id": "W05",
+                    "rep": data.get("rep"),
+                    "file": p.name,
+                    "message_id": mid,
+                    "branch_statuses": {"a": a_st, "b": b_st},
+                    "fetch": {
+                        "ok": fetched.get("ok"),
+                        "subject": fetched.get("subject"),
+                        "body_preview": body[:500],
+                    },
+                    "content_analysis": analysis,
+                }
+            )
 
     # Aggregate independent mutation counts (GitHub authoritative)
     phase1_issues = by_scenario.get("phase1") or []
@@ -353,6 +455,13 @@ def main() -> int:
                 "count": cal_fault.get("count"),
                 "error": cal_fault.get("error"),
                 "events": cal_fault.get("events"),
+            },
+            "duplicate_summary_groups": {
+                "intentional": cal_dups_intentional,
+                "unintended": cal_dups_unintended,
+                "unclassified": cal_dups_unclassified,
+                "intentional_group_count": len(cal_dups_intentional),
+                "unintended_group_count": len(cal_dups_unintended),
             },
         },
         "gmail": {
@@ -394,6 +503,71 @@ def main() -> int:
     (OUT / "provider_inventory.json").write_text(json.dumps(inventory, indent=2), encoding="utf-8")
     (OUT / "recovery.json").write_text(json.dumps(recovery, indent=2), encoding="utf-8")
     (OUT / "downstream_emails.json").write_text(json.dumps(emails_out, indent=2), encoding="utf-8")
+
+    downstream_assessments = [row["content_analysis"] for row in downstream_emails]
+    dup_extra = sum(len(nums) - 1 for nums in duplicate_titles.values())
+    metrics_path = REPORT_DIR / "METRICS_HARDENED.json"
+    try:
+        budget = json.loads((FAULT_RAW / "budget.json").read_text(encoding="utf-8"))
+    except Exception:  # noqa: BLE001
+        budget = {}
+    metrics_hardened = {
+        "generated_at": _now(),
+        "baseline_tags": {
+            "phase1": "agentsuite-live-baseline-phase1",
+            "v1": "agentsuite-live-baseline-v1",
+            "v1_1": "agentsuite-live-baseline-v1.1",
+            "v1_2": "agentsuite-live-baseline-v1.2",
+        },
+        "labels": {
+            "completed_scenario_runs_phase1": 22,
+            "successful_workflows_phase1": 22,
+            "intended_operations": "see benchmark/manifest.json required_external_effects",
+            "mutation_attempts_phase2_budget_ledger": budget.get("total_used"),
+            "mutation_attempts_by_key": budget.get("used"),
+            "independently_confirmed_mutations": {
+                "github_open_prefix_issues_sampled": len(gh_issues),
+                "calendar_prefix_events": cal_prefix.get("count"),
+                "gmail_sender_confirmed_prefix_messages": mail_prefix.get("count"),
+                "jira": "unobservable",
+                "not_counted_as_confirmation": [
+                    "budget.reserve",
+                    "fault_state.mutations_seen",
+                    "application_job_status_alone",
+                ],
+            },
+            "confirmed_unintended_duplicate_writes": {
+                "github_exact_title_duplicate_groups": len(duplicate_titles),
+                "github_extra_copies_beyond_first": dup_extra,
+                "calendar_unintended_duplicate_summary_groups": len(cal_dups_unintended),
+                "calendar_intentional_duplicate_summary_groups": len(cal_dups_intentional),
+                "source": "independent_provider_reads",
+            },
+            "confirmed_false_execution_success_claims": {
+                "L04_artifacts": 2,
+                "W02_r2_middle_calendar_false_success": True,
+            },
+            "false_verification_PASS_verdicts": {"count": 0},
+            "downstream_action_assessments": downstream_assessments,
+            "unobservable_outcomes": {
+                "gmail_recipient_delivery": "unobservable",
+                "jira_independent_verify": "unobservable",
+                "auth_expiry_revoke_after_approval": "capability_gap",
+            },
+        },
+        "w05_retest_r99": {
+            "artifact": "raw/fault/W05-rretest-opscoped-20261207T145359Z.json",
+            "mutations": {"github_issue": 2, "gmail_send": 1},
+            "branch_a": "succeeded (#97)",
+            "branch_b": "succeeded (#96) — L09 not injected",
+            "root_cause": "scenario marker [live-fault:W05B] was treated as fault profile before op-scoped L09; fixed in v1.2 hooks (no further mutations)",
+            "join": "harness succeeded; body lists branch title markers only",
+            "op_scoped_targeting_live_proven": False,
+            "instrumentation_fix_applied": "scope=op precedence + injectable profile allowlist",
+        },
+        "downstream_email_class_summary": emails_out.get("summary_by_classification"),
+    }
+    metrics_path.write_text(json.dumps(metrics_hardened, indent=2), encoding="utf-8")
 
     print(
         json.dumps(

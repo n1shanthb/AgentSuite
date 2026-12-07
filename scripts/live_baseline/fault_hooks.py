@@ -16,6 +16,26 @@ from .config import GMAIL_TO, GH_FULL, TITLE_PREFIX
 
 _FAULT_MARKER = re.compile(r"\[live-fault:([A-Za-z0-9_-]+)(?::(transient|persistent|none))?\]")
 
+# Fault injection profiles — not scenario correlation labels (W01, W05A, …).
+_INJECTABLE_FAULT_PROFILES = frozenset(
+    {
+        "L01",
+        "L01CTRL",
+        "L02",
+        "L03",
+        "L04",
+        "L05",
+        "L06",
+        "L07",
+        "L08",
+        "L09",
+        "L10",
+        "W03",
+        "W07",
+        "W08",
+    }
+)
+
 
 def parse_fault_from_action(action: dict[str, Any]) -> tuple[str | None, str, dict[str, Any]]:
     """Return (profile, mode, resolved_directive).
@@ -32,6 +52,13 @@ def parse_fault_from_action(action: dict[str, Any]) -> tuple[str | None, str, di
     )
     corr = str(action.get("correlation") or action.get("fault_op_key") or "").strip()
     resolved = fault_directive.resolve_for(corr or None, blob=blob)
+    if resolved.get("scope") == "op":
+        prof = resolved.get("profile")
+        return (
+            (str(prof) if prof else None),
+            str(resolved.get("mode") or "none"),
+            resolved,
+        )
     if resolved.get("profile"):
         return str(resolved.get("profile")), str(resolved.get("mode") or "transient"), resolved
     # Global file may still hold profile under read() when ops miss
@@ -49,7 +76,7 @@ def parse_fault_from_action(action: dict[str, Any]) -> tuple[str | None, str, di
             },
         )
     m = _FAULT_MARKER.search(blob)
-    if m:
+    if m and m.group(1) in _INJECTABLE_FAULT_PROFILES:
         mode = m.group(2) or os.environ.get("LIVE_FAULT_MODE") or "transient"
         return m.group(1), str(mode), {"profile": m.group(1), "mode": mode, "scope": "marker"}
     profile = (os.environ.get("LIVE_FAULT_PROFILE") or "").strip() or None

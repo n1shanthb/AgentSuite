@@ -835,7 +835,7 @@ def W05(ws_id: str, rep: int) -> dict[str, Any]:
             "AgentSuite dependency failure."
         ),
         summary={"a": ra["jobs"]["statuses"], "b": rb["jobs"]["statuses"], "join": classify(jj)["statuses"]},
-    )}
+    )
 
 
 def main() -> int:

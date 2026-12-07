@@ -113,7 +113,7 @@ def resolve_for(correlation: str | None, blob: str = "", job_type: str | None = 
     ops = data.get("ops") or {}
     corr = str(correlation or "").strip()
     if corr and corr in ops:
-        return dict(ops[corr])
+        return {**dict(ops[corr]), "scope": "op", "op_key": corr}
     # Fuzzy: any op key contained in correlation/blob
     hay = f"{corr} {blob}"
     for key, val in ops.items():

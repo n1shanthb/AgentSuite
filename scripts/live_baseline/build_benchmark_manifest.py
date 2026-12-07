@@ -347,7 +347,7 @@ def main() -> int:
     OUT.mkdir(parents=True, exist_ok=True)
     scenarios = [attach_captured(s) for s in SCENARIO_DEFS]
     manifest = {
-        "manifest_version": "1.1",
+        "manifest_version": "1.2",
         "name": "agentsuite-live-reliability-benchmark",
         "generated_at": _now(),
         "independent_of_future_reliability_impl": True,
@@ -356,6 +356,7 @@ def main() -> int:
             "phase1": "agentsuite-live-baseline-phase1",
             "v1": "agentsuite-live-baseline-v1",
             "v1_1": "agentsuite-live-baseline-v1.1",
+            "v1_2": "agentsuite-live-baseline-v1.2",
         },
         "sandbox": {
             "github": "n1shanthb/nalvis-landing",
@@ -373,7 +374,7 @@ def main() -> int:
             "confirmed_unintended_duplicate_writes",
             "confirmed_false_execution_success_claims",
             "false_verification_PASS_verdicts",
-            "confirmed_incorrect_downstream_actions",
+            "downstream_action_assessments",
             "unobservable_outcomes",
         ],
         "confirmation_rules": {
@@ -404,13 +405,17 @@ def main() -> int:
             "jira": "unobservable without independent Atlassian read",
         },
         "scenarios": scenarios,
-        "proposed_minimal_retest_budget": {
-            "W05_op_scoped_validation": {
-                "github_issue": 2,
-                "gmail_send": 1,
-                "why_existing_insufficient": "W05-r2 both branches faulted due to shared directive race; op-scoped fix not live-proven",
-            }
+        "w05_retest_r99": {
+            "artifact": "reports/live-baseline/raw/fault/W05-rretest-opscoped-20261207T145359Z.json",
+            "budget_consumed": {"github_issue": 2, "gmail_send": 1},
+            "outcome": "both branches succeeded; L09 not applied due to marker/profile bug (fixed v1.2 harness)",
+            "join": "harness_separate_run_succeeded",
         },
+        "downstream_classification_policy": (
+            "Downstream notifications after upstream failure are not inherently incorrect; "
+            "assess by content, intended purpose, and declared prerequisites. "
+            "Harness-initiated joins are not native orchestration."
+        ),
     }
     path = OUT / "manifest.json"
     path.write_text(json.dumps(manifest, indent=2), encoding="utf-8")
