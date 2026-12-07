@@ -33,11 +33,12 @@ describe('empty console honesty', () => {
     await hydrateStore()
   })
 
-  it('starts with no projects and no synthetic badge', async () => {
+  it('starts with empty ops console and no synthetic badge', async () => {
     render(<App />)
-    expect(await screen.findByRole('heading', { name: 'Projects' })).toBeInTheDocument()
-    expect(screen.getByText('No projects yet')).toBeInTheDocument()
+    // App index redirects to /ops. Vitest forces VITE_API_MODE=demo → "Local store".
+    expect(await screen.findByText('Local store')).toBeInTheDocument()
     expect(screen.getByText('No synthetic data')).toBeInTheDocument()
+    expect(screen.getByText('No company loaded')).toBeInTheDocument()
     expect(useDemoStore.getState().agents).toHaveLength(0)
     expect(useDemoStore.getState().runs).toHaveLength(0)
     expect(useDemoStore.getState().approvals).toHaveLength(0)

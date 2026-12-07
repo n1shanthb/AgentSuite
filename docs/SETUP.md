@@ -197,5 +197,8 @@ Clear demo state from UI: **Context Studio → Clear all data**, or `DELETE /api
 | Gmail replies to wrong address | Deny stale HIL items; send fresh mail from external account to `GMAIL_USER` |
 | `llm_configured()` false | Set `OPENROUTER_API_KEY` or `OPENAI_API_KEY`; restart worker |
 | Temporal connection refused | `docker compose ps` — wait for postgres healthy, then temporal |
+| Postgres password auth failed on Windows | Prefer `localhost` over `127.0.0.1` in `DATABASE_URL*` — another Postgres may bind `127.0.0.1:5432` while Docker answers on `localhost` |
+| OpenRouter `401 User not found` | Replace `OPENROUTER_API_KEY` or set a valid `OPENAI_API_KEY`; Director free-text routing stays refuse-closed until LLM works |
+| Gmail/Calendar degraded | Re-run `python scripts/google_oauth_consent.py` and update `GMAIL_REFRESH_TOKEN` |
 
 For architecture and design rationale, see [ARCHITECTURE.md](ARCHITECTURE.md).

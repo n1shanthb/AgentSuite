@@ -72,12 +72,25 @@ class Settings(BaseSettings):
     smoke_jira_project_key: str = ""
 
     # Data plane / orchestration (Authority: Postgres + Redis + Temporal)
-    database_url: str = "postgresql+asyncpg://agentsuite:agentsuite@127.0.0.1:5432/agentsuite"
-    database_url_sync: str = "postgresql://agentsuite:agentsuite@127.0.0.1:5432/agentsuite"
-    redis_url: str = "redis://127.0.0.1:6379/0"
-    temporal_host: str = "127.0.0.1:7233"
+    # Prefer "localhost" over 127.0.0.1 — on Windows/Docker Desktop another
+    # Postgres may bind 127.0.0.1:5432 while compose is reachable via localhost.
+    database_url: str = "postgresql+asyncpg://agentsuite:agentsuite@localhost:5432/agentsuite"
+    database_url_sync: str = "postgresql://agentsuite:agentsuite@localhost:5432/agentsuite"
+    redis_url: str = "redis://localhost:6379/0"
+    temporal_host: str = "localhost:7233"
     temporal_namespace: str = "default"
     temporal_task_queue: str = "agentsuite-main"
+
+    # Phase 2A KnowledgeAccess store selection (default memory — no production cutover)
+    knowledge_store: str = "memory"  # memory | postgres
+    knowledge_authz_backend: str = "inherit"  # inherit | memory | postgres
+    knowledge_inline_jsonb_max_bytes: int = Field(default=8 * 1024 * 1024)
+    knowledge_object_store_uri: str = ""  # empty => fail closed on oversized bodies
+    knowledge_live_synapse_enabled: bool = False  # remains blocked until P0 E2E
+
+    # Slice 3A development opt-in. Migrations are always an explicit operator step.
+    brain_store: str = "memory"  # memory | postgres
+    brain_v2_worker_enabled: bool = False
 
 
 settings = Settings()

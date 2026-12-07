@@ -125,12 +125,17 @@ def integrations_console_payload() -> dict[str, Any]:
 
     cal = raw["calendar"]
     cal_configured = bool(cal.get("configured"))
-    cal_err = None if cal_configured else "Calendar OAuth not configured (shares Gmail OAuth)"
-    cal_status = _status_from_flags(
-        configured=cal_configured,
-        enabled=bool(cal.get("enabled")),
-        error=cal_err,
-    )
+    # Calendar reuses Gmail OAuth — surface the same refresh failure instead of a false healthy.
+    if gmail.get("oauth_error") and gmail.get("oauth_error") != "not_configured":
+        cal_err = f"Calendar shares Gmail OAuth: {gmail.get('oauth_error')}"
+        cal_status = "degraded"
+    else:
+        cal_err = None if cal_configured else "Calendar OAuth not configured (shares Gmail OAuth)"
+        cal_status = _status_from_flags(
+            configured=cal_configured,
+            enabled=bool(cal.get("enabled")),
+            error=cal_err,
+        )
 
     def _merge(name: str, last_error_fallback: str | None) -> tuple[str | None, str | None, int | None]:
         stats = call_stats.get(name) or {}

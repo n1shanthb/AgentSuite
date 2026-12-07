@@ -285,7 +285,15 @@ def route(
         try:
             return _llm_route(executable, workspace, objectives, signal)
         except Exception as exc:  # noqa: BLE001
-            return RoutingDecision(notes=[f"LLM routing failed: {exc}"])
+            # Fail closed: never invent jobs from free-text when LLM is unavailable.
+            return RoutingDecision(
+                notes=[
+                    f"LLM routing failed: {exc}",
+                    "Director: refusing to invent example-specific routes without a "
+                    "successful LLM classification or structured plan/signal jobs. "
+                    "Provide plan[] or fix OPENAI_API_KEY / OPENROUTER_API_KEY.",
+                ]
+            )
 
     return RoutingDecision(
         notes=[
