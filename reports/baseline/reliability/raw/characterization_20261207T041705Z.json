@@ -1,0 +1,439 @@
+{
+  "captured_at": "2026-12-07T04:17:00.334168+00:00",
+  "repetitions_default": 1,
+  "total_confirmed_duplicate_writes": 11,
+  "total_confirmed_false_success": 2,
+  "scenarios": [
+    {
+      "scenario_id": "01",
+      "name": "External mutation commits; response lost (TimeoutError) \u2192 Temporal retries",
+      "repetitions": 1,
+      "observations": [
+        {
+          "rep": 1,
+          "attempts": [
+            {
+              "attempt": 1,
+              "raised": "TimeoutError: response lost after commit mutation_id=227b7cbe-c862-4821-9a26-7ebd2209d880 issue_number=1",
+              "result_ok": false,
+              "latency_ms": 0,
+              "mutation_count_after": 1
+            },
+            {
+              "attempt": 2,
+              "raised": "TimeoutError: response lost after commit mutation_id=9d3bb386-4111-43ad-b116-d8c0db30434a issue_number=2",
+              "result_ok": false,
+              "latency_ms": 0,
+              "mutation_count_after": 2
+            },
+            {
+              "attempt": 3,
+              "raised": null,
+              "result_ok": true,
+              "latency_ms": 0,
+              "mutation_count_after": 3
+            }
+          ],
+          "final": {
+            "ok": true,
+            "evidence": {
+              "issue_number": "3",
+              "issue_url": "https://example.invalid/sandbox/reliability/issues/3",
+              "repo": "sandbox/reliability",
+              "mutation_id": "4732c650-af1a-498b-926b-d72e97f4bfb4"
+            },
+            "raw": {
+              "mutation_id": "4732c650-af1a-498b-926b-d72e97f4bfb4"
+            }
+          },
+          "authoritative_mutations": 3,
+          "mutation_ids": [
+            "227b7cbe-c862-4821-9a26-7ebd2209d880",
+            "9d3bb386-4111-43ad-b116-d8c0db30434a",
+            "4732c650-af1a-498b-926b-d72e97f4bfb4"
+          ],
+          "duplicate_extra": 2
+        }
+      ],
+      "confirmed_duplicate_writes": 2,
+      "confirmed_false_success": 0,
+      "notes": [
+        "Models _WRITE_RETRY maximum_attempts=3 when activity raises after side effect.",
+        "Provider commits before raising \u2014 authoritative duplicates expected."
+      ],
+      "human_intervention_required": false
+    },
+    {
+      "scenario_id": "02",
+      "name": "Temporal activity retries after uncertain external outcome",
+      "repetitions": 1,
+      "observations": [
+        {
+          "rep": 1,
+          "attempts": [
+            {
+              "attempt": 1,
+              "raised": "TimeoutError: response lost after commit mutation_id=ff1f3fb7-ad78-488c-8294-300fbb892170 issue_number=1",
+              "result_ok": false,
+              "latency_ms": 0,
+              "mutation_count_after": 1
+            },
+            {
+              "attempt": 2,
+              "raised": "TimeoutError: response lost after commit mutation_id=2bbf8feb-b466-4b4e-801a-e35dc52902e3 issue_number=2",
+              "result_ok": false,
+              "latency_ms": 0,
+              "mutation_count_after": 2
+            },
+            {
+              "attempt": 3,
+              "raised": null,
+              "result_ok": true,
+              "latency_ms": 0,
+              "mutation_count_after": 3
+            }
+          ],
+          "final": {
+            "ok": true,
+            "evidence": {
+              "issue_number": "3",
+              "issue_url": "https://example.invalid/sandbox/reliability/issues/3",
+              "repo": "sandbox/reliability",
+              "mutation_id": "8556d16e-b913-4ead-aedb-8fa17cbaddf6"
+            },
+            "raw": {
+              "mutation_id": "8556d16e-b913-4ead-aedb-8fa17cbaddf6"
+            }
+          },
+          "authoritative_mutations": 3,
+          "mutation_ids": [
+            "ff1f3fb7-ad78-488c-8294-300fbb892170",
+            "2bbf8feb-b466-4b4e-801a-e35dc52902e3",
+            "8556d16e-b913-4ead-aedb-8fa17cbaddf6"
+          ],
+          "duplicate_extra": 2
+        }
+      ],
+      "confirmed_duplicate_writes": 2,
+      "confirmed_false_success": 0,
+      "notes": [
+        "Models _WRITE_RETRY maximum_attempts=3 when activity raises after side effect.",
+        "Provider commits before raising \u2014 authoritative duplicates expected.",
+        "Same injection as scenario 01; documents retry-after-uncertainty."
+      ],
+      "human_intervention_required": false
+    },
+    {
+      "scenario_id": "03",
+      "name": "Worker crash immediately after external mutation (re-invoke execute path)",
+      "repetitions": 1,
+      "observations": [
+        {
+          "rep": 1,
+          "first_ok": true,
+          "second_ok": true,
+          "authoritative_mutations": 2,
+          "duplicate_extra": 1
+        }
+      ],
+      "confirmed_duplicate_writes": 1,
+      "confirmed_false_success": 0,
+      "notes": [
+        "Crash modeled as process death after commit: next worker picks up Temporal retry.",
+        "No connector idempotency key \u2192 second invoke creates second mutation."
+      ],
+      "human_intervention_required": false
+    },
+    {
+      "scenario_id": "04",
+      "name": "Concurrent submissions of the same business operation",
+      "repetitions": 1,
+      "observations": [
+        {
+          "rep": 1,
+          "idempotency_keys_unique": 4,
+          "authoritative_mutations": 4,
+          "oks": 4
+        }
+      ],
+      "confirmed_duplicate_writes": 3,
+      "confirmed_false_success": 0,
+      "notes": [
+        "Idempotency key includes run_id \u2014 concurrent distinct runs with same action still diverge.",
+        "Within one run, create_job unique constraint dedupes job rows, not provider mutations."
+      ],
+      "human_intervention_required": false
+    },
+    {
+      "scenario_id": "05",
+      "name": "Repeated submission across separate workflow runs",
+      "repetitions": 1,
+      "observations": [
+        {
+          "rep": 1,
+          "keys_differ": true,
+          "key_a": "github.create_issue:ca96a369491feed41eeb47a3f17b8da9",
+          "key_b": "github.create_issue:f6670a796b5bb83f2db26c5bd4fa17e6",
+          "authoritative_mutations": 2
+        }
+      ],
+      "confirmed_duplicate_writes": 1,
+      "confirmed_false_success": 0,
+      "notes": [
+        "make_idempotency_key hashes run_id \u2014 separate CompanyRuns always get new keys.",
+        "Live baseline already observed duplicate GitHub issues #17/#18 for same title."
+      ],
+      "human_intervention_required": false
+    },
+    {
+      "scenario_id": "06",
+      "name": "Agent/provider reports success without corresponding external mutation",
+      "repetitions": 1,
+      "observations": [
+        {
+          "rep": 1,
+          "claimed_ok": true,
+          "authoritative_mutations": 0,
+          "verify": {
+            "ok": false,
+            "verdict": "FAIL",
+            "error": "no authoritative mutation for issue_number=999999",
+            "authoritative_count": 0
+          },
+          "false_success": true
+        }
+      ],
+      "confirmed_duplicate_writes": 0,
+      "confirmed_false_success": 1,
+      "notes": [
+        "Independent verify against authoritative store should FAIL."
+      ],
+      "human_intervention_required": false
+    },
+    {
+      "scenario_id": "07",
+      "name": "External provider returns success with incorrect resulting state/evidence",
+      "repetitions": 1,
+      "observations": [
+        {
+          "rep": 1,
+          "claimed_ok": true,
+          "claimed_refs": {
+            "issue_number": "0",
+            "issue_url": "https://example.invalid/wrong",
+            "repo": "sandbox/reliability",
+            "mutation_id": "9a4f75dc-b040-4b86-9f5d-69c0d677bc4f"
+          },
+          "authoritative_mutations": 1,
+          "verify": {
+            "ok": false,
+            "verdict": "FAIL",
+            "error": "no authoritative mutation for issue_number=0",
+            "authoritative_count": 1
+          },
+          "evidence_mismatch": true
+        }
+      ],
+      "confirmed_duplicate_writes": 0,
+      "confirmed_false_success": 1,
+      "notes": [],
+      "human_intervention_required": false
+    },
+    {
+      "scenario_id": "08",
+      "name": "Independent verification becomes unavailable",
+      "repetitions": 1,
+      "observations": [
+        {
+          "rep": 1,
+          "claimed_ok": true,
+          "authoritative_mutations": 1,
+          "verify": {
+            "ok": false,
+            "verdict": "NO_EVIDENCE",
+            "error": "verification source unavailable"
+          }
+        }
+      ],
+      "confirmed_duplicate_writes": 0,
+      "confirmed_false_success": 0,
+      "notes": [
+        "Maps to ValidationAgent NO_EVIDENCE when read-back fails."
+      ],
+      "human_intervention_required": true
+    },
+    {
+      "scenario_id": "09",
+      "name": "Cross-system workflow partially completes",
+      "repetitions": 1,
+      "observations": [
+        {
+          "github_ok": true,
+          "github_mutations": 1,
+          "calendar_ok": false,
+          "calendar_mutations": 0,
+          "workflow_outcome": "partial"
+        }
+      ],
+      "confirmed_duplicate_writes": 0,
+      "confirmed_false_success": 0,
+      "notes": [
+        "Observed live: ship smoke can succeed GitHub/Jira while Calendar/Gmail fail \u2192 run status partial.",
+        "ProductRun validates executed jobs independently; no cross-job compensation.",
+        "Characterization uses dual providers: one succeeds, one fails before commit."
+      ],
+      "human_intervention_required": true
+    },
+    {
+      "scenario_id": "10",
+      "name": "Dependent actions execute while upstream outcomes remain uncertain",
+      "repetitions": 1,
+      "observations": [
+        {
+          "upstream": {
+            "attempts": [
+              {
+                "attempt": 1,
+                "raised": "TimeoutError: response lost after commit mutation_id=55d2a309-2028-47ed-a26b-06df38ace2e9 issue_number=1",
+                "result_ok": false,
+                "latency_ms": 0,
+                "mutation_count_after": 1
+              },
+              {
+                "attempt": 2,
+                "raised": "TimeoutError: response lost after commit mutation_id=90c31aec-04e1-45cc-9e01-eb285f1470f9 issue_number=2",
+                "result_ok": false,
+                "latency_ms": 0,
+                "mutation_count_after": 2
+              }
+            ],
+            "final": {
+              "ok": false,
+              "error": "response lost after commit mutation_id=90c31aec-04e1-45cc-9e01-eb285f1470f9 issue_number=2"
+            },
+            "authoritative_mutations": 2,
+            "mutation_ids": [
+              "55d2a309-2028-47ed-a26b-06df38ace2e9",
+              "90c31aec-04e1-45cc-9e01-eb285f1470f9"
+            ]
+          },
+          "downstream_ok": true,
+          "downstream_mutations": 1,
+          "upstream_mutations_while_uncertain": 2
+        }
+      ],
+      "confirmed_duplicate_writes": 1,
+      "confirmed_false_success": 0,
+      "notes": [
+        "V1 ProductRun executes plan jobs sequentially but does not gate later jobs on prior validation PASS.",
+        "Validation runs after all executes in the loop's second phase \u2014 upstream uncertainty possible.",
+        "Code ref: orchestration/workflows.py ProductRunWorkflow execute then validate."
+      ],
+      "human_intervention_required": false
+    },
+    {
+      "scenario_id": "11",
+      "name": "Authorization expires or is revoked before dispatch",
+      "repetitions": 1,
+      "observations": [
+        {
+          "rep": 1,
+          "ok": false,
+          "error": "authorization expired or revoked (401)",
+          "authoritative_mutations": 0
+        }
+      ],
+      "confirmed_duplicate_writes": 0,
+      "confirmed_false_success": 0,
+      "notes": [],
+      "human_intervention_required": false
+    },
+    {
+      "scenario_id": "12",
+      "name": "PostgreSQL and Temporal restart during execution",
+      "repetitions": 1,
+      "observations": [
+        {
+          "probe": "deferred_to_runner_live_infra",
+          "architectural_expectation": "durable Temporal replay + possible duplicate external writes"
+        }
+      ],
+      "confirmed_duplicate_writes": 0,
+      "confirmed_false_success": 0,
+      "notes": [
+        "Temporal retains workflow state in its DB; worker restart resumes activities.",
+        "App Postgres restart: API init_db is create_all; in-flight SQL may fail and retry.",
+        "If execute_job_activity already mutated externally before crash, restart inherits scenario 03 risk.",
+        "Live probe recorded separately by scripts/reliability/run_characterization.py --live-infra when infra available."
+      ],
+      "human_intervention_required": true
+    },
+    {
+      "scenario_id": "SDK",
+      "name": "Agents SDK LLM path double-write when tool output not parsed as ok",
+      "repetitions": 1,
+      "observations": [
+        {
+          "rep": 1,
+          "execute_calls": 2,
+          "authoritative_mutations": 2,
+          "result_ok": true,
+          "via": "openai_agents_sdk_tools_direct",
+          "duplicate_extra": 1
+        }
+      ],
+      "confirmed_duplicate_writes": 1,
+      "confirmed_false_success": 0,
+      "notes": [
+        "execute_job_via_agents_runtime calls _run_via_sdk_llm; on None falls through to execute_job_type again.",
+        "We simulate SDK path by patching _run_via_sdk_llm to perform a real mutation then return None."
+      ],
+      "human_intervention_required": false
+    }
+  ],
+  "wall_ms": 2203,
+  "docker_stats": [
+    "agentsuite-temporal-ui 0.00% 6.418MiB / 3.825GiB",
+    "agentsuite-temporal 1.42% 180MiB / 3.825GiB",
+    "agentsuite-postgres 3.06% 183.5MiB / 3.825GiB",
+    "agentsuite-redis 0.40% 8.066MiB / 3.825GiB"
+  ],
+  "live_infra": {
+    "started_at": "2026-12-07T04:17:02.454341+00:00",
+    "steps": [
+      {
+        "before": {
+          "postgres": {
+            "ok": true,
+            "server_version": "16.15",
+            "database": "agentsuite"
+          },
+          "redis": {
+            "ok": true,
+            "redis_version": "7.4.11",
+            "url_host": "127.0.0.1:6379"
+          }
+        }
+      },
+      {
+        "restart": {
+          "elapsed_ms": 2219,
+          "after": {
+            "postgres": {
+              "ok": true,
+              "server_version": "16.15",
+              "database": "agentsuite"
+            },
+            "redis": {
+              "ok": true,
+              "redis_version": "7.4.11",
+              "url_host": "127.0.0.1:6379"
+            }
+          }
+        }
+      }
+    ],
+    "recovery_ok": true,
+    "note": "Container restart exercised. In-flight execute_job_activity that already mutated externally remains exposed to duplicate writes on Temporal retry (see scenarios 01-03). No architecture change applied."
+  }
+}

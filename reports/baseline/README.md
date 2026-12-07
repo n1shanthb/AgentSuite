@@ -23,6 +23,7 @@ This directory holds evidence from the restoration milestone. Measurements and o
 | Independent validation | **PASS** observed on live mutations |
 | Frontend ops console | **Loads Live API** (`VITE_API_MODE=http`) |
 | Full `ship_smoke.py` | **`ok: true`** — see `ship-latest-complete.json` |
+| Reliability characterization | **Complete** — see `reliability/RELIABILITY_CHARACTERIZATION.md` (duplicates & false-success reproduced; not “fixed”) |
 
 ## Reports in this folder
 
@@ -42,3 +43,4 @@ This directory holds evidence from the restoration milestone. Measurements and o
 | `docker-stats.txt` | Container CPU/memory sample |
 | `timings.txt` | Measured timings |
 | `final-state-summary.json` | Post-reingest console snapshot |
+| `reliability/` | Fault-injection harness results, inventory, AUTHORITY investigation |
