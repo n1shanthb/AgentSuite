@@ -1,0 +1,25 @@
+{
+  "captured_at": "2026-12-07T03:39:05.478288+00:00",
+  "branch": "fix/agentsuite-runtime-restoration",
+  "infra_ok": true,
+  "llm": {
+    "configured": true,
+    "baseUrlSet": true,
+    "model": "openai/gpt-4o-mini",
+    "note": "Start run with empty plan[] uses Director LLM routing when configured."
+  },
+  "company": "Analytics Resume Co",
+  "workspace_count": 1,
+  "agent_roles": [
+    "CalendarSchedulerAgent",
+    "GitHubCICDAgent",
+    "GitHubIssueManagerAgent",
+    "GitHubPRReviewerAgent",
+    "GmailCommsAgent",
+    "JiraSyncAgent",
+    "ValidationAgent"
+  ],
+  "job_status_counts": {},
+  "validation_verdicts": {},
+  "approval_decisions": {}
+}

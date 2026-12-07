@@ -1,0 +1,89 @@
+---
+pid: 16528
+cwd: "E:\\agentsuite"
+command: "# Reject HIL path for a second CI/CD-like or review job; also capture validation for cicd\n$ws=(Invoke-RestMethod http://127.0.0.1:8000/api/workspaces)[0]\n$body=@{ title='HIL reject probe'; objectives=@('reject'); workspace_ids=@($ws.id); plan=@(@{ job_type='github.review_pr'; agent_role='GitHubPRReviewerAgent'; requested_action=@{ owner='n1shanthb'; repo='nalvis-landing'; pull_number=15; body='agentsuite baseline reject-probe (should not post if denied)' } }) } | ConvertTo-Json -Depth 8\n$run=Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8000/api/runs -ContentType 'application/json' -Body $body\nStart-Sleep -Seconds 6\n$pending=@((Invoke-RestMethod http://127.0.0.1:8000/api/approvals) | Where-Object { $_.decision -eq 'pending' -and $_.runId -eq $run.id })\n\"pending=$($pending.Count) id=$($pending[0].id)\"\nif ($pending.Count -ge 1) {\n  $id=[string]$pending[0].id\n  Invoke-RestMethod -Method Post -Uri \"http://127.0.0.1:8000/api/approvals/$id/decide\" -ContentType 'application/json' -Body '{\"decision\":\"denied\"}' | Select-Object id,decision,decidedAt | ConvertTo-Json\n}\nStart-Sleep -Seconds 5\n$job=Invoke-RestMethod \"http://127.0.0.1:8000/api/jobs?run_id=$($run.id)\"\n$job | Select-Object jobType,status,error,approvalId | ConvertTo-Json | Tee-Object reports\\baseline\\hil-reject-probe.json\n# Final validation summary\n$vals=Invoke-RestMethod http://127.0.0.1:8000/api/validations\n$vals | ForEach-Object { \"$($_.jobType) $($_.verdict)\" } | Tee-Object reports\\baseline\\validation-verdicts.txt\n# Frontend unit tests quick\nnpm test --prefix frontend 2>&1 | Tee-Object reports\\baseline\\frontend-tests.txt | Select-Object -Last 30\n# Re-run core pytest suite\npython -m pytest portable_core/tests/test_portable_core.py portable_core/tests/test_domain_models.py portable_core/tests/test_agents_sdk_runtime.py portable_core/tests/test_auditor_smoke_repos.py portable_core/tests/test_job_draft.py portable_core/tests/test_approval_preview.py apps/api/tests -q --tb=line 2>&1 | Tee-Object reports\\baseline\\unit-tests-final.txt"
+title: "HIL reject probe and final test suites"
+status: succeeded
+started_at: 2026-12-07T03:34:20.234Z
+running_for_ms: 43411    
+---
+pending=1 id=appr-7e1885461804
+{
+    "id":  "appr-7e1885461804",
+    "decision":  "denied",
+    "decidedAt":  "2026-12-07T03:34:27.094056+00:00"
+}
+{
+    "jobType":  "github.review_pr",
+    "status":  "failed",
+    "error":  "Denied by human approver",
+    "approvalId":  "appr-7e1885461804"
+}
+github.create_or_update_workflow PASS
+github.create_issue PASS
+github.create_issue PASS
+jira.create_ticket PASS
+calendar.create_event FAIL
+github.review_pr PASS
+github.create_issue PASS
+                [36m<circle[39m
+                  [33mcx[39m=[32m"11.5"[39m
+                  [33mcy[39m=[32m"14.5"[39m
+                  [33mr[39m=[32m"2.5"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M13.3 16.3 15 18"[39m
+                [36m/>[39m
+              [36m</svg>[39m
+              [0mContext Studio[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m"flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm transition-colors 
+text-[var(--color-fg-dim)] hover:bg-[var(--color-surface-2)] hover:text-[var(--color-fg)]"[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/projects"[39m
+            [36m>[39m
+              [36m<svg[39m
+                [33maria-hidden[39m=[32m"true"[3...
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ src/test/app.test.tsx:38:25
+     36|   it('starts with no projects and no synthetic badge', async () => {
+     37|     render(<App />)
+     38|     expect(await screen.findByRole('heading', { name: 'Projects' })).t…
+       |                         ^
+     39|     expect(screen.getByText('No projects yet')).toBeInTheDocument()
+     40|     expect(screen.getByText('No synthetic data')).toBeInTheDocument()
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+.......................................                                  [100%]
+============================== warnings summary ===============================
+C:\Users\Nishanth\AppData\Local\Programs\Python\Python311\Lib\site-packages\fastapi\testclient.py:1
+  C:\Users\Nishanth\AppData\Local\Programs\Python\Python311\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+apps\api\main.py:41
+  E:\agentsuite\apps\api\main.py:41: DeprecationWarning: 
+          on_event is deprecated, use lifespan event handlers instead.
+  
+          Read more about it in the
+          [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+          
+    @app.on_event("startup")
+
+C:\Users\Nishanth\AppData\Local\Programs\Python\Python311\Lib\site-packages\fastapi\applications.py:4675
+  C:\Users\Nishanth\AppData\Local\Programs\Python\Python311\Lib\site-packages\fastapi\applications.py:4675: DeprecationWarning: 
+          on_event is deprecated, use lifespan event handlers instead.
+  
+          Read more about it in the
+          [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+          
+    return self.router.on_event(event_type)  # ty: ignore[deprecated]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+39 passed, 3 warnings in 17.63s
+
+---
+exit_code: 0
+elapsed_ms: 43411
+ended_at: 2026-12-07T03:35:03.645Z
+---

@@ -1,0 +1,108 @@
+{
+    "id":  "appr-29d7e40c5708",
+    "jobId":  "ec017d24-8886-4491-baea-b5567f7ba43c",
+    "runId":  "333d3bb8-e4f5-4adb-9cd8-2c9266a68a4c",
+    "workspaceId":  "ws-analytics",
+    "agentId":  "agt-githubprrevieweragent-analytics",
+    "jobType":  "github.review_pr",
+    "title":  "Ship smoke GitHub PR review",
+    "intentSummary":  "workspace policy requires HIL for github.review_pr",
+    "diffPreview":  {
+                        "after":  "{\n  \"body\": \"[agentsuite ship] review 20261207T033211Z\",\n  \"repo\": \"nalvis-landing\",\n  \"event\": \"COMMENT\",\n  \"owner\": \"n1shanthb\",\n  \"pull_number\": 15\n}",
+                        "before":  "",
+                        "context":  {
+                                        "links":  [
+                                                      {
+                                                          "href":  "https://github.com/n1shanthb/nalvis-landing/pull/15",
+                                                          "label":  "Open pull request"
+                                                      }
+                                                  ],
+                                        "fields":  [
+                                                       {
+                                                           "link":  "https://github.com/n1shanthb/nalvis-landing",
+                                                           "label":  "Repository",
+                                                           "value":  "n1shanthb/nalvis-landing"
+                                                       },
+                                                       {
+                                                           "link":  "https://github.com/n1shanthb/nalvis-landing/pull/15",
+                                                           "label":  "Pull request",
+                                                           "value":  "#15"
+                                                       },
+                                                       {
+                                                           "label":  "Review type",
+                                                           "value":  "COMMENT"
+                                                       },
+                                                       {
+                                                           "label":  "Review comment",
+                                                           "value":  "[agentsuite ship] review 20261207T033211Z"
+                                                       }
+                                                   ],
+                                        "impact":  [
+                                                       "Submits a COMMENT review on the pull request."
+                                                   ],
+                                        "system":  "github",
+                                        "summary":  "Ship smoke GitHub PR review â?? workspace policy requires HIL for github.review_pr",
+                                        "agentName":  "Analytics GitHub PR Reviewer",
+                                        "actionLabel":  "GitHub Â· Pull request review",
+                                        "editableKey":  "body",
+                                        "editableLabel":  "Message body",
+                                        "editableDefault":  "[agentsuite ship] review 20261207T033211Z",
+                                        "requestedAction":  {
+                                                                "body":  "[agentsuite ship] review 20261207T033211Z",
+                                                                "repo":  "nalvis-landing",
+                                                                "event":  "COMMENT",
+                                                                "owner":  "n1shanthb",
+                                                                "pull_number":  15
+                                                            }
+                                    }
+                    },
+    "context":  {
+                    "links":  [
+                                  {
+                                      "href":  "https://github.com/n1shanthb/nalvis-landing/pull/15",
+                                      "label":  "Open pull request"
+                                  }
+                              ],
+                    "fields":  [
+                                   {
+                                       "link":  "https://github.com/n1shanthb/nalvis-landing",
+                                       "label":  "Repository",
+                                       "value":  "n1shanthb/nalvis-landing"
+                                   },
+                                   {
+                                       "link":  "https://github.com/n1shanthb/nalvis-landing/pull/15",
+                                       "label":  "Pull request",
+                                       "value":  "#15"
+                                   },
+                                   {
+                                       "label":  "Review type",
+                                       "value":  "COMMENT"
+                                   },
+                                   {
+                                       "label":  "Review comment",
+                                       "value":  "[agentsuite ship] review 20261207T033211Z"
+                                   }
+                               ],
+                    "impact":  [
+                                   "Submits a COMMENT review on the pull request."
+                               ],
+                    "system":  "github",
+                    "summary":  "Ship smoke GitHub PR review â?? workspace policy requires HIL for github.review_pr",
+                    "agentName":  "Analytics GitHub PR Reviewer",
+                    "actionLabel":  "GitHub Â· Pull request review",
+                    "editableKey":  "body",
+                    "editableLabel":  "Message body",
+                    "editableDefault":  "[agentsuite ship] review 20261207T033211Z",
+                    "requestedAction":  {
+                                            "body":  "[agentsuite ship] review 20261207T033211Z",
+                                            "repo":  "nalvis-landing",
+                                            "event":  "COMMENT",
+                                            "owner":  "n1shanthb",
+                                            "pull_number":  15
+                                        }
+                },
+    "decision":  "approved",
+    "editedPayload":  null,
+    "createdAt":  "2026-12-07T03:32:26.767074+00:00",
+    "decidedAt":  "2026-12-07T03:32:26.898317+00:00"
+}

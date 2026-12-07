@@ -1,0 +1,162 @@
+{
+  "started_at": "20261207T033211Z",
+  "goal": "goalship",
+  "steps": [
+    {
+      "ingest": {
+        "id": "ctx-767d95b03484",
+        "workspaceIds": [
+          "ws-analytics"
+        ]
+      }
+    },
+    {
+      "plan_job_types": [
+        "github.create_issue",
+        "github.review_pr",
+        "calendar.create_event",
+        "jira.create_ticket"
+      ]
+    },
+    {
+      "start_run": {
+        "id": "333d3bb8-e4f5-4adb-9cd8-2c9266a68a4c",
+        "temporalWorkflowId": "company-run-333d3bb8-e4f5-4adb-9cd8-2c9266a68a4c"
+      }
+    },
+    {
+      "jobs": [
+        {
+          "id": "ea729467-ade5-4169-8a16-35ccb5a4e526",
+          "jobType": "jira.create_ticket",
+          "status": "succeeded",
+          "evidence": {
+            "refs": {
+              "issue_key": "SCRUM-8",
+              "browse_url": "https://jira.atlassian.com/browse/SCRUM-8",
+              "project_key": "SCRUM"
+            },
+            "jobType": "jira.create_ticket",
+            "job_type": "jira.create_ticket",
+            "collectedAt": "2026-12-07T03:32:34.442080+00:00"
+          }
+        },
+        {
+          "id": "17c6eb89-bf64-4d52-b4c3-5f59a2899dcc",
+          "jobType": "calendar.create_event",
+          "status": "failed",
+          "evidence": null
+        },
+        {
+          "id": "ec017d24-8886-4491-baea-b5567f7ba43c",
+          "jobType": "github.review_pr",
+          "status": "succeeded",
+          "evidence": {
+            "refs": {
+              "repo": "n1shanthb/nalvis-landing",
+              "pr_url": "https://github.com/n1shanthb/nalvis-landing/pull/15#pullrequestreview-6215282574",
+              "review_id": "6215282574",
+              "pull_number": "15"
+            },
+            "jobType": "github.review_pr",
+            "job_type": "github.review_pr",
+            "collectedAt": "2026-12-07T03:32:28.499133+00:00"
+          }
+        },
+        {
+          "id": "5054dcdc-0176-427e-8268-100620209d48",
+          "jobType": "github.create_issue",
+          "status": "succeeded",
+          "evidence": {
+            "refs": {
+              "repo": "n1shanthb/analytics-resume",
+              "issue_url": "https://github.com/n1shanthb/analytics-resume/issues/16",
+              "issue_number": "16"
+            },
+            "jobType": "github.create_issue",
+            "job_type": "github.create_issue",
+            "collectedAt": "2026-12-07T03:32:26.413672+00:00"
+          }
+        }
+      ],
+      "validations": [
+        {
+          "jobType": "github.create_issue",
+          "verdict": "PASS"
+        }
+      ]
+    }
+  ],
+  "dod": {
+    "1_llm_freetext": false,
+    "3_ingest_agents": {
+      "agent_count": 9,
+      "unsupported": [
+        "notion",
+        "slack"
+      ]
+    },
+    "8_cross_system_planned": true,
+    "4_github_two_types": true,
+    "5_jira": true,
+    "6_calendar": false,
+    "6b_calendar_update": false,
+    "7_gmail": false,
+    "8_cross_system": true,
+    "9_last_successful_call": true
+  },
+  "ok": false,
+  "llm": {
+    "configured": true,
+    "key_source": "openrouter",
+    "key_prefix": "sk-or-v1\u2026",
+    "jobs": [],
+    "notes": [
+      "LLM routing failed: Error code: 401 - {'error': {'message': 'User not found.', 'code': 401}}",
+      "Director: refusing to invent example-specific routes without a successful LLM classification or structured plan/signal jobs. Provide plan[] or fix OPENAI_API_KEY / OPENROUTER_API_KEY."
+    ]
+  },
+  "integrations_health": {
+    "ok": false,
+    "integrations": [
+      {
+        "name": "github",
+        "status": "healthy",
+        "lastSuccessfulCallAt": null
+      },
+      {
+        "name": "jira",
+        "status": "healthy",
+        "lastSuccessfulCallAt": null
+      },
+      {
+        "name": "gmail",
+        "status": "degraded",
+        "lastSuccessfulCallAt": null
+      },
+      {
+        "name": "calendar",
+        "status": "healthy",
+        "lastSuccessfulCallAt": null
+      }
+    ]
+  },
+  "integrations_after": [
+    {
+      "name": "github",
+      "lastSuccessfulCallAt": "2026-12-07T03:32:28.503977+00:00"
+    },
+    {
+      "name": "jira",
+      "lastSuccessfulCallAt": "2026-12-07T03:32:34.446323+00:00"
+    },
+    {
+      "name": "gmail",
+      "lastSuccessfulCallAt": null
+    },
+    {
+      "name": "calendar",
+      "lastSuccessfulCallAt": null
+    }
+  ]
+}

@@ -1,0 +1,120 @@
+{
+    "ok":  false,
+    "checked_at":  "2026-12-07T03:30:13.132446+00:00",
+    "integrations":  [
+                         {
+                             "name":  "github",
+                             "displayName":  "GitHub (MCP + App)",
+                             "status":  "healthy",
+                             "credentialsConfigured":  true,
+                             "lastSuccessfulCallAt":  null,
+                             "lastError":  null,
+                             "rateLimitRemaining":  null,
+                             "rateLimitResetAt":  null,
+                             "latencyMsP50":  null,
+                             "checkedAt":  "2026-12-07T03:30:13.132446+00:00",
+                             "transport":  "mcp+app",
+                             "config":  {
+                                            "mcp_enabled":  true,
+                                            "mcp_url":  "https://api.githubcopilot.com/mcp/",
+                                            "mcp_toolsets":  "pull_requests,repos,issues,actions",
+                                            "app_configured":  true,
+                                            "token_resolvable":  true,
+                                            "smoke_owner":  "n1shanthb",
+                                            "smoke_repo":  "analytics-resume",
+                                            "webhook_secret_set":  true
+                                        }
+                         },
+                         {
+                             "name":  "jira",
+                             "displayName":  "Jira (Atlassian MCP)",
+                             "status":  "healthy",
+                             "credentialsConfigured":  true,
+                             "lastSuccessfulCallAt":  null,
+                             "lastError":  null,
+                             "rateLimitRemaining":  null,
+                             "rateLimitResetAt":  null,
+                             "latencyMsP50":  null,
+                             "checkedAt":  "2026-12-07T03:30:13.132446+00:00",
+                             "transport":  "mcp",
+                             "config":  {
+                                            "mcp_enabled":  true,
+                                            "mcp_url":  "https://mcp.atlassian.com/v1/mcp",
+                                            "cloud_id_set":  true,
+                                            "email_set":  true,
+                                            "smoke_project_key":  "SCRUM",
+                                            "webhook_secret_set":  true
+                                        }
+                         },
+                         {
+                             "name":  "gmail",
+                             "displayName":  "Gmail (native OAuth)",
+                             "status":  "degraded",
+                             "credentialsConfigured":  true,
+                             "lastSuccessfulCallAt":  null,
+                             "lastError":  "Gmail refresh token expired or revoked. Re-run scripts/google_oauth_consent.py and update GMAIL_REFRESH_TOKEN.",
+                             "rateLimitRemaining":  null,
+                             "rateLimitResetAt":  null,
+                             "latencyMsP50":  null,
+                             "checkedAt":  "2026-12-07T03:30:13.132446+00:00",
+                             "transport":  "native",
+                             "config":  {
+                                            "enabled":  true,
+                                            "user":  "nalvistech@gmail.com",
+                                            "watch_label_ids":  "INBOX",
+                                            "pubsub_topic_set":  true,
+                                            "client_id_set":  true,
+                                            "refresh_token_set":  true,
+                                            "webhook_secret_set":  false
+                                        }
+                         },
+                         {
+                             "name":  "calendar",
+                             "displayName":  "Calendar (native OAuth)",
+                             "status":  "healthy",
+                             "credentialsConfigured":  true,
+                             "lastSuccessfulCallAt":  null,
+                             "lastError":  null,
+                             "rateLimitRemaining":  null,
+                             "rateLimitResetAt":  null,
+                             "latencyMsP50":  null,
+                             "checkedAt":  "2026-12-07T03:30:13.132446+00:00",
+                             "transport":  "native",
+                             "config":  {
+                                            "enabled":  true,
+                                            "user":  "nalvistech@gmail.com",
+                                            "shares_gmail_oauth":  true,
+                                            "client_id_set":  true,
+                                            "refresh_token_set":  true
+                                        }
+                         }
+                     ],
+    "raw":  {
+                "github":  {
+                               "app_configured":  true,
+                               "token_resolvable":  true,
+                               "mcp_enabled":  true,
+                               "mcp_url":  "https://api.githubcopilot.com/mcp/",
+                               "error":  null
+                           },
+                "jira":  {
+                             "token_configured":  true,
+                             "mcp_enabled":  true,
+                             "mcp_url":  "https://mcp.atlassian.com/v1/mcp",
+                             "cloud_id_set":  true,
+                             "email_set":  true
+                         },
+                "gmail":  {
+                              "configured":  true,
+                              "enabled":  true,
+                              "oauth_error":  "Gmail refresh token expired or revoked. Re-run scripts/google_oauth_consent.py and update GMAIL_REFRESH_TOKEN.",
+                              "user":  "nalvistech@gmail.com"
+                          },
+                "calendar":  {
+                                 "configured":  true,
+                                 "enabled":  true,
+                                 "user":  "nalvistech@gmail.com"
+                             },
+                "checked_at":  "2026-12-07T03:30:13.132446+00:00"
+            }
+}

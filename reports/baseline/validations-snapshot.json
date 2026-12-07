@@ -1,0 +1,137 @@
+[
+    {
+        "id":  "val-a0041cdb0375",
+        "jobId":  "ea729467-ade5-4169-8a16-35ccb5a4e526",
+        "runId":  "333d3bb8-e4f5-4adb-9cd8-2c9266a68a4c",
+        "workspaceId":  "ws-analytics",
+        "agentId":  "agt-jirasyncagent-analytics",
+        "jobType":  "jira.create_ticket",
+        "verdict":  "PASS",
+        "confidence":  0.9,
+        "message":  "Validation PASS",
+        "reasoning":  "required fields present; Jira live re-fetch deferred; contract fields checked",
+        "checks":  [
+                       {
+                           "name":  "evidence_contract",
+                           "detail":  "required fields present",
+                           "passed":  true
+                       },
+                       {
+                           "name":  "evidence_fields",
+                           "detail":  "Jira live re-fetch deferred; contract fields checked",
+                           "passed":  true
+                       }
+                   ],
+        "evidence":  {
+                         "refs":  {
+                                      "issue_key":  "SCRUM-8",
+                                      "browse_url":  "https://jira.atlassian.com/browse/SCRUM-8",
+                                      "project_key":  "SCRUM"
+                                  },
+                         "jobType":  "jira.create_ticket",
+                         "collectedAt":  "2026-12-07T03:32:37.868574+00:00"
+                     },
+        "checkedAt":  "2026-12-07T03:32:37.868574+00:00"
+    },
+    {
+        "id":  "val-3823048f789c",
+        "jobId":  "17c6eb89-bf64-4d52-b4c3-5f59a2899dcc",
+        "runId":  "333d3bb8-e4f5-4adb-9cd8-2c9266a68a4c",
+        "workspaceId":  "ws-analytics",
+        "agentId":  "agt-calendarscheduleragent-analytics",
+        "jobType":  "calendar.create_event",
+        "verdict":  "FAIL",
+        "confidence":  1.0,
+        "message":  "Validation FAIL",
+        "reasoning":  "OAuth token refresh failed: {\n  \"error\": \"invalid_grant\",\n  \"error_description\": \"Bad Request\"\n}",
+        "checks":  [
+                       {
+                           "name":  "execute",
+                           "detail":  "OAuth token refresh failed: {\n  \"error\": \"invalid_grant\",\n  \"error_description\": \"Bad Request\"\n}",
+                           "passed":  false
+                       }
+                   ],
+        "evidence":  {
+                         "refs":  {
+
+                                  },
+                         "jobType":  "calendar.create_event",
+                         "executionError":  "OAuth token refresh failed: {\n  \"error\": \"invalid_grant\",\n  \"error_description\": \"Bad Request\"\n}"
+                     },
+        "checkedAt":  "2026-12-07T03:32:37.769573+00:00"
+    },
+    {
+        "id":  "val-14bae0c5780f",
+        "jobId":  "ec017d24-8886-4491-baea-b5567f7ba43c",
+        "runId":  "333d3bb8-e4f5-4adb-9cd8-2c9266a68a4c",
+        "workspaceId":  "ws-analytics",
+        "agentId":  "agt-githubprrevieweragent-analytics",
+        "jobType":  "github.review_pr",
+        "verdict":  "PASS",
+        "confidence":  0.9,
+        "message":  "Validation PASS",
+        "reasoning":  "required fields present; PR #15 exists; review 6215282574 exists",
+        "checks":  [
+                       {
+                           "name":  "evidence_contract",
+                           "detail":  "required fields present",
+                           "passed":  true
+                       },
+                       {
+                           "name":  "pr_exists",
+                           "detail":  "PR #15 exists",
+                           "passed":  true
+                       },
+                       {
+                           "name":  "review_exists",
+                           "detail":  "review 6215282574 exists",
+                           "passed":  true
+                       }
+                   ],
+        "evidence":  {
+                         "refs":  {
+                                      "repo":  "n1shanthb/nalvis-landing",
+                                      "pr_url":  "https://github.com/n1shanthb/nalvis-landing/pull/15#pullrequestreview-6215282574",
+                                      "review_id":  "6215282574",
+                                      "pull_number":  "15"
+                                  },
+                         "jobType":  "github.review_pr",
+                         "collectedAt":  "2026-12-07T03:32:37.647221+00:00"
+                     },
+        "checkedAt":  "2026-12-07T03:32:37.647221+00:00"
+    },
+    {
+        "id":  "val-d1b8f8947979",
+        "jobId":  "5054dcdc-0176-427e-8268-100620209d48",
+        "runId":  "333d3bb8-e4f5-4adb-9cd8-2c9266a68a4c",
+        "workspaceId":  "ws-analytics",
+        "agentId":  "agt-githubissuemanageragent-analytics",
+        "jobType":  "github.create_issue",
+        "verdict":  "PASS",
+        "confidence":  0.9,
+        "message":  "Validation PASS",
+        "reasoning":  "required fields present; issue #16 exists",
+        "checks":  [
+                       {
+                           "name":  "evidence_contract",
+                           "detail":  "required fields present",
+                           "passed":  true
+                       },
+                       {
+                           "name":  "re_fetch",
+                           "detail":  "issue #16 exists",
+                           "passed":  true
+                       }
+                   ],
+        "evidence":  {
+                         "refs":  {
+                                      "repo":  "n1shanthb/analytics-resume",
+                                      "issue_url":  "https://github.com/n1shanthb/analytics-resume/issues/16",
+                                      "issue_number":  "16"
+                                  },
+                         "jobType":  "github.create_issue",
+                         "collectedAt":  "2026-12-07T03:32:35.409383+00:00"
+                     },
+        "checkedAt":  "2026-12-07T03:32:35.409383+00:00"
+    }
+]
