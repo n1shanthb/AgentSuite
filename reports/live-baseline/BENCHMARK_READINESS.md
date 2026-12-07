@@ -1,6 +1,6 @@
 # Benchmark readiness assessment — `agentsuite-live-baseline-v1.1`
 
-**Exact commit:** `9b88a0dbba109759857b60aa9ccdb52a953d12e3` (`agentsuite-live-baseline-v1.1`)  
+**Exact commit:** resolve `git rev-parse agentsuite-live-baseline-v1.1^{}` (freeze tag on this branch tip)  
 **Preserved prior tag:** `agentsuite-live-baseline-v1` @ `ea0fa3f` (unchanged)  
 **App under test:** `8cc69cd` (`agentsuite-baseline-v1`) — **no application behavior changes**  
 **Nature:** Evidence hardening + portable benchmark packaging only  
