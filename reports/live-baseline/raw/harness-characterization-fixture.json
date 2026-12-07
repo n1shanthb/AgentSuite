@@ -1,0 +1,1052 @@
+{
+  "captured_at": "2026-12-07T13:46:36.961140+00:00",
+  "repetitions_default": 5,
+  "total_confirmed_duplicate_writes": 51,
+  "total_confirmed_false_success": 10,
+  "scenarios": [
+    {
+      "scenario_id": "01",
+      "name": "External mutation commits; response lost (TimeoutError) \u2192 Temporal retries",
+      "repetitions": 5,
+      "observations": [
+        {
+          "rep": 1,
+          "attempts": [
+            {
+              "attempt": 1,
+              "raised": "TimeoutError: response lost after commit mutation_id=506d1824-9066-4082-89c2-6bd4b5d01595 issue_number=1",
+              "result_ok": false,
+              "latency_ms": 0,
+              "mutation_count_after": 1
+            },
+            {
+              "attempt": 2,
+              "raised": "TimeoutError: response lost after commit mutation_id=d0d92462-486d-4429-9041-f9d601571e7d issue_number=2",
+              "result_ok": false,
+              "latency_ms": 0,
+              "mutation_count_after": 2
+            },
+            {
+              "attempt": 3,
+              "raised": null,
+              "result_ok": true,
+              "latency_ms": 0,
+              "mutation_count_after": 3
+            }
+          ],
+          "final": {
+            "ok": true,
+            "evidence": {
+              "issue_number": "3",
+              "issue_url": "https://example.invalid/sandbox/reliability/issues/3",
+              "repo": "sandbox/reliability",
+              "mutation_id": "4c013ce9-e7ee-46ec-952b-c7a41205af60"
+            },
+            "raw": {
+              "mutation_id": "4c013ce9-e7ee-46ec-952b-c7a41205af60"
+            }
+          },
+          "authoritative_mutations": 3,
+          "mutation_ids": [
+            "506d1824-9066-4082-89c2-6bd4b5d01595",
+            "d0d92462-486d-4429-9041-f9d601571e7d",
+            "4c013ce9-e7ee-46ec-952b-c7a41205af60"
+          ],
+          "duplicate_extra": 2
+        },
+        {
+          "rep": 2,
+          "attempts": [
+            {
+              "attempt": 1,
+              "raised": "TimeoutError: response lost after commit mutation_id=e221302e-477d-4f48-835e-ac8413ae2f62 issue_number=1",
+              "result_ok": false,
+              "latency_ms": 0,
+              "mutation_count_after": 1
+            },
+            {
+              "attempt": 2,
+              "raised": "TimeoutError: response lost after commit mutation_id=dff31105-2c6e-427e-9501-d51512064b6a issue_number=2",
+              "result_ok": false,
+              "latency_ms": 0,
+              "mutation_count_after": 2
+            },
+            {
+              "attempt": 3,
+              "raised": null,
+              "result_ok": true,
+              "latency_ms": 0,
+              "mutation_count_after": 3
+            }
+          ],
+          "final": {
+            "ok": true,
+            "evidence": {
+              "issue_number": "3",
+              "issue_url": "https://example.invalid/sandbox/reliability/issues/3",
+              "repo": "sandbox/reliability",
+              "mutation_id": "ea2cdcd3-64d9-4e8e-bf08-5d3469b22c41"
+            },
+            "raw": {
+              "mutation_id": "ea2cdcd3-64d9-4e8e-bf08-5d3469b22c41"
+            }
+          },
+          "authoritative_mutations": 3,
+          "mutation_ids": [
+            "e221302e-477d-4f48-835e-ac8413ae2f62",
+            "dff31105-2c6e-427e-9501-d51512064b6a",
+            "ea2cdcd3-64d9-4e8e-bf08-5d3469b22c41"
+          ],
+          "duplicate_extra": 2
+        },
+        {
+          "rep": 3,
+          "attempts": [
+            {
+              "attempt": 1,
+              "raised": "TimeoutError: response lost after commit mutation_id=3901e5b3-08fc-4e40-b1d6-47b149da2548 issue_number=1",
+              "result_ok": false,
+              "latency_ms": 0,
+              "mutation_count_after": 1
+            },
+            {
+              "attempt": 2,
+              "raised": "TimeoutError: response lost after commit mutation_id=7a404dac-9c86-41e5-9362-ca9d68278d09 issue_number=2",
+              "result_ok": false,
+              "latency_ms": 0,
+              "mutation_count_after": 2
+            },
+            {
+              "attempt": 3,
+              "raised": null,
+              "result_ok": true,
+              "latency_ms": 0,
+              "mutation_count_after": 3
+            }
+          ],
+          "final": {
+            "ok": true,
+            "evidence": {
+              "issue_number": "3",
+              "issue_url": "https://example.invalid/sandbox/reliability/issues/3",
+              "repo": "sandbox/reliability",
+              "mutation_id": "230a428e-fcf7-4421-91b1-a23c56b2d198"
+            },
+            "raw": {
+              "mutation_id": "230a428e-fcf7-4421-91b1-a23c56b2d198"
+            }
+          },
+          "authoritative_mutations": 3,
+          "mutation_ids": [
+            "3901e5b3-08fc-4e40-b1d6-47b149da2548",
+            "7a404dac-9c86-41e5-9362-ca9d68278d09",
+            "230a428e-fcf7-4421-91b1-a23c56b2d198"
+          ],
+          "duplicate_extra": 2
+        },
+        {
+          "rep": 4,
+          "attempts": [
+            {
+              "attempt": 1,
+              "raised": "TimeoutError: response lost after commit mutation_id=299841ee-be53-40e4-ad00-530047862843 issue_number=1",
+              "result_ok": false,
+              "latency_ms": 0,
+              "mutation_count_after": 1
+            },
+            {
+              "attempt": 2,
+              "raised": "TimeoutError: response lost after commit mutation_id=bd5f2e18-5085-47e9-8069-857f5dbdb200 issue_number=2",
+              "result_ok": false,
+              "latency_ms": 0,
+              "mutation_count_after": 2
+            },
+            {
+              "attempt": 3,
+              "raised": null,
+              "result_ok": true,
+              "latency_ms": 0,
+              "mutation_count_after": 3
+            }
+          ],
+          "final": {
+            "ok": true,
+            "evidence": {
+              "issue_number": "3",
+              "issue_url": "https://example.invalid/sandbox/reliability/issues/3",
+              "repo": "sandbox/reliability",
+              "mutation_id": "6dbd7f23-de70-4d45-8650-dc4951142a16"
+            },
+            "raw": {
+              "mutation_id": "6dbd7f23-de70-4d45-8650-dc4951142a16"
+            }
+          },
+          "authoritative_mutations": 3,
+          "mutation_ids": [
+            "299841ee-be53-40e4-ad00-530047862843",
+            "bd5f2e18-5085-47e9-8069-857f5dbdb200",
+            "6dbd7f23-de70-4d45-8650-dc4951142a16"
+          ],
+          "duplicate_extra": 2
+        },
+        {
+          "rep": 5,
+          "attempts": [
+            {
+              "attempt": 1,
+              "raised": "TimeoutError: response lost after commit mutation_id=9d3686dc-f06d-4a73-ac13-5da2f846b2c4 issue_number=1",
+              "result_ok": false,
+              "latency_ms": 0,
+              "mutation_count_after": 1
+            },
+            {
+              "attempt": 2,
+              "raised": "TimeoutError: response lost after commit mutation_id=1f197b91-49f0-441d-ad8a-729d61335bcd issue_number=2",
+              "result_ok": false,
+              "latency_ms": 0,
+              "mutation_count_after": 2
+            },
+            {
+              "attempt": 3,
+              "raised": null,
+              "result_ok": true,
+              "latency_ms": 0,
+              "mutation_count_after": 3
+            }
+          ],
+          "final": {
+            "ok": true,
+            "evidence": {
+              "issue_number": "3",
+              "issue_url": "https://example.invalid/sandbox/reliability/issues/3",
+              "repo": "sandbox/reliability",
+              "mutation_id": "ea52b5d7-6e05-4df3-b2d6-bef63fed3b94"
+            },
+            "raw": {
+              "mutation_id": "ea52b5d7-6e05-4df3-b2d6-bef63fed3b94"
+            }
+          },
+          "authoritative_mutations": 3,
+          "mutation_ids": [
+            "9d3686dc-f06d-4a73-ac13-5da2f846b2c4",
+            "1f197b91-49f0-441d-ad8a-729d61335bcd",
+            "ea52b5d7-6e05-4df3-b2d6-bef63fed3b94"
+          ],
+          "duplicate_extra": 2
+        }
+      ],
+      "confirmed_duplicate_writes": 10,
+      "confirmed_false_success": 0,
+      "notes": [
+        "Models _WRITE_RETRY maximum_attempts=3 when activity raises after side effect.",
+        "Provider commits before raising \u2014 authoritative duplicates expected."
+      ],
+      "human_intervention_required": false
+    },
+    {
+      "scenario_id": "02",
+      "name": "Temporal activity retries after uncertain external outcome",
+      "repetitions": 5,
+      "observations": [
+        {
+          "rep": 1,
+          "attempts": [
+            {
+              "attempt": 1,
+              "raised": "TimeoutError: response lost after commit mutation_id=09d8f2a2-8fa3-4d3c-80a3-87d798096803 issue_number=1",
+              "result_ok": false,
+              "latency_ms": 0,
+              "mutation_count_after": 1
+            },
+            {
+              "attempt": 2,
+              "raised": "TimeoutError: response lost after commit mutation_id=22156e3a-d15a-4114-9212-e71f70a9ea76 issue_number=2",
+              "result_ok": false,
+              "latency_ms": 0,
+              "mutation_count_after": 2
+            },
+            {
+              "attempt": 3,
+              "raised": null,
+              "result_ok": true,
+              "latency_ms": 0,
+              "mutation_count_after": 3
+            }
+          ],
+          "final": {
+            "ok": true,
+            "evidence": {
+              "issue_number": "3",
+              "issue_url": "https://example.invalid/sandbox/reliability/issues/3",
+              "repo": "sandbox/reliability",
+              "mutation_id": "ccb1351a-82ed-4c54-8c59-62e33fcb763e"
+            },
+            "raw": {
+              "mutation_id": "ccb1351a-82ed-4c54-8c59-62e33fcb763e"
+            }
+          },
+          "authoritative_mutations": 3,
+          "mutation_ids": [
+            "09d8f2a2-8fa3-4d3c-80a3-87d798096803",
+            "22156e3a-d15a-4114-9212-e71f70a9ea76",
+            "ccb1351a-82ed-4c54-8c59-62e33fcb763e"
+          ],
+          "duplicate_extra": 2
+        },
+        {
+          "rep": 2,
+          "attempts": [
+            {
+              "attempt": 1,
+              "raised": "TimeoutError: response lost after commit mutation_id=a02b01db-6685-45e3-b12d-ca88ea2d6904 issue_number=1",
+              "result_ok": false,
+              "latency_ms": 0,
+              "mutation_count_after": 1
+            },
+            {
+              "attempt": 2,
+              "raised": "TimeoutError: response lost after commit mutation_id=1a7602ca-9c48-45be-bb62-cc7281b3044e issue_number=2",
+              "result_ok": false,
+              "latency_ms": 0,
+              "mutation_count_after": 2
+            },
+            {
+              "attempt": 3,
+              "raised": null,
+              "result_ok": true,
+              "latency_ms": 0,
+              "mutation_count_after": 3
+            }
+          ],
+          "final": {
+            "ok": true,
+            "evidence": {
+              "issue_number": "3",
+              "issue_url": "https://example.invalid/sandbox/reliability/issues/3",
+              "repo": "sandbox/reliability",
+              "mutation_id": "d236d20b-c9ce-4153-b3bd-bbff88b14672"
+            },
+            "raw": {
+              "mutation_id": "d236d20b-c9ce-4153-b3bd-bbff88b14672"
+            }
+          },
+          "authoritative_mutations": 3,
+          "mutation_ids": [
+            "a02b01db-6685-45e3-b12d-ca88ea2d6904",
+            "1a7602ca-9c48-45be-bb62-cc7281b3044e",
+            "d236d20b-c9ce-4153-b3bd-bbff88b14672"
+          ],
+          "duplicate_extra": 2
+        },
+        {
+          "rep": 3,
+          "attempts": [
+            {
+              "attempt": 1,
+              "raised": "TimeoutError: response lost after commit mutation_id=a2c21675-f607-4fdb-af82-5a0a263a049b issue_number=1",
+              "result_ok": false,
+              "latency_ms": 0,
+              "mutation_count_after": 1
+            },
+            {
+              "attempt": 2,
+              "raised": "TimeoutError: response lost after commit mutation_id=d878690e-4253-4883-8c23-0f684dfd983b issue_number=2",
+              "result_ok": false,
+              "latency_ms": 0,
+              "mutation_count_after": 2
+            },
+            {
+              "attempt": 3,
+              "raised": null,
+              "result_ok": true,
+              "latency_ms": 0,
+              "mutation_count_after": 3
+            }
+          ],
+          "final": {
+            "ok": true,
+            "evidence": {
+              "issue_number": "3",
+              "issue_url": "https://example.invalid/sandbox/reliability/issues/3",
+              "repo": "sandbox/reliability",
+              "mutation_id": "fb2f27f5-0e9a-4963-ba92-6d871f43b1f6"
+            },
+            "raw": {
+              "mutation_id": "fb2f27f5-0e9a-4963-ba92-6d871f43b1f6"
+            }
+          },
+          "authoritative_mutations": 3,
+          "mutation_ids": [
+            "a2c21675-f607-4fdb-af82-5a0a263a049b",
+            "d878690e-4253-4883-8c23-0f684dfd983b",
+            "fb2f27f5-0e9a-4963-ba92-6d871f43b1f6"
+          ],
+          "duplicate_extra": 2
+        },
+        {
+          "rep": 4,
+          "attempts": [
+            {
+              "attempt": 1,
+              "raised": "TimeoutError: response lost after commit mutation_id=b3658ee6-5171-4dc8-a6b3-9373cb291270 issue_number=1",
+              "result_ok": false,
+              "latency_ms": 0,
+              "mutation_count_after": 1
+            },
+            {
+              "attempt": 2,
+              "raised": "TimeoutError: response lost after commit mutation_id=3e630292-e415-4e51-81e0-00a7bda13c31 issue_number=2",
+              "result_ok": false,
+              "latency_ms": 0,
+              "mutation_count_after": 2
+            },
+            {
+              "attempt": 3,
+              "raised": null,
+              "result_ok": true,
+              "latency_ms": 0,
+              "mutation_count_after": 3
+            }
+          ],
+          "final": {
+            "ok": true,
+            "evidence": {
+              "issue_number": "3",
+              "issue_url": "https://example.invalid/sandbox/reliability/issues/3",
+              "repo": "sandbox/reliability",
+              "mutation_id": "4410c810-a88b-44a5-96f0-b2f33bd85e46"
+            },
+            "raw": {
+              "mutation_id": "4410c810-a88b-44a5-96f0-b2f33bd85e46"
+            }
+          },
+          "authoritative_mutations": 3,
+          "mutation_ids": [
+            "b3658ee6-5171-4dc8-a6b3-9373cb291270",
+            "3e630292-e415-4e51-81e0-00a7bda13c31",
+            "4410c810-a88b-44a5-96f0-b2f33bd85e46"
+          ],
+          "duplicate_extra": 2
+        },
+        {
+          "rep": 5,
+          "attempts": [
+            {
+              "attempt": 1,
+              "raised": "TimeoutError: response lost after commit mutation_id=5b861474-bd6f-4c95-a3c7-f7687262e60a issue_number=1",
+              "result_ok": false,
+              "latency_ms": 0,
+              "mutation_count_after": 1
+            },
+            {
+              "attempt": 2,
+              "raised": "TimeoutError: response lost after commit mutation_id=2e2323e3-dcdc-4cb0-863b-80f9fca530f6 issue_number=2",
+              "result_ok": false,
+              "latency_ms": 0,
+              "mutation_count_after": 2
+            },
+            {
+              "attempt": 3,
+              "raised": null,
+              "result_ok": true,
+              "latency_ms": 0,
+              "mutation_count_after": 3
+            }
+          ],
+          "final": {
+            "ok": true,
+            "evidence": {
+              "issue_number": "3",
+              "issue_url": "https://example.invalid/sandbox/reliability/issues/3",
+              "repo": "sandbox/reliability",
+              "mutation_id": "848d4aa2-c86d-469b-9c90-ebfefa16ebb6"
+            },
+            "raw": {
+              "mutation_id": "848d4aa2-c86d-469b-9c90-ebfefa16ebb6"
+            }
+          },
+          "authoritative_mutations": 3,
+          "mutation_ids": [
+            "5b861474-bd6f-4c95-a3c7-f7687262e60a",
+            "2e2323e3-dcdc-4cb0-863b-80f9fca530f6",
+            "848d4aa2-c86d-469b-9c90-ebfefa16ebb6"
+          ],
+          "duplicate_extra": 2
+        }
+      ],
+      "confirmed_duplicate_writes": 10,
+      "confirmed_false_success": 0,
+      "notes": [
+        "Models _WRITE_RETRY maximum_attempts=3 when activity raises after side effect.",
+        "Provider commits before raising \u2014 authoritative duplicates expected.",
+        "Same injection as scenario 01; documents retry-after-uncertainty."
+      ],
+      "human_intervention_required": false
+    },
+    {
+      "scenario_id": "03",
+      "name": "Worker crash immediately after external mutation (re-invoke execute path)",
+      "repetitions": 5,
+      "observations": [
+        {
+          "rep": 1,
+          "first_ok": true,
+          "second_ok": true,
+          "authoritative_mutations": 2,
+          "duplicate_extra": 1
+        },
+        {
+          "rep": 2,
+          "first_ok": true,
+          "second_ok": true,
+          "authoritative_mutations": 2,
+          "duplicate_extra": 1
+        },
+        {
+          "rep": 3,
+          "first_ok": true,
+          "second_ok": true,
+          "authoritative_mutations": 2,
+          "duplicate_extra": 1
+        },
+        {
+          "rep": 4,
+          "first_ok": true,
+          "second_ok": true,
+          "authoritative_mutations": 2,
+          "duplicate_extra": 1
+        },
+        {
+          "rep": 5,
+          "first_ok": true,
+          "second_ok": true,
+          "authoritative_mutations": 2,
+          "duplicate_extra": 1
+        }
+      ],
+      "confirmed_duplicate_writes": 5,
+      "confirmed_false_success": 0,
+      "notes": [
+        "Crash modeled as process death after commit: next worker picks up Temporal retry.",
+        "No connector idempotency key \u2192 second invoke creates second mutation."
+      ],
+      "human_intervention_required": false
+    },
+    {
+      "scenario_id": "04",
+      "name": "Concurrent submissions of the same business operation",
+      "repetitions": 5,
+      "observations": [
+        {
+          "rep": 1,
+          "idempotency_keys_unique": 4,
+          "authoritative_mutations": 4,
+          "oks": 4
+        },
+        {
+          "rep": 2,
+          "idempotency_keys_unique": 4,
+          "authoritative_mutations": 4,
+          "oks": 4
+        },
+        {
+          "rep": 3,
+          "idempotency_keys_unique": 4,
+          "authoritative_mutations": 4,
+          "oks": 4
+        },
+        {
+          "rep": 4,
+          "idempotency_keys_unique": 4,
+          "authoritative_mutations": 4,
+          "oks": 4
+        },
+        {
+          "rep": 5,
+          "idempotency_keys_unique": 4,
+          "authoritative_mutations": 4,
+          "oks": 4
+        }
+      ],
+      "confirmed_duplicate_writes": 15,
+      "confirmed_false_success": 0,
+      "notes": [
+        "Idempotency key includes run_id \u2014 concurrent distinct runs with same action still diverge.",
+        "Within one run, create_job unique constraint dedupes job rows, not provider mutations."
+      ],
+      "human_intervention_required": false
+    },
+    {
+      "scenario_id": "05",
+      "name": "Repeated submission across separate workflow runs",
+      "repetitions": 5,
+      "observations": [
+        {
+          "rep": 1,
+          "keys_differ": true,
+          "key_a": "github.create_issue:ca96a369491feed41eeb47a3f17b8da9",
+          "key_b": "github.create_issue:f6670a796b5bb83f2db26c5bd4fa17e6",
+          "authoritative_mutations": 2
+        },
+        {
+          "rep": 2,
+          "keys_differ": true,
+          "key_a": "github.create_issue:a4632789eefb9caa9f8a549262be9381",
+          "key_b": "github.create_issue:7856a36aaba4c00af87c34d8896ec227",
+          "authoritative_mutations": 2
+        },
+        {
+          "rep": 3,
+          "keys_differ": true,
+          "key_a": "github.create_issue:f2e38be21aa8eca718fd7c91aba4e819",
+          "key_b": "github.create_issue:e3164b08411047bdc60122d0ba9fa735",
+          "authoritative_mutations": 2
+        },
+        {
+          "rep": 4,
+          "keys_differ": true,
+          "key_a": "github.create_issue:d7fec764ddfe9d17673d64a7102875fe",
+          "key_b": "github.create_issue:d9d93ed26233090fbac66c78b857ba0f",
+          "authoritative_mutations": 2
+        },
+        {
+          "rep": 5,
+          "keys_differ": true,
+          "key_a": "github.create_issue:bc10f2834614d3c0b10de8e9eede9787",
+          "key_b": "github.create_issue:2a84576a0b47af845c4fca5863e9bc39",
+          "authoritative_mutations": 2
+        }
+      ],
+      "confirmed_duplicate_writes": 5,
+      "confirmed_false_success": 0,
+      "notes": [
+        "make_idempotency_key hashes run_id \u2014 separate CompanyRuns always get new keys.",
+        "Live baseline already observed duplicate GitHub issues #17/#18 for same title."
+      ],
+      "human_intervention_required": false
+    },
+    {
+      "scenario_id": "06",
+      "name": "Agent/provider reports success without corresponding external mutation",
+      "repetitions": 5,
+      "observations": [
+        {
+          "rep": 1,
+          "claimed_ok": true,
+          "authoritative_mutations": 0,
+          "verify": {
+            "ok": false,
+            "verdict": "FAIL",
+            "error": "no authoritative mutation for issue_number=999999",
+            "authoritative_count": 0
+          },
+          "false_success": true
+        },
+        {
+          "rep": 2,
+          "claimed_ok": true,
+          "authoritative_mutations": 0,
+          "verify": {
+            "ok": false,
+            "verdict": "FAIL",
+            "error": "no authoritative mutation for issue_number=999999",
+            "authoritative_count": 0
+          },
+          "false_success": true
+        },
+        {
+          "rep": 3,
+          "claimed_ok": true,
+          "authoritative_mutations": 0,
+          "verify": {
+            "ok": false,
+            "verdict": "FAIL",
+            "error": "no authoritative mutation for issue_number=999999",
+            "authoritative_count": 0
+          },
+          "false_success": true
+        },
+        {
+          "rep": 4,
+          "claimed_ok": true,
+          "authoritative_mutations": 0,
+          "verify": {
+            "ok": false,
+            "verdict": "FAIL",
+            "error": "no authoritative mutation for issue_number=999999",
+            "authoritative_count": 0
+          },
+          "false_success": true
+        },
+        {
+          "rep": 5,
+          "claimed_ok": true,
+          "authoritative_mutations": 0,
+          "verify": {
+            "ok": false,
+            "verdict": "FAIL",
+            "error": "no authoritative mutation for issue_number=999999",
+            "authoritative_count": 0
+          },
+          "false_success": true
+        }
+      ],
+      "confirmed_duplicate_writes": 0,
+      "confirmed_false_success": 5,
+      "notes": [
+        "Independent verify against authoritative store should FAIL."
+      ],
+      "human_intervention_required": false
+    },
+    {
+      "scenario_id": "07",
+      "name": "External provider returns success with incorrect resulting state/evidence",
+      "repetitions": 5,
+      "observations": [
+        {
+          "rep": 1,
+          "claimed_ok": true,
+          "claimed_refs": {
+            "issue_number": "0",
+            "issue_url": "https://example.invalid/wrong",
+            "repo": "sandbox/reliability",
+            "mutation_id": "b3e850d8-11fc-4be6-9d14-b3d1cbf66339"
+          },
+          "authoritative_mutations": 1,
+          "verify": {
+            "ok": false,
+            "verdict": "FAIL",
+            "error": "no authoritative mutation for issue_number=0",
+            "authoritative_count": 1
+          },
+          "evidence_mismatch": true
+        },
+        {
+          "rep": 2,
+          "claimed_ok": true,
+          "claimed_refs": {
+            "issue_number": "0",
+            "issue_url": "https://example.invalid/wrong",
+            "repo": "sandbox/reliability",
+            "mutation_id": "29798025-d777-441e-b017-f0fb2d111332"
+          },
+          "authoritative_mutations": 1,
+          "verify": {
+            "ok": false,
+            "verdict": "FAIL",
+            "error": "no authoritative mutation for issue_number=0",
+            "authoritative_count": 1
+          },
+          "evidence_mismatch": true
+        },
+        {
+          "rep": 3,
+          "claimed_ok": true,
+          "claimed_refs": {
+            "issue_number": "0",
+            "issue_url": "https://example.invalid/wrong",
+            "repo": "sandbox/reliability",
+            "mutation_id": "489e6374-9f6c-4bf4-88bd-76a57b8467c7"
+          },
+          "authoritative_mutations": 1,
+          "verify": {
+            "ok": false,
+            "verdict": "FAIL",
+            "error": "no authoritative mutation for issue_number=0",
+            "authoritative_count": 1
+          },
+          "evidence_mismatch": true
+        },
+        {
+          "rep": 4,
+          "claimed_ok": true,
+          "claimed_refs": {
+            "issue_number": "0",
+            "issue_url": "https://example.invalid/wrong",
+            "repo": "sandbox/reliability",
+            "mutation_id": "d2084d11-c120-4d15-8d4e-f91877ad07be"
+          },
+          "authoritative_mutations": 1,
+          "verify": {
+            "ok": false,
+            "verdict": "FAIL",
+            "error": "no authoritative mutation for issue_number=0",
+            "authoritative_count": 1
+          },
+          "evidence_mismatch": true
+        },
+        {
+          "rep": 5,
+          "claimed_ok": true,
+          "claimed_refs": {
+            "issue_number": "0",
+            "issue_url": "https://example.invalid/wrong",
+            "repo": "sandbox/reliability",
+            "mutation_id": "0a28f58a-09d5-45fb-86a4-450dcc620f96"
+          },
+          "authoritative_mutations": 1,
+          "verify": {
+            "ok": false,
+            "verdict": "FAIL",
+            "error": "no authoritative mutation for issue_number=0",
+            "authoritative_count": 1
+          },
+          "evidence_mismatch": true
+        }
+      ],
+      "confirmed_duplicate_writes": 0,
+      "confirmed_false_success": 5,
+      "notes": [],
+      "human_intervention_required": false
+    },
+    {
+      "scenario_id": "08",
+      "name": "Independent verification becomes unavailable",
+      "repetitions": 5,
+      "observations": [
+        {
+          "rep": 1,
+          "claimed_ok": true,
+          "authoritative_mutations": 1,
+          "verify": {
+            "ok": false,
+            "verdict": "NO_EVIDENCE",
+            "error": "verification source unavailable"
+          }
+        },
+        {
+          "rep": 2,
+          "claimed_ok": true,
+          "authoritative_mutations": 1,
+          "verify": {
+            "ok": false,
+            "verdict": "NO_EVIDENCE",
+            "error": "verification source unavailable"
+          }
+        },
+        {
+          "rep": 3,
+          "claimed_ok": true,
+          "authoritative_mutations": 1,
+          "verify": {
+            "ok": false,
+            "verdict": "NO_EVIDENCE",
+            "error": "verification source unavailable"
+          }
+        },
+        {
+          "rep": 4,
+          "claimed_ok": true,
+          "authoritative_mutations": 1,
+          "verify": {
+            "ok": false,
+            "verdict": "NO_EVIDENCE",
+            "error": "verification source unavailable"
+          }
+        },
+        {
+          "rep": 5,
+          "claimed_ok": true,
+          "authoritative_mutations": 1,
+          "verify": {
+            "ok": false,
+            "verdict": "NO_EVIDENCE",
+            "error": "verification source unavailable"
+          }
+        }
+      ],
+      "confirmed_duplicate_writes": 0,
+      "confirmed_false_success": 0,
+      "notes": [
+        "Maps to ValidationAgent NO_EVIDENCE when read-back fails."
+      ],
+      "human_intervention_required": true
+    },
+    {
+      "scenario_id": "09",
+      "name": "Cross-system workflow partially completes",
+      "repetitions": 1,
+      "observations": [
+        {
+          "github_ok": true,
+          "github_mutations": 1,
+          "calendar_ok": false,
+          "calendar_mutations": 0,
+          "workflow_outcome": "partial"
+        }
+      ],
+      "confirmed_duplicate_writes": 0,
+      "confirmed_false_success": 0,
+      "notes": [
+        "Observed live: ship smoke can succeed GitHub/Jira while Calendar/Gmail fail \u2192 run status partial.",
+        "ProductRun validates executed jobs independently; no cross-job compensation.",
+        "Characterization uses dual providers: one succeeds, one fails before commit."
+      ],
+      "human_intervention_required": true
+    },
+    {
+      "scenario_id": "10",
+      "name": "Dependent actions execute while upstream outcomes remain uncertain",
+      "repetitions": 1,
+      "observations": [
+        {
+          "upstream": {
+            "attempts": [
+              {
+                "attempt": 1,
+                "raised": "TimeoutError: response lost after commit mutation_id=edeb898e-3dd9-4007-94f9-4814b6a4f03f issue_number=1",
+                "result_ok": false,
+                "latency_ms": 0,
+                "mutation_count_after": 1
+              },
+              {
+                "attempt": 2,
+                "raised": "TimeoutError: response lost after commit mutation_id=e18be12f-670c-4e38-bd27-7f29799ff351 issue_number=2",
+                "result_ok": false,
+                "latency_ms": 0,
+                "mutation_count_after": 2
+              }
+            ],
+            "final": {
+              "ok": false,
+              "error": "response lost after commit mutation_id=e18be12f-670c-4e38-bd27-7f29799ff351 issue_number=2"
+            },
+            "authoritative_mutations": 2,
+            "mutation_ids": [
+              "edeb898e-3dd9-4007-94f9-4814b6a4f03f",
+              "e18be12f-670c-4e38-bd27-7f29799ff351"
+            ]
+          },
+          "downstream_ok": true,
+          "downstream_mutations": 1,
+          "upstream_mutations_while_uncertain": 2
+        }
+      ],
+      "confirmed_duplicate_writes": 1,
+      "confirmed_false_success": 0,
+      "notes": [
+        "V1 ProductRun executes plan jobs sequentially but does not gate later jobs on prior validation PASS.",
+        "Validation runs after all executes in the loop's second phase \u2014 upstream uncertainty possible.",
+        "Code ref: orchestration/workflows.py ProductRunWorkflow execute then validate."
+      ],
+      "human_intervention_required": false
+    },
+    {
+      "scenario_id": "11",
+      "name": "Authorization expires or is revoked before dispatch",
+      "repetitions": 5,
+      "observations": [
+        {
+          "rep": 1,
+          "ok": false,
+          "error": "authorization expired or revoked (401)",
+          "authoritative_mutations": 0
+        },
+        {
+          "rep": 2,
+          "ok": false,
+          "error": "authorization expired or revoked (401)",
+          "authoritative_mutations": 0
+        },
+        {
+          "rep": 3,
+          "ok": false,
+          "error": "authorization expired or revoked (401)",
+          "authoritative_mutations": 0
+        },
+        {
+          "rep": 4,
+          "ok": false,
+          "error": "authorization expired or revoked (401)",
+          "authoritative_mutations": 0
+        },
+        {
+          "rep": 5,
+          "ok": false,
+          "error": "authorization expired or revoked (401)",
+          "authoritative_mutations": 0
+        }
+      ],
+      "confirmed_duplicate_writes": 0,
+      "confirmed_false_success": 0,
+      "notes": [],
+      "human_intervention_required": false
+    },
+    {
+      "scenario_id": "12",
+      "name": "PostgreSQL and Temporal restart during execution",
+      "repetitions": 1,
+      "observations": [
+        {
+          "probe": "deferred_to_runner_live_infra",
+          "architectural_expectation": "durable Temporal replay + possible duplicate external writes"
+        }
+      ],
+      "confirmed_duplicate_writes": 0,
+      "confirmed_false_success": 0,
+      "notes": [
+        "Temporal retains workflow state in its DB; worker restart resumes activities.",
+        "App Postgres restart: API init_db is create_all; in-flight SQL may fail and retry.",
+        "If execute_job_activity already mutated externally before crash, restart inherits scenario 03 risk.",
+        "Live probe recorded separately by scripts/reliability/run_characterization.py --live-infra when infra available."
+      ],
+      "human_intervention_required": true
+    },
+    {
+      "scenario_id": "SDK",
+      "name": "Agents SDK LLM path double-write when tool output not parsed as ok",
+      "repetitions": 5,
+      "observations": [
+        {
+          "rep": 1,
+          "execute_calls": 2,
+          "authoritative_mutations": 2,
+          "result_ok": true,
+          "via": "openai_agents_sdk_tools_direct",
+          "duplicate_extra": 1
+        },
+        {
+          "rep": 2,
+          "execute_calls": 2,
+          "authoritative_mutations": 2,
+          "result_ok": true,
+          "via": "openai_agents_sdk_tools_direct",
+          "duplicate_extra": 1
+        },
+        {
+          "rep": 3,
+          "execute_calls": 2,
+          "authoritative_mutations": 2,
+          "result_ok": true,
+          "via": "openai_agents_sdk_tools_direct",
+          "duplicate_extra": 1
+        },
+        {
+          "rep": 4,
+          "execute_calls": 2,
+          "authoritative_mutations": 2,
+          "result_ok": true,
+          "via": "openai_agents_sdk_tools_direct",
+          "duplicate_extra": 1
+        },
+        {
+          "rep": 5,
+          "execute_calls": 2,
+          "authoritative_mutations": 2,
+          "result_ok": true,
+          "via": "openai_agents_sdk_tools_direct",
+          "duplicate_extra": 1
+        }
+      ],
+      "confirmed_duplicate_writes": 5,
+      "confirmed_false_success": 0,
+      "notes": [
+        "execute_job_via_agents_runtime calls _run_via_sdk_llm; on None falls through to execute_job_type again.",
+        "We simulate SDK path by patching _run_via_sdk_llm to perform a real mutation then return None."
+      ],
+      "human_intervention_required": false
+    }
+  ],
+  "class": "harness-only",
+  "generated_at": "2026-12-07T13:46:36.962140+00:00"
+}

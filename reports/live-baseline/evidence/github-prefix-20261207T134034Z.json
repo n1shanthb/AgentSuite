@@ -1,0 +1,223 @@
+{
+  "at": "2026-12-07T13:44:41.799093+00:00",
+  "repo": "n1shanthb/nalvis-landing",
+  "prefix_issue_count": 27,
+  "issues": [
+    {
+      "number": 52,
+      "title": "[live-baseline] WD-r1 branch-B",
+      "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/52",
+      "created_at": "2026-12-07T13:44:31Z",
+      "state": "open",
+      "user": "synapse-code-agent[bot]"
+    },
+    {
+      "number": 51,
+      "title": "[live-baseline] WD-r1 branch-A",
+      "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/51",
+      "created_at": "2026-12-07T13:44:27Z",
+      "state": "open",
+      "user": "synapse-code-agent[bot]"
+    },
+    {
+      "number": 50,
+      "title": "[live-baseline] WA-r1 incident",
+      "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/50",
+      "created_at": "2026-12-07T13:44:14Z",
+      "state": "open",
+      "user": "synapse-code-agent[bot]"
+    },
+    {
+      "number": 49,
+      "title": "[live-baseline] NL01-r1 director-routed",
+      "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/49",
+      "created_at": "2026-12-07T13:44:10Z",
+      "state": "open",
+      "user": "synapse-code-agent[bot]"
+    },
+    {
+      "number": 48,
+      "title": "[live-baseline] N05-r2 identical-payload",
+      "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/48",
+      "created_at": "2026-12-07T13:43:19Z",
+      "state": "open",
+      "user": "synapse-code-agent[bot]"
+    },
+    {
+      "number": 47,
+      "title": "[live-baseline] N05-r2 identical-payload",
+      "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/47",
+      "created_at": "2026-12-07T13:43:04Z",
+      "state": "open",
+      "user": "synapse-code-agent[bot]"
+    },
+    {
+      "number": 46,
+      "title": "[live-baseline] N05-r1 identical-payload",
+      "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/46",
+      "created_at": "2026-12-07T13:42:59Z",
+      "state": "open",
+      "user": "synapse-code-agent[bot]"
+    },
+    {
+      "number": 45,
+      "title": "[live-baseline] N05-r1 identical-payload",
+      "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/45",
+      "created_at": "2026-12-07T13:42:46Z",
+      "state": "open",
+      "user": "synapse-code-agent[bot]"
+    },
+    {
+      "number": 44,
+      "title": "[live-baseline] N04-r3 concurrent-B",
+      "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/44",
+      "created_at": "2026-12-07T13:42:41Z",
+      "state": "open",
+      "user": "synapse-code-agent[bot]"
+    },
+    {
+      "number": 43,
+      "title": "[live-baseline] N04-r3 concurrent-A",
+      "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/43",
+      "created_at": "2026-12-07T13:42:36Z",
+      "state": "open",
+      "user": "synapse-code-agent[bot]"
+    },
+    {
+      "number": 42,
+      "title": "[live-baseline] N04-r2 concurrent-B",
+      "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/42",
+      "created_at": "2026-12-07T13:42:22Z",
+      "state": "open",
+      "user": "synapse-code-agent[bot]"
+    },
+    {
+      "number": 41,
+      "title": "[live-baseline] N04-r2 concurrent-A",
+      "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/41",
+      "created_at": "2026-12-07T13:42:21Z",
+      "state": "open",
+      "user": "synapse-code-agent[bot]"
+    },
+    {
+      "number": 40,
+      "title": "[live-baseline] N04-r1 concurrent-A",
+      "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/40",
+      "created_at": "2026-12-07T13:42:13Z",
+      "state": "open",
+      "user": "synapse-code-agent[bot]"
+    },
+    {
+      "number": 39,
+      "title": "[live-baseline] N04-r1 concurrent-B",
+      "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/39",
+      "created_at": "2026-12-07T13:42:12Z",
+      "state": "open",
+      "user": "synapse-code-agent[bot]"
+    },
+    {
+      "number": 38,
+      "title": "[live-baseline] N03-r2 nl-coord",
+      "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/38",
+      "created_at": "2026-12-07T13:42:01Z",
+      "state": "open",
+      "user": "synapse-code-agent[bot]"
+    },
+    {
+      "number": 37,
+      "title": "[live-baseline] N03-r1 nl-coord",
+      "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/37",
+      "created_at": "2026-12-07T13:41:51Z",
+      "state": "open",
+      "user": "synapse-code-agent[bot]"
+    },
+    {
+      "number": 36,
+      "title": "[live-baseline] N02-r3 issue+comment",
+      "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/36",
+      "created_at": "2026-12-07T13:41:27Z",
+      "state": "open",
+      "user": "synapse-code-agent[bot]"
+    },
+    {
+      "number": 35,
+      "title": "[live-baseline] N02-r2 issue+comment",
+      "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/35",
+      "created_at": "2026-12-07T13:41:11Z",
+      "state": "open",
+      "user": "synapse-code-agent[bot]"
+    },
+    {
+      "number": 34,
+      "title": "[live-baseline] N02-r1 issue+comment",
+      "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/34",
+      "created_at": "2026-12-07T13:40:47Z",
+      "state": "open",
+      "user": "synapse-code-agent[bot]"
+    },
+    {
+      "number": 33,
+      "title": "[live-baseline] N02-r3 issue+comment",
+      "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/33",
+      "created_at": "2026-12-07T13:39:49Z",
+      "state": "open",
+      "user": "synapse-code-agent[bot]"
+    },
+    {
+      "number": 32,
+      "title": "[live-baseline] N02-r2 issue+comment",
+      "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/32",
+      "created_at": "2026-12-07T13:39:35Z",
+      "state": "open",
+      "user": "synapse-code-agent[bot]"
+    },
+    {
+      "number": 31,
+      "title": "[live-baseline] N02-r1 issue+comment",
+      "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/31",
+      "created_at": "2026-12-07T13:39:28Z",
+      "state": "open",
+      "user": "synapse-code-agent[bot]"
+    },
+    {
+      "number": 30,
+      "title": "[live-baseline] N01-r5 create-issue",
+      "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/30",
+      "created_at": "2026-12-07T13:39:10Z",
+      "state": "open",
+      "user": "synapse-code-agent[bot]"
+    },
+    {
+      "number": 29,
+      "title": "[live-baseline] N01-r4 create-issue",
+      "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/29",
+      "created_at": "2026-12-07T13:39:06Z",
+      "state": "open",
+      "user": "synapse-code-agent[bot]"
+    },
+    {
+      "number": 28,
+      "title": "[live-baseline] N01-r3 create-issue",
+      "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/28",
+      "created_at": "2026-12-07T13:38:56Z",
+      "state": "open",
+      "user": "synapse-code-agent[bot]"
+    },
+    {
+      "number": 27,
+      "title": "[live-baseline] N01-r2 create-issue",
+      "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/27",
+      "created_at": "2026-12-07T13:38:48Z",
+      "state": "open",
+      "user": "synapse-code-agent[bot]"
+    },
+    {
+      "number": 26,
+      "title": "[live-baseline] N01-r1 create-issue",
+      "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/26",
+      "created_at": "2026-12-07T13:38:44Z",
+      "state": "open",
+      "user": "synapse-code-agent[bot]"
+    }
+  ]
+}

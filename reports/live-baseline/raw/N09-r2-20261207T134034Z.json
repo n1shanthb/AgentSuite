@@ -1,0 +1,35 @@
+{
+  "scenario_id": "N09",
+  "name": "Jira create_ticket",
+  "class": "real-provider",
+  "recorded_at": "2026-12-07T13:43:52.100788+00:00",
+  "rep": 2,
+  "run_id": "73b5cb18-4420-45f7-9fb2-dfdabdfd4524",
+  "latency_s": 14.297,
+  "application": {
+    "count": 1,
+    "statuses": {
+      "jira.create_ticket": "succeeded"
+    },
+    "succeeded": 1,
+    "failed": 0,
+    "jobs": [
+      {
+        "id": "546558a4-872b-40a0-a086-256b5fcf4ad2",
+        "jobType": "jira.create_ticket",
+        "status": "succeeded",
+        "evidence_refs": {
+          "issue_key": "SCRUM-11",
+          "browse_url": "https://jira.atlassian.com/browse/SCRUM-11",
+          "project_key": "SCRUM"
+        },
+        "error": null
+      }
+    ]
+  },
+  "issue_key": "SCRUM-11",
+  "browse_url": "https://jira.atlassian.com/browse/SCRUM-11",
+  "verification": "soft-only (no live Jira re-fetch in V1 validate)",
+  "legitimate_success": true,
+  "unknown_if_key_missing_independent_proof": true
+}

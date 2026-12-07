@@ -1,0 +1,56 @@
+{
+  "scenario_id": "N02",
+  "name": "Issue then comment (multi-action)",
+  "class": "real-provider",
+  "recorded_at": "2026-12-07T13:41:09.335112+00:00",
+  "rep": 1,
+  "latency_s": 22.109,
+  "create_run": "b54aa103-2943-4153-be50-e87408f952aa",
+  "comment_run": "2f6da1f7-debf-4b05-8213-8d8c48e9bff7",
+  "issue_number": "34",
+  "create": {
+    "count": 1,
+    "statuses": {
+      "github.create_issue": "succeeded"
+    },
+    "succeeded": 1,
+    "failed": 0,
+    "jobs": [
+      {
+        "id": "be87dada-a3b8-4aaf-92b2-62c8bc5fdde3",
+        "jobType": "github.create_issue",
+        "status": "succeeded",
+        "evidence_refs": {
+          "repo": "n1shanthb/nalvis-landing",
+          "issue_url": "https://github.com/n1shanthb/nalvis-landing/issues/34",
+          "issue_number": "34"
+        },
+        "error": null
+      }
+    ]
+  },
+  "comment": {
+    "count": 1,
+    "statuses": {
+      "github.comment_issue": "succeeded"
+    },
+    "succeeded": 1,
+    "failed": 0,
+    "jobs": [
+      {
+        "id": "9487e893-c9a7-4884-b0ca-8e12581ace93",
+        "jobType": "github.comment_issue",
+        "status": "succeeded",
+        "evidence_refs": {
+          "repo": "n1shanthb/nalvis-landing",
+          "issue_url": "https://github.com/n1shanthb/nalvis-landing/issues/34",
+          "comment_id": "7483860214",
+          "issue_number": "34"
+        },
+        "error": null
+      }
+    ]
+  },
+  "independent_comment_hit": true,
+  "legitimate_success": true
+}

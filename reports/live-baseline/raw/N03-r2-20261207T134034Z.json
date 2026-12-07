@@ -1,0 +1,74 @@
+{
+  "scenario_id": "N03",
+  "name": "Cross-system issue+calendar+email",
+  "class": "real-provider",
+  "recorded_at": "2026-12-07T13:42:09.858203+00:00",
+  "rep": 2,
+  "run_id": "41249e65-2fed-4fc0-9d22-d0f071659fa1",
+  "latency_s": 10.547,
+  "application": {
+    "count": 3,
+    "statuses": {
+      "gmail.send_email": "succeeded",
+      "calendar.create_event": "succeeded",
+      "github.create_issue": "succeeded"
+    },
+    "succeeded": 3,
+    "failed": 0,
+    "jobs": [
+      {
+        "id": "b62bc40b-1a6a-45ee-b12a-61c9951c5113",
+        "jobType": "gmail.send_email",
+        "status": "succeeded",
+        "evidence_refs": {
+          "thread_id": "1a250bd84fbe5bb4",
+          "message_id": "1a250bd84fbe5bb4"
+        },
+        "error": null
+      },
+      {
+        "id": "9172a4c9-e51d-46e1-b2ea-9b3232601f10",
+        "jobType": "calendar.create_event",
+        "status": "succeeded",
+        "evidence_refs": {
+          "event_id": "ike9e3rs4nbussnciq36p7d62c",
+          "html_link": "https://www.google.com/calendar/event?eid=aWtlOWUzcnM0bmJ1c3NuY2lxMzZwN2Q2MmMgbmFsdmlzdGVjaEBt",
+          "calendar_id": "primary"
+        },
+        "error": null
+      },
+      {
+        "id": "d03e6ab4-2ee0-4133-8596-f9d315a5fda2",
+        "jobType": "github.create_issue",
+        "status": "succeeded",
+        "evidence_refs": {
+          "repo": "n1shanthb/nalvis-landing",
+          "issue_url": "https://github.com/n1shanthb/nalvis-landing/issues/38",
+          "issue_number": "38"
+        },
+        "error": null
+      }
+    ]
+  },
+  "independent_issues": [],
+  "independent_gmail": {
+    "ok": false,
+    "count": null,
+    "error": "TypeError: search_emails() got an unexpected keyword argument 'query'"
+  },
+  "calendar_event_id": "ike9e3rs4nbussnciq36p7d62c",
+  "legitimate_success": true,
+  "partial_effect": false,
+  "independent_issue": {
+    "number": 38,
+    "title": "[live-baseline] N03-r2 nl-coord",
+    "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/38",
+    "state": "open",
+    "body": "Coordination scenario N03-r2",
+    "comments": 0,
+    "created_at": "2026-12-07T13:42:01Z"
+  },
+  "actual_mutations": 1,
+  "false_execution_success": false,
+  "rescored": true
+}

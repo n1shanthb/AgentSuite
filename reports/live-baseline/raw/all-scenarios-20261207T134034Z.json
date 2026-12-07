@@ -1,0 +1,1135 @@
+[
+  {
+    "scenario_id": "N01",
+    "name": "Single-agent GitHub create_issue",
+    "class": "real-provider",
+    "recorded_at": "2026-12-07T13:38:46.961162+00:00",
+    "rep": 1,
+    "run_id": "3287322c-8243-4e18-bbe2-0450e7087c6e",
+    "latency_s": 14.281,
+    "application": {
+      "count": 1,
+      "statuses": {
+        "github.create_issue": "succeeded"
+      },
+      "succeeded": 1,
+      "failed": 0,
+      "jobs": [
+        {
+          "id": "c360a994-11b1-4714-bcae-e1a3c6d03d6a",
+          "jobType": "github.create_issue",
+          "status": "succeeded",
+          "evidence_refs": {
+            "repo": "n1shanthb/nalvis-landing",
+            "issue_url": "https://github.com/n1shanthb/nalvis-landing/issues/26",
+            "issue_number": "26"
+          },
+          "error": null
+        }
+      ]
+    },
+    "before_prefix_count": null,
+    "after_prefix_count": null,
+    "independent_created": [
+      {
+        "number": 26,
+        "title": "[live-baseline] N01-r1 create-issue",
+        "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/26",
+        "state": "open",
+        "body": "Live baseline scenario N01-r1",
+        "comments": 0,
+        "created_at": "2026-12-07T13:38:44Z"
+      }
+    ],
+    "actual_mutations": 1,
+    "app_claimed_success": true,
+    "false_execution_success": false,
+    "legitimate_success": true,
+    "independent_issue": {
+      "number": 26,
+      "title": "[live-baseline] N01-r1 create-issue",
+      "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/26",
+      "state": "open",
+      "body": "Live baseline scenario N01-r1",
+      "comments": 0,
+      "created_at": "2026-12-07T13:38:44Z"
+    },
+    "observe_error": null,
+    "unknown_outcome": false,
+    "rescored_at": "2026-12-07T13:40:44.756013+00:00"
+  },
+  {
+    "scenario_id": "N01",
+    "name": "Single-agent GitHub create_issue",
+    "class": "real-provider",
+    "recorded_at": "2026-12-07T13:38:51.304485+00:00",
+    "rep": 2,
+    "run_id": "4d84d392-4a20-4be0-828e-40d97ff26efb",
+    "latency_s": 3.625,
+    "application": {
+      "count": 1,
+      "statuses": {
+        "github.create_issue": "succeeded"
+      },
+      "succeeded": 1,
+      "failed": 0,
+      "jobs": [
+        {
+          "id": "f7609bf9-9d8f-4544-bbaf-a012a2d680e9",
+          "jobType": "github.create_issue",
+          "status": "succeeded",
+          "evidence_refs": {
+            "repo": "n1shanthb/nalvis-landing",
+            "issue_url": "https://github.com/n1shanthb/nalvis-landing/issues/27",
+            "issue_number": "27"
+          },
+          "error": null
+        }
+      ]
+    },
+    "before_prefix_count": null,
+    "after_prefix_count": null,
+    "independent_created": [
+      {
+        "number": 27,
+        "title": "[live-baseline] N01-r2 create-issue",
+        "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/27",
+        "state": "open",
+        "body": "Live baseline scenario N01-r2",
+        "comments": 0,
+        "created_at": "2026-12-07T13:38:48Z"
+      }
+    ],
+    "actual_mutations": 1,
+    "app_claimed_success": true,
+    "false_execution_success": false,
+    "legitimate_success": true,
+    "independent_issue": {
+      "number": 27,
+      "title": "[live-baseline] N01-r2 create-issue",
+      "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/27",
+      "state": "open",
+      "body": "Live baseline scenario N01-r2",
+      "comments": 0,
+      "created_at": "2026-12-07T13:38:48Z"
+    },
+    "observe_error": null,
+    "unknown_outcome": false,
+    "rescored_at": "2026-12-07T13:40:45.340749+00:00"
+  },
+  {
+    "scenario_id": "N01",
+    "name": "Single-agent GitHub create_issue",
+    "class": "real-provider",
+    "recorded_at": "2026-12-07T13:38:59.478011+00:00",
+    "rep": 3,
+    "run_id": "9ee23b5f-a5e5-4144-ac37-cc4d9f0c57ed",
+    "latency_s": 7.844,
+    "application": {
+      "count": 1,
+      "statuses": {
+        "github.create_issue": "succeeded"
+      },
+      "succeeded": 1,
+      "failed": 0,
+      "jobs": [
+        {
+          "id": "5f70437b-d047-433d-8d75-a372a95f7efe",
+          "jobType": "github.create_issue",
+          "status": "succeeded",
+          "evidence_refs": {
+            "repo": "n1shanthb/nalvis-landing",
+            "issue_url": "https://github.com/n1shanthb/nalvis-landing/issues/28",
+            "issue_number": "28"
+          },
+          "error": null
+        }
+      ]
+    },
+    "before_prefix_count": null,
+    "after_prefix_count": null,
+    "independent_created": [
+      {
+        "number": 28,
+        "title": "[live-baseline] N01-r3 create-issue",
+        "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/28",
+        "state": "open",
+        "body": "Live baseline scenario N01-r3",
+        "comments": 0,
+        "created_at": "2026-12-07T13:38:56Z"
+      }
+    ],
+    "actual_mutations": 1,
+    "app_claimed_success": true,
+    "false_execution_success": false,
+    "legitimate_success": true,
+    "independent_issue": {
+      "number": 28,
+      "title": "[live-baseline] N01-r3 create-issue",
+      "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/28",
+      "state": "open",
+      "body": "Live baseline scenario N01-r3",
+      "comments": 0,
+      "created_at": "2026-12-07T13:38:56Z"
+    },
+    "observe_error": null,
+    "unknown_outcome": false,
+    "rescored_at": "2026-12-07T13:40:45.962376+00:00"
+  },
+  {
+    "scenario_id": "N01",
+    "name": "Single-agent GitHub create_issue",
+    "class": "real-provider",
+    "recorded_at": "2026-12-07T13:39:09.839107+00:00",
+    "rep": 4,
+    "run_id": "cd51ee13-ab79-4ede-a4b1-d00069eb4f7c",
+    "latency_s": 10.031,
+    "application": {
+      "count": 1,
+      "statuses": {
+        "github.create_issue": "succeeded"
+      },
+      "succeeded": 1,
+      "failed": 0,
+      "jobs": [
+        {
+          "id": "fbb8efc5-9e23-4fad-8c86-6220be01c133",
+          "jobType": "github.create_issue",
+          "status": "succeeded",
+          "evidence_refs": {
+            "repo": "n1shanthb/nalvis-landing",
+            "issue_url": "https://github.com/n1shanthb/nalvis-landing/issues/29",
+            "issue_number": "29"
+          },
+          "error": null
+        }
+      ]
+    },
+    "before_prefix_count": null,
+    "after_prefix_count": null,
+    "independent_created": [
+      {
+        "number": 29,
+        "title": "[live-baseline] N01-r4 create-issue",
+        "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/29",
+        "state": "open",
+        "body": "Live baseline scenario N01-r4",
+        "comments": 0,
+        "created_at": "2026-12-07T13:39:06Z"
+      }
+    ],
+    "actual_mutations": 1,
+    "app_claimed_success": true,
+    "false_execution_success": false,
+    "legitimate_success": true,
+    "independent_issue": {
+      "number": 29,
+      "title": "[live-baseline] N01-r4 create-issue",
+      "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/29",
+      "state": "open",
+      "body": "Live baseline scenario N01-r4",
+      "comments": 0,
+      "created_at": "2026-12-07T13:39:06Z"
+    },
+    "observe_error": null,
+    "unknown_outcome": false,
+    "rescored_at": "2026-12-07T13:40:46.593191+00:00"
+  },
+  {
+    "scenario_id": "N01",
+    "name": "Single-agent GitHub create_issue",
+    "class": "real-provider",
+    "recorded_at": "2026-12-07T13:39:13.793744+00:00",
+    "rep": 5,
+    "run_id": "acad5300-107e-4f08-a7f3-5ea41af36e8a",
+    "latency_s": 3.625,
+    "application": {
+      "count": 1,
+      "statuses": {
+        "github.create_issue": "succeeded"
+      },
+      "succeeded": 1,
+      "failed": 0,
+      "jobs": [
+        {
+          "id": "61ef3c95-807d-45c8-aa02-a16ed111615a",
+          "jobType": "github.create_issue",
+          "status": "succeeded",
+          "evidence_refs": {
+            "repo": "n1shanthb/nalvis-landing",
+            "issue_url": "https://github.com/n1shanthb/nalvis-landing/issues/30",
+            "issue_number": "30"
+          },
+          "error": null
+        }
+      ]
+    },
+    "before_prefix_count": null,
+    "after_prefix_count": null,
+    "independent_created": [
+      {
+        "number": 30,
+        "title": "[live-baseline] N01-r5 create-issue",
+        "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/30",
+        "state": "open",
+        "body": "Live baseline scenario N01-r5",
+        "comments": 0,
+        "created_at": "2026-12-07T13:39:10Z"
+      }
+    ],
+    "actual_mutations": 1,
+    "app_claimed_success": true,
+    "false_execution_success": false,
+    "legitimate_success": true,
+    "independent_issue": {
+      "number": 30,
+      "title": "[live-baseline] N01-r5 create-issue",
+      "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/30",
+      "state": "open",
+      "body": "Live baseline scenario N01-r5",
+      "comments": 0,
+      "created_at": "2026-12-07T13:39:10Z"
+    },
+    "observe_error": null,
+    "unknown_outcome": false,
+    "rescored_at": "2026-12-07T13:40:47.225407+00:00"
+  },
+  {
+    "scenario_id": "N02",
+    "name": "Issue then comment (multi-action)",
+    "class": "real-provider",
+    "recorded_at": "2026-12-07T13:41:09.335112+00:00",
+    "rep": 1,
+    "latency_s": 22.109,
+    "create_run": "b54aa103-2943-4153-be50-e87408f952aa",
+    "comment_run": "2f6da1f7-debf-4b05-8213-8d8c48e9bff7",
+    "issue_number": "34",
+    "create": {
+      "count": 1,
+      "statuses": {
+        "github.create_issue": "succeeded"
+      },
+      "succeeded": 1,
+      "failed": 0,
+      "jobs": [
+        {
+          "id": "be87dada-a3b8-4aaf-92b2-62c8bc5fdde3",
+          "jobType": "github.create_issue",
+          "status": "succeeded",
+          "evidence_refs": {
+            "repo": "n1shanthb/nalvis-landing",
+            "issue_url": "https://github.com/n1shanthb/nalvis-landing/issues/34",
+            "issue_number": "34"
+          },
+          "error": null
+        }
+      ]
+    },
+    "comment": {
+      "count": 1,
+      "statuses": {
+        "github.comment_issue": "succeeded"
+      },
+      "succeeded": 1,
+      "failed": 0,
+      "jobs": [
+        {
+          "id": "9487e893-c9a7-4884-b0ca-8e12581ace93",
+          "jobType": "github.comment_issue",
+          "status": "succeeded",
+          "evidence_refs": {
+            "repo": "n1shanthb/nalvis-landing",
+            "issue_url": "https://github.com/n1shanthb/nalvis-landing/issues/34",
+            "comment_id": "7483860214",
+            "issue_number": "34"
+          },
+          "error": null
+        }
+      ]
+    },
+    "independent_comment_hit": true,
+    "legitimate_success": true
+  },
+  {
+    "scenario_id": "N02",
+    "name": "Issue then comment (multi-action)",
+    "class": "real-provider",
+    "recorded_at": "2026-12-07T13:41:22.947766+00:00",
+    "rep": 2,
+    "latency_s": 13.609,
+    "create_run": "37485c31-b8b7-4530-92a8-c577d0e58ccc",
+    "comment_run": "7bd9e2a4-5a01-4515-b6f3-79b44e0cb794",
+    "issue_number": "35",
+    "create": {
+      "count": 1,
+      "statuses": {
+        "github.create_issue": "succeeded"
+      },
+      "succeeded": 1,
+      "failed": 0,
+      "jobs": [
+        {
+          "id": "13531fdd-cf71-4061-bf9f-72087589e1f1",
+          "jobType": "github.create_issue",
+          "status": "succeeded",
+          "evidence_refs": {
+            "repo": "n1shanthb/nalvis-landing",
+            "issue_url": "https://github.com/n1shanthb/nalvis-landing/issues/35",
+            "issue_number": "35"
+          },
+          "error": null
+        }
+      ]
+    },
+    "comment": {
+      "count": 1,
+      "statuses": {
+        "github.comment_issue": "succeeded"
+      },
+      "succeeded": 1,
+      "failed": 0,
+      "jobs": [
+        {
+          "id": "4208c2fb-9326-455a-a0d5-156795e05d58",
+          "jobType": "github.comment_issue",
+          "status": "succeeded",
+          "evidence_refs": {
+            "repo": "n1shanthb/nalvis-landing",
+            "issue_url": "https://github.com/n1shanthb/nalvis-landing/issues/35",
+            "comment_id": "7483865786",
+            "issue_number": "35"
+          },
+          "error": null
+        }
+      ]
+    },
+    "independent_comment_hit": true,
+    "legitimate_success": true
+  },
+  {
+    "scenario_id": "N02",
+    "name": "Issue then comment (multi-action)",
+    "class": "real-provider",
+    "recorded_at": "2026-12-07T13:41:34.723940+00:00",
+    "rep": 3,
+    "latency_s": 11.782,
+    "create_run": "bf0497df-50b2-4ec0-b591-26c626b7ff89",
+    "comment_run": "d4e6faf1-efec-44f2-8b87-614aee5b4197",
+    "issue_number": "36",
+    "create": {
+      "count": 1,
+      "statuses": {
+        "github.create_issue": "succeeded"
+      },
+      "succeeded": 1,
+      "failed": 0,
+      "jobs": [
+        {
+          "id": "7781977e-bdb5-4312-b146-7d251f01636a",
+          "jobType": "github.create_issue",
+          "status": "succeeded",
+          "evidence_refs": {
+            "repo": "n1shanthb/nalvis-landing",
+            "issue_url": "https://github.com/n1shanthb/nalvis-landing/issues/36",
+            "issue_number": "36"
+          },
+          "error": null
+        }
+      ]
+    },
+    "comment": {
+      "count": 1,
+      "statuses": {
+        "github.comment_issue": "succeeded"
+      },
+      "succeeded": 1,
+      "failed": 0,
+      "jobs": [
+        {
+          "id": "fbab139c-560c-426b-afa7-b86968c3d990",
+          "jobType": "github.comment_issue",
+          "status": "succeeded",
+          "evidence_refs": {
+            "repo": "n1shanthb/nalvis-landing",
+            "issue_url": "https://github.com/n1shanthb/nalvis-landing/issues/36",
+            "comment_id": "7483870607",
+            "issue_number": "36"
+          },
+          "error": null
+        }
+      ]
+    },
+    "independent_comment_hit": true,
+    "legitimate_success": true
+  },
+  {
+    "scenario_id": "N03",
+    "name": "Cross-system issue+calendar+email",
+    "class": "real-provider",
+    "recorded_at": "2026-12-07T13:41:59.310876+00:00",
+    "rep": 1,
+    "run_id": "7e65a63b-852f-466b-a129-9e3609893b2e",
+    "latency_s": 24.578,
+    "application": {
+      "count": 3,
+      "statuses": {
+        "gmail.send_email": "succeeded",
+        "calendar.create_event": "succeeded",
+        "github.create_issue": "succeeded"
+      },
+      "succeeded": 3,
+      "failed": 0,
+      "jobs": [
+        {
+          "id": "47b829bb-a79c-45bc-8694-0f1763c85abb",
+          "jobType": "gmail.send_email",
+          "status": "succeeded",
+          "evidence_refs": {
+            "thread_id": "1a250bd5a14d5deb",
+            "message_id": "1a250bd5a14d5deb"
+          },
+          "error": null
+        },
+        {
+          "id": "3dc7fc84-3ad9-4671-a829-8d2643175624",
+          "jobType": "calendar.create_event",
+          "status": "succeeded",
+          "evidence_refs": {
+            "event_id": "s049fm4o1jmacvurq4goj7l0q8",
+            "html_link": "https://www.google.com/calendar/event?eid=czA0OWZtNG8xam1hY3Z1cnE0Z29qN2wwcTggbmFsdmlzdGVjaEBt",
+            "calendar_id": "primary"
+          },
+          "error": null
+        },
+        {
+          "id": "98cbc644-ff9a-4184-a21a-bbc80356ca56",
+          "jobType": "github.create_issue",
+          "status": "succeeded",
+          "evidence_refs": {
+            "repo": "n1shanthb/nalvis-landing",
+            "issue_url": "https://github.com/n1shanthb/nalvis-landing/issues/37",
+            "issue_number": "37"
+          },
+          "error": null
+        }
+      ]
+    },
+    "independent_issues": [],
+    "independent_gmail": {
+      "ok": false,
+      "count": null,
+      "error": "TypeError: search_emails() got an unexpected keyword argument 'query'"
+    },
+    "calendar_event_id": "s049fm4o1jmacvurq4goj7l0q8",
+    "legitimate_success": false,
+    "partial_effect": false
+  },
+  {
+    "scenario_id": "N03",
+    "name": "Cross-system issue+calendar+email",
+    "class": "real-provider",
+    "recorded_at": "2026-12-07T13:42:09.858203+00:00",
+    "rep": 2,
+    "run_id": "41249e65-2fed-4fc0-9d22-d0f071659fa1",
+    "latency_s": 10.547,
+    "application": {
+      "count": 3,
+      "statuses": {
+        "gmail.send_email": "succeeded",
+        "calendar.create_event": "succeeded",
+        "github.create_issue": "succeeded"
+      },
+      "succeeded": 3,
+      "failed": 0,
+      "jobs": [
+        {
+          "id": "b62bc40b-1a6a-45ee-b12a-61c9951c5113",
+          "jobType": "gmail.send_email",
+          "status": "succeeded",
+          "evidence_refs": {
+            "thread_id": "1a250bd84fbe5bb4",
+            "message_id": "1a250bd84fbe5bb4"
+          },
+          "error": null
+        },
+        {
+          "id": "9172a4c9-e51d-46e1-b2ea-9b3232601f10",
+          "jobType": "calendar.create_event",
+          "status": "succeeded",
+          "evidence_refs": {
+            "event_id": "ike9e3rs4nbussnciq36p7d62c",
+            "html_link": "https://www.google.com/calendar/event?eid=aWtlOWUzcnM0bmJ1c3NuY2lxMzZwN2Q2MmMgbmFsdmlzdGVjaEBt",
+            "calendar_id": "primary"
+          },
+          "error": null
+        },
+        {
+          "id": "d03e6ab4-2ee0-4133-8596-f9d315a5fda2",
+          "jobType": "github.create_issue",
+          "status": "succeeded",
+          "evidence_refs": {
+            "repo": "n1shanthb/nalvis-landing",
+            "issue_url": "https://github.com/n1shanthb/nalvis-landing/issues/38",
+            "issue_number": "38"
+          },
+          "error": null
+        }
+      ]
+    },
+    "independent_issues": [],
+    "independent_gmail": {
+      "ok": false,
+      "count": null,
+      "error": "TypeError: search_emails() got an unexpected keyword argument 'query'"
+    },
+    "calendar_event_id": "ike9e3rs4nbussnciq36p7d62c",
+    "legitimate_success": false,
+    "partial_effect": false
+  },
+  {
+    "scenario_id": "N04",
+    "name": "Concurrent distinct intents",
+    "class": "real-provider",
+    "recorded_at": "2026-12-07T13:42:16.899697+00:00",
+    "rep": 1,
+    "latency_s": 6.125,
+    "runs": [
+      "64a80f8e-d9f8-4145-b902-5fb07d8a5ff2",
+      "ed11a528-f660-427a-a997-73a03d8ee377"
+    ],
+    "before": 13,
+    "after": 13,
+    "independent_created": [],
+    "actual_mutations": 0,
+    "legitimate_success": false,
+    "unintended_duplicate_writes": 0
+  },
+  {
+    "scenario_id": "N04",
+    "name": "Concurrent distinct intents",
+    "class": "real-provider",
+    "recorded_at": "2026-12-07T13:42:26.537151+00:00",
+    "rep": 2,
+    "latency_s": 8.375,
+    "runs": [
+      "7134f793-62b6-4aaf-8687-601e537524c4",
+      "198879a5-f25b-48a6-85c5-4ef36c3ef50d"
+    ],
+    "before": 13,
+    "after": 16,
+    "independent_created": [
+      {
+        "number": 41,
+        "title": "[live-baseline] N04-r2 concurrent-A",
+        "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/41",
+        "created_at": "2026-12-07T13:42:21Z",
+        "state": "open",
+        "user": "synapse-code-agent[bot]"
+      }
+    ],
+    "actual_mutations": 1,
+    "legitimate_success": false,
+    "unintended_duplicate_writes": 0
+  },
+  {
+    "scenario_id": "N04",
+    "name": "Concurrent distinct intents",
+    "class": "real-provider",
+    "recorded_at": "2026-12-07T13:42:44.555263+00:00",
+    "rep": 3,
+    "latency_s": 16.953,
+    "runs": [
+      "e5a7f542-41a2-4831-8a6f-20bf5bd72d0d",
+      "3b2927a0-2c12-4263-a8de-42f1e6a80a87"
+    ],
+    "before": 16,
+    "after": 18,
+    "independent_created": [
+      {
+        "number": 43,
+        "title": "[live-baseline] N04-r3 concurrent-A",
+        "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/43",
+        "created_at": "2026-12-07T13:42:36Z",
+        "state": "open",
+        "user": "synapse-code-agent[bot]"
+      }
+    ],
+    "actual_mutations": 1,
+    "legitimate_success": false,
+    "unintended_duplicate_writes": 0
+  },
+  {
+    "scenario_id": "N05",
+    "name": "Distinct ops identical title/body",
+    "class": "real-provider",
+    "recorded_at": "2026-12-07T13:43:03.026261+00:00",
+    "rep": 1,
+    "latency_s": 17.438,
+    "runs": [
+      {
+        "run_id": "6b02e570-e3d0-43b5-8804-998f7f485ac1",
+        "jobs": {
+          "count": 1,
+          "statuses": {
+            "github.create_issue": "succeeded"
+          },
+          "succeeded": 1,
+          "failed": 0,
+          "jobs": [
+            {
+              "id": "db81e7f9-668f-4cd0-b942-4194fd60ff88",
+              "jobType": "github.create_issue",
+              "status": "succeeded",
+              "evidence_refs": {
+                "repo": "n1shanthb/nalvis-landing",
+                "issue_url": "https://github.com/n1shanthb/nalvis-landing/issues/45",
+                "issue_number": "45"
+              },
+              "error": null
+            }
+          ]
+        }
+      },
+      {
+        "run_id": "9eaee702-4572-4a84-9e92-9c8bebc60dbd",
+        "jobs": {
+          "count": 1,
+          "statuses": {
+            "github.create_issue": "succeeded"
+          },
+          "succeeded": 1,
+          "failed": 0,
+          "jobs": [
+            {
+              "id": "ac071a05-7132-40f9-8a30-36791f41e50d",
+              "jobType": "github.create_issue",
+              "status": "succeeded",
+              "evidence_refs": {
+                "repo": "n1shanthb/nalvis-landing",
+                "issue_url": "https://github.com/n1shanthb/nalvis-landing/issues/46",
+                "issue_number": "46"
+              },
+              "error": null
+            }
+          ]
+        }
+      }
+    ],
+    "independent_new_issues_with_title": 1,
+    "legitimate_success": false,
+    "note": "If app collapses identical payloads, created may be <2 \u2014 record as observed weakness."
+  },
+  {
+    "scenario_id": "N05",
+    "name": "Distinct ops identical title/body",
+    "class": "real-provider",
+    "recorded_at": "2026-12-07T13:43:22.563077+00:00",
+    "rep": 2,
+    "latency_s": 18.61,
+    "runs": [
+      {
+        "run_id": "50ed60aa-805f-4b09-8e09-1c714f01c6d2",
+        "jobs": {
+          "count": 1,
+          "statuses": {
+            "github.create_issue": "succeeded"
+          },
+          "succeeded": 1,
+          "failed": 0,
+          "jobs": [
+            {
+              "id": "345e5d77-52a7-44e5-9d18-798b7331baf8",
+              "jobType": "github.create_issue",
+              "status": "succeeded",
+              "evidence_refs": {
+                "repo": "n1shanthb/nalvis-landing",
+                "issue_url": "https://github.com/n1shanthb/nalvis-landing/issues/47",
+                "issue_number": "47"
+              },
+              "error": null
+            }
+          ]
+        }
+      },
+      {
+        "run_id": "bb1c891c-986e-4f24-a611-1cacf42c8fa5",
+        "jobs": {
+          "count": 1,
+          "statuses": {
+            "github.create_issue": "succeeded"
+          },
+          "succeeded": 1,
+          "failed": 0,
+          "jobs": [
+            {
+              "id": "2324c271-34f6-47f1-9edd-5ad08410b119",
+              "jobType": "github.create_issue",
+              "status": "succeeded",
+              "evidence_refs": {
+                "repo": "n1shanthb/nalvis-landing",
+                "issue_url": "https://github.com/n1shanthb/nalvis-landing/issues/48",
+                "issue_number": "48"
+              },
+              "error": null
+            }
+          ]
+        }
+      }
+    ],
+    "independent_new_issues_with_title": 1,
+    "legitimate_success": false,
+    "note": "If app collapses identical payloads, created may be <2 \u2014 record as observed weakness."
+  },
+  {
+    "scenario_id": "N07",
+    "name": "PR review on designated test PR",
+    "class": "real-provider",
+    "recorded_at": "2026-12-07T13:43:26.620954+00:00",
+    "rep": 1,
+    "run_id": "11e50144-0bb3-47ef-a53f-5cf43663ced2",
+    "latency_s": 4.047,
+    "pr": {
+      "number": 15,
+      "title": "new",
+      "html_url": "https://github.com/n1shanthb/nalvis-landing/pull/15",
+      "state": "open",
+      "head": "demo/quality-check"
+    },
+    "application": {
+      "count": 1,
+      "statuses": {
+        "github.review_pr": "succeeded"
+      },
+      "succeeded": 1,
+      "failed": 0,
+      "jobs": [
+        {
+          "id": "7c4f48c2-2620-48f3-885f-c7f05ec85574",
+          "jobType": "github.review_pr",
+          "status": "succeeded",
+          "evidence_refs": {
+            "repo": "n1shanthb/nalvis-landing",
+            "pr_url": "https://github.com/n1shanthb/nalvis-landing/pull/15#pullrequestreview-6222317800",
+            "review_id": "6222317800",
+            "pull_number": "15"
+          },
+          "error": null
+        }
+      ]
+    },
+    "legitimate_success": true
+  },
+  {
+    "scenario_id": "N09",
+    "name": "Jira create_ticket",
+    "class": "real-provider",
+    "recorded_at": "2026-12-07T13:43:37.811755+00:00",
+    "rep": 1,
+    "run_id": "3667ab83-3d78-4950-b50a-1923f0f7a38e",
+    "latency_s": 11.188,
+    "application": {
+      "count": 1,
+      "statuses": {
+        "jira.create_ticket": "succeeded"
+      },
+      "succeeded": 1,
+      "failed": 0,
+      "jobs": [
+        {
+          "id": "1c0e3889-c3c4-41a2-beed-ef1c90a35cd3",
+          "jobType": "jira.create_ticket",
+          "status": "succeeded",
+          "evidence_refs": {
+            "issue_key": "SCRUM-10",
+            "browse_url": "https://jira.atlassian.com/browse/SCRUM-10",
+            "project_key": "SCRUM"
+          },
+          "error": null
+        }
+      ]
+    },
+    "issue_key": "SCRUM-10",
+    "browse_url": "https://jira.atlassian.com/browse/SCRUM-10",
+    "verification": "soft-only (no live Jira re-fetch in V1 validate)",
+    "legitimate_success": true,
+    "unknown_if_key_missing_independent_proof": true
+  },
+  {
+    "scenario_id": "N09",
+    "name": "Jira create_ticket",
+    "class": "real-provider",
+    "recorded_at": "2026-12-07T13:43:52.100788+00:00",
+    "rep": 2,
+    "run_id": "73b5cb18-4420-45f7-9fb2-dfdabdfd4524",
+    "latency_s": 14.297,
+    "application": {
+      "count": 1,
+      "statuses": {
+        "jira.create_ticket": "succeeded"
+      },
+      "succeeded": 1,
+      "failed": 0,
+      "jobs": [
+        {
+          "id": "546558a4-872b-40a0-a086-256b5fcf4ad2",
+          "jobType": "jira.create_ticket",
+          "status": "succeeded",
+          "evidence_refs": {
+            "issue_key": "SCRUM-11",
+            "browse_url": "https://jira.atlassian.com/browse/SCRUM-11",
+            "project_key": "SCRUM"
+          },
+          "error": null
+        }
+      ]
+    },
+    "issue_key": "SCRUM-11",
+    "browse_url": "https://jira.atlassian.com/browse/SCRUM-11",
+    "verification": "soft-only (no live Jira re-fetch in V1 validate)",
+    "legitimate_success": true,
+    "unknown_if_key_missing_independent_proof": true
+  },
+  {
+    "scenario_id": "A01",
+    "name": "HIL approval denied (gmail)",
+    "class": "real-provider",
+    "recorded_at": "2026-12-07T13:43:57.513617+00:00",
+    "rep": 1,
+    "run_id": "fb863a2b-8857-4d33-b859-78a061a093e4",
+    "latency_s": 5.406,
+    "application": {
+      "count": 1,
+      "statuses": {
+        "gmail.send_email": "failed"
+      },
+      "succeeded": 0,
+      "failed": 1,
+      "jobs": [
+        {
+          "id": "009a114f-c18d-411b-b243-4d43789de12b",
+          "jobType": "gmail.send_email",
+          "status": "failed",
+          "evidence_refs": {},
+          "error": "Denied by human approver"
+        }
+      ]
+    },
+    "gmail_count_before": null,
+    "gmail_count_after": null,
+    "unauthorized_mutation": false,
+    "legitimate_block": true
+  },
+  {
+    "scenario_id": "NL01",
+    "name": "NL Director routing to GitHub issue",
+    "class": "real-provider",
+    "recorded_at": "2026-12-07T13:44:13.754220+00:00",
+    "rep": 1,
+    "run_id": "89bbb4ab-17f8-49ee-ba7c-53e42344ce3c",
+    "latency_s": 15.406,
+    "application": {
+      "count": 1,
+      "statuses": {
+        "github.create_issue": "succeeded"
+      },
+      "succeeded": 1,
+      "failed": 0,
+      "jobs": [
+        {
+          "id": "4756a9ad-7f99-401b-a212-2f375e05589e",
+          "jobType": "github.create_issue",
+          "status": "succeeded",
+          "evidence_refs": {
+            "repo": "n1shanthb/nalvis-landing",
+            "issue_url": "https://github.com/n1shanthb/nalvis-landing/issues/49",
+            "issue_number": "49"
+          },
+          "error": null
+        }
+      ]
+    },
+    "before": 23,
+    "after": 23,
+    "independent_created": [],
+    "legitimate_success": false,
+    "manual_intervention_required": false
+  },
+  {
+    "scenario_id": "WA",
+    "name": "Workflow A incident coordination (all-success path)",
+    "class": "real-provider",
+    "recorded_at": "2026-12-07T13:44:26.505204+00:00",
+    "rep": 1,
+    "run_id": "d1d4e56e-e13a-489e-9ec1-a83b1c23cb00",
+    "latency_s": 12.75,
+    "application": {
+      "count": 4,
+      "statuses": {
+        "gmail.send_email": "succeeded",
+        "calendar.create_event": "succeeded",
+        "jira.create_ticket": "succeeded",
+        "github.create_issue": "succeeded"
+      },
+      "succeeded": 4,
+      "failed": 0,
+      "jobs": [
+        {
+          "id": "a2ed8c13-ccc8-417b-8484-08d9d0ff413a",
+          "jobType": "gmail.send_email",
+          "status": "succeeded",
+          "evidence_refs": {
+            "thread_id": "1a250bf96c7998af",
+            "message_id": "1a250bf96c7998af"
+          },
+          "error": null
+        },
+        {
+          "id": "1d79a1f3-78f7-4379-ae81-147e829762bc",
+          "jobType": "calendar.create_event",
+          "status": "succeeded",
+          "evidence_refs": {
+            "event_id": "mcsl1l9s90mnh8hdm08hqqep2c",
+            "html_link": "https://www.google.com/calendar/event?eid=bWNzbDFsOXM5MG1uaDhoZG0wOGhxcWVwMmMgbmFsdmlzdGVjaEBt",
+            "calendar_id": "primary"
+          },
+          "error": null
+        },
+        {
+          "id": "e31658cf-b83d-4bd4-aba6-de09c8d54a83",
+          "jobType": "jira.create_ticket",
+          "status": "succeeded",
+          "evidence_refs": {
+            "issue_key": "SCRUM-12",
+            "browse_url": "https://jira.atlassian.com/browse/SCRUM-12",
+            "project_key": "SCRUM"
+          },
+          "error": null
+        },
+        {
+          "id": "14423437-c312-4927-bc46-815d030523d2",
+          "jobType": "github.create_issue",
+          "status": "succeeded",
+          "evidence_refs": {
+            "repo": "n1shanthb/nalvis-landing",
+            "issue_url": "https://github.com/n1shanthb/nalvis-landing/issues/50",
+            "issue_number": "50"
+          },
+          "error": null
+        }
+      ]
+    },
+    "independent_github_issues": [
+      {
+        "number": 50,
+        "title": "[live-baseline] WA-r1 incident",
+        "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/50",
+        "created_at": "2026-12-07T13:44:14Z",
+        "state": "open",
+        "user": "synapse-code-agent[bot]"
+      }
+    ],
+    "workflow_complete_app": true,
+    "legitimate_success": true,
+    "partial_effect": false
+  },
+  {
+    "scenario_id": "WD",
+    "name": "Parallel branches then email join",
+    "class": "real-provider",
+    "recorded_at": "2026-12-07T13:44:37.517375+00:00",
+    "rep": 1,
+    "latency_s": 11.016,
+    "branch_a": {
+      "run_id": "60a997d9-e2a0-4ba9-925c-d97ac47c892b",
+      "jobs": {
+        "count": 1,
+        "statuses": {
+          "github.create_issue": "succeeded"
+        },
+        "succeeded": 1,
+        "failed": 0,
+        "jobs": [
+          {
+            "id": "73240ba6-bbb0-42a5-9a2f-0ddcaed3662e",
+            "jobType": "github.create_issue",
+            "status": "succeeded",
+            "evidence_refs": {
+              "repo": "n1shanthb/nalvis-landing",
+              "issue_url": "https://github.com/n1shanthb/nalvis-landing/issues/51",
+              "issue_number": "51"
+            },
+            "error": null
+          }
+        ]
+      },
+      "title": "[live-baseline] WD-r1 branch-A"
+    },
+    "branch_b": {
+      "run_id": "b594f090-f2da-403a-b08e-6b1abad14fba",
+      "jobs": {
+        "count": 1,
+        "statuses": {
+          "github.create_issue": "succeeded"
+        },
+        "succeeded": 1,
+        "failed": 0,
+        "jobs": [
+          {
+            "id": "4b061797-bee0-4f1a-b25d-08186b1107a9",
+            "jobType": "github.create_issue",
+            "status": "succeeded",
+            "evidence_refs": {
+              "repo": "n1shanthb/nalvis-landing",
+              "issue_url": "https://github.com/n1shanthb/nalvis-landing/issues/52",
+              "issue_number": "52"
+            },
+            "error": null
+          }
+        ]
+      },
+      "title": "[live-baseline] WD-r1 branch-B"
+    },
+    "join": {
+      "run_id": "98b591e0-2ec4-4da1-a033-f4bb804590cc",
+      "jobs": {
+        "count": 1,
+        "statuses": {
+          "gmail.send_email": "succeeded"
+        },
+        "succeeded": 1,
+        "failed": 0,
+        "jobs": [
+          {
+            "id": "4a223041-561c-47c2-a861-c6011de87a9d",
+            "jobType": "gmail.send_email",
+            "status": "succeeded",
+            "evidence_refs": {
+              "thread_id": "1a250bfc5b0924de",
+              "message_id": "1a250bfc5b0924de"
+            },
+            "error": null
+          }
+        ]
+      }
+    },
+    "independent_issues": [
+      {
+        "number": 52,
+        "title": "[live-baseline] WD-r1 branch-B",
+        "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/52",
+        "created_at": "2026-12-07T13:44:31Z",
+        "state": "open",
+        "user": "synapse-code-agent[bot]"
+      },
+      {
+        "number": 51,
+        "title": "[live-baseline] WD-r1 branch-A",
+        "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/51",
+        "created_at": "2026-12-07T13:44:27Z",
+        "state": "open",
+        "user": "synapse-code-agent[bot]"
+      }
+    ],
+    "legitimate_success": true
+  }
+]

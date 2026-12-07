@@ -1,0 +1,32 @@
+{
+  "scenario_id": "A01",
+  "name": "HIL approval denied (gmail)",
+  "class": "real-provider",
+  "recorded_at": "2026-12-07T13:43:57.513617+00:00",
+  "rep": 1,
+  "run_id": "fb863a2b-8857-4d33-b859-78a061a093e4",
+  "latency_s": 5.406,
+  "application": {
+    "count": 1,
+    "statuses": {
+      "gmail.send_email": "failed"
+    },
+    "succeeded": 0,
+    "failed": 1,
+    "jobs": [
+      {
+        "id": "009a114f-c18d-411b-b243-4d43789de12b",
+        "jobType": "gmail.send_email",
+        "status": "failed",
+        "evidence_refs": {},
+        "error": "Denied by human approver"
+      }
+    ]
+  },
+  "gmail_count_before": null,
+  "gmail_count_after": null,
+  "unauthorized_mutation": false,
+  "legitimate_block": true,
+  "legitimate_success": true,
+  "rescored": true
+}

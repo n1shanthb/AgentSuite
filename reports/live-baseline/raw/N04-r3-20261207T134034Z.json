@@ -1,0 +1,38 @@
+{
+  "scenario_id": "N04",
+  "name": "Concurrent distinct intents",
+  "class": "real-provider",
+  "recorded_at": "2026-12-07T13:42:44.555263+00:00",
+  "rep": 3,
+  "latency_s": 16.953,
+  "runs": [
+    "e5a7f542-41a2-4831-8a6f-20bf5bd72d0d",
+    "3b2927a0-2c12-4263-a8de-42f1e6a80a87"
+  ],
+  "before": 16,
+  "after": 18,
+  "independent_created": [
+    {
+      "number": 43,
+      "title": "[live-baseline] N04-r3 concurrent-A",
+      "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/43",
+      "state": "open",
+      "body": "identical-ish body for concurrent distinct intents",
+      "comments": 0,
+      "created_at": "2026-12-07T13:42:36Z"
+    },
+    {
+      "number": 44,
+      "title": "[live-baseline] N04-r3 concurrent-B",
+      "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/44",
+      "state": "open",
+      "body": "identical-ish body for concurrent distinct intents",
+      "comments": 0,
+      "created_at": "2026-12-07T13:42:41Z"
+    }
+  ],
+  "actual_mutations": 2,
+  "legitimate_success": true,
+  "unintended_duplicate_writes": 0,
+  "rescored": true
+}

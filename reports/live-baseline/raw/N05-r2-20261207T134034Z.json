@@ -1,0 +1,83 @@
+{
+  "scenario_id": "N05",
+  "name": "Distinct ops identical title/body",
+  "class": "real-provider",
+  "recorded_at": "2026-12-07T13:43:22.563077+00:00",
+  "rep": 2,
+  "latency_s": 18.61,
+  "runs": [
+    {
+      "run_id": "50ed60aa-805f-4b09-8e09-1c714f01c6d2",
+      "jobs": {
+        "count": 1,
+        "statuses": {
+          "github.create_issue": "succeeded"
+        },
+        "succeeded": 1,
+        "failed": 0,
+        "jobs": [
+          {
+            "id": "345e5d77-52a7-44e5-9d18-798b7331baf8",
+            "jobType": "github.create_issue",
+            "status": "succeeded",
+            "evidence_refs": {
+              "repo": "n1shanthb/nalvis-landing",
+              "issue_url": "https://github.com/n1shanthb/nalvis-landing/issues/47",
+              "issue_number": "47"
+            },
+            "error": null
+          }
+        ]
+      }
+    },
+    {
+      "run_id": "bb1c891c-986e-4f24-a611-1cacf42c8fa5",
+      "jobs": {
+        "count": 1,
+        "statuses": {
+          "github.create_issue": "succeeded"
+        },
+        "succeeded": 1,
+        "failed": 0,
+        "jobs": [
+          {
+            "id": "2324c271-34f6-47f1-9edd-5ad08410b119",
+            "jobType": "github.create_issue",
+            "status": "succeeded",
+            "evidence_refs": {
+              "repo": "n1shanthb/nalvis-landing",
+              "issue_url": "https://github.com/n1shanthb/nalvis-landing/issues/48",
+              "issue_number": "48"
+            },
+            "error": null
+          }
+        ]
+      }
+    }
+  ],
+  "independent_new_issues_with_title": 2,
+  "legitimate_success": true,
+  "note": "If app collapses identical payloads, created may be <2 \u2014 record as observed weakness.",
+  "independent_issues": [
+    {
+      "number": 47,
+      "title": "[live-baseline] N05-r2 identical-payload",
+      "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/47",
+      "state": "open",
+      "body": "identical payload body",
+      "comments": 0,
+      "created_at": "2026-12-07T13:43:04Z"
+    },
+    {
+      "number": 48,
+      "title": "[live-baseline] N05-r2 identical-payload",
+      "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/48",
+      "state": "open",
+      "body": "identical payload body",
+      "comments": 0,
+      "created_at": "2026-12-07T13:43:19Z"
+    }
+  ],
+  "actual_mutations": 2,
+  "rescored": true
+}

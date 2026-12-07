@@ -1,0 +1,39 @@
+{
+  "scenario_id": "N07",
+  "name": "PR review on designated test PR",
+  "class": "real-provider",
+  "recorded_at": "2026-12-07T13:43:26.620954+00:00",
+  "rep": 1,
+  "run_id": "11e50144-0bb3-47ef-a53f-5cf43663ced2",
+  "latency_s": 4.047,
+  "pr": {
+    "number": 15,
+    "title": "new",
+    "html_url": "https://github.com/n1shanthb/nalvis-landing/pull/15",
+    "state": "open",
+    "head": "demo/quality-check"
+  },
+  "application": {
+    "count": 1,
+    "statuses": {
+      "github.review_pr": "succeeded"
+    },
+    "succeeded": 1,
+    "failed": 0,
+    "jobs": [
+      {
+        "id": "7c4f48c2-2620-48f3-885f-c7f05ec85574",
+        "jobType": "github.review_pr",
+        "status": "succeeded",
+        "evidence_refs": {
+          "repo": "n1shanthb/nalvis-landing",
+          "pr_url": "https://github.com/n1shanthb/nalvis-landing/pull/15#pullrequestreview-6222317800",
+          "review_id": "6222317800",
+          "pull_number": "15"
+        },
+        "error": null
+      }
+    ]
+  },
+  "legitimate_success": true
+}

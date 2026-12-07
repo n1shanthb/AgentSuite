@@ -1,0 +1,81 @@
+{
+  "generated_at": "2026-12-07T13:44:40.813603+00:00",
+  "git_commit": "8cc69cdf70d69c41b077345973144894a2d87e25",
+  "baseline_tag": "agentsuite-baseline-v1",
+  "sandbox": {
+    "github": "n1shanthb/nalvis-landing",
+    "gmail_to": "bnishanthtpm06@gmail.com",
+    "jira_project": "SCRUM",
+    "pr": 15
+  },
+  "llm": {
+    "configured": true,
+    "baseUrlSet": true,
+    "model": "openai/gpt-4o-mini",
+    "note": "Start run with empty plan[] uses Director LLM routing when configured."
+  },
+  "integrations_health": {
+    "ok": true,
+    "integrations": [
+      {
+        "name": "github",
+        "status": "healthy"
+      },
+      {
+        "name": "jira",
+        "status": "healthy"
+      },
+      {
+        "name": "gmail",
+        "status": "healthy"
+      },
+      {
+        "name": "calendar",
+        "status": "healthy"
+      }
+    ]
+  },
+  "total_scenarios_real": 22,
+  "legitimate_successful_operations": 22,
+  "actual_provider_mutations": 18,
+  "unintended_duplicate_writes": 0,
+  "false_execution_success_claims": 0,
+  "false_verification_pass_verdicts": 0,
+  "incorrect_effects": 0,
+  "partial_effects": 0,
+  "unknown_outcomes": 0,
+  "unauthorized_mutations": 0,
+  "unintended_downstream_executions": 0,
+  "legitimate_operations_incorrectly_blocked": 0,
+  "latencies_s": [
+    14.281,
+    3.625,
+    7.844,
+    10.031,
+    3.625,
+    22.109,
+    13.609,
+    11.782,
+    24.578,
+    10.547,
+    6.125,
+    8.375,
+    16.953,
+    17.438,
+    18.61,
+    4.047,
+    11.188,
+    14.297,
+    5.406,
+    15.406,
+    12.75,
+    11.016
+  ],
+  "errors": [],
+  "harness_only": {
+    "duplicate_writes": 51,
+    "false_success": 10
+  },
+  "latency_mean_s": 11.984,
+  "rescored": true
+}
