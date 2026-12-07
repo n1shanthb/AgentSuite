@@ -43,6 +43,8 @@ Scope: measure existing behavior; do not add major new reliability mechanisms th
 - Systematic failure injection harness at provider boundary
 - Compensating transactions / saga beyond Temporal retries
 - Cross-run dedupe for create_issue
+- Connector-level idempotency for Temporal write-activity retries (up to 3 attempts)
+- Agents SDK path: avoid second `execute_job_type` when the Runner tool already mutated
 - Automated worker-kill chaos script
 - Authoritative provider-side mutation counting dashboard (manual inspection used)
 

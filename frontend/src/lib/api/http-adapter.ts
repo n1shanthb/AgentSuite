@@ -17,8 +17,7 @@ import type {
 import type { ApiAdapter, NewGuardrailInput } from './types'
 
 /**
- * Placeholder HTTP adapter for future FastAPI wiring.
- * Methods throw until `/api/*` endpoints exist.
+ * Live control-plane adapter. Calls FastAPI `/api/*` (via Vite proxy locally).
  */
 export class HttpAdapter implements ApiAdapter {
   private readonly baseUrl: string

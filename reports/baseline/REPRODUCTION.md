@@ -33,8 +33,8 @@ TEMPORAL_HOST=localhost:7233
 TEMPORAL_NAMESPACE=default
 TEMPORAL_TASK_QUEUE=agentsuite-main
 OFFLINE_DEMO_MODE=false
-LLM_MODE=litellm
 # Prefer localhost over 127.0.0.1 for Postgres on Windows/Docker Desktop
+# Live LLM = valid OPENAI_API_KEY or OPENROUTER_API_KEY (LLM_MODE is unused)
 ```
 
 Frontend:

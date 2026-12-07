@@ -99,6 +99,22 @@ Uncommitted V2 foundation (brain, knowledge plane, Alembic migrations, architect
 | `python -m apps.worker.hello_runner` | **OK** |
 | `scripts/ship_smoke.py` | Partial **ok=false** due to LLM/Gmail/Calendar blockers; GitHub+Jira live paths true |
 
+## Additional findings from parallel audits
+
+Merged from [Audit frontend tests docs](e5146247-1fa4-4373-9558-47d9d7054e98) and [Audit backend runtime](db1eddf1-7ef1-48c9-9693-73c8d57cb650):
+
+| Sev | Finding | Status |
+|-----|---------|--------|
+| Critical | `AUTHORITY.md` / `PHASES.md` are gitignored — clones cannot read the linked source of truth | Unresolved (local-only by design today) |
+| P1 | Write activities retry up to 3× without connector write idempotency | Reliability gap (documented; not redesigned) |
+| P1 | Agents SDK LLM path can double-execute if tool output is unparseable | Reliability gap |
+| P1 | Optional `.[agents]` install required for MCP GitHub/Jira | Documented in reproduction |
+| P2 | `.env.example` previously advertised unused `LLM_MODE` / missing Brain knobs | Fixed in follow-up |
+| P2 | Frontend README / HttpAdapter still said “future API” | Fixed in follow-up |
+| P2 | No Python lockfile / no CI workflows | Unresolved reproducibility gap |
+| P2 | Current V1 ingest depends on preserved `aip.architecture` package | Preserved on this branch; do not delete without restoring `kg/persist.py` |
+| Info | Frontend test `/ops` vs Projects mismatch | Fixed earlier this milestone |
+
 ## Known limitations / unresolved blockers
 
 1. Valid OpenAI or OpenRouter key required for free-text Director / LLM synthesis proof
@@ -106,6 +122,8 @@ Uncommitted V2 foundation (brain, knowledge plane, Alembic migrations, architect
 3. Title-level duplicate GitHub issues are not suppressed across runs
 4. Do not declare Gmail/Calendar/LLM free-text routing as operational until blockers cleared
 5. Competing Postgres on `127.0.0.1:5432` may still confuse tools that hardcode that host
+6. `AUTHORITY.md` remains gitignored — share privately or publish a surrogate for new clones
+7. No committed Python lockfile / CI to catch frontend or spine regressions automatically
 
 ## Operational verdict
 

@@ -9,7 +9,7 @@ Operations console UI for AgentSuite (Authority-defined pages).
 - React 19 + Vite + TypeScript
 - Tailwind CSS v4
 - shadcn-style primitives
-- Zustand local store + `DemoAdapter` (empty in-memory) / `HttpAdapter` (future API)
+- Zustand local store + `DemoAdapter` (empty in-memory) / `HttpAdapter` (live FastAPI)
 
 ## Scripts
 
@@ -24,10 +24,12 @@ npm run build
 ## Adapter mode
 
 - Default: empty local `DemoAdapter` (no fake runs/agents)
-- Future API: `VITE_API_MODE=http` → `HttpAdapter` against `/api`
+- Product path: `VITE_API_MODE=http` → `HttpAdapter` against `/api` (Vite proxies to `127.0.0.1:8000`)
+- Copy `frontend/.env.example` → `frontend/.env` or the console stays on the empty local store
 
 ## Pages
 
+- `/ops` — ops console landing (App index redirects here)
 - `/context` — company KG ingest (blank until you paste/upload)
 - `/projects` — product projects (empty until control plane creates them)
 - `/projects/:id/...` — runs, approvals, policies, validation, agents
