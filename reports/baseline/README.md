@@ -1,7 +1,7 @@
 # AgentSuite runtime restoration baseline
 
 **Branch:** `fix/agentsuite-runtime-restoration`  
-**Final commit:** `29222120e6576adbdb0c80940da965d7505fb435`  
+**Final commit:** `dba3b0666355383cba04e9aab900c333c9b056cb`  
 **Date:** 2026-12-07 (local)  
 **Environment:** Windows 10, Python 3.11.9, Node 22.13.0, Docker Desktop
 
