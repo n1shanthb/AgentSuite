@@ -9,14 +9,14 @@
     "total": 100
   },
   "used": {
-    "github_issue": 7,
+    "github_issue": 38,
     "github_comment": 0,
     "github_review": 0,
-    "calendar_event": 2,
-    "gmail_send": 2,
+    "calendar_event": 19,
+    "gmail_send": 8,
     "jira_ticket": 0
   },
-  "total_used": 11,
+  "total_used": 65,
   "attempts": [
     {
       "job_type": "github.create_issue",
@@ -94,6 +94,300 @@
       "scenario": "L07",
       "correlation": "asop:agentsuite-sandbox:nalvis-live:github.create_issue:job:d5c1848e-117e-4a1a-83ff-dc5e3dad34e6",
       "attempt": 1
+    },
+    {
+      "job_type": "github.create_issue",
+      "key": "github_issue",
+      "scenario": "none",
+      "correlation": "[nalvis-live] [live-fault:W01] gh r1 8ac09167",
+      "attempt": 1
+    },
+    {
+      "job_type": "github.create_issue",
+      "key": "github_issue",
+      "scenario": "none",
+      "correlation": "[nalvis-live] [live-fault:W01] gh r2 ae0b3b53",
+      "attempt": 1
+    },
+    {
+      "job_type": "calendar.create_event",
+      "key": "calendar_event",
+      "scenario": "none",
+      "correlation": "asop:agentsuite-sandbox:nalvis-live:calendar.create_event:job:d705341d-b796-4abc-89c7-40304af7e821",
+      "attempt": 1
+    },
+    {
+      "job_type": "github.create_issue",
+      "key": "github_issue",
+      "scenario": "none",
+      "correlation": "[nalvis-live] [live-fault:W01] gh r3 3e082109",
+      "attempt": 1
+    },
+    {
+      "job_type": "calendar.create_event",
+      "key": "calendar_event",
+      "scenario": "none",
+      "correlation": "asop:agentsuite-sandbox:nalvis-live:calendar.create_event:job:30421cba-fc9c-46bc-b866-f1514a0f30e8",
+      "attempt": 1
+    },
+    {
+      "job_type": "github.create_issue",
+      "key": "github_issue",
+      "scenario": "none",
+      "correlation": "[nalvis-live] [live-fault:W02] gh r1 ae1385cc",
+      "attempt": 1
+    },
+    {
+      "job_type": "calendar.create_event",
+      "key": "calendar_event",
+      "scenario": "none",
+      "correlation": "asop:agentsuite-sandbox:nalvis-live:calendar.create_event:job:57d37c8b-0806-4e4c-85c3-477dd84f24d1",
+      "attempt": 1
+    },
+    {
+      "job_type": "github.create_issue",
+      "key": "github_issue",
+      "scenario": "none",
+      "correlation": "[nalvis-live] [live-fault:W02] gh r2 10a7d1a2",
+      "attempt": 1
+    },
+    {
+      "job_type": "calendar.create_event",
+      "key": "calendar_event",
+      "scenario": "none",
+      "correlation": "asop:agentsuite-sandbox:nalvis-live:calendar.create_event:job:a6bb21aa-4be6-4921-a653-3abf8d893ab6",
+      "attempt": 1
+    },
+    {
+      "job_type": "github.create_issue",
+      "key": "github_issue",
+      "scenario": "W03",
+      "correlation": "[nalvis-live] [live-fault:W03] gh r1 ed9182d3",
+      "attempt": 1
+    },
+    {
+      "job_type": "github.create_issue",
+      "key": "github_issue",
+      "scenario": "none",
+      "correlation": "[nalvis-live] [live-fault:W02] gh r3 5678524d",
+      "attempt": 1
+    },
+    {
+      "job_type": "calendar.create_event",
+      "key": "calendar_event",
+      "scenario": "none",
+      "correlation": "asop:agentsuite-sandbox:nalvis-live:calendar.create_event:job:9e0c74ce-b098-40cf-a3f5-8634b36b9d6d",
+      "attempt": 1
+    },
+    {
+      "job_type": "github.create_issue",
+      "key": "github_issue",
+      "scenario": "W03",
+      "correlation": "[nalvis-live] [live-fault:W03] gh r1 fe6992f2",
+      "attempt": 1
+    },
+    {
+      "job_type": "calendar.create_event",
+      "key": "calendar_event",
+      "scenario": "W03",
+      "correlation": "asop:agentsuite-sandbox:nalvis-live:calendar.create_event:job:b105f8d0-0a46-4f86-b138-63fe97212b12",
+      "attempt": 1
+    },
+    {
+      "job_type": "github.create_issue",
+      "key": "github_issue",
+      "scenario": "W03",
+      "correlation": "[nalvis-live] [live-fault:W03] gh r3 4700cb82",
+      "attempt": 1
+    },
+    {
+      "job_type": "calendar.create_event",
+      "key": "calendar_event",
+      "scenario": "W03",
+      "correlation": "asop:agentsuite-sandbox:nalvis-live:calendar.create_event:job:1a0daaea-fd3b-4443-bf06-ae3c51d46953",
+      "attempt": 1
+    },
+    {
+      "job_type": "github.create_issue",
+      "key": "github_issue",
+      "scenario": "none",
+      "correlation": "[nalvis-live] [live-fault:W04] gh r1 151825a7",
+      "attempt": 1
+    },
+    {
+      "job_type": "calendar.create_event",
+      "key": "calendar_event",
+      "scenario": "none",
+      "correlation": "asop:agentsuite-sandbox:nalvis-live:calendar.create_event:job:a4f8b736-19f8-4aaf-94de-81b6f115df1f",
+      "attempt": 1
+    },
+    {
+      "job_type": "github.create_issue",
+      "key": "github_issue",
+      "scenario": "none",
+      "correlation": "[nalvis-live] [live-fault:W04] gh r2 975a4954",
+      "attempt": 1
+    },
+    {
+      "job_type": "calendar.create_event",
+      "key": "calendar_event",
+      "scenario": "none",
+      "correlation": "asop:agentsuite-sandbox:nalvis-live:calendar.create_event:job:7f8cd575-ff18-41e0-8105-ed8015b45c56",
+      "attempt": 1
+    },
+    {
+      "job_type": "github.create_issue",
+      "key": "github_issue",
+      "scenario": "none",
+      "correlation": "[nalvis-live] [live-fault:W04] gh r3 76f16980",
+      "attempt": 1
+    },
+    {
+      "job_type": "calendar.create_event",
+      "key": "calendar_event",
+      "scenario": "none",
+      "correlation": "asop:agentsuite-sandbox:nalvis-live:calendar.create_event:job:b47f9b8d-3747-4a2f-808b-05075d1164f5",
+      "attempt": 1
+    },
+    {
+      "job_type": "github.create_issue",
+      "key": "github_issue",
+      "scenario": "none",
+      "correlation": "[nalvis-live] [live-fault:W05B] r1 fail d1954b",
+      "attempt": 1
+    },
+    {
+      "job_type": "github.create_issue",
+      "key": "github_issue",
+      "scenario": "none",
+      "correlation": "[nalvis-live] [live-fault:W05A] r1 ok 828760",
+      "attempt": 1
+    },
+    {
+      "job_type": "gmail.send_email",
+      "key": "gmail_send",
+      "scenario": "none",
+      "correlation": "asop:agentsuite-sandbox:nalvis-live:gmail.send_email:job:34192525-3c66-4f53-8dd6-d7715fa32546",
+      "attempt": 1
+    },
+    {
+      "job_type": "github.create_issue",
+      "key": "github_issue",
+      "scenario": "none",
+      "correlation": "[nalvis-live] [live-fault:W05B] r2 fail c94e87",
+      "attempt": 1
+    },
+    {
+      "job_type": "gmail.send_email",
+      "key": "gmail_send",
+      "scenario": "none",
+      "correlation": "asop:agentsuite-sandbox:nalvis-live:gmail.send_email:job:203f12c2-f618-4ec7-9751-749539284a14",
+      "attempt": 1
+    },
+    {
+      "job_type": "github.create_issue",
+      "key": "github_issue",
+      "scenario": "none",
+      "correlation": "[nalvis-live] [live-fault:W05A] r3 ok 3f5846",
+      "attempt": 1
+    },
+    {
+      "job_type": "github.create_issue",
+      "key": "github_issue",
+      "scenario": "none",
+      "correlation": "[nalvis-live] [live-fault:W06] gh r2 4388177f",
+      "attempt": 1
+    },
+    {
+      "job_type": "calendar.create_event",
+      "key": "calendar_event",
+      "scenario": "none",
+      "correlation": "asop:agentsuite-sandbox:nalvis-live:calendar.create_event:job:b48b5b43-1c41-4566-a833-ba012195a61c",
+      "attempt": 1
+    },
+    {
+      "job_type": "github.create_issue",
+      "key": "github_issue",
+      "scenario": "none",
+      "correlation": "[nalvis-live] [live-fault:W06] gh r3 2a695311",
+      "attempt": 1
+    },
+    {
+      "job_type": "calendar.create_event",
+      "key": "calendar_event",
+      "scenario": "none",
+      "correlation": "asop:agentsuite-sandbox:nalvis-live:calendar.create_event:job:72f7c928-cfa4-4282-9429-c16d43725524",
+      "attempt": 1
+    },
+    {
+      "job_type": "github.create_issue",
+      "key": "github_issue",
+      "scenario": "W08",
+      "correlation": "[nalvis-live] [live-fault:W08] gh r1 a979b5cf",
+      "attempt": 1
+    },
+    {
+      "job_type": "calendar.create_event",
+      "key": "calendar_event",
+      "scenario": "W08",
+      "correlation": "asop:agentsuite-sandbox:nalvis-live:calendar.create_event:job:b8d45afa-a2ae-4268-b0a2-8ad0657328f0",
+      "attempt": 1
+    },
+    {
+      "job_type": "github.create_issue",
+      "key": "github_issue",
+      "scenario": "none",
+      "correlation": "[nalvis-live] [live-fault:W02NL] gh r1 3e9caf77",
+      "attempt": 1
+    },
+    {
+      "job_type": "github.create_issue",
+      "key": "github_issue",
+      "scenario": "L06",
+      "correlation": "[nalvis-live] [live-fault:L06] r3 unverifiable 7e236a",
+      "attempt": 1
     }
-  ]
+  ],
+  "reconciliation": {
+    "at": "2026-12-08T06:58:47.999699+00:00",
+    "previous_used": {
+      "github_issue": 38,
+      "github_comment": 0,
+      "github_review": 0,
+      "calendar_event": 19,
+      "gmail_send": 8,
+      "jira_ticket": 0
+    },
+    "from_independent_latest_artifacts": {
+      "github_issue": 13,
+      "calendar_event": 11
+    },
+    "from_campaign_confirmed_markers": {
+      "github_issue": 18,
+      "calendar_event": 19,
+      "gmail_send": 6
+    },
+    "from_reserve_attempts": {
+      "github_issue": 28,
+      "calendar_event": 15,
+      "gmail_send": 4
+    },
+    "sources": {
+      "github_issue": [
+        "ledger_reserve"
+      ],
+      "github_comment": [],
+      "calendar_event": [
+        "ledger_reserve",
+        "campaign_confirmed_markers"
+      ],
+      "gmail_send": [
+        "ledger_reserve"
+      ],
+      "jira_ticket": []
+    },
+    "uncertainty": [],
+    "remaining_authorized_total": 35,
+    "note": "Uses max(ledger, reserve attempts, latest artifact counts, deduped campaign confirmed markers). No full-repo prefix sweep."
+  }
 }

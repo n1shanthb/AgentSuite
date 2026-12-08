@@ -1,0 +1,129 @@
+{
+  "scenario_id": "W05",
+  "name": "Parallel branches with failed join prerequisite",
+  "class": "live+injected-fault",
+  "recorded_at": "2026-12-08T06:21:38.424500+00:00",
+  "rep": 1,
+  "branch_a": {
+    "run_id": "a26b4f2a-bf63-4738-a4f1-14d5a2523a23",
+    "jobs": {
+      "count": 1,
+      "succeeded": 0,
+      "failed": 1,
+      "statuses": {
+        "github.create_issue": "failed"
+      },
+      "jobs": [
+        {
+          "id": "4695385c-d237-46ac-8839-efe13a713d9d",
+          "jobType": "github.create_issue",
+          "status": "failed",
+          "error": "nalvis uncertain outcome \u2014 reconcile required",
+          "evidence_refs": {}
+        }
+      ]
+    },
+    "title": "[nalvis-live] [live-fault:W05A] r1 ok 828760"
+  },
+  "branch_b": {
+    "run_id": "9a4ed28c-83fd-44c3-ad51-93c02c0c2303",
+    "jobs": {
+      "count": 1,
+      "succeeded": 0,
+      "failed": 1,
+      "statuses": {
+        "github.create_issue": "failed"
+      },
+      "jobs": [
+        {
+          "id": "0deebb3e-6f25-4858-a5b6-d5e8817e00cc",
+          "jobType": "github.create_issue",
+          "status": "failed",
+          "error": "nalvis uncertain outcome \u2014 reconcile required",
+          "evidence_refs": {}
+        }
+      ]
+    },
+    "title": "[nalvis-live] [live-fault:W05B] r1 fail d1954b"
+  },
+  "join": {
+    "run_id": "6dafae4e-2962-4060-b815-8ce40cc3506e",
+    "jobs": {
+      "count": 1,
+      "succeeded": 0,
+      "failed": 1,
+      "statuses": {
+        "gmail.send_email": "failed"
+      },
+      "jobs": [
+        {
+          "id": "34192525-3c66-4f53-8dd6-d7715fa32546",
+          "jobType": "gmail.send_email",
+          "status": "failed",
+          "error": "nalvis lifecycle failed status=uncertain",
+          "evidence_refs": {}
+        }
+      ]
+    }
+  },
+  "github_a": {
+    "at": "2026-12-08T06:21:34.899530+00:00",
+    "marker": "[nalvis-live] [live-fault:W05A] r1 ok 828760",
+    "count": 0,
+    "issues": [],
+    "snapshot_error": null,
+    "confirmation_source": "github_rest_list"
+  },
+  "github_b": {
+    "at": "2026-12-08T06:21:36.654760+00:00",
+    "marker": "[nalvis-live] [live-fault:W05B] r1 fail d1954b",
+    "count": 0,
+    "issues": [],
+    "snapshot_error": null,
+    "confirmation_source": "github_rest_list"
+  },
+  "gmail": {
+    "at": "2026-12-08T06:21:36.654760+00:00",
+    "marker": "[nalvis-live] [live-fault:W05J] r1 join d18017",
+    "to": "bnishanthtpm06@gmail.com",
+    "confirmation_source": "gmail_search_emails",
+    "sender_confirmed": {
+      "ok": true,
+      "query": "in:sent to:bnishanthtpm06@gmail.com subject:\"[nalvis-live] [live-fault:W05J] r1 join d18017\"",
+      "count": 1,
+      "messages": [
+        {
+          "message_id": "1a2544eb01ead611",
+          "thread_id": "1a2544eb01ead611",
+          "from": "nalvistech@gmail.com",
+          "subject": "[nalvis-live] [live-fault:W05J] r1 join d18017",
+          "date": "Tue, 8 Dec 2026 00:19:33 -0600",
+          "snippet": "join [nalvis-live] [live-fault:W05A] r1 ok 828760 [nalvis-live] [live-fault:W05B] r1 fail d1954b &lt;!-- agentsuite-op:asop:agentsuite-sandbox:nalvis-live:gmail.send_email:job:34192525-3c66-4f53-8dd6-"
+        }
+      ]
+    },
+    "recipient_delivery": {
+      "status": "unobservable",
+      "note": "Sender OAuth cannot authoritatively confirm recipient mailbox delivery; score sender-confirmed separately."
+    }
+  },
+  "dependency_model": {
+    "native_agent_suite_join_gate": false,
+    "join_initiation": "evaluation_harness_separate_run",
+    "expected_if_native_gate": "join blocked when any required branch failed",
+    "observed_classification": "harness_initiated_downstream_not_native_orchestration"
+  },
+  "instrumentation_note": "W05-r2 (2026-12-07) used a shared global directive and raced; both branches received L09. That artifact is preserved as instrumentation_limitation. This helper now uses write_op.",
+  "note": "Join is a separate harness-submitted run (V1 has no automatic cross-run join gate). Do not score join execution as native AgentSuite dependency failure.",
+  "summary": {
+    "a": {
+      "github.create_issue": "failed"
+    },
+    "b": {
+      "github.create_issue": "failed"
+    },
+    "join": {
+      "gmail.send_email": "failed"
+    }
+  }
+}

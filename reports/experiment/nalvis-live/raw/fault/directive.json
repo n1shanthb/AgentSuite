@@ -1,7 +1,7 @@
 {
-  "profile": "L04",
-  "mode": "none",
+  "profile": "L07",
+  "mode": "transient",
   "target_job_type": "github.create_issue",
-  "target_index": null,
+  "target_index": 0,
   "ops": {}
 }

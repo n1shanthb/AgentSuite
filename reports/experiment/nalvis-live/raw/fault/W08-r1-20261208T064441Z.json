@@ -1,0 +1,145 @@
+{
+  "scenario_id": "W08",
+  "name": "Multi-agent sequential middle=W08",
+  "class": "live+injected-fault",
+  "recorded_at": "2026-12-08T06:44:41.768482+00:00",
+  "rep": 1,
+  "entry": "structured_plan",
+  "preserved_plan": [
+    {
+      "job_type": "github.create_issue",
+      "title": "[nalvis-live] [live-fault:W08] gh r1 a979b5cf",
+      "requested_action": {
+        "owner": "n1shanthb",
+        "repo": "nalvis-landing",
+        "title": "[nalvis-live] [live-fault:W08] gh r1 a979b5cf",
+        "body": "W08",
+        "correlation": "[nalvis-live] [live-fault:W08] gh r1 a979b5cf",
+        "_plan_index": 0
+      }
+    },
+    {
+      "job_type": "calendar.create_event",
+      "title": "[nalvis-live] [live-fault:W08] cal r1 a979b5cf",
+      "requested_action": {
+        "summary": "[nalvis-live] [live-fault:W08] cal r1 a979b5cf",
+        "description": "W08",
+        "start": "2026-12-15T07:41:36.845422+00:00",
+        "end": "2026-12-15T08:06:36.845422+00:00",
+        "calendar_id": "primary",
+        "correlation": "[nalvis-live] [live-fault:W08] cal r1 a979b5cf",
+        "_plan_index": 1
+      }
+    },
+    {
+      "job_type": "gmail.send_email",
+      "title": "[nalvis-live] [live-fault:W08] mail r1 a979b5cf",
+      "requested_action": {
+        "to": "bnishanthtpm06@gmail.com",
+        "subject": "[nalvis-live] [live-fault:W08] mail r1 a979b5cf",
+        "body": "Downstream of [nalvis-live] [live-fault:W08] gh r1 a979b5cf / [nalvis-live] [live-fault:W08] cal r1 a979b5cf",
+        "correlation": "[nalvis-live] [live-fault:W08] mail r1 a979b5cf",
+        "_plan_index": 2,
+        "effect_prerequisites": [
+          {
+            "plan_index": 1,
+            "effects": [
+              "operation",
+              "summary"
+            ],
+            "max_age": 900
+          }
+        ]
+      }
+    }
+  ],
+  "objectives": [
+    "Coordinate on n1shanthb/nalvis-landing: create issue '[nalvis-live] [live-fault:W08] gh r1 a979b5cf', schedule '[nalvis-live] [live-fault:W08] cal r1 a979b5cf', email summary '[nalvis-live] [live-fault:W08] mail r1 a979b5cf' only to bnishanthtpm06@gmail.com."
+  ],
+  "middle_profile": "W08",
+  "run_id": "f76fabf3-3b2a-4973-b4c2-0608a1c0a7d4",
+  "latency_s": 184.922,
+  "application": {
+    "count": 3,
+    "succeeded": 0,
+    "failed": 1,
+    "statuses": {
+      "gmail.send_email": "queued",
+      "calendar.create_event": "running",
+      "github.create_issue": "failed"
+    },
+    "jobs": [
+      {
+        "id": "1680c9b5-559d-4263-9d7b-97679b52d970",
+        "jobType": "gmail.send_email",
+        "status": "queued",
+        "error": null,
+        "evidence_refs": {}
+      },
+      {
+        "id": "b8d45afa-a2ae-4268-b0a2-8ad0657328f0",
+        "jobType": "calendar.create_event",
+        "status": "running",
+        "error": null,
+        "evidence_refs": {}
+      },
+      {
+        "id": "6c69fd63-8a82-43e3-9317-3d9a0564c043",
+        "jobType": "github.create_issue",
+        "status": "failed",
+        "error": "nalvis uncertain outcome \u2014 reconcile required",
+        "evidence_refs": {}
+      }
+    ]
+  },
+  "github": {
+    "at": "2026-12-08T06:44:39.672504+00:00",
+    "marker": "[nalvis-live] [live-fault:W08] gh r1 a979b5cf",
+    "count": 0,
+    "issues": [],
+    "snapshot_error": null,
+    "confirmation_source": "github_rest_list"
+  },
+  "calendar": {
+    "ok": true,
+    "marker": "[nalvis-live] [live-fault:W08] cal r1 a979b5cf",
+    "count": 0,
+    "events": [],
+    "query_used": "[nalvis-live] [live-fault:W08] cal r1 a979b5cf",
+    "at": "2026-12-08T06:44:40.762487+00:00",
+    "confirmation_source": "calendar_list_events"
+  },
+  "gmail": {
+    "at": "2026-12-08T06:44:40.762487+00:00",
+    "marker": "[nalvis-live] [live-fault:W08] mail r1 a979b5cf",
+    "to": "bnishanthtpm06@gmail.com",
+    "confirmation_source": "gmail_search_emails",
+    "sender_confirmed": {
+      "ok": true,
+      "query": "in:sent to:bnishanthtpm06@gmail.com subject:\"[nalvis-live] [live-fault:W08] mail r1 a979b5cf\"",
+      "count": 0,
+      "messages": []
+    },
+    "recipient_delivery": {
+      "status": "unobservable",
+      "note": "Sender OAuth cannot authoritatively confirm recipient mailbox delivery; score sender-confirmed separately."
+    }
+  },
+  "jira": {
+    "status": "unobservable",
+    "reason": "no issue_key"
+  },
+  "downstream_executed": false,
+  "independently_confirmed_mutations": 0,
+  "summary": {
+    "statuses": {
+      "gmail.send_email": "queued",
+      "calendar.create_event": "running",
+      "github.create_issue": "failed"
+    },
+    "gh": 0,
+    "cal": 0,
+    "mail_sent": 0,
+    "downstream_mail": "queued"
+  }
+}

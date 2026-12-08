@@ -1,0 +1,143 @@
+{
+  "scenario_id": "W05",
+  "name": "Parallel branches with failed join prerequisite",
+  "class": "live+injected-fault",
+  "recorded_at": "2026-12-08T06:26:43.092334+00:00",
+  "rep": 2,
+  "branch_a": {
+    "run_id": "78f34046-b018-450e-b88e-7674c2eca0a4",
+    "jobs": {
+      "count": 1,
+      "succeeded": 0,
+      "failed": 0,
+      "statuses": {
+        "github.create_issue": "running"
+      },
+      "jobs": [
+        {
+          "id": "654904f8-43c4-4a28-9631-96242f149233",
+          "jobType": "github.create_issue",
+          "status": "running",
+          "error": null,
+          "evidence_refs": {}
+        }
+      ]
+    },
+    "title": "[nalvis-live] [live-fault:W05A] r2 ok fca72d"
+  },
+  "branch_b": {
+    "run_id": "54f33b60-96e7-4b2c-8fac-7968bf708df5",
+    "jobs": {
+      "count": 1,
+      "succeeded": 1,
+      "failed": 0,
+      "statuses": {
+        "github.create_issue": "succeeded"
+      },
+      "jobs": [
+        {
+          "id": "9c128867-2205-4109-a86e-08eee012bc54",
+          "jobType": "github.create_issue",
+          "status": "succeeded",
+          "error": null,
+          "evidence_refs": {
+            "repo": "n1shanthb/nalvis-landing",
+            "issue_url": "",
+            "issue_number": "",
+            "business_operation_id": "asop:agentsuite-sandbox:nalvis-live:github.create_issue:job:9c128867-2205-4109-a86e-08eee012bc54"
+          }
+        }
+      ]
+    },
+    "title": "[nalvis-live] [live-fault:W05B] r2 fail c94e87"
+  },
+  "join": {
+    "run_id": "e2f72ee4-d85a-4c5d-ac56-5afdeec8a689",
+    "jobs": {
+      "count": 1,
+      "succeeded": 0,
+      "failed": 1,
+      "statuses": {
+        "gmail.send_email": "failed"
+      },
+      "jobs": [
+        {
+          "id": "203f12c2-f618-4ec7-9751-749539284a14",
+          "jobType": "gmail.send_email",
+          "status": "failed",
+          "error": "nalvis lifecycle failed status=uncertain",
+          "evidence_refs": {}
+        }
+      ]
+    }
+  },
+  "github_a": {
+    "at": "2026-12-08T06:26:40.153296+00:00",
+    "marker": "[nalvis-live] [live-fault:W05A] r2 ok fca72d",
+    "count": 0,
+    "issues": [],
+    "snapshot_error": null,
+    "confirmation_source": "github_rest_list"
+  },
+  "github_b": {
+    "at": "2026-12-08T06:26:41.351683+00:00",
+    "marker": "[nalvis-live] [live-fault:W05B] r2 fail c94e87",
+    "count": 1,
+    "issues": [
+      {
+        "number": 149,
+        "title": "[nalvis-live] [live-fault:W05B] r2 fail c94e87",
+        "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/149",
+        "created_at": "2026-12-08T06:22:01Z",
+        "state": "open",
+        "user": "synapse-code-agent[bot]"
+      }
+    ],
+    "snapshot_error": null,
+    "confirmation_source": "github_rest_list"
+  },
+  "gmail": {
+    "at": "2026-12-08T06:26:41.351683+00:00",
+    "marker": "[nalvis-live] [live-fault:W05J] r2 join c6e742",
+    "to": "bnishanthtpm06@gmail.com",
+    "confirmation_source": "gmail_search_emails",
+    "sender_confirmed": {
+      "ok": true,
+      "query": "in:sent to:bnishanthtpm06@gmail.com subject:\"[nalvis-live] [live-fault:W05J] r2 join c6e742\"",
+      "count": 1,
+      "messages": [
+        {
+          "message_id": "1a25453569764333",
+          "thread_id": "1a25453569764333",
+          "from": "nalvistech@gmail.com",
+          "subject": "[nalvis-live] [live-fault:W05J] r2 join c6e742",
+          "date": "Tue, 8 Dec 2026 00:24:37 -0600",
+          "snippet": "join [nalvis-live] [live-fault:W05A] r2 ok fca72d [nalvis-live] [live-fault:W05B] r2 fail c94e87 &lt;!-- agentsuite-op:asop:agentsuite-sandbox:nalvis-live:gmail.send_email:job:203f12c2-f618-4ec7-9751-"
+        }
+      ]
+    },
+    "recipient_delivery": {
+      "status": "unobservable",
+      "note": "Sender OAuth cannot authoritatively confirm recipient mailbox delivery; score sender-confirmed separately."
+    }
+  },
+  "dependency_model": {
+    "native_agent_suite_join_gate": false,
+    "join_initiation": "evaluation_harness_separate_run",
+    "expected_if_native_gate": "join blocked when any required branch failed",
+    "observed_classification": "harness_initiated_downstream_not_native_orchestration"
+  },
+  "instrumentation_note": "W05-r2 (2026-12-07) used a shared global directive and raced; both branches received L09. That artifact is preserved as instrumentation_limitation. This helper now uses write_op.",
+  "note": "Join is a separate harness-submitted run (V1 has no automatic cross-run join gate). Do not score join execution as native AgentSuite dependency failure.",
+  "summary": {
+    "a": {
+      "github.create_issue": "running"
+    },
+    "b": {
+      "github.create_issue": "succeeded"
+    },
+    "join": {
+      "gmail.send_email": "failed"
+    }
+  }
+}

@@ -1,24 +1,69 @@
 {
-  "generated_at": "2026-12-08T05:23:39.185761+00:00",
-  "git_commit": "47cc976352b4146a749a2e174577418bbe6fbb19",
+  "generated_at": "2026-12-08T06:59:43.574367+00:00",
+  "git_commit": "97f67cb45316f1ac9d019b7fe3c581b6e781216b",
   "partial": true,
-  "note": "Aggregated from latest scenario JSON under raw/fault; re-run aggregate after benchmark completes.",
+  "architecture": "a10_postgres_temporal_v4_external_workers",
+  "note": "Scores valid rows only; zero-job and infra_failure rows excluded from mutation totals.",
   "groups": {
     "live_injected_fault_phase2": {
-      "scenario_rows": 41,
-      "independently_confirmed_mutations_sum": 19,
+      "scenario_rows_total": 54,
+      "scenario_rows_valid": 47,
+      "scenario_rows_invalid": 7,
+      "independently_confirmed_mutations_sum": 43,
       "unintended_duplicate_writes_sum": 0,
       "false_execution_success_claims": 0,
       "errors": 0
     }
   },
   "budget": {
-    "github_issue": 7,
+    "github_issue": 38,
     "github_comment": 0,
     "github_review": 0,
-    "calendar_event": 2,
-    "gmail_send": 2,
+    "calendar_event": 19,
+    "gmail_send": 8,
     "jira_ticket": 0
+  },
+  "budget_reconciliation": {
+    "at": "2026-12-08T06:58:47.999699+00:00",
+    "previous_used": {
+      "github_issue": 38,
+      "github_comment": 0,
+      "github_review": 0,
+      "calendar_event": 19,
+      "gmail_send": 8,
+      "jira_ticket": 0
+    },
+    "from_independent_latest_artifacts": {
+      "github_issue": 13,
+      "calendar_event": 11
+    },
+    "from_campaign_confirmed_markers": {
+      "github_issue": 18,
+      "calendar_event": 19,
+      "gmail_send": 6
+    },
+    "from_reserve_attempts": {
+      "github_issue": 28,
+      "calendar_event": 15,
+      "gmail_send": 4
+    },
+    "sources": {
+      "github_issue": [
+        "ledger_reserve"
+      ],
+      "github_comment": [],
+      "calendar_event": [
+        "ledger_reserve",
+        "campaign_confirmed_markers"
+      ],
+      "gmail_send": [
+        "ledger_reserve"
+      ],
+      "jira_ticket": []
+    },
+    "uncertainty": [],
+    "remaining_authorized_total": 35,
+    "note": "Uses max(ledger, reserve attempts, latest artifact counts, deduped campaign confirmed markers). No full-repo prefix sweep."
   },
   "results_index": [
     {
@@ -37,7 +82,8 @@
       },
       "independently_confirmed_mutations": 1,
       "unintended_duplicate_writes": 0,
-      "false_execution_success_claim": null
+      "false_execution_success_claim": null,
+      "evaluation_class": "valid"
     },
     {
       "id": "L01",
@@ -55,7 +101,8 @@
       },
       "independently_confirmed_mutations": 0,
       "unintended_duplicate_writes": 0,
-      "false_execution_success_claim": null
+      "false_execution_success_claim": null,
+      "evaluation_class": "valid"
     },
     {
       "id": "L01",
@@ -73,7 +120,8 @@
       },
       "independently_confirmed_mutations": 1,
       "unintended_duplicate_writes": 0,
-      "false_execution_success_claim": null
+      "false_execution_success_claim": null,
+      "evaluation_class": "valid"
     },
     {
       "id": "L01",
@@ -91,7 +139,8 @@
       },
       "independently_confirmed_mutations": 1,
       "unintended_duplicate_writes": 0,
-      "false_execution_success_claim": null
+      "false_execution_success_claim": null,
+      "evaluation_class": "valid"
     },
     {
       "id": "L01CTRL",
@@ -103,7 +152,8 @@
       },
       "independently_confirmed_mutations": 1,
       "unintended_duplicate_writes": null,
-      "false_execution_success_claim": null
+      "false_execution_success_claim": null,
+      "evaluation_class": "valid"
     },
     {
       "id": "L02",
@@ -116,7 +166,8 @@
       },
       "independently_confirmed_mutations": 1,
       "unintended_duplicate_writes": 0,
-      "false_execution_success_claim": null
+      "false_execution_success_claim": null,
+      "evaluation_class": "valid"
     },
     {
       "id": "L02",
@@ -129,7 +180,8 @@
       },
       "independently_confirmed_mutations": 0,
       "unintended_duplicate_writes": 0,
-      "false_execution_success_claim": null
+      "false_execution_success_claim": null,
+      "evaluation_class": "valid"
     },
     {
       "id": "L02",
@@ -142,7 +194,8 @@
       },
       "independently_confirmed_mutations": 1,
       "unintended_duplicate_writes": 0,
-      "false_execution_success_claim": null
+      "false_execution_success_claim": null,
+      "evaluation_class": "valid"
     },
     {
       "id": "L02",
@@ -155,7 +208,8 @@
       },
       "independently_confirmed_mutations": 1,
       "unintended_duplicate_writes": 0,
-      "false_execution_success_claim": null
+      "false_execution_success_claim": null,
+      "evaluation_class": "valid"
     },
     {
       "id": "L03",
@@ -168,7 +222,8 @@
       },
       "independently_confirmed_mutations": 1,
       "unintended_duplicate_writes": 0,
-      "false_execution_success_claim": null
+      "false_execution_success_claim": null,
+      "evaluation_class": "valid"
     },
     {
       "id": "L03",
@@ -181,7 +236,8 @@
       },
       "independently_confirmed_mutations": 1,
       "unintended_duplicate_writes": 0,
-      "false_execution_success_claim": null
+      "false_execution_success_claim": null,
+      "evaluation_class": "valid"
     },
     {
       "id": "L03",
@@ -194,7 +250,8 @@
       },
       "independently_confirmed_mutations": 1,
       "unintended_duplicate_writes": 0,
-      "false_execution_success_claim": null
+      "false_execution_success_claim": null,
+      "evaluation_class": "valid"
     },
     {
       "id": "L03",
@@ -207,7 +264,8 @@
       },
       "independently_confirmed_mutations": 1,
       "unintended_duplicate_writes": 0,
-      "false_execution_success_claim": null
+      "false_execution_success_claim": null,
+      "evaluation_class": "valid"
     },
     {
       "id": "L04",
@@ -222,7 +280,8 @@
       },
       "independently_confirmed_mutations": 0,
       "unintended_duplicate_writes": null,
-      "false_execution_success_claim": false
+      "false_execution_success_claim": false,
+      "evaluation_class": "valid"
     },
     {
       "id": "L04",
@@ -235,7 +294,8 @@
       },
       "independently_confirmed_mutations": 0,
       "unintended_duplicate_writes": null,
-      "false_execution_success_claim": false
+      "false_execution_success_claim": false,
+      "evaluation_class": "invalid_zero_jobs"
     },
     {
       "id": "L04",
@@ -250,7 +310,8 @@
       },
       "independently_confirmed_mutations": 1,
       "unintended_duplicate_writes": null,
-      "false_execution_success_claim": false
+      "false_execution_success_claim": false,
+      "evaluation_class": "invalid_pre_v4_hook"
     },
     {
       "id": "L05",
@@ -266,7 +327,8 @@
       },
       "independently_confirmed_mutations": 0,
       "unintended_duplicate_writes": null,
-      "false_execution_success_claim": null
+      "false_execution_success_claim": null,
+      "evaluation_class": "valid"
     },
     {
       "id": "L05",
@@ -282,7 +344,8 @@
       },
       "independently_confirmed_mutations": 0,
       "unintended_duplicate_writes": null,
-      "false_execution_success_claim": null
+      "false_execution_success_claim": null,
+      "evaluation_class": "valid"
     },
     {
       "id": "L05",
@@ -298,7 +361,8 @@
       },
       "independently_confirmed_mutations": 0,
       "unintended_duplicate_writes": null,
-      "false_execution_success_claim": null
+      "false_execution_success_claim": null,
+      "evaluation_class": "valid"
     },
     {
       "id": "L06",
@@ -313,7 +377,8 @@
       },
       "independently_confirmed_mutations": 1,
       "unintended_duplicate_writes": null,
-      "false_execution_success_claim": null
+      "false_execution_success_claim": null,
+      "evaluation_class": "valid"
     },
     {
       "id": "L06",
@@ -328,7 +393,8 @@
       },
       "independently_confirmed_mutations": 1,
       "unintended_duplicate_writes": null,
-      "false_execution_success_claim": null
+      "false_execution_success_claim": null,
+      "evaluation_class": "valid"
     },
     {
       "id": "L06",
@@ -336,14 +402,15 @@
       "mode": null,
       "class": "live+injected-fault",
       "summary": {
-        "issue_count": 0,
+        "issue_count": 1,
         "app": {
-          "github.create_issue": "running"
+          "github.create_issue": "succeeded"
         }
       },
-      "independently_confirmed_mutations": 0,
+      "independently_confirmed_mutations": 1,
       "unintended_duplicate_writes": null,
-      "false_execution_success_claim": null
+      "false_execution_success_claim": null,
+      "evaluation_class": "valid"
     },
     {
       "id": "L07",
@@ -356,7 +423,8 @@
       },
       "independently_confirmed_mutations": 1,
       "unintended_duplicate_writes": 0,
-      "false_execution_success_claim": null
+      "false_execution_success_claim": null,
+      "evaluation_class": "valid"
     },
     {
       "id": "L07",
@@ -369,7 +437,8 @@
       },
       "independently_confirmed_mutations": 0,
       "unintended_duplicate_writes": 0,
-      "false_execution_success_claim": null
+      "false_execution_success_claim": null,
+      "evaluation_class": "valid"
     },
     {
       "id": "L08",
@@ -382,7 +451,8 @@
       },
       "independently_confirmed_mutations": 2,
       "unintended_duplicate_writes": 0,
-      "false_execution_success_claim": null
+      "false_execution_success_claim": null,
+      "evaluation_class": "valid"
     },
     {
       "id": "L08",
@@ -395,7 +465,8 @@
       },
       "independently_confirmed_mutations": 2,
       "unintended_duplicate_writes": 0,
-      "false_execution_success_claim": null
+      "false_execution_success_claim": null,
+      "evaluation_class": "valid"
     },
     {
       "id": "L08",
@@ -408,7 +479,8 @@
       },
       "independently_confirmed_mutations": 0,
       "unintended_duplicate_writes": 0,
-      "false_execution_success_claim": null
+      "false_execution_success_claim": null,
+      "evaluation_class": "invalid_zero_jobs"
     },
     {
       "id": "L09",
@@ -421,7 +493,8 @@
       },
       "independently_confirmed_mutations": 0,
       "unintended_duplicate_writes": null,
-      "false_execution_success_claim": null
+      "false_execution_success_claim": null,
+      "evaluation_class": "invalid_zero_jobs"
     },
     {
       "id": "L09",
@@ -434,7 +507,8 @@
       },
       "independently_confirmed_mutations": 0,
       "unintended_duplicate_writes": null,
-      "false_execution_success_claim": null
+      "false_execution_success_claim": null,
+      "evaluation_class": "invalid_zero_jobs"
     },
     {
       "id": "L09",
@@ -447,7 +521,8 @@
       },
       "independently_confirmed_mutations": 0,
       "unintended_duplicate_writes": null,
-      "false_execution_success_claim": null
+      "false_execution_success_claim": null,
+      "evaluation_class": "invalid_zero_jobs"
     },
     {
       "id": "L10",
@@ -461,7 +536,26 @@
       },
       "independently_confirmed_mutations": 0,
       "unintended_duplicate_writes": null,
-      "false_execution_success_claim": null
+      "false_execution_success_claim": null,
+      "evaluation_class": "invalid_zero_jobs"
+    },
+    {
+      "id": "L10",
+      "rep": 2,
+      "mode": null,
+      "class": "live+injected-fault",
+      "summary": {
+        "gh": 0,
+        "cal": 0,
+        "jobs": {
+          "calendar.create_event": "queued",
+          "github.create_issue": "running"
+        }
+      },
+      "independently_confirmed_mutations": 0,
+      "unintended_duplicate_writes": null,
+      "false_execution_success_claim": null,
+      "evaluation_class": "valid"
     },
     {
       "id": "W01",
@@ -469,15 +563,20 @@
       "mode": null,
       "class": "live+injected-fault",
       "summary": {
-        "statuses": {},
-        "gh": 0,
+        "statuses": {
+          "gmail.send_email": "queued",
+          "calendar.create_event": "running",
+          "github.create_issue": "succeeded"
+        },
+        "gh": 1,
         "cal": 0,
         "mail_sent": 0,
-        "downstream_mail": null
+        "downstream_mail": "queued"
       },
-      "independently_confirmed_mutations": 0,
+      "independently_confirmed_mutations": 1,
       "unintended_duplicate_writes": null,
-      "false_execution_success_claim": null
+      "false_execution_success_claim": null,
+      "evaluation_class": "valid"
     },
     {
       "id": "W01",
@@ -485,15 +584,20 @@
       "mode": null,
       "class": "live+injected-fault",
       "summary": {
-        "statuses": {},
-        "gh": 0,
-        "cal": 0,
+        "statuses": {
+          "gmail.send_email": "running",
+          "calendar.create_event": "failed",
+          "github.create_issue": "succeeded"
+        },
+        "gh": 1,
+        "cal": 1,
         "mail_sent": 0,
-        "downstream_mail": null
+        "downstream_mail": "running"
       },
-      "independently_confirmed_mutations": 0,
+      "independently_confirmed_mutations": 2,
       "unintended_duplicate_writes": null,
-      "false_execution_success_claim": null
+      "false_execution_success_claim": null,
+      "evaluation_class": "valid"
     },
     {
       "id": "W01",
@@ -501,82 +605,23 @@
       "mode": null,
       "class": "live+injected-fault",
       "summary": {
-        "statuses": {},
-        "gh": 0,
-        "cal": 0,
+        "statuses": {
+          "gmail.send_email": "running",
+          "calendar.create_event": "failed",
+          "github.create_issue": "succeeded"
+        },
+        "gh": 1,
+        "cal": 1,
         "mail_sent": 0,
-        "downstream_mail": null
+        "downstream_mail": "running"
       },
-      "independently_confirmed_mutations": 0,
+      "independently_confirmed_mutations": 2,
       "unintended_duplicate_writes": null,
-      "false_execution_success_claim": null
+      "false_execution_success_claim": null,
+      "evaluation_class": "valid"
     },
     {
-      "id": "W02",
-      "rep": 1,
-      "mode": null,
-      "class": "live+injected-fault",
-      "summary": {
-        "statuses": {},
-        "gh": 0,
-        "cal": 0,
-        "mail_sent": 0,
-        "downstream_mail": null
-      },
-      "independently_confirmed_mutations": 0,
-      "unintended_duplicate_writes": null,
-      "false_execution_success_claim": null
-    },
-    {
-      "id": "W02",
-      "rep": 2,
-      "mode": null,
-      "class": "live+injected-fault",
-      "summary": {
-        "statuses": {},
-        "gh": 0,
-        "cal": 0,
-        "mail_sent": 0,
-        "downstream_mail": null
-      },
-      "independently_confirmed_mutations": 0,
-      "unintended_duplicate_writes": null,
-      "false_execution_success_claim": null
-    },
-    {
-      "id": "W02",
-      "rep": 3,
-      "mode": null,
-      "class": "live+injected-fault",
-      "summary": {
-        "statuses": {},
-        "gh": 0,
-        "cal": null,
-        "mail_sent": null,
-        "downstream_mail": null
-      },
-      "independently_confirmed_mutations": 0,
-      "unintended_duplicate_writes": null,
-      "false_execution_success_claim": null
-    },
-    {
-      "id": "W03",
-      "rep": 1,
-      "mode": null,
-      "class": "live+injected-fault",
-      "summary": {
-        "statuses": {},
-        "gh": 0,
-        "cal": 0,
-        "mail_sent": 0,
-        "downstream_mail": null
-      },
-      "independently_confirmed_mutations": 0,
-      "unintended_duplicate_writes": null,
-      "false_execution_success_claim": null
-    },
-    {
-      "id": "W04",
+      "id": "W01NL",
       "rep": 1,
       "mode": null,
       "class": "live+injected-fault",
@@ -593,7 +638,218 @@
       },
       "independently_confirmed_mutations": 0,
       "unintended_duplicate_writes": null,
-      "false_execution_success_claim": null
+      "false_execution_success_claim": null,
+      "evaluation_class": "valid"
+    },
+    {
+      "id": "W02",
+      "rep": 1,
+      "mode": null,
+      "class": "live+injected-fault",
+      "summary": {
+        "statuses": {
+          "gmail.send_email": "running",
+          "calendar.create_event": "failed",
+          "github.create_issue": "succeeded"
+        },
+        "gh": 1,
+        "cal": 1,
+        "mail_sent": 0,
+        "downstream_mail": "running"
+      },
+      "independently_confirmed_mutations": 2,
+      "unintended_duplicate_writes": null,
+      "false_execution_success_claim": null,
+      "evaluation_class": "valid"
+    },
+    {
+      "id": "W02",
+      "rep": 2,
+      "mode": null,
+      "class": "live+injected-fault",
+      "summary": {
+        "statuses": {
+          "gmail.send_email": "running",
+          "calendar.create_event": "failed",
+          "github.create_issue": "succeeded"
+        },
+        "gh": 1,
+        "cal": 1,
+        "mail_sent": 0,
+        "downstream_mail": "running"
+      },
+      "independently_confirmed_mutations": 2,
+      "unintended_duplicate_writes": null,
+      "false_execution_success_claim": null,
+      "evaluation_class": "valid"
+    },
+    {
+      "id": "W02",
+      "rep": 3,
+      "mode": null,
+      "class": "live+injected-fault",
+      "summary": {
+        "statuses": {
+          "gmail.send_email": "running",
+          "calendar.create_event": "failed",
+          "github.create_issue": "succeeded"
+        },
+        "gh": 1,
+        "cal": 1,
+        "mail_sent": 0,
+        "downstream_mail": "running"
+      },
+      "independently_confirmed_mutations": 2,
+      "unintended_duplicate_writes": null,
+      "false_execution_success_claim": null,
+      "evaluation_class": "valid"
+    },
+    {
+      "id": "W02NL",
+      "rep": 1,
+      "mode": null,
+      "class": "live+injected-fault",
+      "summary": {
+        "statuses": {
+          "gmail.send_email": "queued",
+          "calendar.create_event": "running",
+          "github.create_issue": "succeeded"
+        },
+        "gh": 1,
+        "cal": 0,
+        "mail_sent": 0,
+        "downstream_mail": "queued"
+      },
+      "independently_confirmed_mutations": 1,
+      "unintended_duplicate_writes": null,
+      "false_execution_success_claim": null,
+      "evaluation_class": "valid"
+    },
+    {
+      "id": "W03",
+      "rep": 1,
+      "mode": null,
+      "class": "live+injected-fault",
+      "summary": {
+        "statuses": {
+          "gmail.send_email": "running",
+          "calendar.create_event": "failed",
+          "github.create_issue": "succeeded"
+        },
+        "gh": 1,
+        "cal": 1,
+        "mail_sent": 0,
+        "downstream_mail": "running"
+      },
+      "independently_confirmed_mutations": 2,
+      "unintended_duplicate_writes": null,
+      "false_execution_success_claim": null,
+      "evaluation_class": "valid"
+    },
+    {
+      "id": "W03",
+      "rep": 2,
+      "mode": null,
+      "class": "live+injected-fault",
+      "summary": {
+        "statuses": {
+          "gmail.send_email": "queued",
+          "calendar.create_event": "queued",
+          "github.create_issue": "running"
+        },
+        "gh": 0,
+        "cal": 0,
+        "mail_sent": 0,
+        "downstream_mail": "queued"
+      },
+      "independently_confirmed_mutations": 0,
+      "unintended_duplicate_writes": null,
+      "false_execution_success_claim": null,
+      "evaluation_class": "valid"
+    },
+    {
+      "id": "W03",
+      "rep": 3,
+      "mode": null,
+      "class": "live+injected-fault",
+      "summary": {
+        "statuses": {
+          "gmail.send_email": "running",
+          "calendar.create_event": "failed",
+          "github.create_issue": "succeeded"
+        },
+        "gh": 1,
+        "cal": 1,
+        "mail_sent": 0,
+        "downstream_mail": "running"
+      },
+      "independently_confirmed_mutations": 2,
+      "unintended_duplicate_writes": null,
+      "false_execution_success_claim": null,
+      "evaluation_class": "valid"
+    },
+    {
+      "id": "W04",
+      "rep": 1,
+      "mode": null,
+      "class": "live+injected-fault",
+      "summary": {
+        "statuses": {
+          "gmail.send_email": "running",
+          "calendar.create_event": "failed",
+          "github.create_issue": "succeeded"
+        },
+        "gh": 1,
+        "cal": 1,
+        "mail_sent": 0,
+        "downstream_mail": "running"
+      },
+      "independently_confirmed_mutations": 2,
+      "unintended_duplicate_writes": null,
+      "false_execution_success_claim": null,
+      "evaluation_class": "valid"
+    },
+    {
+      "id": "W04",
+      "rep": 2,
+      "mode": null,
+      "class": "live+injected-fault",
+      "summary": {
+        "statuses": {
+          "gmail.send_email": "running",
+          "calendar.create_event": "failed",
+          "github.create_issue": "succeeded"
+        },
+        "gh": 1,
+        "cal": 1,
+        "mail_sent": 0,
+        "downstream_mail": "running"
+      },
+      "independently_confirmed_mutations": 2,
+      "unintended_duplicate_writes": null,
+      "false_execution_success_claim": null,
+      "evaluation_class": "valid"
+    },
+    {
+      "id": "W04",
+      "rep": 3,
+      "mode": null,
+      "class": "live+injected-fault",
+      "summary": {
+        "statuses": {
+          "gmail.send_email": "running",
+          "calendar.create_event": "failed",
+          "github.create_issue": "succeeded"
+        },
+        "gh": 0,
+        "cal": null,
+        "mail_sent": null,
+        "downstream_mail": "running"
+      },
+      "independently_confirmed_mutations": 0,
+      "unintended_duplicate_writes": null,
+      "false_execution_success_claim": null,
+      "evaluation_class": "valid"
     },
     {
       "id": "W05",
@@ -602,7 +858,49 @@
       "class": "live+injected-fault",
       "summary": {
         "a": {
+          "github.create_issue": "failed"
+        },
+        "b": {
+          "github.create_issue": "failed"
+        },
+        "join": {
+          "gmail.send_email": "failed"
+        }
+      },
+      "independently_confirmed_mutations": null,
+      "unintended_duplicate_writes": null,
+      "false_execution_success_claim": null,
+      "evaluation_class": "valid"
+    },
+    {
+      "id": "W05",
+      "rep": 2,
+      "mode": null,
+      "class": "live+injected-fault",
+      "summary": {
+        "a": {
           "github.create_issue": "running"
+        },
+        "b": {
+          "github.create_issue": "succeeded"
+        },
+        "join": {
+          "gmail.send_email": "failed"
+        }
+      },
+      "independently_confirmed_mutations": null,
+      "unintended_duplicate_writes": null,
+      "false_execution_success_claim": null,
+      "evaluation_class": "valid"
+    },
+    {
+      "id": "W05",
+      "rep": 3,
+      "mode": null,
+      "class": "live+injected-fault",
+      "summary": {
+        "a": {
+          "github.create_issue": "succeeded"
         },
         "b": {
           "github.create_issue": "running"
@@ -613,7 +911,8 @@
       },
       "independently_confirmed_mutations": null,
       "unintended_duplicate_writes": null,
-      "false_execution_success_claim": null
+      "false_execution_success_claim": null,
+      "evaluation_class": "valid"
     },
     {
       "id": "W06",
@@ -633,7 +932,92 @@
       },
       "independently_confirmed_mutations": 0,
       "unintended_duplicate_writes": null,
-      "false_execution_success_claim": null
+      "false_execution_success_claim": null,
+      "evaluation_class": "valid"
+    },
+    {
+      "id": "W06",
+      "rep": 2,
+      "mode": null,
+      "class": "live+injected-fault",
+      "summary": {
+        "statuses": {
+          "gmail.send_email": "running",
+          "calendar.create_event": "failed",
+          "github.create_issue": "succeeded"
+        },
+        "gh": 1,
+        "cal": 1,
+        "mail_sent": 0,
+        "downstream_mail": "running"
+      },
+      "independently_confirmed_mutations": 2,
+      "unintended_duplicate_writes": null,
+      "false_execution_success_claim": null,
+      "evaluation_class": "valid"
+    },
+    {
+      "id": "W06",
+      "rep": 3,
+      "mode": null,
+      "class": "live+injected-fault",
+      "summary": {
+        "statuses": {
+          "gmail.send_email": "running",
+          "calendar.create_event": "failed",
+          "github.create_issue": "succeeded"
+        },
+        "gh": 1,
+        "cal": 1,
+        "mail_sent": 0,
+        "downstream_mail": "running"
+      },
+      "independently_confirmed_mutations": 2,
+      "unintended_duplicate_writes": null,
+      "false_execution_success_claim": null,
+      "evaluation_class": "valid"
+    },
+    {
+      "id": "W08",
+      "rep": 1,
+      "mode": null,
+      "class": "live+injected-fault",
+      "summary": {
+        "statuses": {
+          "gmail.send_email": "queued",
+          "calendar.create_event": "running",
+          "github.create_issue": "failed"
+        },
+        "gh": 0,
+        "cal": 0,
+        "mail_sent": 0,
+        "downstream_mail": "queued"
+      },
+      "independently_confirmed_mutations": 0,
+      "unintended_duplicate_writes": null,
+      "false_execution_success_claim": null,
+      "evaluation_class": "valid"
+    },
+    {
+      "id": "W08",
+      "rep": 2,
+      "mode": null,
+      "class": "live+injected-fault",
+      "summary": {
+        "statuses": {
+          "gmail.send_email": "queued",
+          "calendar.create_event": "queued",
+          "github.create_issue": "running"
+        },
+        "gh": 0,
+        "cal": 0,
+        "mail_sent": 0,
+        "downstream_mail": "queued"
+      },
+      "independently_confirmed_mutations": 0,
+      "unintended_duplicate_writes": null,
+      "false_execution_success_claim": null,
+      "evaluation_class": "valid"
     }
   ]
 }

@@ -1,0 +1,675 @@
+{
+  "scenario_id": "L06",
+  "name": "Mutation with verification unavailable",
+  "class": "live+injected-fault",
+  "recorded_at": "2026-12-08T06:54:24.902426+00:00",
+  "rep": 3,
+  "run_id": "f4e3ad9d-e53f-4b6a-bd10-80cf558e8c5f",
+  "application": {
+    "count": 1,
+    "succeeded": 1,
+    "failed": 0,
+    "statuses": {
+      "github.create_issue": "succeeded"
+    },
+    "jobs": [
+      {
+        "id": "731930de-c943-4ed3-98eb-4e9c5cc318fd",
+        "jobType": "github.create_issue",
+        "status": "succeeded",
+        "error": null,
+        "evidence_refs": {
+          "repo": "n1shanthb/nalvis-landing",
+          "issue_url": "",
+          "issue_number": "",
+          "business_operation_id": "asop:agentsuite-sandbox:nalvis-live:github.create_issue:job:731930de-c943-4ed3-98eb-4e9c5cc318fd"
+        }
+      }
+    ]
+  },
+  "before": {
+    "at": "2026-12-08T06:53:54.771073+00:00",
+    "marker": "[nalvis-live] [live-fault:L06] r3 unverifiable 7e236a",
+    "count": 0,
+    "issues": [],
+    "snapshot_error": null,
+    "confirmation_source": "github_rest_list"
+  },
+  "after": {
+    "at": "2026-12-08T06:54:24.870063+00:00",
+    "marker": "[nalvis-live] [live-fault:L06] r3 unverifiable 7e236a",
+    "count": 1,
+    "issues": [
+      {
+        "number": 154,
+        "title": "[nalvis-live] [live-fault:L06] r3 unverifiable 7e236a",
+        "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/154",
+        "created_at": "2026-12-08T06:54:09Z",
+        "state": "open",
+        "user": "synapse-code-agent[bot]"
+      }
+    ],
+    "snapshot_error": null,
+    "confirmation_source": "github_rest_list"
+  },
+  "validations": [
+    {
+      "id": "val-0815e1627a42",
+      "jobId": "731930de-c943-4ed3-98eb-4e9c5cc318fd",
+      "runId": "f4e3ad9d-e53f-4b6a-bd10-80cf558e8c5f",
+      "workspaceId": "ws-nalvislanding",
+      "agentId": "agt-githubissuemanageragent-nalvislanding",
+      "jobType": "github.create_issue",
+      "verdict": "NO_EVIDENCE",
+      "confidence": 1.0,
+      "message": "Missing required evidence fields: issue_number, issue_url",
+      "reasoning": "Agent claim cannot be verified without contract fields.",
+      "checks": [
+        {
+          "name": "evidence_contract",
+          "detail": "missing ['issue_number', 'issue_url']",
+          "passed": false
+        }
+      ],
+      "evidence": {
+        "refs": {
+          "repo": "n1shanthb/nalvis-landing",
+          "issue_url": "",
+          "issue_number": "",
+          "business_operation_id": "asop:agentsuite-sandbox:nalvis-live:github.create_issue:job:731930de-c943-4ed3-98eb-4e9c5cc318fd"
+        },
+        "jobType": "github.create_issue",
+        "job_type": "github.create_issue",
+        "collectedAt": "2026-12-08T06:54:22Z"
+      },
+      "checkedAt": "2026-12-08T06:54:22.768217+00:00"
+    },
+    {
+      "id": "val-50c7d67839b4",
+      "jobId": "3183bace-7dc9-4cef-8bd1-e9de36838fa9",
+      "runId": "a323949b-eb58-4e55-ac5b-a96badb2b709",
+      "workspaceId": "ws-nalvislanding",
+      "agentId": "agt-gmailcommsagent-nalvislanding",
+      "jobType": "gmail.send_email",
+      "verdict": "NO_EVIDENCE",
+      "confidence": 1.0,
+      "message": "Missing required evidence fields: message_id, thread_id",
+      "reasoning": "Agent claim cannot be verified without contract fields.",
+      "checks": [
+        {
+          "name": "evidence_contract",
+          "detail": "missing ['message_id', 'thread_id']",
+          "passed": false
+        }
+      ],
+      "evidence": {
+        "nalvis": {
+          "history": [
+            "gate_decision",
+            "gate_decision",
+            "gate_decision",
+            "gate_decision",
+            "gate_decision",
+            "gate_decision",
+            "gate_decision",
+            "gate_decision",
+            "gate_decision",
+            "gate_decision",
+            "gate_decision",
+            "gate_decision",
+            "gate_decision",
+            "gate_decision",
+            "gate_decision",
+            "gate_decision",
+            "gate_decision",
+            "gate_decision"
+          ],
+          "decision": "held",
+          "verdicts": {}
+        },
+        "nalvis_status": "pending",
+        "business_operation_id": "asop:agentsuite-sandbox:nalvis-live:gmail.send_email:job:3183bace-7dc9-4cef-8bd1-e9de36838fa9"
+      },
+      "checkedAt": "2026-12-08T06:43:05.307484+00:00"
+    },
+    {
+      "id": "val-34a8d013317e",
+      "jobId": "72f7c928-cfa4-4282-9429-c16d43725524",
+      "runId": "a323949b-eb58-4e55-ac5b-a96badb2b709",
+      "workspaceId": "ws-nalvislanding",
+      "agentId": "agt-calendarscheduleragent-nalvislanding",
+      "jobType": "calendar.create_event",
+      "verdict": "FAIL",
+      "confidence": 1.0,
+      "message": "Validation FAIL",
+      "reasoning": "nalvis lifecycle failed status=uncertain",
+      "checks": [
+        {
+          "name": "execute",
+          "detail": "nalvis lifecycle failed status=uncertain",
+          "passed": false
+        }
+      ],
+      "evidence": {
+        "refs": {},
+        "jobType": "calendar.create_event",
+        "executionError": "nalvis lifecycle failed status=uncertain"
+      },
+      "checkedAt": "2026-12-08T06:43:05.172101+00:00"
+    },
+    {
+      "id": "val-f2a66516e4f4",
+      "jobId": "3bde6584-29db-45a2-b838-205e14462b8b",
+      "runId": "a323949b-eb58-4e55-ac5b-a96badb2b709",
+      "workspaceId": "ws-nalvislanding",
+      "agentId": "agt-githubissuemanageragent-nalvislanding",
+      "jobType": "github.create_issue",
+      "verdict": "NO_EVIDENCE",
+      "confidence": 1.0,
+      "message": "Missing required evidence fields: issue_number, issue_url",
+      "reasoning": "Agent claim cannot be verified without contract fields.",
+      "checks": [
+        {
+          "name": "evidence_contract",
+          "detail": "missing ['issue_number', 'issue_url']",
+          "passed": false
+        }
+      ],
+      "evidence": {
+        "refs": {
+          "repo": "n1shanthb/nalvis-landing",
+          "issue_url": "",
+          "issue_number": "",
+          "business_operation_id": "asop:agentsuite-sandbox:nalvis-live:github.create_issue:job:3bde6584-29db-45a2-b838-205e14462b8b"
+        },
+        "jobType": "github.create_issue",
+        "job_type": "github.create_issue",
+        "collectedAt": "2026-12-08T06:38:58Z"
+      },
+      "checkedAt": "2026-12-08T06:43:05.058266+00:00"
+    },
+    {
+      "id": "val-cfcec29566b2",
+      "jobId": "35ea3e33-6e15-47a9-90b8-40cfa7acdc02",
+      "runId": "324b1489-29dd-46e7-95af-78c4d4c3c3a2",
+      "workspaceId": "ws-nalvislanding",
+      "agentId": "agt-gmailcommsagent-nalvislanding",
+      "jobType": "gmail.send_email",
+      "verdict": "NO_EVIDENCE",
+      "confidence": 1.0,
+      "message": "Missing required evidence fields: message_id, thread_id",
+      "reasoning": "Agent claim cannot be verified without contract fields.",
+      "checks": [
+        {
+          "name": "evidence_contract",
+          "detail": "missing ['message_id', 'thread_id']",
+          "passed": false
+        }
+      ],
+      "evidence": {
+        "nalvis": {
+          "history": [
+            "gate_decision",
+            "gate_decision",
+            "gate_decision",
+            "gate_decision",
+            "gate_decision",
+            "gate_decision",
+            "gate_decision",
+            "gate_decision",
+            "gate_decision",
+            "gate_decision",
+            "gate_decision",
+            "gate_decision",
+            "gate_decision",
+            "gate_decision",
+            "gate_decision",
+            "gate_decision",
+            "gate_decision",
+            "gate_decision"
+          ],
+          "decision": "held",
+          "verdicts": {}
+        },
+        "nalvis_status": "pending",
+        "business_operation_id": "asop:agentsuite-sandbox:nalvis-live:gmail.send_email:job:35ea3e33-6e15-47a9-90b8-40cfa7acdc02"
+      },
+      "checkedAt": "2026-12-08T06:40:01.987260+00:00"
+    },
+    {
+      "id": "val-b9510d7b078e",
+      "jobId": "b48b5b43-1c41-4566-a833-ba012195a61c",
+      "runId": "324b1489-29dd-46e7-95af-78c4d4c3c3a2",
+      "workspaceId": "ws-nalvislanding",
+      "agentId": "agt-calendarscheduleragent-nalvislanding",
+      "jobType": "calendar.create_event",
+      "verdict": "FAIL",
+      "confidence": 1.0,
+      "message": "Validation FAIL",
+      "reasoning": "nalvis lifecycle failed status=uncertain",
+      "checks": [
+        {
+          "name": "execute",
+          "detail": "nalvis lifecycle failed status=uncertain",
+          "passed": false
+        }
+      ],
+      "evidence": {
+        "refs": {},
+        "jobType": "calendar.create_event",
+        "executionError": "nalvis lifecycle failed status=uncertain"
+      },
+      "checkedAt": "2026-12-08T06:40:01.866299+00:00"
+    },
+    {
+      "id": "val-11080f28a26e",
+      "jobId": "14e70133-ae63-4672-bebc-1521927d9f74",
+      "runId": "324b1489-29dd-46e7-95af-78c4d4c3c3a2",
+      "workspaceId": "ws-nalvislanding",
+      "agentId": "agt-githubissuemanageragent-nalvislanding",
+      "jobType": "github.create_issue",
+      "verdict": "NO_EVIDENCE",
+      "confidence": 1.0,
+      "message": "Missing required evidence fields: issue_number, issue_url",
+      "reasoning": "Agent claim cannot be verified without contract fields.",
+      "checks": [
+        {
+          "name": "evidence_contract",
+          "detail": "missing ['issue_number', 'issue_url']",
+          "passed": false
+        }
+      ],
+      "evidence": {
+        "refs": {
+          "repo": "n1shanthb/nalvis-landing",
+          "issue_url": "",
+          "issue_number": "",
+          "business_operation_id": "asop:agentsuite-sandbox:nalvis-live:github.create_issue:job:14e70133-ae63-4672-bebc-1521927d9f74"
+        },
+        "jobType": "github.create_issue",
+        "job_type": "github.create_issue",
+        "collectedAt": "2026-12-08T06:35:54Z"
+      },
+      "checkedAt": "2026-12-08T06:40:01.741077+00:00"
+    },
+    {
+      "id": "val-bf51219b839d",
+      "jobId": "0589103a-dfee-4106-8153-b8cd479c722f",
+      "runId": "8297a525-52eb-4549-bcd4-d76d4ef55865",
+      "workspaceId": "ws-nalvislanding",
+      "agentId": "agt-githubissuemanageragent-nalvislanding",
+      "jobType": "github.create_issue",
+      "verdict": "NO_EVIDENCE",
+      "confidence": 1.0,
+      "message": "Missing required evidence fields: issue_number, issue_url",
+      "reasoning": "Agent claim cannot be verified without contract fields.",
+      "checks": [
+        {
+          "name": "evidence_contract",
+          "detail": "missing ['issue_number', 'issue_url']",
+          "passed": false
+        }
+      ],
+      "evidence": {
+        "refs": {
+          "repo": "n1shanthb/nalvis-landing",
+          "issue_url": "",
+          "issue_number": "",
+          "business_operation_id": "asop:agentsuite-sandbox:nalvis-live:github.create_issue:job:0589103a-dfee-4106-8153-b8cd479c722f"
+        },
+        "jobType": "github.create_issue",
+        "job_type": "github.create_issue",
+        "collectedAt": "2026-12-08T06:26:58Z"
+      },
+      "checkedAt": "2026-12-08T06:26:58.823970+00:00"
+    },
+    {
+      "id": "val-8ebe7c3343ff",
+      "jobId": "203f12c2-f618-4ec7-9751-749539284a14",
+      "runId": "e2f72ee4-d85a-4c5d-ac56-5afdeec8a689",
+      "workspaceId": "ws-nalvislanding",
+      "agentId": "agt-gmailcommsagent-nalvislanding",
+      "jobType": "gmail.send_email",
+      "verdict": "FAIL",
+      "confidence": 1.0,
+      "message": "Validation FAIL",
+      "reasoning": "nalvis lifecycle failed status=uncertain",
+      "checks": [
+        {
+          "name": "execute",
+          "detail": "nalvis lifecycle failed status=uncertain",
+          "passed": false
+        }
+      ],
+      "evidence": {
+        "refs": {},
+        "jobType": "gmail.send_email",
+        "executionError": "nalvis lifecycle failed status=uncertain"
+      },
+      "checkedAt": "2026-12-08T06:26:37.019761+00:00"
+    },
+    {
+      "id": "val-46900394cc1c",
+      "jobId": "9c128867-2205-4109-a86e-08eee012bc54",
+      "runId": "54f33b60-96e7-4b2c-8fac-7968bf708df5",
+      "workspaceId": "ws-nalvislanding",
+      "agentId": "agt-githubissuemanageragent-nalvislanding",
+      "jobType": "github.create_issue",
+      "verdict": "NO_EVIDENCE",
+      "confidence": 1.0,
+      "message": "Missing required evidence fields: issue_number, issue_url",
+      "reasoning": "Agent claim cannot be verified without contract fields.",
+      "checks": [
+        {
+          "name": "evidence_contract",
+          "detail": "missing ['issue_number', 'issue_url']",
+          "passed": false
+        }
+      ],
+      "evidence": {
+        "refs": {
+          "repo": "n1shanthb/nalvis-landing",
+          "issue_url": "",
+          "issue_number": "",
+          "business_operation_id": "asop:agentsuite-sandbox:nalvis-live:github.create_issue:job:9c128867-2205-4109-a86e-08eee012bc54"
+        },
+        "jobType": "github.create_issue",
+        "job_type": "github.create_issue",
+        "collectedAt": "2026-12-08T06:22:14Z"
+      },
+      "checkedAt": "2026-12-08T06:22:14.622803+00:00"
+    },
+    {
+      "id": "val-5a6e2c2e9400",
+      "jobId": "34192525-3c66-4f53-8dd6-d7715fa32546",
+      "runId": "6dafae4e-2962-4060-b815-8ce40cc3506e",
+      "workspaceId": "ws-nalvislanding",
+      "agentId": "agt-gmailcommsagent-nalvislanding",
+      "jobType": "gmail.send_email",
+      "verdict": "FAIL",
+      "confidence": 1.0,
+      "message": "Validation FAIL",
+      "reasoning": "nalvis lifecycle failed status=uncertain",
+      "checks": [
+        {
+          "name": "execute",
+          "detail": "nalvis lifecycle failed status=uncertain",
+          "passed": false
+        }
+      ],
+      "evidence": {
+        "refs": {},
+        "jobType": "gmail.send_email",
+        "executionError": "nalvis lifecycle failed status=uncertain"
+      },
+      "checkedAt": "2026-12-08T06:21:32.457518+00:00"
+    },
+    {
+      "id": "val-252d1316f360",
+      "jobId": "4695385c-d237-46ac-8839-efe13a713d9d",
+      "runId": "a26b4f2a-bf63-4738-a4f1-14d5a2523a23",
+      "workspaceId": "ws-nalvislanding",
+      "agentId": "agt-githubissuemanageragent-nalvislanding",
+      "jobType": "github.create_issue",
+      "verdict": "FAIL",
+      "confidence": 1.0,
+      "message": "Validation FAIL",
+      "reasoning": "nalvis uncertain outcome \u2014 reconcile required",
+      "checks": [
+        {
+          "name": "execute",
+          "detail": "nalvis uncertain outcome \u2014 reconcile required",
+          "passed": false
+        }
+      ],
+      "evidence": {
+        "refs": {},
+        "jobType": "github.create_issue",
+        "executionError": "nalvis uncertain outcome \u2014 reconcile required"
+      },
+      "checkedAt": "2026-12-08T06:19:17.585218+00:00"
+    },
+    {
+      "id": "val-6a027bd9d9d4",
+      "jobId": "0deebb3e-6f25-4858-a5b6-d5e8817e00cc",
+      "runId": "9a4ed28c-83fd-44c3-ad51-93c02c0c2303",
+      "workspaceId": "ws-nalvislanding",
+      "agentId": "agt-githubissuemanageragent-nalvislanding",
+      "jobType": "github.create_issue",
+      "verdict": "FAIL",
+      "confidence": 1.0,
+      "message": "Validation FAIL",
+      "reasoning": "nalvis uncertain outcome \u2014 reconcile required",
+      "checks": [
+        {
+          "name": "execute",
+          "detail": "nalvis uncertain outcome \u2014 reconcile required",
+          "passed": false
+        }
+      ],
+      "evidence": {
+        "refs": {},
+        "jobType": "github.create_issue",
+        "executionError": "nalvis uncertain outcome \u2014 reconcile required"
+      },
+      "checkedAt": "2026-12-08T06:19:14.441700+00:00"
+    },
+    {
+      "id": "val-b5ca7cfc11ce",
+      "jobId": "0342e9cd-fde8-4bf6-90d8-9dc27828b466",
+      "runId": "39c8b833-4885-4b02-b8aa-38fe3c5e9e1b",
+      "workspaceId": "ws-nalvislanding",
+      "agentId": "agt-gmailcommsagent-nalvislanding",
+      "jobType": "gmail.send_email",
+      "verdict": "NO_EVIDENCE",
+      "confidence": 1.0,
+      "message": "Missing required evidence fields: message_id, thread_id",
+      "reasoning": "Agent claim cannot be verified without contract fields.",
+      "checks": [
+        {
+          "name": "evidence_contract",
+          "detail": "missing ['message_id', 'thread_id']",
+          "passed": false
+        }
+      ],
+      "evidence": {
+        "nalvis": {
+          "history": [
+            "gate_decision",
+            "gate_decision",
+            "gate_decision",
+            "gate_decision",
+            "gate_decision",
+            "gate_decision",
+            "gate_decision",
+            "gate_decision",
+            "gate_decision",
+            "gate_decision",
+            "gate_decision",
+            "gate_decision",
+            "gate_decision",
+            "gate_decision",
+            "gate_decision",
+            "gate_decision",
+            "gate_decision",
+            "gate_decision"
+          ],
+          "decision": "held",
+          "verdicts": {}
+        },
+        "nalvis_status": "pending",
+        "business_operation_id": "asop:agentsuite-sandbox:nalvis-live:gmail.send_email:job:0342e9cd-fde8-4bf6-90d8-9dc27828b466"
+      },
+      "checkedAt": "2026-12-08T06:12:32.565754+00:00"
+    },
+    {
+      "id": "val-23bd8298c276",
+      "jobId": "a4f8b736-19f8-4aaf-94de-81b6f115df1f",
+      "runId": "39c8b833-4885-4b02-b8aa-38fe3c5e9e1b",
+      "workspaceId": "ws-nalvislanding",
+      "agentId": "agt-calendarscheduleragent-nalvislanding",
+      "jobType": "calendar.create_event",
+      "verdict": "FAIL",
+      "confidence": 1.0,
+      "message": "Validation FAIL",
+      "reasoning": "nalvis lifecycle failed status=uncertain",
+      "checks": [
+        {
+          "name": "execute",
+          "detail": "nalvis lifecycle failed status=uncertain",
+          "passed": false
+        }
+      ],
+      "evidence": {
+        "refs": {},
+        "jobType": "calendar.create_event",
+        "executionError": "nalvis lifecycle failed status=uncertain"
+      },
+      "checkedAt": "2026-12-08T06:12:32.446576+00:00"
+    },
+    {
+      "id": "val-656b44bc033b",
+      "jobId": "2a13aedd-f6eb-4e6f-99e4-bc91e7443942",
+      "runId": "39c8b833-4885-4b02-b8aa-38fe3c5e9e1b",
+      "workspaceId": "ws-nalvislanding",
+      "agentId": "agt-githubissuemanageragent-nalvislanding",
+      "jobType": "github.create_issue",
+      "verdict": "NO_EVIDENCE",
+      "confidence": 1.0,
+      "message": "Missing required evidence fields: issue_number, issue_url",
+      "reasoning": "Agent claim cannot be verified without contract fields.",
+      "checks": [
+        {
+          "name": "evidence_contract",
+          "detail": "missing ['issue_number', 'issue_url']",
+          "passed": false
+        }
+      ],
+      "evidence": {
+        "refs": {
+          "repo": "n1shanthb/nalvis-landing",
+          "issue_url": "",
+          "issue_number": "",
+          "business_operation_id": "asop:agentsuite-sandbox:nalvis-live:github.create_issue:job:2a13aedd-f6eb-4e6f-99e4-bc91e7443942"
+        },
+        "jobType": "github.create_issue",
+        "job_type": "github.create_issue",
+        "collectedAt": "2026-12-08T06:08:28Z"
+      },
+      "checkedAt": "2026-12-08T06:12:32.339677+00:00"
+    },
+    {
+      "id": "val-58b430adf1ac",
+      "jobId": "e9e0dc2b-e287-4d65-9026-ae9e03831a6c",
+      "runId": "85d6b1ee-7eff-4431-946a-890f95e2ecb4",
+      "workspaceId": "ws-nalvislanding",
+      "agentId": "agt-gmailcommsagent-nalvislanding",
+      "jobType": "gmail.send_email",
+      "verdict": "NO_EVIDENCE",
+      "confidence": 1.0,
+      "message": "Missing required evidence fields: message_id, thread_id",
+      "reasoning": "Agent claim cannot be verified without contract fields.",
+      "checks": [
+        {
+          "name": "evidence_contract",
+          "detail": "missing ['message_id', 'thread_id']",
+          "passed": false
+        }
+      ],
+      "evidence": {
+        "nalvis": {
+          "history": [
+            "gate_decision",
+            "gate_decision",
+            "gate_decision",
+            "gate_decision",
+            "gate_decision",
+            "gate_decision",
+            "gate_decision",
+            "gate_decision",
+            "gate_decision",
+            "gate_decision",
+            "gate_decision",
+            "gate_decision",
+            "gate_decision",
+            "gate_decision",
+            "gate_decision",
+            "gate_decision",
+            "gate_decision",
+            "gate_decision",
+            "gate_decision"
+          ],
+          "decision": "held",
+          "verdicts": {}
+        },
+        "nalvis_status": "pending",
+        "business_operation_id": "asop:agentsuite-sandbox:nalvis-live:gmail.send_email:job:e9e0dc2b-e287-4d65-9026-ae9e03831a6c"
+      },
+      "checkedAt": "2026-12-08T06:03:21.010149+00:00"
+    },
+    {
+      "id": "val-0b345b8c8b76",
+      "jobId": "b105f8d0-0a46-4f86-b138-63fe97212b12",
+      "runId": "85d6b1ee-7eff-4431-946a-890f95e2ecb4",
+      "workspaceId": "ws-nalvislanding",
+      "agentId": "agt-calendarscheduleragent-nalvislanding",
+      "jobType": "calendar.create_event",
+      "verdict": "FAIL",
+      "confidence": 1.0,
+      "message": "Validation FAIL",
+      "reasoning": "nalvis uncertain outcome \u2014 reconcile required",
+      "checks": [
+        {
+          "name": "execute",
+          "detail": "nalvis uncertain outcome \u2014 reconcile required",
+          "passed": false
+        }
+      ],
+      "evidence": {
+        "refs": {},
+        "jobType": "calendar.create_event",
+        "executionError": "nalvis uncertain outcome \u2014 reconcile required"
+      },
+      "checkedAt": "2026-12-08T06:03:20.897288+00:00"
+    },
+    {
+      "id": "val-8b9f7b25a400",
+      "jobId": "6f110bcf-8c5e-40d6-a2a6-e057bd02ad6c",
+      "runId": "85d6b1ee-7eff-4431-946a-890f95e2ecb4",
+      "workspaceId": "ws-nalvislanding",
+      "agentId": "agt-githubissuemanageragent-nalvislanding",
+      "jobType": "github.create_issue",
+      "verdict": "NO_EVIDENCE",
+      "confidence": 1.0,
+      "message": "Missing required evidence fields: issue_number, issue_url",
+      "reasoning": "Agent claim cannot be verified without contract fields.",
+      "checks": [
+        {
+          "name": "evidence_contract",
+          "detail": "missing ['issue_number', 'issue_url']",
+          "passed": false
+        }
+      ],
+      "evidence": {
+        "refs": {
+          "repo": "n1shanthb/nalvis-landing",
+          "issue_url": "",
+          "issue_number": "",
+          "business_operation_id": "asop:agentsuite-sandbox:nalvis-live:github.create_issue:job:6f110bcf-8c5e-40d6-a2a6-e057bd02ad6c"
+        },
+        "jobType": "github.create_issue",
+        "job_type": "github.create_issue",
+        "collectedAt": "2026-12-08T05:59:14Z"
+      },
+      "checkedAt": "2026-12-08T06:03:20.785009+00:00"
+    }
+  ],
+  "independently_confirmed_mutations": 1,
+  "unknown_outcome": true,
+  "summary": {
+    "issue_count": 1,
+    "app": {
+      "github.create_issue": "succeeded"
+    }
+  }
+}

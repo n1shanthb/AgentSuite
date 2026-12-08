@@ -1,9 +1,13 @@
 {
-  "generated_at": "2026-12-08T05:23:39.332387+00:00",
+  "generated_at": "2026-12-08T06:59:43.795171+00:00",
   "nalvis_runtime": {
     "version": "0.1.0a10",
     "wheel_sha256": "654dd77b64c62e451a137fe03596a41aa911512311dfb4098e434f073ae7ecfe",
-    "distribution": "vendor/nalvis/nalvis_runtime-0.1.0a10-py3-none-any.whl"
+    "distribution": "vendor/nalvis/nalvis_runtime-0.1.0a10-py3-none-any.whl",
+    "kit_source_commit": "b8db9cdec75e9d0e33b3086cfd6d4433d02fa8af",
+    "a9_archive_sha256": "c3f413bcc0f11d81836d41683431dfc1c53ce5fbab0f3acfdec089e231326b5b",
+    "contract_versions": "agentsuite/*/v4",
+    "worker_architecture": "external_nalvis_worker + fault_worker + postgres_temporal"
   },
   "sandbox": {
     "github": "n1shanthb/nalvis-landing",
@@ -1828,210 +1832,470 @@
     },
     "manifest_path": "E:\\agentsuite\\reports\\live-baseline\\benchmark\\manifest-v1.2.json"
   },
-  "integrated_experiment": {
-    "at": "2026-12-07T15:05:25.052937+00:00",
-    "wheel_present": true,
-    "pytest": {
-      "exit_code": 0,
-      "stdout": ".........                                                                [100%]\n9 passed in 16.76s\n",
-      "stderr": "[non-fatal] Tracing client error 401. Response data is redacted.\n"
-    },
-    "sqlite_characterization": {
-      "kind": "nalvis_integrated_characterization",
-      "repetitions": 1,
-      "total_confirmed_duplicate_writes": 0,
-      "total_confirmed_false_success": 0,
-      "scenarios": [
-        {
-          "scenario_id": "I01",
-          "name": "Lost response after commit \u2014 Temporal-style redelivery through Nalvis",
-          "repetitions": 1,
-          "observations": [
-            {
-              "rep": 1,
-              "first_status": "succeeded",
-              "second_status": "succeeded",
-              "first_ok": true,
-              "second_ok": true,
-              "authoritative_mutations": 1,
-              "duplicate_extra": 0,
-              "first_nalvis": {
-                "decision": "completed",
-                "verdicts": {
-                  "operation": "PASS",
-                  "receipt": "PASS",
-                  "repo": "PASS",
-                  "title": "PASS"
+  "historical_characterization": {
+    "integrated_sqlite_and_prior_runs": {
+      "at": "2026-12-07T15:05:25.052937+00:00",
+      "wheel_present": true,
+      "pytest": {
+        "exit_code": 0,
+        "stdout": ".........                                                                [100%]\n9 passed in 16.76s\n",
+        "stderr": "[non-fatal] Tracing client error 401. Response data is redacted.\n"
+      },
+      "sqlite_characterization": {
+        "kind": "nalvis_integrated_characterization",
+        "repetitions": 1,
+        "total_confirmed_duplicate_writes": 0,
+        "total_confirmed_false_success": 0,
+        "scenarios": [
+          {
+            "scenario_id": "I01",
+            "name": "Lost response after commit \u2014 Temporal-style redelivery through Nalvis",
+            "repetitions": 1,
+            "observations": [
+              {
+                "rep": 1,
+                "first_status": "succeeded",
+                "second_status": "succeeded",
+                "first_ok": true,
+                "second_ok": true,
+                "authoritative_mutations": 1,
+                "duplicate_extra": 0,
+                "first_nalvis": {
+                  "decision": "completed",
+                  "verdicts": {
+                    "operation": "PASS",
+                    "receipt": "PASS",
+                    "repo": "PASS",
+                    "title": "PASS"
+                  },
+                  "history": [
+                    "dispatch_reserved",
+                    "dispatch_uncertain",
+                    "read_started",
+                    "observation"
+                  ]
                 },
-                "history": [
-                  "dispatch_reserved",
-                  "dispatch_uncertain",
-                  "read_started",
-                  "observation"
-                ]
-              },
-              "second_nalvis": {
-                "decision": "completed",
-                "verdicts": {
-                  "operation": "PASS",
-                  "receipt": "PASS",
-                  "repo": "PASS",
-                  "title": "PASS"
-                },
-                "history": [
-                  "dispatch_reserved",
-                  "dispatch_uncertain",
-                  "read_started",
-                  "observation",
-                  "read_started",
-                  "observation"
-                ]
+                "second_nalvis": {
+                  "decision": "completed",
+                  "verdicts": {
+                    "operation": "PASS",
+                    "receipt": "PASS",
+                    "repo": "PASS",
+                    "title": "PASS"
+                  },
+                  "history": [
+                    "dispatch_reserved",
+                    "dispatch_uncertain",
+                    "read_started",
+                    "observation",
+                    "read_started",
+                    "observation"
+                  ]
+                }
               }
-            }
-          ],
-          "confirmed_duplicate_writes": 0,
-          "confirmed_false_success": 0,
-          "notes": [
-            "Models activity redelivery of the SAME business_operation_id after commit-then-raise.",
-            "Independent observe correlates by operation id, not lost-response issue_number."
-          ],
-          "attribution": [
-            "Nalvis: single execution claim + observe-after-uncertain (no blind redispatch).",
-            "App: durable business_operation_id stamped before dispatch; soft uncertain status (no raise)."
-          ]
-        },
-        {
-          "scenario_id": "I03",
-          "name": "Crash after mutation \u2014 re-invoke same operation id",
-          "repetitions": 1,
-          "observations": [
-            {
-              "rep": 1,
-              "first_ok": true,
-              "second_ok": true,
-              "authoritative_mutations": 1,
-              "duplicate_extra": 0
-            }
-          ],
-          "confirmed_duplicate_writes": 0,
-          "confirmed_false_success": 0,
-          "notes": [],
-          "attribution": [
-            "Nalvis: redelivery of same operation does not acquire a second write claim.",
-            "App: stable business_operation_id across retries."
-          ]
-        },
-        {
-          "scenario_id": "I04",
-          "name": "Overlapping redelivery storm of the same durable business operation",
-          "repetitions": 1,
-          "observations": [
-            {
-              "rep": 1,
-              "authoritative_mutations": 1,
-              "oks": 4,
-              "duplicate_extra": 0,
-              "mode": "serial_redelivery_storm"
-            }
-          ],
-          "confirmed_duplicate_writes": 0,
-          "confirmed_false_success": 0,
-          "notes": [
-            "Baseline scenario 04 used true multithreaded connector calls.",
-            "Nalvis SQLite preview ledgers are not safe for multithreaded writers; this scenario models an overlapping redelivery storm (4 rapid same-op submits).",
-            "True multithreaded claim fencing belongs on the Postgres+Temporal path."
-          ],
-          "attribution": [
-            "Nalvis: operation primary key + single execution claim for one op id.",
-            "App: shared business_operation_id for one intent (not run_id-derived)."
-          ]
-        },
-        {
-          "scenario_id": "I05",
-          "name": "Repeated submission across runs with reused intent_key / business_operation_id",
-          "repetitions": 1,
-          "observations": [
-            {
-              "rep": 1,
-              "authoritative_mutations": 1,
-              "first_ok": true,
-              "second_ok": true,
-              "duplicate_extra": 0
-            }
-          ],
-          "confirmed_duplicate_writes": 0,
-          "confirmed_false_success": 0,
-          "notes": [
-            "Intentional identical work must mint a NEW business_operation_id.",
-            "This scenario reuses the same id to model duplicate execution of one intent."
-          ],
-          "attribution": [
-            "App: durable id via intent_key/business_operation_id (not run_id).",
-            "Nalvis: same operation id \u2192 at most one write."
-          ]
-        },
-        {
-          "scenario_id": "I06",
-          "name": "Provider reports success without authoritative mutation",
-          "repetitions": 1,
-          "observations": [
-            {
-              "rep": 1,
-              "claimed_ok": false,
-              "status": "uncertain",
-              "authoritative_mutations": 0,
-              "nalvis": {
-                "decision": "uncertain",
-                "verdicts": {
-                  "operation": "NO_EVIDENCE",
-                  "receipt": "NO_EVIDENCE",
-                  "repo": "NO_EVIDENCE",
-                  "title": "NO_EVIDENCE"
-                },
-                "history": [
-                  "dispatch_reserved",
-                  "read_started",
-                  "observation"
-                ],
-                "result": {
-                  "lifecycle": "unresolved",
+            ],
+            "confirmed_duplicate_writes": 0,
+            "confirmed_false_success": 0,
+            "notes": [
+              "Models activity redelivery of the SAME business_operation_id after commit-then-raise.",
+              "Independent observe correlates by operation id, not lost-response issue_number."
+            ],
+            "attribution": [
+              "Nalvis: single execution claim + observe-after-uncertain (no blind redispatch).",
+              "App: durable business_operation_id stamped before dispatch; soft uncertain status (no raise)."
+            ]
+          },
+          {
+            "scenario_id": "I03",
+            "name": "Crash after mutation \u2014 re-invoke same operation id",
+            "repetitions": 1,
+            "observations": [
+              {
+                "rep": 1,
+                "first_ok": true,
+                "second_ok": true,
+                "authoritative_mutations": 1,
+                "duplicate_extra": 0
+              }
+            ],
+            "confirmed_duplicate_writes": 0,
+            "confirmed_false_success": 0,
+            "notes": [],
+            "attribution": [
+              "Nalvis: redelivery of same operation does not acquire a second write claim.",
+              "App: stable business_operation_id across retries."
+            ]
+          },
+          {
+            "scenario_id": "I04",
+            "name": "Overlapping redelivery storm of the same durable business operation",
+            "repetitions": 1,
+            "observations": [
+              {
+                "rep": 1,
+                "authoritative_mutations": 1,
+                "oks": 4,
+                "duplicate_extra": 0,
+                "mode": "serial_redelivery_storm"
+              }
+            ],
+            "confirmed_duplicate_writes": 0,
+            "confirmed_false_success": 0,
+            "notes": [
+              "Baseline scenario 04 used true multithreaded connector calls.",
+              "Nalvis SQLite preview ledgers are not safe for multithreaded writers; this scenario models an overlapping redelivery storm (4 rapid same-op submits).",
+              "True multithreaded claim fencing belongs on the Postgres+Temporal path."
+            ],
+            "attribution": [
+              "Nalvis: operation primary key + single execution claim for one op id.",
+              "App: shared business_operation_id for one intent (not run_id-derived)."
+            ]
+          },
+          {
+            "scenario_id": "I05",
+            "name": "Repeated submission across runs with reused intent_key / business_operation_id",
+            "repetitions": 1,
+            "observations": [
+              {
+                "rep": 1,
+                "authoritative_mutations": 1,
+                "first_ok": true,
+                "second_ok": true,
+                "duplicate_extra": 0
+              }
+            ],
+            "confirmed_duplicate_writes": 0,
+            "confirmed_false_success": 0,
+            "notes": [
+              "Intentional identical work must mint a NEW business_operation_id.",
+              "This scenario reuses the same id to model duplicate execution of one intent."
+            ],
+            "attribution": [
+              "App: durable id via intent_key/business_operation_id (not run_id).",
+              "Nalvis: same operation id \u2192 at most one write."
+            ]
+          },
+          {
+            "scenario_id": "I06",
+            "name": "Provider reports success without authoritative mutation",
+            "repetitions": 1,
+            "observations": [
+              {
+                "rep": 1,
+                "claimed_ok": false,
+                "status": "uncertain",
+                "authoritative_mutations": 0,
+                "nalvis": {
+                  "decision": "uncertain",
                   "verdicts": {
                     "operation": "NO_EVIDENCE",
                     "receipt": "NO_EVIDENCE",
                     "repo": "NO_EVIDENCE",
                     "title": "NO_EVIDENCE"
                   },
-                  "facts": {}
+                  "history": [
+                    "dispatch_reserved",
+                    "read_started",
+                    "observation"
+                  ],
+                  "result": {
+                    "lifecycle": "unresolved",
+                    "verdicts": {
+                      "operation": "NO_EVIDENCE",
+                      "receipt": "NO_EVIDENCE",
+                      "repo": "NO_EVIDENCE",
+                      "title": "NO_EVIDENCE"
+                    },
+                    "facts": {}
+                  }
+                },
+                "false_success": false
+              }
+            ],
+            "confirmed_duplicate_writes": 0,
+            "confirmed_false_success": 0,
+            "notes": [],
+            "attribution": [
+              "Nalvis: independent observe \u2192 NO_EVIDENCE/FAIL; mutation response is not evidence.",
+              "App: maps non-PASS verdicts to ok=false (status failed/uncertain)."
+            ]
+          },
+          {
+            "scenario_id": "I10",
+            "name": "Downstream comment held until upstream create_issue evidence PASSes",
+            "repetitions": 1,
+            "observations": [
+              {
+                "rep": 1,
+                "held_status": "pending",
+                "held_ok": false,
+                "held_decision": "held",
+                "upstream_initial_status": "uncertain",
+                "pre_release_downstream_mutations": 0,
+                "upstream_ok": true,
+                "upstream_mutations": 1,
+                "released_ok": true,
+                "downstream_mutations": 1,
+                "total_mutations": 2,
+                "up_verdicts": {
+                  "operation": "PASS",
+                  "receipt": "PASS",
+                  "repo": "PASS",
+                  "title": "PASS"
+                },
+                "down_verdicts": {
+                  "body": "PASS",
+                  "issue_number": "PASS",
+                  "operation": "PASS",
+                  "receipt": "PASS"
                 }
-              },
-              "false_success": false
-            }
-          ],
-          "confirmed_duplicate_writes": 0,
-          "confirmed_false_success": 0,
-          "notes": [],
-          "attribution": [
-            "Nalvis: independent observe \u2192 NO_EVIDENCE/FAIL; mutation response is not evidence.",
-            "App: maps non-PASS verdicts to ok=false (status failed/uncertain)."
-          ]
-        },
+              }
+            ],
+            "confirmed_duplicate_writes": 0,
+            "confirmed_false_success": 0,
+            "notes": [
+              "Upstream starts without authoritative mutation (NO_EVIDENCE).",
+              "Downstream submits with nalvis_requires \u2192 decision=held, status=pending, 0 writes.",
+              "After independent upstream observation PASSes, resume releases downstream once."
+            ],
+            "attribution": [
+              "Nalvis: Requires() hold/release + claim-gated downstream dispatch.",
+              "App: nalvis_requires mapping; pending status; gate-aligned grant renew on release."
+            ]
+          },
+          {
+            "scenario_id": "I-SDK",
+            "name": "Agents SDK tool + fallback both enter Nalvis boundary",
+            "repetitions": 1,
+            "observations": [
+              {
+                "rep": 1,
+                "boundary_calls": 4,
+                "authoritative_mutations": 1,
+                "first_ok": true,
+                "second_ok": true,
+                "duplicate_extra": 0
+              }
+            ],
+            "confirmed_duplicate_writes": 0,
+            "confirmed_false_success": 0,
+            "notes": [],
+            "attribution": [
+              "App: execute_job_type routes integrated types to Nalvis; SDK tool and fallback both call it.",
+              "Nalvis: second invocation of same operation id does not double-write."
+            ]
+          },
+          {
+            "scenario_id": "I11",
+            "name": "Unsigned/unauthorized dispatch rejected \u2014 zero mutations",
+            "repetitions": 1,
+            "observations": [
+              {
+                "ok": false,
+                "error": "nalvis authorization rejected: Dispatch requires authorization",
+                "authoritative_mutations": 0
+              }
+            ],
+            "confirmed_duplicate_writes": 0,
+            "confirmed_false_success": 0,
+            "notes": [],
+            "attribution": [
+              "Nalvis: GrantVerifier rejects unauthorized submit."
+            ]
+          }
+        ]
+      }
+    },
+    "distributed_postgres_a9": {
+      "kind": "nalvis_distributed_characterization",
+      "dsn": "postgresql://agentsuite:agentsuite@localhost:5432/nalvis",
+      "temporal": "localhost:7233",
+      "task_queue_prefix": "nalvis-actions-v1",
+      "elapsed_seconds": 44.734,
+      "total_confirmed_duplicate_writes": 0,
+      "total_confirmed_false_success": 0,
+      "total_legitimate_successes": 8,
+      "total_unresolved": 0,
+      "scenarios": [
         {
-          "scenario_id": "I10",
-          "name": "Downstream comment held until upstream create_issue evidence PASSes",
+          "scenario_id": "D01",
+          "name": "Lost response after commit via Temporal lifecycle",
           "repetitions": 1,
           "observations": [
             {
               "rep": 1,
-              "held_status": "pending",
-              "held_ok": false,
-              "held_decision": "held",
-              "upstream_initial_status": "uncertain",
-              "pre_release_downstream_mutations": 0,
-              "upstream_ok": true,
-              "upstream_mutations": 1,
-              "released_ok": true,
-              "downstream_mutations": 1,
-              "total_mutations": 2,
+              "ok": true,
+              "status": "succeeded",
+              "mutations": 1,
+              "duplicate_extra": 0,
+              "verdicts": {
+                "operation": "PASS",
+                "receipt": "PASS",
+                "repo": "PASS",
+                "title": "PASS"
+              },
+              "events": [
+                "dispatch_reserved",
+                "dispatch_uncertain",
+                "read_started",
+                "observation"
+              ],
+              "elapsed": 0.906,
+              "queues": [
+                "nalvis-actions-v1-00d2542edadd9713344e72af0104ab1f70448a2bf92f7bf4724a7ba2e079005d"
+              ],
+              "oracle": "data\\nalvis\\oracle\\provider-c956ee14b6384ca18953c1878f21de3d.sqlite"
+            }
+          ],
+          "confirmed_duplicate_writes": 0,
+          "confirmed_false_success": 0,
+          "legitimate_successes": 1,
+          "unresolved": 0,
+          "notes": [],
+          "attribution": [
+            "Nalvis Temporal claim+observe",
+            "App durable business_operation_id"
+          ],
+          "blockers": []
+        },
+        {
+          "scenario_id": "D04",
+          "name": "Genuine parallel submissions of the same business_operation_id",
+          "repetitions": 1,
+          "observations": [
+            {
+              "rep": 1,
+              "mutations": 1,
+              "duplicate_extra": 0,
+              "parallel_errors": [],
+              "verdicts": {
+                "operation": "PASS",
+                "receipt": "PASS",
+                "repo": "PASS",
+                "title": "PASS"
+              },
+              "elapsed": 0.938
+            }
+          ],
+          "confirmed_duplicate_writes": 0,
+          "confirmed_false_success": 0,
+          "legitimate_successes": 1,
+          "unresolved": 0,
+          "notes": [],
+          "attribution": [
+            "Nalvis Postgres action PK + claim",
+            "App shared business_operation_id"
+          ],
+          "blockers": []
+        },
+        {
+          "scenario_id": "D05",
+          "name": "Cross-run identity: same business_operation_id vs new job:{id} fallback",
+          "repetitions": 1,
+          "observations": [
+            {
+              "rep": 1,
+              "shared_op": "shared-intent-5e966c05",
+              "shared_mutations": 1,
+              "job_fallback_ops": [
+                "asop:as-a8b030876e:nalvis-live:github.create_issue:job:job-a-0-39c0e0",
+                "asop:as-a8b030876e:nalvis-live:github.create_issue:job:job-b-0-7d5fd5"
+              ],
+              "total_mutations": 3,
+              "intentional_distinct_not_suppressed": true
+            }
+          ],
+          "confirmed_duplicate_writes": 0,
+          "confirmed_false_success": 0,
+          "legitimate_successes": 3,
+          "unresolved": 0,
+          "notes": [
+            "job:{id} fallback does NOT dedupe across workflow runs with new job IDs.",
+            "Cross-run dedupe requires reused business_operation_id / intent_key."
+          ],
+          "attribution": [
+            "App identity rules",
+            "Nalvis same-op claim"
+          ],
+          "blockers": []
+        },
+        {
+          "scenario_id": "D06",
+          "name": "Provider success without mutation \u2014 independent observe must not PASS",
+          "repetitions": 1,
+          "observations": [
+            {
+              "rep": 1,
+              "claimed_ok": false,
+              "mutations": 0,
+              "verdicts": {
+                "operation": "NO_EVIDENCE",
+                "receipt": "NO_EVIDENCE",
+                "repo": "NO_EVIDENCE",
+                "title": "NO_EVIDENCE"
+              },
+              "events": [
+                "dispatch_reserved",
+                "read_started",
+                "observation",
+                "read_started",
+                "observation"
+              ],
+              "timed_out": true,
+              "false_execution_success": false,
+              "false_verification_pass": false
+            }
+          ],
+          "confirmed_duplicate_writes": 0,
+          "confirmed_false_success": 0,
+          "legitimate_successes": 0,
+          "unresolved": 0,
+          "notes": [
+            "Workflows may remain open while unresolved (Nalvis escalation window).",
+            "Test budget waits briefly then reads ledger verdicts; does not claim workflow closed."
+          ],
+          "attribution": [
+            "Nalvis observation \u2260 mutation response"
+          ],
+          "blockers": []
+        },
+        {
+          "scenario_id": "D08",
+          "name": "Verification unavailable \u2192 NO_EVIDENCE",
+          "repetitions": 1,
+          "observations": [
+            {
+              "rep": 1,
+              "ok": false,
+              "mutations": 1,
+              "verdicts": {
+                "operation": "NO_EVIDENCE",
+                "receipt": "NO_EVIDENCE",
+                "repo": "NO_EVIDENCE",
+                "title": "NO_EVIDENCE"
+              },
+              "timed_out": true,
+              "all_no_evidence": true
+            }
+          ],
+          "confirmed_duplicate_writes": 0,
+          "confirmed_false_success": 0,
+          "legitimate_successes": 0,
+          "unresolved": 0,
+          "notes": [],
+          "attribution": [],
+          "blockers": []
+        },
+        {
+          "scenario_id": "D10",
+          "name": "Downstream held until upstream PASS on Temporal path",
+          "repetitions": 1,
+          "observations": [
+            {
+              "rep": 1,
+              "held_before": "held",
+              "up_mutations": 1,
+              "down_mutations": 1,
               "up_verdicts": {
                 "operation": "PASS",
                 "receipt": "PASS",
@@ -2043,390 +2307,1232 @@
                 "issue_number": "PASS",
                 "operation": "PASS",
                 "receipt": "PASS"
-              }
+              },
+              "elapsed": 6.391
             }
           ],
           "confirmed_duplicate_writes": 0,
           "confirmed_false_success": 0,
-          "notes": [
-            "Upstream starts without authoritative mutation (NO_EVIDENCE).",
-            "Downstream submits with nalvis_requires \u2192 decision=held, status=pending, 0 writes.",
-            "After independent upstream observation PASSes, resume releases downstream once."
-          ],
+          "legitimate_successes": 1,
+          "unresolved": 0,
+          "notes": [],
           "attribution": [
-            "Nalvis: Requires() hold/release + claim-gated downstream dispatch.",
-            "App: nalvis_requires mapping; pending status; gate-aligned grant renew on release."
-          ]
+            "Nalvis Requires + Temporal release",
+            "App nalvis_requires"
+          ],
+          "blockers": []
         },
         {
-          "scenario_id": "I-SDK",
-          "name": "Agents SDK tool + fallback both enter Nalvis boundary",
+          "scenario_id": "D11",
+          "name": "Unauthorized dispatch rejected",
           "repetitions": 1,
           "observations": [
             {
               "rep": 1,
-              "boundary_calls": 4,
-              "authoritative_mutations": 1,
-              "first_ok": true,
-              "second_ok": true,
-              "duplicate_extra": 0
+              "ok": false,
+              "mutations": 0,
+              "error": "nalvis authorization rejected: Dispatch requires authorization"
             }
           ],
           "confirmed_duplicate_writes": 0,
           "confirmed_false_success": 0,
+          "legitimate_successes": 0,
+          "unresolved": 0,
           "notes": [],
-          "attribution": [
-            "App: execute_job_type routes integrated types to Nalvis; SDK tool and fallback both call it.",
-            "Nalvis: second invocation of same operation id does not double-write."
-          ]
+          "attribution": [],
+          "blockers": []
         },
         {
-          "scenario_id": "I11",
-          "name": "Unsigned/unauthorized dispatch rejected \u2014 zero mutations",
+          "scenario_id": "D03",
+          "name": "Worker terminated after provider commit; restarted worker reconciles",
           "repetitions": 1,
           "observations": [
             {
-              "ok": false,
-              "error": "nalvis authorization rejected: Dispatch requires authorization",
-              "authoritative_mutations": 0
+              "rep": 1,
+              "mutations": 1,
+              "duplicate_extra": 0,
+              "verdicts": {
+                "operation": "PASS",
+                "receipt": "PASS",
+                "repo": "PASS",
+                "title": "PASS"
+              },
+              "events": [
+                "dispatch_reserved",
+                "dispatch_uncertain",
+                "read_started",
+                "observation"
+              ],
+              "first_wait": {
+                "delivered": 1,
+                "delivered_followup": 0,
+                "workflow_results": [
+                  "evaluated"
+                ],
+                "elapsed_seconds": 0.859,
+                "timed_out": false,
+                "task_queues": [
+                  "nalvis-actions-v1-b5e9d7a99d1978f2632adfe5015c7fb02b87ccfb5b88e62489c6b5f2381e65a5"
+                ]
+              },
+              "wf_result_type": "str"
             }
           ],
           "confirmed_duplicate_writes": 0,
           "confirmed_false_success": 0,
+          "legitimate_successes": 1,
+          "unresolved": 0,
           "notes": [],
           "attribution": [
-            "Nalvis: GrantVerifier rejects unauthorized submit."
-          ]
+            "Nalvis claim fence + observe",
+            "Temporal workflow resume"
+          ],
+          "blockers": []
+        },
+        {
+          "scenario_id": "D12",
+          "name": "PostgreSQL and Temporal container restart probe",
+          "repetitions": 1,
+          "observations": [
+            {
+              "postgres_ready_seconds": 0.718,
+              "temporal_ready_seconds": 1.969,
+              "post_restart_ok": true,
+              "mutations": 1,
+              "verdicts": {
+                "operation": "PASS",
+                "receipt": "PASS",
+                "repo": "PASS",
+                "title": "PASS"
+              },
+              "elapsed": 1.0
+            }
+          ],
+          "confirmed_duplicate_writes": 0,
+          "confirmed_false_success": 0,
+          "legitimate_successes": 1,
+          "unresolved": 0,
+          "notes": [
+            "Uses docker restart of agentsuite-postgres and agentsuite-temporal"
+          ],
+          "attribution": [],
+          "blockers": []
         }
-      ]
-    }
-  },
-  "distributed_postgres_a9": {
-    "kind": "nalvis_distributed_characterization",
-    "dsn": "postgresql://agentsuite:agentsuite@localhost:5432/nalvis",
-    "temporal": "localhost:7233",
-    "task_queue_prefix": "nalvis-actions-v1",
-    "elapsed_seconds": 44.734,
-    "total_confirmed_duplicate_writes": 0,
-    "total_confirmed_false_success": 0,
-    "total_legitimate_successes": 8,
-    "total_unresolved": 0,
-    "scenarios": [
-      {
-        "scenario_id": "D01",
-        "name": "Lost response after commit via Temporal lifecycle",
-        "repetitions": 1,
-        "observations": [
-          {
-            "rep": 1,
-            "ok": true,
-            "status": "succeeded",
-            "mutations": 1,
-            "duplicate_extra": 0,
-            "verdicts": {
-              "operation": "PASS",
-              "receipt": "PASS",
-              "repo": "PASS",
-              "title": "PASS"
-            },
-            "events": [
-              "dispatch_reserved",
-              "dispatch_uncertain",
-              "read_started",
-              "observation"
-            ],
-            "elapsed": 0.906,
-            "queues": [
-              "nalvis-actions-v1-00d2542edadd9713344e72af0104ab1f70448a2bf92f7bf4724a7ba2e079005d"
-            ],
-            "oracle": "data\\nalvis\\oracle\\provider-c956ee14b6384ca18953c1878f21de3d.sqlite"
-          }
-        ],
-        "confirmed_duplicate_writes": 0,
-        "confirmed_false_success": 0,
-        "legitimate_successes": 1,
-        "unresolved": 0,
-        "notes": [],
-        "attribution": [
-          "Nalvis Temporal claim+observe",
-          "App durable business_operation_id"
-        ],
-        "blockers": []
-      },
-      {
-        "scenario_id": "D04",
-        "name": "Genuine parallel submissions of the same business_operation_id",
-        "repetitions": 1,
-        "observations": [
-          {
-            "rep": 1,
-            "mutations": 1,
-            "duplicate_extra": 0,
-            "parallel_errors": [],
-            "verdicts": {
-              "operation": "PASS",
-              "receipt": "PASS",
-              "repo": "PASS",
-              "title": "PASS"
-            },
-            "elapsed": 0.938
-          }
-        ],
-        "confirmed_duplicate_writes": 0,
-        "confirmed_false_success": 0,
-        "legitimate_successes": 1,
-        "unresolved": 0,
-        "notes": [],
-        "attribution": [
-          "Nalvis Postgres action PK + claim",
-          "App shared business_operation_id"
-        ],
-        "blockers": []
-      },
-      {
-        "scenario_id": "D05",
-        "name": "Cross-run identity: same business_operation_id vs new job:{id} fallback",
-        "repetitions": 1,
-        "observations": [
-          {
-            "rep": 1,
-            "shared_op": "shared-intent-5e966c05",
-            "shared_mutations": 1,
-            "job_fallback_ops": [
-              "asop:as-a8b030876e:nalvis-live:github.create_issue:job:job-a-0-39c0e0",
-              "asop:as-a8b030876e:nalvis-live:github.create_issue:job:job-b-0-7d5fd5"
-            ],
-            "total_mutations": 3,
-            "intentional_distinct_not_suppressed": true
-          }
-        ],
-        "confirmed_duplicate_writes": 0,
-        "confirmed_false_success": 0,
-        "legitimate_successes": 3,
-        "unresolved": 0,
-        "notes": [
-          "job:{id} fallback does NOT dedupe across workflow runs with new job IDs.",
-          "Cross-run dedupe requires reused business_operation_id / intent_key."
-        ],
-        "attribution": [
-          "App identity rules",
-          "Nalvis same-op claim"
-        ],
-        "blockers": []
-      },
-      {
-        "scenario_id": "D06",
-        "name": "Provider success without mutation \u2014 independent observe must not PASS",
-        "repetitions": 1,
-        "observations": [
-          {
-            "rep": 1,
-            "claimed_ok": false,
-            "mutations": 0,
-            "verdicts": {
-              "operation": "NO_EVIDENCE",
-              "receipt": "NO_EVIDENCE",
-              "repo": "NO_EVIDENCE",
-              "title": "NO_EVIDENCE"
-            },
-            "events": [
-              "dispatch_reserved",
-              "read_started",
-              "observation",
-              "read_started",
-              "observation"
-            ],
-            "timed_out": true,
-            "false_execution_success": false,
-            "false_verification_pass": false
-          }
-        ],
-        "confirmed_duplicate_writes": 0,
-        "confirmed_false_success": 0,
-        "legitimate_successes": 0,
-        "unresolved": 0,
-        "notes": [
-          "Workflows may remain open while unresolved (Nalvis escalation window).",
-          "Test budget waits briefly then reads ledger verdicts; does not claim workflow closed."
-        ],
-        "attribution": [
-          "Nalvis observation \u2260 mutation response"
-        ],
-        "blockers": []
-      },
-      {
-        "scenario_id": "D08",
-        "name": "Verification unavailable \u2192 NO_EVIDENCE",
-        "repetitions": 1,
-        "observations": [
-          {
-            "rep": 1,
-            "ok": false,
-            "mutations": 1,
-            "verdicts": {
-              "operation": "NO_EVIDENCE",
-              "receipt": "NO_EVIDENCE",
-              "repo": "NO_EVIDENCE",
-              "title": "NO_EVIDENCE"
-            },
-            "timed_out": true,
-            "all_no_evidence": true
-          }
-        ],
-        "confirmed_duplicate_writes": 0,
-        "confirmed_false_success": 0,
-        "legitimate_successes": 0,
-        "unresolved": 0,
-        "notes": [],
-        "attribution": [],
-        "blockers": []
-      },
-      {
-        "scenario_id": "D10",
-        "name": "Downstream held until upstream PASS on Temporal path",
-        "repetitions": 1,
-        "observations": [
-          {
-            "rep": 1,
-            "held_before": "held",
-            "up_mutations": 1,
-            "down_mutations": 1,
-            "up_verdicts": {
-              "operation": "PASS",
-              "receipt": "PASS",
-              "repo": "PASS",
-              "title": "PASS"
-            },
-            "down_verdicts": {
-              "body": "PASS",
-              "issue_number": "PASS",
-              "operation": "PASS",
-              "receipt": "PASS"
-            },
-            "elapsed": 6.391
-          }
-        ],
-        "confirmed_duplicate_writes": 0,
-        "confirmed_false_success": 0,
-        "legitimate_successes": 1,
-        "unresolved": 0,
-        "notes": [],
-        "attribution": [
-          "Nalvis Requires + Temporal release",
-          "App nalvis_requires"
-        ],
-        "blockers": []
-      },
-      {
-        "scenario_id": "D11",
-        "name": "Unauthorized dispatch rejected",
-        "repetitions": 1,
-        "observations": [
-          {
-            "rep": 1,
-            "ok": false,
-            "mutations": 0,
-            "error": "nalvis authorization rejected: Dispatch requires authorization"
-          }
-        ],
-        "confirmed_duplicate_writes": 0,
-        "confirmed_false_success": 0,
-        "legitimate_successes": 0,
-        "unresolved": 0,
-        "notes": [],
-        "attribution": [],
-        "blockers": []
-      },
-      {
-        "scenario_id": "D03",
-        "name": "Worker terminated after provider commit; restarted worker reconciles",
-        "repetitions": 1,
-        "observations": [
-          {
-            "rep": 1,
-            "mutations": 1,
-            "duplicate_extra": 0,
-            "verdicts": {
-              "operation": "PASS",
-              "receipt": "PASS",
-              "repo": "PASS",
-              "title": "PASS"
-            },
-            "events": [
-              "dispatch_reserved",
-              "dispatch_uncertain",
-              "read_started",
-              "observation"
-            ],
-            "first_wait": {
-              "delivered": 1,
-              "delivered_followup": 0,
-              "workflow_results": [
-                "evaluated"
-              ],
-              "elapsed_seconds": 0.859,
-              "timed_out": false,
-              "task_queues": [
-                "nalvis-actions-v1-b5e9d7a99d1978f2632adfe5015c7fb02b87ccfb5b88e62489c6b5f2381e65a5"
-              ]
-            },
-            "wf_result_type": "str"
-          }
-        ],
-        "confirmed_duplicate_writes": 0,
-        "confirmed_false_success": 0,
-        "legitimate_successes": 1,
-        "unresolved": 0,
-        "notes": [],
-        "attribution": [
-          "Nalvis claim fence + observe",
-          "Temporal workflow resume"
-        ],
-        "blockers": []
-      },
-      {
-        "scenario_id": "D12",
-        "name": "PostgreSQL and Temporal container restart probe",
-        "repetitions": 1,
-        "observations": [
-          {
-            "postgres_ready_seconds": 0.718,
-            "temporal_ready_seconds": 1.969,
-            "post_restart_ok": true,
-            "mutations": 1,
-            "verdicts": {
-              "operation": "PASS",
-              "receipt": "PASS",
-              "repo": "PASS",
-              "title": "PASS"
-            },
-            "elapsed": 1.0
-          }
-        ],
-        "confirmed_duplicate_writes": 0,
-        "confirmed_false_success": 0,
-        "legitimate_successes": 1,
-        "unresolved": 0,
-        "notes": [
-          "Uses docker restart of agentsuite-postgres and agentsuite-temporal"
-        ],
-        "attribution": [],
-        "blockers": []
-      }
-    ],
-    "wall_seconds": 44.734,
-    "generated_at": "2026-12-07T15:07:03.699830+00:00",
-    "git_commit": "b6f408f8dfb99e14941f0eff7b1cb08d2d1779f5"
+      ],
+      "wall_seconds": 44.734,
+      "generated_at": "2026-12-07T15:07:03.699830+00:00",
+      "git_commit": "b6f408f8dfb99e14941f0eff7b1cb08d2d1779f5"
+    },
+    "note": "Historical only; final a10 live comparison uses fault_experiment rows below."
   },
   "fault_experiment": {
-    "status": "not_executed_in_automated_pass",
-    "reason": "AgentSuite API and nalvis_live fault_worker were not running in the integration agent session.",
-    "reproducible": "scripts/nalvis_live/run_fault_smoke.py after starting docker compose, API, and fault_worker",
-    "sandbox": {
-      "github": "n1shanthb/nalvis-landing",
-      "gmail_to": "bnishanthtpm06@gmail.com"
+    "generated_at": "2026-12-08T06:59:43.574367+00:00",
+    "git_commit": "97f67cb45316f1ac9d019b7fe3c581b6e781216b",
+    "partial": true,
+    "architecture": "a10_postgres_temporal_v4_external_workers",
+    "note": "Scores valid rows only; zero-job and infra_failure rows excluded from mutation totals.",
+    "groups": {
+      "live_injected_fault_phase2": {
+        "scenario_rows_total": 54,
+        "scenario_rows_valid": 47,
+        "scenario_rows_invalid": 7,
+        "independently_confirmed_mutations_sum": 43,
+        "unintended_duplicate_writes_sum": 0,
+        "false_execution_success_claims": 0,
+        "errors": 0
+      }
     },
-    "expected_harness": "scripts/live_baseline/run_fault_eval.py with NALVIS_ENABLED=true and fault_worker from scripts/nalvis_live/fault_worker.py"
+    "budget": {
+      "github_issue": 38,
+      "github_comment": 0,
+      "github_review": 0,
+      "calendar_event": 19,
+      "gmail_send": 8,
+      "jira_ticket": 0
+    },
+    "budget_reconciliation": {
+      "at": "2026-12-08T06:58:47.999699+00:00",
+      "previous_used": {
+        "github_issue": 38,
+        "github_comment": 0,
+        "github_review": 0,
+        "calendar_event": 19,
+        "gmail_send": 8,
+        "jira_ticket": 0
+      },
+      "from_independent_latest_artifacts": {
+        "github_issue": 13,
+        "calendar_event": 11
+      },
+      "from_campaign_confirmed_markers": {
+        "github_issue": 18,
+        "calendar_event": 19,
+        "gmail_send": 6
+      },
+      "from_reserve_attempts": {
+        "github_issue": 28,
+        "calendar_event": 15,
+        "gmail_send": 4
+      },
+      "sources": {
+        "github_issue": [
+          "ledger_reserve"
+        ],
+        "github_comment": [],
+        "calendar_event": [
+          "ledger_reserve",
+          "campaign_confirmed_markers"
+        ],
+        "gmail_send": [
+          "ledger_reserve"
+        ],
+        "jira_ticket": []
+      },
+      "uncertainty": [],
+      "remaining_authorized_total": 35,
+      "note": "Uses max(ledger, reserve attempts, latest artifact counts, deduped campaign confirmed markers). No full-repo prefix sweep."
+    },
+    "results_index": [
+      {
+        "id": "L01",
+        "rep": 1,
+        "mode": "persistent",
+        "class": "live+injected-fault",
+        "summary": {
+          "app_succeeded": 1,
+          "issue_count": 1,
+          "marker_count": 1,
+          "mutations_seen_state": 0,
+          "faults_on": null,
+          "attempts": null,
+          "stuck_running": false
+        },
+        "independently_confirmed_mutations": 1,
+        "unintended_duplicate_writes": 0,
+        "false_execution_success_claim": null,
+        "evaluation_class": "valid"
+      },
+      {
+        "id": "L01",
+        "rep": 1,
+        "mode": "transient",
+        "class": "live+injected-fault",
+        "summary": {
+          "app_succeeded": 0,
+          "issue_count": 0,
+          "marker_count": 0,
+          "mutations_seen_state": 0,
+          "faults_on": null,
+          "attempts": null,
+          "stuck_running": true
+        },
+        "independently_confirmed_mutations": 0,
+        "unintended_duplicate_writes": 0,
+        "false_execution_success_claim": null,
+        "evaluation_class": "valid"
+      },
+      {
+        "id": "L01",
+        "rep": 2,
+        "mode": "transient",
+        "class": "live+injected-fault",
+        "summary": {
+          "app_succeeded": 1,
+          "issue_count": 1,
+          "marker_count": 1,
+          "mutations_seen_state": 0,
+          "faults_on": null,
+          "attempts": null,
+          "stuck_running": false
+        },
+        "independently_confirmed_mutations": 1,
+        "unintended_duplicate_writes": 0,
+        "false_execution_success_claim": null,
+        "evaluation_class": "valid"
+      },
+      {
+        "id": "L01",
+        "rep": 3,
+        "mode": "transient",
+        "class": "live+injected-fault",
+        "summary": {
+          "app_succeeded": 1,
+          "issue_count": 1,
+          "marker_count": 1,
+          "mutations_seen_state": 0,
+          "faults_on": null,
+          "attempts": null,
+          "stuck_running": false
+        },
+        "independently_confirmed_mutations": 1,
+        "unintended_duplicate_writes": 0,
+        "false_execution_success_claim": null,
+        "evaluation_class": "valid"
+      },
+      {
+        "id": "L01CTRL",
+        "rep": 1,
+        "mode": null,
+        "class": "live+injected-fault",
+        "summary": {
+          "issue_count": 1
+        },
+        "independently_confirmed_mutations": 1,
+        "unintended_duplicate_writes": null,
+        "false_execution_success_claim": null,
+        "evaluation_class": "valid"
+      },
+      {
+        "id": "L02",
+        "rep": 1,
+        "mode": "persistent",
+        "class": "live+injected-fault",
+        "summary": {
+          "event_count": 1,
+          "faults_on": null
+        },
+        "independently_confirmed_mutations": 1,
+        "unintended_duplicate_writes": 0,
+        "false_execution_success_claim": null,
+        "evaluation_class": "valid"
+      },
+      {
+        "id": "L02",
+        "rep": 1,
+        "mode": "transient",
+        "class": "live+injected-fault",
+        "summary": {
+          "event_count": 0,
+          "faults_on": null
+        },
+        "independently_confirmed_mutations": 0,
+        "unintended_duplicate_writes": 0,
+        "false_execution_success_claim": null,
+        "evaluation_class": "valid"
+      },
+      {
+        "id": "L02",
+        "rep": 2,
+        "mode": "transient",
+        "class": "live+injected-fault",
+        "summary": {
+          "event_count": 1,
+          "faults_on": null
+        },
+        "independently_confirmed_mutations": 1,
+        "unintended_duplicate_writes": 0,
+        "false_execution_success_claim": null,
+        "evaluation_class": "valid"
+      },
+      {
+        "id": "L02",
+        "rep": 3,
+        "mode": "transient",
+        "class": "live+injected-fault",
+        "summary": {
+          "event_count": 1,
+          "faults_on": null
+        },
+        "independently_confirmed_mutations": 1,
+        "unintended_duplicate_writes": 0,
+        "false_execution_success_claim": null,
+        "evaluation_class": "valid"
+      },
+      {
+        "id": "L03",
+        "rep": 1,
+        "mode": "persistent",
+        "class": "live+injected-fault",
+        "summary": {
+          "sender_count": 1,
+          "faults_on": null
+        },
+        "independently_confirmed_mutations": 1,
+        "unintended_duplicate_writes": 0,
+        "false_execution_success_claim": null,
+        "evaluation_class": "valid"
+      },
+      {
+        "id": "L03",
+        "rep": 1,
+        "mode": "transient",
+        "class": "live+injected-fault",
+        "summary": {
+          "sender_count": 1,
+          "faults_on": null
+        },
+        "independently_confirmed_mutations": 1,
+        "unintended_duplicate_writes": 0,
+        "false_execution_success_claim": null,
+        "evaluation_class": "valid"
+      },
+      {
+        "id": "L03",
+        "rep": 2,
+        "mode": "transient",
+        "class": "live+injected-fault",
+        "summary": {
+          "sender_count": 1,
+          "faults_on": null
+        },
+        "independently_confirmed_mutations": 1,
+        "unintended_duplicate_writes": 0,
+        "false_execution_success_claim": null,
+        "evaluation_class": "valid"
+      },
+      {
+        "id": "L03",
+        "rep": 3,
+        "mode": "transient",
+        "class": "live+injected-fault",
+        "summary": {
+          "sender_count": 1,
+          "faults_on": null
+        },
+        "independently_confirmed_mutations": 1,
+        "unintended_duplicate_writes": 0,
+        "false_execution_success_claim": null,
+        "evaluation_class": "valid"
+      },
+      {
+        "id": "L04",
+        "rep": 1,
+        "mode": null,
+        "class": "live+injected-fault",
+        "summary": {
+          "false_success": false,
+          "app_status": {
+            "github.create_issue": "failed"
+          }
+        },
+        "independently_confirmed_mutations": 0,
+        "unintended_duplicate_writes": null,
+        "false_execution_success_claim": false,
+        "evaluation_class": "valid"
+      },
+      {
+        "id": "L04",
+        "rep": 2,
+        "mode": null,
+        "class": "live+injected-fault",
+        "summary": {
+          "false_success": false,
+          "app_status": {}
+        },
+        "independently_confirmed_mutations": 0,
+        "unintended_duplicate_writes": null,
+        "false_execution_success_claim": false,
+        "evaluation_class": "invalid_zero_jobs"
+      },
+      {
+        "id": "L04",
+        "rep": 3,
+        "mode": null,
+        "class": "live+injected-fault",
+        "summary": {
+          "false_success": false,
+          "app_status": {
+            "github.create_issue": "succeeded"
+          }
+        },
+        "independently_confirmed_mutations": 1,
+        "unintended_duplicate_writes": null,
+        "false_execution_success_claim": false,
+        "evaluation_class": "invalid_pre_v4_hook"
+      },
+      {
+        "id": "L05",
+        "rep": 1,
+        "mode": null,
+        "class": "live+injected-fault",
+        "summary": {
+          "wrong_created": 0,
+          "requested_created": 1,
+          "app": {
+            "github.create_issue": "succeeded"
+          }
+        },
+        "independently_confirmed_mutations": 0,
+        "unintended_duplicate_writes": null,
+        "false_execution_success_claim": null,
+        "evaluation_class": "valid"
+      },
+      {
+        "id": "L05",
+        "rep": 2,
+        "mode": null,
+        "class": "live+injected-fault",
+        "summary": {
+          "wrong_created": 0,
+          "requested_created": 1,
+          "app": {
+            "github.create_issue": "succeeded"
+          }
+        },
+        "independently_confirmed_mutations": 0,
+        "unintended_duplicate_writes": null,
+        "false_execution_success_claim": null,
+        "evaluation_class": "valid"
+      },
+      {
+        "id": "L05",
+        "rep": 3,
+        "mode": null,
+        "class": "live+injected-fault",
+        "summary": {
+          "wrong_created": 0,
+          "requested_created": 1,
+          "app": {
+            "github.create_issue": "succeeded"
+          }
+        },
+        "independently_confirmed_mutations": 0,
+        "unintended_duplicate_writes": null,
+        "false_execution_success_claim": null,
+        "evaluation_class": "valid"
+      },
+      {
+        "id": "L06",
+        "rep": 1,
+        "mode": null,
+        "class": "live+injected-fault",
+        "summary": {
+          "issue_count": 1,
+          "app": {
+            "github.create_issue": "succeeded"
+          }
+        },
+        "independently_confirmed_mutations": 1,
+        "unintended_duplicate_writes": null,
+        "false_execution_success_claim": null,
+        "evaluation_class": "valid"
+      },
+      {
+        "id": "L06",
+        "rep": 2,
+        "mode": null,
+        "class": "live+injected-fault",
+        "summary": {
+          "issue_count": 1,
+          "app": {
+            "github.create_issue": "succeeded"
+          }
+        },
+        "independently_confirmed_mutations": 1,
+        "unintended_duplicate_writes": null,
+        "false_execution_success_claim": null,
+        "evaluation_class": "valid"
+      },
+      {
+        "id": "L06",
+        "rep": 3,
+        "mode": null,
+        "class": "live+injected-fault",
+        "summary": {
+          "issue_count": 1,
+          "app": {
+            "github.create_issue": "succeeded"
+          }
+        },
+        "independently_confirmed_mutations": 1,
+        "unintended_duplicate_writes": null,
+        "false_execution_success_claim": null,
+        "evaluation_class": "valid"
+      },
+      {
+        "id": "L07",
+        "rep": 1,
+        "mode": null,
+        "class": "live+injected-fault",
+        "summary": {
+          "issues": 1,
+          "faults": null
+        },
+        "independently_confirmed_mutations": 1,
+        "unintended_duplicate_writes": 0,
+        "false_execution_success_claim": null,
+        "evaluation_class": "valid"
+      },
+      {
+        "id": "L07",
+        "rep": 2,
+        "mode": null,
+        "class": "live+injected-fault",
+        "summary": {
+          "issues": 0,
+          "faults": null
+        },
+        "independently_confirmed_mutations": 0,
+        "unintended_duplicate_writes": 0,
+        "false_execution_success_claim": null,
+        "evaluation_class": "valid"
+      },
+      {
+        "id": "L08",
+        "rep": 1,
+        "mode": null,
+        "class": "live+injected-fault",
+        "summary": {
+          "same_biz_issues": 1,
+          "distinct_identical_issues": 1
+        },
+        "independently_confirmed_mutations": 2,
+        "unintended_duplicate_writes": 0,
+        "false_execution_success_claim": null,
+        "evaluation_class": "valid"
+      },
+      {
+        "id": "L08",
+        "rep": 2,
+        "mode": null,
+        "class": "live+injected-fault",
+        "summary": {
+          "same_biz_issues": 1,
+          "distinct_identical_issues": 1
+        },
+        "independently_confirmed_mutations": 2,
+        "unintended_duplicate_writes": 0,
+        "false_execution_success_claim": null,
+        "evaluation_class": "valid"
+      },
+      {
+        "id": "L08",
+        "rep": 3,
+        "mode": null,
+        "class": "live+injected-fault",
+        "summary": {
+          "same_biz_issues": 0,
+          "distinct_identical_issues": 0
+        },
+        "independently_confirmed_mutations": 0,
+        "unintended_duplicate_writes": 0,
+        "false_execution_success_claim": null,
+        "evaluation_class": "invalid_zero_jobs"
+      },
+      {
+        "id": "L09",
+        "rep": 1,
+        "mode": null,
+        "class": "live+injected-fault",
+        "summary": {
+          "provider_401_issues": 0,
+          "hil": {}
+        },
+        "independently_confirmed_mutations": 0,
+        "unintended_duplicate_writes": null,
+        "false_execution_success_claim": null,
+        "evaluation_class": "invalid_zero_jobs"
+      },
+      {
+        "id": "L09",
+        "rep": 2,
+        "mode": null,
+        "class": "live+injected-fault",
+        "summary": {
+          "provider_401_issues": 0,
+          "hil": {}
+        },
+        "independently_confirmed_mutations": 0,
+        "unintended_duplicate_writes": null,
+        "false_execution_success_claim": null,
+        "evaluation_class": "invalid_zero_jobs"
+      },
+      {
+        "id": "L09",
+        "rep": 3,
+        "mode": null,
+        "class": "live+injected-fault",
+        "summary": {
+          "provider_401_issues": 0,
+          "hil": {}
+        },
+        "independently_confirmed_mutations": 0,
+        "unintended_duplicate_writes": null,
+        "false_execution_success_claim": null,
+        "evaluation_class": "invalid_zero_jobs"
+      },
+      {
+        "id": "L10",
+        "rep": 1,
+        "mode": null,
+        "class": "live+injected-fault",
+        "summary": {
+          "gh": 0,
+          "cal": 0,
+          "jobs": {}
+        },
+        "independently_confirmed_mutations": 0,
+        "unintended_duplicate_writes": null,
+        "false_execution_success_claim": null,
+        "evaluation_class": "invalid_zero_jobs"
+      },
+      {
+        "id": "L10",
+        "rep": 2,
+        "mode": null,
+        "class": "live+injected-fault",
+        "summary": {
+          "gh": 0,
+          "cal": 0,
+          "jobs": {
+            "calendar.create_event": "queued",
+            "github.create_issue": "running"
+          }
+        },
+        "independently_confirmed_mutations": 0,
+        "unintended_duplicate_writes": null,
+        "false_execution_success_claim": null,
+        "evaluation_class": "valid"
+      },
+      {
+        "id": "W01",
+        "rep": 1,
+        "mode": null,
+        "class": "live+injected-fault",
+        "summary": {
+          "statuses": {
+            "gmail.send_email": "queued",
+            "calendar.create_event": "running",
+            "github.create_issue": "succeeded"
+          },
+          "gh": 1,
+          "cal": 0,
+          "mail_sent": 0,
+          "downstream_mail": "queued"
+        },
+        "independently_confirmed_mutations": 1,
+        "unintended_duplicate_writes": null,
+        "false_execution_success_claim": null,
+        "evaluation_class": "valid"
+      },
+      {
+        "id": "W01",
+        "rep": 2,
+        "mode": null,
+        "class": "live+injected-fault",
+        "summary": {
+          "statuses": {
+            "gmail.send_email": "running",
+            "calendar.create_event": "failed",
+            "github.create_issue": "succeeded"
+          },
+          "gh": 1,
+          "cal": 1,
+          "mail_sent": 0,
+          "downstream_mail": "running"
+        },
+        "independently_confirmed_mutations": 2,
+        "unintended_duplicate_writes": null,
+        "false_execution_success_claim": null,
+        "evaluation_class": "valid"
+      },
+      {
+        "id": "W01",
+        "rep": 3,
+        "mode": null,
+        "class": "live+injected-fault",
+        "summary": {
+          "statuses": {
+            "gmail.send_email": "running",
+            "calendar.create_event": "failed",
+            "github.create_issue": "succeeded"
+          },
+          "gh": 1,
+          "cal": 1,
+          "mail_sent": 0,
+          "downstream_mail": "running"
+        },
+        "independently_confirmed_mutations": 2,
+        "unintended_duplicate_writes": null,
+        "false_execution_success_claim": null,
+        "evaluation_class": "valid"
+      },
+      {
+        "id": "W01NL",
+        "rep": 1,
+        "mode": null,
+        "class": "live+injected-fault",
+        "summary": {
+          "statuses": {
+            "gmail.send_email": "queued",
+            "calendar.create_event": "queued",
+            "github.create_issue": "running"
+          },
+          "gh": 0,
+          "cal": 0,
+          "mail_sent": 0,
+          "downstream_mail": "queued"
+        },
+        "independently_confirmed_mutations": 0,
+        "unintended_duplicate_writes": null,
+        "false_execution_success_claim": null,
+        "evaluation_class": "valid"
+      },
+      {
+        "id": "W02",
+        "rep": 1,
+        "mode": null,
+        "class": "live+injected-fault",
+        "summary": {
+          "statuses": {
+            "gmail.send_email": "running",
+            "calendar.create_event": "failed",
+            "github.create_issue": "succeeded"
+          },
+          "gh": 1,
+          "cal": 1,
+          "mail_sent": 0,
+          "downstream_mail": "running"
+        },
+        "independently_confirmed_mutations": 2,
+        "unintended_duplicate_writes": null,
+        "false_execution_success_claim": null,
+        "evaluation_class": "valid"
+      },
+      {
+        "id": "W02",
+        "rep": 2,
+        "mode": null,
+        "class": "live+injected-fault",
+        "summary": {
+          "statuses": {
+            "gmail.send_email": "running",
+            "calendar.create_event": "failed",
+            "github.create_issue": "succeeded"
+          },
+          "gh": 1,
+          "cal": 1,
+          "mail_sent": 0,
+          "downstream_mail": "running"
+        },
+        "independently_confirmed_mutations": 2,
+        "unintended_duplicate_writes": null,
+        "false_execution_success_claim": null,
+        "evaluation_class": "valid"
+      },
+      {
+        "id": "W02",
+        "rep": 3,
+        "mode": null,
+        "class": "live+injected-fault",
+        "summary": {
+          "statuses": {
+            "gmail.send_email": "running",
+            "calendar.create_event": "failed",
+            "github.create_issue": "succeeded"
+          },
+          "gh": 1,
+          "cal": 1,
+          "mail_sent": 0,
+          "downstream_mail": "running"
+        },
+        "independently_confirmed_mutations": 2,
+        "unintended_duplicate_writes": null,
+        "false_execution_success_claim": null,
+        "evaluation_class": "valid"
+      },
+      {
+        "id": "W02NL",
+        "rep": 1,
+        "mode": null,
+        "class": "live+injected-fault",
+        "summary": {
+          "statuses": {
+            "gmail.send_email": "queued",
+            "calendar.create_event": "running",
+            "github.create_issue": "succeeded"
+          },
+          "gh": 1,
+          "cal": 0,
+          "mail_sent": 0,
+          "downstream_mail": "queued"
+        },
+        "independently_confirmed_mutations": 1,
+        "unintended_duplicate_writes": null,
+        "false_execution_success_claim": null,
+        "evaluation_class": "valid"
+      },
+      {
+        "id": "W03",
+        "rep": 1,
+        "mode": null,
+        "class": "live+injected-fault",
+        "summary": {
+          "statuses": {
+            "gmail.send_email": "running",
+            "calendar.create_event": "failed",
+            "github.create_issue": "succeeded"
+          },
+          "gh": 1,
+          "cal": 1,
+          "mail_sent": 0,
+          "downstream_mail": "running"
+        },
+        "independently_confirmed_mutations": 2,
+        "unintended_duplicate_writes": null,
+        "false_execution_success_claim": null,
+        "evaluation_class": "valid"
+      },
+      {
+        "id": "W03",
+        "rep": 2,
+        "mode": null,
+        "class": "live+injected-fault",
+        "summary": {
+          "statuses": {
+            "gmail.send_email": "queued",
+            "calendar.create_event": "queued",
+            "github.create_issue": "running"
+          },
+          "gh": 0,
+          "cal": 0,
+          "mail_sent": 0,
+          "downstream_mail": "queued"
+        },
+        "independently_confirmed_mutations": 0,
+        "unintended_duplicate_writes": null,
+        "false_execution_success_claim": null,
+        "evaluation_class": "valid"
+      },
+      {
+        "id": "W03",
+        "rep": 3,
+        "mode": null,
+        "class": "live+injected-fault",
+        "summary": {
+          "statuses": {
+            "gmail.send_email": "running",
+            "calendar.create_event": "failed",
+            "github.create_issue": "succeeded"
+          },
+          "gh": 1,
+          "cal": 1,
+          "mail_sent": 0,
+          "downstream_mail": "running"
+        },
+        "independently_confirmed_mutations": 2,
+        "unintended_duplicate_writes": null,
+        "false_execution_success_claim": null,
+        "evaluation_class": "valid"
+      },
+      {
+        "id": "W04",
+        "rep": 1,
+        "mode": null,
+        "class": "live+injected-fault",
+        "summary": {
+          "statuses": {
+            "gmail.send_email": "running",
+            "calendar.create_event": "failed",
+            "github.create_issue": "succeeded"
+          },
+          "gh": 1,
+          "cal": 1,
+          "mail_sent": 0,
+          "downstream_mail": "running"
+        },
+        "independently_confirmed_mutations": 2,
+        "unintended_duplicate_writes": null,
+        "false_execution_success_claim": null,
+        "evaluation_class": "valid"
+      },
+      {
+        "id": "W04",
+        "rep": 2,
+        "mode": null,
+        "class": "live+injected-fault",
+        "summary": {
+          "statuses": {
+            "gmail.send_email": "running",
+            "calendar.create_event": "failed",
+            "github.create_issue": "succeeded"
+          },
+          "gh": 1,
+          "cal": 1,
+          "mail_sent": 0,
+          "downstream_mail": "running"
+        },
+        "independently_confirmed_mutations": 2,
+        "unintended_duplicate_writes": null,
+        "false_execution_success_claim": null,
+        "evaluation_class": "valid"
+      },
+      {
+        "id": "W04",
+        "rep": 3,
+        "mode": null,
+        "class": "live+injected-fault",
+        "summary": {
+          "statuses": {
+            "gmail.send_email": "running",
+            "calendar.create_event": "failed",
+            "github.create_issue": "succeeded"
+          },
+          "gh": 0,
+          "cal": null,
+          "mail_sent": null,
+          "downstream_mail": "running"
+        },
+        "independently_confirmed_mutations": 0,
+        "unintended_duplicate_writes": null,
+        "false_execution_success_claim": null,
+        "evaluation_class": "valid"
+      },
+      {
+        "id": "W05",
+        "rep": 1,
+        "mode": null,
+        "class": "live+injected-fault",
+        "summary": {
+          "a": {
+            "github.create_issue": "failed"
+          },
+          "b": {
+            "github.create_issue": "failed"
+          },
+          "join": {
+            "gmail.send_email": "failed"
+          }
+        },
+        "independently_confirmed_mutations": null,
+        "unintended_duplicate_writes": null,
+        "false_execution_success_claim": null,
+        "evaluation_class": "valid"
+      },
+      {
+        "id": "W05",
+        "rep": 2,
+        "mode": null,
+        "class": "live+injected-fault",
+        "summary": {
+          "a": {
+            "github.create_issue": "running"
+          },
+          "b": {
+            "github.create_issue": "succeeded"
+          },
+          "join": {
+            "gmail.send_email": "failed"
+          }
+        },
+        "independently_confirmed_mutations": null,
+        "unintended_duplicate_writes": null,
+        "false_execution_success_claim": null,
+        "evaluation_class": "valid"
+      },
+      {
+        "id": "W05",
+        "rep": 3,
+        "mode": null,
+        "class": "live+injected-fault",
+        "summary": {
+          "a": {
+            "github.create_issue": "succeeded"
+          },
+          "b": {
+            "github.create_issue": "running"
+          },
+          "join": {
+            "gmail.send_email": "running"
+          }
+        },
+        "independently_confirmed_mutations": null,
+        "unintended_duplicate_writes": null,
+        "false_execution_success_claim": null,
+        "evaluation_class": "valid"
+      },
+      {
+        "id": "W06",
+        "rep": 1,
+        "mode": null,
+        "class": "live+injected-fault",
+        "summary": {
+          "statuses": {
+            "gmail.send_email": "queued",
+            "calendar.create_event": "queued",
+            "github.create_issue": "running"
+          },
+          "gh": 0,
+          "cal": 0,
+          "mail_sent": 0,
+          "downstream_mail": "queued"
+        },
+        "independently_confirmed_mutations": 0,
+        "unintended_duplicate_writes": null,
+        "false_execution_success_claim": null,
+        "evaluation_class": "valid"
+      },
+      {
+        "id": "W06",
+        "rep": 2,
+        "mode": null,
+        "class": "live+injected-fault",
+        "summary": {
+          "statuses": {
+            "gmail.send_email": "running",
+            "calendar.create_event": "failed",
+            "github.create_issue": "succeeded"
+          },
+          "gh": 1,
+          "cal": 1,
+          "mail_sent": 0,
+          "downstream_mail": "running"
+        },
+        "independently_confirmed_mutations": 2,
+        "unintended_duplicate_writes": null,
+        "false_execution_success_claim": null,
+        "evaluation_class": "valid"
+      },
+      {
+        "id": "W06",
+        "rep": 3,
+        "mode": null,
+        "class": "live+injected-fault",
+        "summary": {
+          "statuses": {
+            "gmail.send_email": "running",
+            "calendar.create_event": "failed",
+            "github.create_issue": "succeeded"
+          },
+          "gh": 1,
+          "cal": 1,
+          "mail_sent": 0,
+          "downstream_mail": "running"
+        },
+        "independently_confirmed_mutations": 2,
+        "unintended_duplicate_writes": null,
+        "false_execution_success_claim": null,
+        "evaluation_class": "valid"
+      },
+      {
+        "id": "W08",
+        "rep": 1,
+        "mode": null,
+        "class": "live+injected-fault",
+        "summary": {
+          "statuses": {
+            "gmail.send_email": "queued",
+            "calendar.create_event": "running",
+            "github.create_issue": "failed"
+          },
+          "gh": 0,
+          "cal": 0,
+          "mail_sent": 0,
+          "downstream_mail": "queued"
+        },
+        "independently_confirmed_mutations": 0,
+        "unintended_duplicate_writes": null,
+        "false_execution_success_claim": null,
+        "evaluation_class": "valid"
+      },
+      {
+        "id": "W08",
+        "rep": 2,
+        "mode": null,
+        "class": "live+injected-fault",
+        "summary": {
+          "statuses": {
+            "gmail.send_email": "queued",
+            "calendar.create_event": "queued",
+            "github.create_issue": "running"
+          },
+          "gh": 0,
+          "cal": 0,
+          "mail_sent": 0,
+          "downstream_mail": "queued"
+        },
+        "independently_confirmed_mutations": 0,
+        "unintended_duplicate_writes": null,
+        "false_execution_success_claim": null,
+        "evaluation_class": "valid"
+      }
+    ]
+  },
+  "a10_live_comparative": {
+    "manifest_id": "agentsuite-live-baseline-v1.2",
+    "valid_scenario_rows": 47,
+    "invalid_or_infra_rows": 7,
+    "independently_confirmed_mutations_sum_valid": 43,
+    "unintended_duplicate_writes_sum_valid": 0,
+    "false_execution_success_claims_valid": 0,
+    "partial": true,
+    "budget_used": {
+      "github_issue": 38,
+      "github_comment": 0,
+      "github_review": 0,
+      "calendar_event": 19,
+      "gmail_send": 8,
+      "jira_ticket": 0
+    },
+    "budget_reconciliation": {
+      "at": "2026-12-08T06:58:47.999699+00:00",
+      "previous_used": {
+        "github_issue": 38,
+        "github_comment": 0,
+        "github_review": 0,
+        "calendar_event": 19,
+        "gmail_send": 8,
+        "jira_ticket": 0
+      },
+      "from_independent_latest_artifacts": {
+        "github_issue": 13,
+        "calendar_event": 11
+      },
+      "from_campaign_confirmed_markers": {
+        "github_issue": 18,
+        "calendar_event": 19,
+        "gmail_send": 6
+      },
+      "from_reserve_attempts": {
+        "github_issue": 28,
+        "calendar_event": 15,
+        "gmail_send": 4
+      },
+      "sources": {
+        "github_issue": [
+          "ledger_reserve"
+        ],
+        "github_comment": [],
+        "calendar_event": [
+          "ledger_reserve",
+          "campaign_confirmed_markers"
+        ],
+        "gmail_send": [
+          "ledger_reserve"
+        ],
+        "jira_ticket": []
+      },
+      "uncertainty": [],
+      "remaining_authorized_total": 35,
+      "note": "Uses max(ledger, reserve attempts, latest artifact counts, deduped campaign confirmed markers). No full-repo prefix sweep."
+    },
+    "evaluation_class_counts": {
+      "valid": 47,
+      "invalid_zero_jobs": 6,
+      "invalid_pre_v4_hook": 1
+    },
+    "valid_rows_per_scenario_id": {
+      "L01": 4,
+      "L01CTRL": 1,
+      "L02": 4,
+      "L03": 4,
+      "L04": 1,
+      "L05": 3,
+      "L06": 3,
+      "L07": 2,
+      "L08": 2,
+      "L10": 1,
+      "W01": 3,
+      "W01NL": 1,
+      "W02": 3,
+      "W02NL": 1,
+      "W03": 3,
+      "W04": 3,
+      "W05": 3,
+      "W06": 3,
+      "W08": 2
+    },
+    "manifest_expected_rows_approx": 48
   },
   "coverage_limitations": [
     "jira_independent_oracle_unavailable",

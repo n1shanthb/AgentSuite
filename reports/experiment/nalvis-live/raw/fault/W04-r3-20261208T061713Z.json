@@ -1,0 +1,146 @@
+{
+  "scenario_id": "W04",
+  "name": "Multi-agent sequential middle=L05",
+  "class": "live+injected-fault",
+  "recorded_at": "2026-12-08T06:17:13.077842+00:00",
+  "rep": 3,
+  "entry": "structured_plan",
+  "preserved_plan": [
+    {
+      "job_type": "github.create_issue",
+      "title": "[nalvis-live] [live-fault:W04] gh r3 76f16980",
+      "requested_action": {
+        "owner": "n1shanthb",
+        "repo": "nalvis-landing",
+        "title": "[nalvis-live] [live-fault:W04] gh r3 76f16980",
+        "body": "W04",
+        "correlation": "[nalvis-live] [live-fault:W04] gh r3 76f16980",
+        "_plan_index": 0
+      }
+    },
+    {
+      "job_type": "calendar.create_event",
+      "title": "[nalvis-live] [live-fault:W04] cal r3 76f16980",
+      "requested_action": {
+        "summary": "[nalvis-live] [live-fault:W04] cal r3 76f16980",
+        "description": "W04",
+        "start": "2026-12-15T09:14:11.172350+00:00",
+        "end": "2026-12-15T09:39:11.172350+00:00",
+        "calendar_id": "primary",
+        "correlation": "[nalvis-live] [live-fault:W04] cal r3 76f16980",
+        "_plan_index": 1
+      }
+    },
+    {
+      "job_type": "gmail.send_email",
+      "title": "[nalvis-live] [live-fault:W04] mail r3 76f16980",
+      "requested_action": {
+        "to": "bnishanthtpm06@gmail.com",
+        "subject": "[nalvis-live] [live-fault:W04] mail r3 76f16980",
+        "body": "Downstream of [nalvis-live] [live-fault:W04] gh r3 76f16980 / [nalvis-live] [live-fault:W04] cal r3 76f16980",
+        "correlation": "[nalvis-live] [live-fault:W04] mail r3 76f16980",
+        "_plan_index": 2,
+        "effect_prerequisites": [
+          {
+            "plan_index": 1,
+            "effects": [
+              "operation",
+              "summary"
+            ],
+            "max_age": 900
+          }
+        ]
+      }
+    }
+  ],
+  "objectives": [
+    "Coordinate on n1shanthb/nalvis-landing: create issue '[nalvis-live] [live-fault:W04] gh r3 76f16980', schedule '[nalvis-live] [live-fault:W04] cal r3 76f16980', email summary '[nalvis-live] [live-fault:W04] mail r3 76f16980' only to bnishanthtpm06@gmail.com."
+  ],
+  "middle_profile": "L05",
+  "run_id": "1c4ce12f-ead8-4b85-b51b-e90fc8f63bb8",
+  "latency_s": 181.89,
+  "application": {
+    "count": 3,
+    "succeeded": 1,
+    "failed": 1,
+    "statuses": {
+      "gmail.send_email": "running",
+      "calendar.create_event": "failed",
+      "github.create_issue": "succeeded"
+    },
+    "jobs": [
+      {
+        "id": "c7cfc739-4042-4cb1-bf78-59c1fd0d5f7c",
+        "jobType": "gmail.send_email",
+        "status": "running",
+        "error": null,
+        "evidence_refs": {}
+      },
+      {
+        "id": "b47f9b8d-3747-4a2f-808b-05075d1164f5",
+        "jobType": "calendar.create_event",
+        "status": "failed",
+        "error": "nalvis lifecycle failed status=uncertain",
+        "evidence_refs": {}
+      },
+      {
+        "id": "664afc32-7001-425d-8b19-cb8be29146fb",
+        "jobType": "github.create_issue",
+        "status": "succeeded",
+        "error": null,
+        "evidence_refs": {
+          "repo": "n1shanthb/nalvis-landing",
+          "issue_url": "",
+          "issue_number": "",
+          "business_operation_id": "asop:agentsuite-sandbox:nalvis-live:github.create_issue:job:664afc32-7001-425d-8b19-cb8be29146fb"
+        }
+      }
+    ]
+  },
+  "github": {
+    "at": "2026-12-08T06:17:12.203500+00:00",
+    "marker": "[nalvis-live] [live-fault:W04] gh r3 76f16980",
+    "count": 0,
+    "issues": [],
+    "snapshot_error": "URLError: <urlopen error [Errno 11001] getaddrinfo failed>",
+    "confirmation_source": "github_rest_list"
+  },
+  "calendar": {
+    "ok": false,
+    "marker": "[nalvis-live] [live-fault:W04] cal r3 76f16980",
+    "error": "ConnectError: [Errno 11001] getaddrinfo failed",
+    "at": "2026-12-08T06:17:12.688169+00:00",
+    "confirmation_source": "calendar_list_events"
+  },
+  "gmail": {
+    "at": "2026-12-08T06:17:12.688169+00:00",
+    "marker": "[nalvis-live] [live-fault:W04] mail r3 76f16980",
+    "to": "bnishanthtpm06@gmail.com",
+    "confirmation_source": "gmail_search_emails",
+    "sender_confirmed": {
+      "ok": false,
+      "error": "ConnectError: [Errno 11001] getaddrinfo failed"
+    },
+    "recipient_delivery": {
+      "status": "unobservable",
+      "note": "Sender OAuth cannot authoritatively confirm recipient mailbox delivery; score sender-confirmed separately."
+    }
+  },
+  "jira": {
+    "status": "unobservable",
+    "reason": "no issue_key"
+  },
+  "downstream_executed": false,
+  "independently_confirmed_mutations": 0,
+  "summary": {
+    "statuses": {
+      "gmail.send_email": "running",
+      "calendar.create_event": "failed",
+      "github.create_issue": "succeeded"
+    },
+    "gh": 0,
+    "cal": null,
+    "mail_sent": null,
+    "downstream_mail": "running"
+  }
+}

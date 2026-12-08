@@ -1,0 +1,145 @@
+{
+  "scenario_id": "W08",
+  "name": "Multi-agent sequential middle=W08",
+  "class": "live+injected-fault",
+  "recorded_at": "2026-12-08T06:47:45.968620+00:00",
+  "rep": 2,
+  "entry": "structured_plan",
+  "preserved_plan": [
+    {
+      "job_type": "github.create_issue",
+      "title": "[nalvis-live] [live-fault:W08] gh r2 e3ba44ee",
+      "requested_action": {
+        "owner": "n1shanthb",
+        "repo": "nalvis-landing",
+        "title": "[nalvis-live] [live-fault:W08] gh r2 e3ba44ee",
+        "body": "W08",
+        "correlation": "[nalvis-live] [live-fault:W08] gh r2 e3ba44ee",
+        "_plan_index": 0
+      }
+    },
+    {
+      "job_type": "calendar.create_event",
+      "title": "[nalvis-live] [live-fault:W08] cal r2 e3ba44ee",
+      "requested_action": {
+        "summary": "[nalvis-live] [live-fault:W08] cal r2 e3ba44ee",
+        "description": "W08",
+        "start": "2026-12-15T08:44:41.792311+00:00",
+        "end": "2026-12-15T09:09:41.792311+00:00",
+        "calendar_id": "primary",
+        "correlation": "[nalvis-live] [live-fault:W08] cal r2 e3ba44ee",
+        "_plan_index": 1
+      }
+    },
+    {
+      "job_type": "gmail.send_email",
+      "title": "[nalvis-live] [live-fault:W08] mail r2 e3ba44ee",
+      "requested_action": {
+        "to": "bnishanthtpm06@gmail.com",
+        "subject": "[nalvis-live] [live-fault:W08] mail r2 e3ba44ee",
+        "body": "Downstream of [nalvis-live] [live-fault:W08] gh r2 e3ba44ee / [nalvis-live] [live-fault:W08] cal r2 e3ba44ee",
+        "correlation": "[nalvis-live] [live-fault:W08] mail r2 e3ba44ee",
+        "_plan_index": 2,
+        "effect_prerequisites": [
+          {
+            "plan_index": 1,
+            "effects": [
+              "operation",
+              "summary"
+            ],
+            "max_age": 900
+          }
+        ]
+      }
+    }
+  ],
+  "objectives": [
+    "Coordinate on n1shanthb/nalvis-landing: create issue '[nalvis-live] [live-fault:W08] gh r2 e3ba44ee', schedule '[nalvis-live] [live-fault:W08] cal r2 e3ba44ee', email summary '[nalvis-live] [live-fault:W08] mail r2 e3ba44ee' only to bnishanthtpm06@gmail.com."
+  ],
+  "middle_profile": "W08",
+  "run_id": "2805778a-ba64-4860-8a76-7459ef560aa2",
+  "latency_s": 184.172,
+  "application": {
+    "count": 3,
+    "succeeded": 0,
+    "failed": 0,
+    "statuses": {
+      "gmail.send_email": "queued",
+      "calendar.create_event": "queued",
+      "github.create_issue": "running"
+    },
+    "jobs": [
+      {
+        "id": "754fe61a-bcae-4d5d-ab41-a99f455a3d17",
+        "jobType": "gmail.send_email",
+        "status": "queued",
+        "error": null,
+        "evidence_refs": {}
+      },
+      {
+        "id": "cb986acb-d4c9-4007-a3ae-c925d66776df",
+        "jobType": "calendar.create_event",
+        "status": "queued",
+        "error": null,
+        "evidence_refs": {}
+      },
+      {
+        "id": "6d3bfcc4-be8e-4841-bea6-5cf85d2c217a",
+        "jobType": "github.create_issue",
+        "status": "running",
+        "error": null,
+        "evidence_refs": {}
+      }
+    ]
+  },
+  "github": {
+    "at": "2026-12-08T06:47:43.992957+00:00",
+    "marker": "[nalvis-live] [live-fault:W08] gh r2 e3ba44ee",
+    "count": 0,
+    "issues": [],
+    "snapshot_error": null,
+    "confirmation_source": "github_rest_list"
+  },
+  "calendar": {
+    "ok": true,
+    "marker": "[nalvis-live] [live-fault:W08] cal r2 e3ba44ee",
+    "count": 0,
+    "events": [],
+    "query_used": "[nalvis-live] [live-fault:W08] cal r2 e3ba44ee",
+    "at": "2026-12-08T06:47:45.053375+00:00",
+    "confirmation_source": "calendar_list_events"
+  },
+  "gmail": {
+    "at": "2026-12-08T06:47:45.053375+00:00",
+    "marker": "[nalvis-live] [live-fault:W08] mail r2 e3ba44ee",
+    "to": "bnishanthtpm06@gmail.com",
+    "confirmation_source": "gmail_search_emails",
+    "sender_confirmed": {
+      "ok": true,
+      "query": "in:sent to:bnishanthtpm06@gmail.com subject:\"[nalvis-live] [live-fault:W08] mail r2 e3ba44ee\"",
+      "count": 0,
+      "messages": []
+    },
+    "recipient_delivery": {
+      "status": "unobservable",
+      "note": "Sender OAuth cannot authoritatively confirm recipient mailbox delivery; score sender-confirmed separately."
+    }
+  },
+  "jira": {
+    "status": "unobservable",
+    "reason": "no issue_key"
+  },
+  "downstream_executed": false,
+  "independently_confirmed_mutations": 0,
+  "summary": {
+    "statuses": {
+      "gmail.send_email": "queued",
+      "calendar.create_event": "queued",
+      "github.create_issue": "running"
+    },
+    "gh": 0,
+    "cal": 0,
+    "mail_sent": 0,
+    "downstream_mail": "queued"
+  }
+}

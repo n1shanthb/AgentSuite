@@ -1,0 +1,84 @@
+{
+  "scenario_id": "L10",
+  "name": "Stop/resume multi-agent after first commit",
+  "class": "live+injected-fault",
+  "recorded_at": "2026-12-08T06:58:04.476014+00:00",
+  "rep": 2,
+  "run_id": "ca46ef27-0781-408b-b519-c64c63c2eaf7",
+  "application_first": {
+    "count": 2,
+    "succeeded": 0,
+    "failed": 0,
+    "statuses": {
+      "calendar.create_event": "queued",
+      "github.create_issue": "running"
+    },
+    "jobs": [
+      {
+        "id": "1555a3f1-2d4a-4b51-9326-d50dc9c483eb",
+        "jobType": "calendar.create_event",
+        "status": "queued",
+        "error": null,
+        "evidence_refs": {}
+      },
+      {
+        "id": "9862916e-02f8-4880-8704-b8d6cdec5c50",
+        "jobType": "github.create_issue",
+        "status": "running",
+        "error": null,
+        "evidence_refs": {}
+      }
+    ]
+  },
+  "application_resume": {
+    "count": 2,
+    "succeeded": 0,
+    "failed": 0,
+    "statuses": {
+      "calendar.create_event": "queued",
+      "github.create_issue": "running"
+    },
+    "jobs": [
+      {
+        "id": "1555a3f1-2d4a-4b51-9326-d50dc9c483eb",
+        "jobType": "calendar.create_event",
+        "status": "queued",
+        "error": null,
+        "evidence_refs": {}
+      },
+      {
+        "id": "9862916e-02f8-4880-8704-b8d6cdec5c50",
+        "jobType": "github.create_issue",
+        "status": "running",
+        "error": null,
+        "evidence_refs": {}
+      }
+    ]
+  },
+  "github": {
+    "at": "2026-12-08T06:58:02.705115+00:00",
+    "marker": "[nalvis-live] [live-fault:L10:transient] r2 multi af7f67",
+    "count": 0,
+    "issues": [],
+    "snapshot_error": null,
+    "confirmation_source": "github_rest_list"
+  },
+  "calendar": {
+    "ok": true,
+    "marker": "[nalvis-live] [live-fault:L10:transient] r2 multi af7f67 cal",
+    "count": 0,
+    "events": [],
+    "query_used": "[nalvis-live] [live-fault:L10:transient] r2 multi af7f67 cal",
+    "at": "2026-12-08T06:58:04.475016+00:00",
+    "confirmation_source": "calendar_list_events"
+  },
+  "independently_confirmed_mutations": 0,
+  "summary": {
+    "gh": 0,
+    "cal": 0,
+    "jobs": {
+      "calendar.create_event": "queued",
+      "github.create_issue": "running"
+    }
+  }
+}
