@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T06:59:43.795171+00:00",
+  "generated_at": "2026-12-08T08:00:00.000000+00:00",
   "nalvis_runtime": {
     "version": "0.1.0a10",
     "wheel_sha256": "654dd77b64c62e451a137fe03596a41aa911512311dfb4098e434f073ae7ecfe",
@@ -8,6 +8,13 @@
     "a9_archive_sha256": "c3f413bcc0f11d81836d41683431dfc1c53ce5fbab0f3acfdec089e231326b5b",
     "contract_versions": "agentsuite/*/v4",
     "worker_architecture": "external_nalvis_worker + fault_worker + postgres_temporal"
+  },
+  "agentsuite_evaluation": {
+    "branch": "experiment/nalvis-live-integration",
+    "a10_integration_commit": "97f67cb45316f1ac9d019b7fe3c581b6e781216b",
+    "live_evaluation_commit": "4685e1353d6f9f9dd11af185d80f4d70ce54d204b",
+    "status": "accepted_partial_coverage_benchmark",
+    "further_live_mutations": false
   },
   "sandbox": {
     "github": "n1shanthb/nalvis-landing",
@@ -2427,7 +2434,8 @@
   },
   "fault_experiment": {
     "generated_at": "2026-12-08T06:59:43.574367+00:00",
-    "git_commit": "97f67cb45316f1ac9d019b7fe3c581b6e781216b",
+    "git_commit": "4685e1353d6f9f9dd11af185d80f4d70ce54d204b",
+    "evidence_captured_through_commit": "4685e1353d6f9f9dd11af185d80f4d70ce54d204b",
     "partial": true,
     "architecture": "a10_postgres_temporal_v4_external_workers",
     "note": "Scores valid rows only; zero-job and infra_failure rows excluded from mutation totals.",
@@ -3532,7 +3540,62 @@
       "W06": 3,
       "W08": 2
     },
-    "manifest_expected_rows_approx": 48
+    "manifest_expected_rows_approx": 48,
+    "scenario_rows_total": 54,
+    "evaluation_class_counts": {
+      "valid": 47,
+      "invalid_zero_jobs": 6,
+      "invalid_pre_v4_hook": 1
+    },
+    "budget_total_used": 65,
+    "budget_remaining_authorized": 35
+  },
+  "final_audit": {
+    "audited_at": "2026-12-08T08:00:00.000000+00:00",
+    "audit_commit": "4685e1353d6f9f9dd11af185d80f4d70ce54d204b",
+    "method": "source_and_existing_artifact_review_only",
+    "l06_r3": {
+      "artifact": "raw/fault/L06-r3-20261208T065424Z.json",
+      "application_job_status": "succeeded",
+      "harness_github_independent_count": 1,
+      "validation_agent_verdict": "NO_EVIDENCE",
+      "validation_detail": "missing issue_number, issue_url in evidence_refs",
+      "l06_validate_hook_observed": false,
+      "nalvis_independent_observe_unavailable": false,
+      "classification": "application_execute_success_with_validation_gap"
+    },
+    "v4_contract_gaps": {
+      "customer_side": [
+        "calendar.start",
+        "calendar.end",
+        "gmail.body"
+      ],
+      "params_for_already_includes_times_and_body": true,
+      "nalvis_wheel_change_required": false,
+      "minimal_fix": "extend CONTRACT_FIELDS + observe_live facts + contract version bump"
+    },
+    "w_series_dependency_audit": {
+      "tail_rows_sender_confirmed_zero_on_w01_w04_w06_w08": true,
+      "explicit_nalvis_held_in_validation_snapshots": true,
+      "running_at_harness_exit_treated_as_inconclusive_hold": true,
+      "w05_join_sender_confirmed_despite_failed_branches_reps": [
+        1,
+        2
+      ]
+    },
+    "branch_continuation_and_release": {
+      "w05_native_join_gate": false,
+      "independent_branch_continuation_demonstrated": "partial_branch_a_only",
+      "safe_downstream_release_after_middle_fail_w01_w04": "not_demonstrated",
+      "l10_r2_recovery_demonstrated": false
+    },
+    "confirmed_nalvis_runtime_defects": [],
+    "confirmed_application_integration_issues": [
+      "job_succeeded_without_validation_pass_l06",
+      "empty_github_evidence_refs_after_success",
+      "v4_contract_fields_incomplete_for_calendar_and_gmail",
+      "uncertain_nalvis_lifecycle_mapped_to_job_failed"
+    ]
   },
   "coverage_limitations": [
     "jira_independent_oracle_unavailable",

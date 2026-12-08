@@ -1,6 +1,7 @@
 {
-  "generated_at": "2026-12-08T06:59:43.574367+00:00",
-  "git_commit": "97f67cb45316f1ac9d019b7fe3c581b6e781216b",
+  "generated_at": "2026-12-08T08:00:00.000000+00:00",
+  "git_commit": "4685e1353d6f9f9dd11af185d80f4d70ce54d204b",
+  "evaluation_status": "accepted_partial_coverage_benchmark",
   "partial": true,
   "architecture": "a10_postgres_temporal_v4_external_workers",
   "note": "Scores valid rows only; zero-job and infra_failure rows excluded from mutation totals.",

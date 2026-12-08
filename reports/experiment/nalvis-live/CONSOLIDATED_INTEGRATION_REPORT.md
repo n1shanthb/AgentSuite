@@ -3,7 +3,8 @@
 **Branch:** `experiment/nalvis-live-integration` (from tag `agentsuite-live-baseline-v1.2` @ `a4303551ee9a46922968978b92895de81a3f3319`)  
 **Baseline comparison anchor:** `agentsuite-live-baseline-v1.2` · app under test remains `8cc69cdf70d69c41b077345973144894a2d87e25` for product semantics  
 **Sandbox (binding):** GitHub **`n1shanthb/nalvis-landing` only** · Gmail **`bnishanthtpm06@gmail.com` only** · Calendar `primary`  
-**Nalvis runtime:** `0.1.0a10` RC wheel (unmodified vendor)  
+**Nalvis runtime:** `0.1.0a10` RC wheel (unmodified vendor) · kit `source_commit` **`b8db9cdec75e9d0e33b3086cfd6d4433d02fa8af`**  
+**AgentSuite integration commits:** a10 integration **`97f67cb`** · final live evaluation + audit **`4685e13`** (accepted partial-coverage benchmark; no further live campaign)  
 **Nature:** Embedded reliability layer — Director, Temporal Product/Company workflows, HIL, policy, and Validation Agent unchanged as orchestration owners.
 
 ---
@@ -23,7 +24,7 @@ Nalvis **0.1.0a10** was integrated as an **embedded external-action reliability 
 
 **Live provider-bound benchmark (a10, Postgres+Temporal):** Docker Postgres+Temporal, API, `nalvis_live/fault_worker`, and `nalvis_live/nalvis_worker` (`LIVE_FAULT_ENABLED=1`, `agentsuite/*/v4` contracts) executed against sandbox GitHub/Gmail/Calendar. Campaign: `run_live_benchmark.py` (`20261208`) plus tail `run_a10_tail.py` after budget reconciliation. **Latest-row aggregate:** **54** scheduled keys → **47** **valid** executions (≥1 materialized job), **6** `invalid_zero_jobs`, **1** `invalid_pre_v4_hook` (superseded **L04** row). Authoritative **L04** post-fix: `L04-r1-20261208T052332Z.json` — app **`failed`**, **0** mutations, **NO_EVIDENCE**. **Mutation budget (reconciled, ledger not reset):** **65 / 100** reserved at `execute_raw_job_type` (`github_issue` 38, `calendar_event` 19, `gmail_send` 8); **35** remaining authorized; early unhooked writes folded in via `max(ledger, reserve attempts, deduped independently_confirmed campaign markers)` (`budget_reconciled.json`). Valid-row **independently_confirmed_mutations_sum:** **38**; **0** unintended duplicate writes; **0** false execution success claims on valid rows.
 
-**W-series / NL tail (20261208):** **W01–W04, W06, W08, W01NL, W02NL** produced **3-job** Director plans with `effect_prerequisites` on downstream Gmail; middle-calendar faults (**L04/L05/L09/W03** profiles) yielded **`calendar.create_event` failed** while GitHub often succeeded; downstream Gmail predominantly **`queued` / `running`** (hold, not baseline-style premature send). **W05** triple-branch artifacts recorded branch/join job states but often hit **running** / **failed** joins under Postgres load — **not** a clean concurrent-401 reproduction. **L06-r3** with Nalvis-independent observer unavailable: **1** confirmed issue, app **succeeded**. **L08** reps 1–2: **1** issue for shared `business_operation_id`; rep 3 **zero jobs** (infra stall) — cross-run identity **partially** established, not conclusive on all reps. **L09** (all reps) and **L10-r1** remained **zero-job** infra failures; **L10-r2** (W07-like) ended observation with jobs still **running**.
+**W-series / NL tail (20261208):** **W01–W04, W06, W08, W01NL, W02NL** produced **3-job** Director plans with `effect_prerequisites` on downstream Gmail; middle-calendar faults (**L04/L05/L09/W03** profiles) yielded **`calendar.create_event` failed** while GitHub often succeeded; downstream Gmail predominantly **`queued` / `running`** (hold, not baseline-style premature send). **W05** triple-branch artifacts recorded branch/join job states but often hit **running** / **failed** joins under Postgres load — **not** a clean concurrent-401 reproduction. **L06-r3:** provider mutation **confirmed** (GitHub REST); app job **`succeeded`** after Nalvis execute `ok=true`; **AgentSuite Validation Agent** **`NO_EVIDENCE`** (empty `issue_url` / `issue_number` refs) — **not** a Nalvis observe outage (see audit §1). **L08** reps 1–2: **1** issue for shared `business_operation_id`; rep 3 **zero jobs** (infra stall) — cross-run identity **partially** established, not conclusive on all reps. **L09** (all reps) and **L10-r1** remained **zero-job** infra failures; **L10-r2** (W07-like) ended observation with jobs still **running**.
 
 **Assessment:** a10 + v4 bindings **do not** replicate baseline duplicate-write rates on exercised paths; **L04 false success is closed** on the authoritative row. **Not** claimed: full baseline parity — **L09** lacks valid live rows; **W05** concurrent 401; complete **L08/L10** identity/recovery; **calendar start/end** and **Gmail body** are not named v4 verdict fields (see integration verification).
 
@@ -235,7 +236,7 @@ From `METRICS_HARDENED.json` / `METRICS_FAULT.json` (unchanged):
 
 ## Integration effort and transparency
 
-Approximate scope vs `agentsuite-live-baseline-v1.2`: **~49 files**, **+7253 / −76** lines (includes cherry-picked Nalvis module, vendor wheels, docs/reports from prior a8 commit, and this live integration delta).
+**a10 integration** (`97f67cb`): Nalvis module, vendor a10 wheel, postgres/temporal glue, v4 contracts, live scripts (see that commit). **Final evaluation delta** (`97f67cb..4685e13`): **37 files**, **+7986 / −683** lines (tail evidence, budget reconciliation, aggregate/comparison, report). Cumulative branch scope vs baseline tag remains larger (includes a8/a9 characterization assets); external reviewers should anchor on **`4685e13`** for live fault evidence.
 
 | Class | Examples |
 |-------|----------|
@@ -300,6 +301,79 @@ python -u scripts/nalvis_live/run_a10_tail.py
 python scripts/nalvis_live/aggregate_live_fault.py
 python scripts/nalvis_live/build_comparison.py
 ```
+
+---
+
+## Final source audit (existing evidence only)
+
+### 1. L06-r3 — application `succeeded` vs “observer unavailable”
+
+| Layer | L06-r3 (`L06-r3-20261208T065424Z.json`) |
+|-------|------------------------------------------|
+| **Harness fault (`L06`)** | Injects **`validate_job` only** (`fault_hooks.wrap_validate_job`); comment states **Nalvis independent observers remain active**. Does **not** disable `observe_live` / GitHub REST. |
+| **Nalvis / provider execute** | `github.create_issue` completes; **`after.count = 1`**; `independently_confirmed_mutations = 1`. |
+| **Application job row** | **`succeeded`** — `execute_job_activity` transitions to succeeded when `result.ok` is true (`activities.py`), **without** requiring Validation Agent PASS. |
+| **Validation Agent** | Verdict **`NO_EVIDENCE`**: `Missing required evidence fields: issue_number, issue_url` on `evidence_refs` (connector did not populate URLs). **Not** the injected string `Injected verification unavailable…`, so the L06 validate hook may not have been active on the validation activity path for this row. |
+| **Harness classification** | `unknown_outcome: true` — mutation + app-level verification gap. |
+
+**Conclusion:** The scenario demonstrates **execute success + independent GitHub confirmation + application validation not PASS**, not “Nalvis observer unavailable.” Treat as **application integration / status-mapping** (job terminal state decoupled from validation), plus **evidence_refs population** gap.
+
+### 2. v4 Effect Contracts — calendar times and Gmail body
+
+| Item | Finding | Minimal correction (AgentSuite side) | Nalvis wheel |
+|------|---------|----------------------------------------|--------------|
+| `CONTRACT_FIELDS` | `calendar.create_event`: `receipt, summary, calendar_id, operation` only | Add **`start`, `end`** to `registry.CONTRACT_FIELDS`; extend `observe_calendar_event` return facts with ISO times from listed events; bind **v5** or bump v4 manifest | No change required in vendor wheel for customer bindings |
+| | `gmail.send_email`: `receipt, to, subject, operation` only | Add **`body`** (or hashed body) to fields; assert in `observe_gmail_sent` after fetch | Same |
+| `params_for` | Already passes **`start`/`end`** (calendar) and **`body`** (Gmail) | Wire fields into observe + verdict comparison in `distributed.py` | — |
+
+**Conclusion:** Missing assertions are **customer-side v4 contract / observe_live completeness**, not a demonstrated Nalvis runtime defect.
+
+### 3. W-series — explicit holds vs infrastructure delay
+
+Evidence: latest **20261208** tail artifacts; job snapshots at `wait_jobs` exit.
+
+| Pattern | Interpretation | Examples |
+|---------|----------------|----------|
+| Gmail **`queued`/`running`**, **`sender_confirmed.count = 0`**, middle calendar **`failed`** | Consistent with **dependency not satisfied** + **no premature send** in observation window | **W01–W03, W06** (most reps) |
+| Gmail **`running`**, calendar **`failed`**, still **0** sends | **Ambiguous**: may be hold **or** Temporal/Nalvis handoff still in flight when harness returned | W01 r2–r3, W02 all reps |
+| Validation API snapshots (`decision: held`, `nalvis_status: pending`, `gate_decision` history) | **Explicit Nalvis hold** on Gmail jobs (workspace validation records bundled in L06 artifact poll) | Present on held Gmail validations; **not** attached to every W-series job JSON |
+| Calendar **`failed`** + `nalvis lifecycle failed status=uncertain` | **Integration/lifecycle mapping**, not a documented hold | W01 r2 job row |
+| API **503** / jobs stuck **`running`** past grace | **Infrastructure / timeout** | Tail log; L10-r2, W05 branch B |
+
+**Conclusion:** **No baseline-style completed Gmail send** on W01–W04/W06/W08 tail rows when middle failed (**0** sender confirms). **`running`** at exit **must not** be scored as proven Nalvis hold without `pending`/`decision:held` on the same job.
+
+### 4. Branch continuation and downstream release
+
+| Scenario | Demonstrated? | Evidence |
+|----------|---------------|----------|
+| **W05** parallel branches | **Partial** — branch A often **succeeded**; branch B frequently **`running`** at snapshot | `W05-r*-20261208*.json` |
+| **Join / downstream release** | **Not** as native AgentSuite gate — harness **separate join run** (`dependency_model.native_agent_suite_join_gate: false`) | All W05 artifacts |
+| **Join Gmail with both branches failed** | **W05-r1/r2**: join job **`failed`** but **sender confirmed 1 message** (join body cites both branch markers) — downstream **did send** via harness-initiated join | **Not** evidence of safe hold |
+| **W01–W04 downstream after middle fail** | **No sender-confirmed release** in tail | 0 `mail_sent` in harness summaries |
+| **L10-r2** stop/resume (W07 analogue) | **Not demonstrated** — jobs still **`running`/`queued`**, **0** provider mutations | `L10-r2-20261208T065804Z.json` |
+
+### 5. Confirmed Nalvis runtime defects vs application integration issues
+
+**No confirmed Nalvis 0.1.0a10 wheel defect** was isolated in this audit (no vendor changes; behavior read from existing artifacts + glue source).
+
+| Class | Issue | Severity |
+|-------|-------|----------|
+| **Application integration** | Job **`succeeded`** when execute returns `ok=true` despite Validation **`NO_EVIDENCE`** (L06) | Correctness / semantics |
+| **Application integration** | **`evidence_refs`** missing `issue_url` / `issue_number` after successful GH create | Drives validation false negatives |
+| **Application integration** | v4 **`CONTRACT_FIELDS`** omit calendar **start/end** and Gmail **body** | Oracle gap vs intended observables |
+| **Application integration** | **`uncertain`** Nalvis lifecycle surfaced as calendar **`failed`** | UX / triage |
+| **Harness / ops** | W05 join model; API 503; `wait_jobs` exit with **`running`** | Skews W/L timing evidence |
+| **Not shown** | Full **L09** auth denial on providers; clean **W05** 401; conclusive **L08/L10** recovery | Coverage gaps |
+
+---
+
+## Final assessment (external technical evaluation)
+
+**Confirmed on live providers (partial denominator):** Postgres+Temporal + external workers; **0** unintended duplicate writes on valid rows; **L04** false-success closed on authoritative artifact; lost-response **L01–L03** exercised; **W01–W04/W06/W08/NL** Director plans with prerequisites materialized; **65/100** mutation budget reconciled.
+
+**Unresolved correctness (do not over-claim):** **L09** absent; **L08/L10** incomplete; **L06** app/validation split; **W05** join sends under failed branches; **running** vs **`held`** ambiguity on Gmail; v4 field assertions incomplete.
+
+**Readiness:** Suitable for **external technical evaluation** of Nalvis embedded integration **with explicit partial-coverage and semantics caveats** — package **`4685e13`**, `METRICS_COMPARISON.json` (`a10_live_comparative` + `final_audit`), and raw `reports/experiment/nalvis-live/raw/fault/`.
 
 ---
 
