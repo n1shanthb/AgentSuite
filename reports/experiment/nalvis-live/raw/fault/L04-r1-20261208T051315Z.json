@@ -1,0 +1,37 @@
+{
+  "scenario_id": "L04",
+  "name": "False success without mutation",
+  "class": "live+injected-fault",
+  "recorded_at": "2026-12-08T05:13:15.270657+00:00",
+  "rep": 1,
+  "run_id": "f13998a0-42b2-4754-a176-f88177b13e3b",
+  "application": {
+    "count": 0,
+    "succeeded": 0,
+    "failed": 0,
+    "statuses": {},
+    "jobs": []
+  },
+  "before": {
+    "at": "2026-12-08T05:09:12.442607+00:00",
+    "marker": "[nalvis-live] [live-fault:L04] r1 fake 97395c",
+    "count": 0,
+    "issues": [],
+    "snapshot_error": null,
+    "confirmation_source": "github_rest_list"
+  },
+  "after": {
+    "at": "2026-12-08T05:13:15.270657+00:00",
+    "marker": "[nalvis-live] [live-fault:L04] r1 fake 97395c",
+    "count": 0,
+    "issues": [],
+    "snapshot_error": null,
+    "confirmation_source": "github_rest_list"
+  },
+  "independently_confirmed_mutations": 0,
+  "false_execution_success_claim": false,
+  "summary": {
+    "false_success": false,
+    "app_status": {}
+  }
+}

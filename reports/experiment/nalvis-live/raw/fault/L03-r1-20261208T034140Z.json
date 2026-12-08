@@ -1,0 +1,77 @@
+{
+  "scenario_id": "L03",
+  "name": "Lost response after Gmail send (persistent)",
+  "class": "live+injected-fault",
+  "recorded_at": "2026-12-08T03:41:40.443792+00:00",
+  "rep": 1,
+  "mode": "persistent",
+  "run_id": "4b0580ea-74f1-43b3-8a15-f7bb9508044a",
+  "latency_s": 68.437,
+  "application": {
+    "count": 1,
+    "succeeded": 0,
+    "failed": 0,
+    "statuses": {
+      "gmail.send_email": "running"
+    },
+    "jobs": [
+      {
+        "id": "48cc6484-5428-42e8-a9d7-549b4b782d16",
+        "jobType": "gmail.send_email",
+        "status": "running",
+        "error": null,
+        "evidence_refs": {}
+      }
+    ]
+  },
+  "before": {
+    "at": "2026-12-08T03:40:31.188427+00:00",
+    "marker": "[nalvis-live] [live-fault:L03:persistent] r1 persistent 638d44",
+    "to": "bnishanthtpm06@gmail.com",
+    "confirmation_source": "gmail_search_emails",
+    "sender_confirmed": {
+      "ok": true,
+      "query": "in:sent to:bnishanthtpm06@gmail.com subject:\"[nalvis-live] [live-fault:L03:persistent] r1 persistent 638d44\"",
+      "count": 0,
+      "messages": []
+    },
+    "recipient_delivery": {
+      "status": "unobservable",
+      "note": "Sender OAuth cannot authoritatively confirm recipient mailbox delivery; score sender-confirmed separately."
+    }
+  },
+  "after": {
+    "at": "2026-12-08T03:41:38.677519+00:00",
+    "marker": "[nalvis-live] [live-fault:L03:persistent] r1 persistent 638d44",
+    "to": "bnishanthtpm06@gmail.com",
+    "confirmation_source": "gmail_search_emails",
+    "sender_confirmed": {
+      "ok": true,
+      "query": "in:sent to:bnishanthtpm06@gmail.com subject:\"[nalvis-live] [live-fault:L03:persistent] r1 persistent 638d44\"",
+      "count": 1,
+      "messages": [
+        {
+          "message_id": "1a253bd3174d303b",
+          "thread_id": "1a253bd3174d303b",
+          "from": "nalvistech@gmail.com",
+          "subject": "[nalvis-live] [live-fault:L03:persistent] r1 persistent 638d44",
+          "date": "Mon, 7 Dec 2026 21:40:37 -0600",
+          "snippet": "Fault eval [nalvis-live] [live-fault:L03:persistent] r1 persistent 638d44 &lt;!-- agentsuite-op:asop:agentsuite-sandbox:nalvis-live:gmail.send_email:job:48cc6484-5428-42e8-a9d7-549b4b782d16 --&gt;"
+        }
+      ]
+    },
+    "recipient_delivery": {
+      "status": "unobservable",
+      "note": "Sender OAuth cannot authoritatively confirm recipient mailbox delivery; score sender-confirmed separately."
+    }
+  },
+  "fault_op": {},
+  "sender_confirmed_mutations": 1,
+  "recipient_delivery": "unobservable",
+  "independently_confirmed_mutations": 1,
+  "unintended_duplicate_writes": 0,
+  "summary": {
+    "sender_count": 1,
+    "faults_on": null
+  }
+}

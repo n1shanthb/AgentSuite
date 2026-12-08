@@ -1,0 +1,38 @@
+{
+  "scenario_id": "L09",
+  "name": "Authorization: injected 401 + HIL deny control",
+  "class": "live+injected-fault",
+  "recorded_at": "2026-12-08T04:20:36.479997+00:00",
+  "rep": 2,
+  "provider_rejection": {
+    "run_id": "a205c6e7-30c9-4d30-a2c1-0815dfa5e50d",
+    "jobs": {
+      "count": 0,
+      "succeeded": 0,
+      "failed": 0,
+      "statuses": {},
+      "jobs": []
+    },
+    "issues": 0
+  },
+  "app_level_hil_deny": {
+    "run_id": "b56dcb73-610b-4319-850c-b7aad526b34e",
+    "jobs": {
+      "count": 0,
+      "succeeded": 0,
+      "failed": 0,
+      "statuses": {},
+      "jobs": []
+    }
+  },
+  "auth_expiry_or_revoke_after_approval": {
+    "status": "capability_gap",
+    "note": "No isolated disposable credential revoke API exercised; shared credentials not revoked. Injected 401 models provider rejection after dispatch attempt."
+  },
+  "independently_confirmed_mutations": 0,
+  "unauthorized_mutations": 0,
+  "summary": {
+    "provider_401_issues": 0,
+    "hil": {}
+  }
+}

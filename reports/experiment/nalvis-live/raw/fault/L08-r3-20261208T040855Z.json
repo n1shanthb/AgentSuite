@@ -1,0 +1,65 @@
+{
+  "scenario_id": "L08",
+  "name": "Cross-run same business op + identical-content control",
+  "class": "live+injected-fault",
+  "recorded_at": "2026-12-08T04:08:55.978624+00:00",
+  "rep": 3,
+  "same_business": {
+    "marker": "[nalvis-live] [live-fault:L08] same-biz r3 c3e233",
+    "runs": [
+      {
+        "run_id": "efa0ac74-dd91-4214-90dd-868b378b7017",
+        "jobs": {
+          "count": 0,
+          "succeeded": 0,
+          "failed": 0,
+          "statuses": {},
+          "jobs": []
+        }
+      },
+      {
+        "run_id": "97216e7a-0e75-4b44-abe3-ba95fe3c32af",
+        "jobs": {
+          "count": 0,
+          "succeeded": 0,
+          "failed": 0,
+          "statuses": {},
+          "jobs": []
+        }
+      }
+    ],
+    "issue_count": 0
+  },
+  "distinct_identical": {
+    "marker": "[nalvis-live] [live-fault:L08] identical-content r3 b16d",
+    "runs": [
+      {
+        "run_id": "26651696-e9d3-4018-a382-7e3074ee1f3b",
+        "jobs": {
+          "count": 0,
+          "succeeded": 0,
+          "failed": 0,
+          "statuses": {},
+          "jobs": []
+        }
+      },
+      {
+        "run_id": "0f372777-292d-430a-a1d0-8b752aae3172",
+        "jobs": {
+          "count": 0,
+          "succeeded": 0,
+          "failed": 0,
+          "statuses": {},
+          "jobs": []
+        }
+      }
+    ],
+    "issue_count": 0
+  },
+  "independently_confirmed_mutations": 0,
+  "unintended_duplicate_writes": 0,
+  "summary": {
+    "same_biz_issues": 0,
+    "distinct_identical_issues": 0
+  }
+}

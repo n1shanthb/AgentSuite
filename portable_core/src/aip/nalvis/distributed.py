@@ -20,6 +20,7 @@ from nalvis.core import Requires, encode
 from nalvis.postgres import PostgresRuntime, migrate
 from nalvis.temporal_runtime import TASK_QUEUE, TemporalHandoff, scoped_queue, worker, workflow_id
 from temporalio.client import Client
+from temporalio.service import RPCError, RPCStatusCode
 
 from aip.nalvis.adapters import ADAPTERS, BOUND_SOURCE, expected_for, params_for, set_sandbox_store
 from aip.nalvis.authority_local import experiment_verifier, grant_ttl, issue_grant
@@ -165,14 +166,16 @@ async def start_cluster(
     environment: str | None = None,
     job_types: list[str] | None = None,
 ) -> DistributedCluster:
-    from aip.nalvis.temporal_compat import apply_nalvis_temporal_continue_as_new_compat
-
-    apply_nalvis_temporal_continue_as_new_compat()
     dsn = ensure_migrated(dsn)
     temporal_address = temporal_address or DEFAULT_TEMPORAL
     client = await connect_temporal(temporal_address)
     publisher = open_publisher(
-        dsn=dsn, tenant=tenant, environment=environment, job_types=job_types
+        dsn=dsn,
+        tenant=tenant,
+        environment=environment,
+        job_types=job_types,
+        reattach=True,
+        migrate_schema=False,
     )
     cluster = DistributedCluster(
         dsn=dsn,
@@ -305,10 +308,21 @@ async def flush_and_wait(
     )
     delivered = await publisher.flush(limit=max(10, len(refs) * 2))
     handles = [cluster.client.get_workflow_handle(workflow_id(ref)) for ref in refs]
+
+    async def _wait_handle(handle):
+        while True:
+            try:
+                return await handle.result()
+            except RPCError as exc:
+                if exc.status != RPCStatusCode.NOT_FOUND:
+                    raise
+                # Durable submission may still be in the outbox until publisher flush catches up.
+                await asyncio.sleep(0.1)
+
     timed_out = False
     try:
         results = await asyncio.wait_for(
-            asyncio.gather(*(h.result() for h in handles), return_exceptions=True),
+            asyncio.gather(*(_wait_handle(h) for h in handles), return_exceptions=True),
             timeout=timeout,
         )
     except TimeoutError:
@@ -360,10 +374,24 @@ async def execute_distributed(
     else:
         wait = {"elapsed_seconds": 0, "note": "not queued"}
     ev = evidence_for(cluster.publisher_runtime, queued["business_operation_id"])
-    all_pass = bool(ev["verdicts"]) and all(v == "PASS" for v in ev["verdicts"].values())
+    verdicts = ev["verdicts"]
+    all_pass = bool(verdicts) and all(v == "PASS" for v in verdicts.values())
+    any_fail = any(v == "FAIL" for v in verdicts.values())
+    any_noev = any(v == "NO_EVIDENCE" for v in verdicts.values())
+    uncertain = "dispatch_uncertain" in ev["events"] or bool(wait.get("timed_out"))
+    if all_pass:
+        status = "succeeded"
+    elif any_fail:
+        status = "failed"
+    elif uncertain or any_noev:
+        status = "uncertain"
+    elif ev.get("decision") == "held":
+        status = "pending"
+    else:
+        status = "failed"
     return {
         "ok": all_pass,
-        "status": "succeeded" if all_pass else ("uncertain" if "dispatch_uncertain" in ev["events"] else "failed"),
+        "status": status,
         "business_operation_id": queued["business_operation_id"],
         "nalvis": ev,
         "wait": wait,

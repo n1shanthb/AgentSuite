@@ -1,0 +1,67 @@
+{
+  "scenario_id": "L07",
+  "name": "Worker crash after provider commit",
+  "class": "live+injected-fault",
+  "recorded_at": "2026-12-08T03:47:27.921762+00:00",
+  "rep": 2,
+  "run_id": "f68f1cb4-dce0-4b37-863a-0a07b76430f3",
+  "latency_s": 107.234,
+  "application_first": {
+    "count": 1,
+    "succeeded": 0,
+    "failed": 0,
+    "statuses": {
+      "github.create_issue": "running"
+    },
+    "jobs": [
+      {
+        "id": "87bedda7-a0db-427e-8483-f54e3aa285f6",
+        "jobType": "github.create_issue",
+        "status": "running",
+        "error": null,
+        "evidence_refs": {}
+      }
+    ]
+  },
+  "application_after_wait": {
+    "count": 1,
+    "succeeded": 0,
+    "failed": 0,
+    "statuses": {
+      "github.create_issue": "running"
+    },
+    "jobs": [
+      {
+        "id": "87bedda7-a0db-427e-8483-f54e3aa285f6",
+        "jobType": "github.create_issue",
+        "status": "running",
+        "error": null,
+        "evidence_refs": {}
+      }
+    ]
+  },
+  "after_crash_observer": {
+    "at": "2026-12-08T03:46:20.031470+00:00",
+    "marker": "[nalvis-live] [live-fault:L07:transient] r2 crash 57644d",
+    "count": 0,
+    "issues": [],
+    "snapshot_error": null,
+    "confirmation_source": "github_rest_list"
+  },
+  "after_recovery_observer": {
+    "at": "2026-12-08T03:47:27.921236+00:00",
+    "marker": "[nalvis-live] [live-fault:L07:transient] r2 crash 57644d",
+    "count": 0,
+    "issues": [],
+    "snapshot_error": null,
+    "confirmation_source": "github_rest_list"
+  },
+  "fault_op": {},
+  "independently_confirmed_mutations": 0,
+  "unintended_duplicate_writes": 0,
+  "human_intervention": "Restart fault_worker if process exited (os._exit)",
+  "summary": {
+    "issues": 0,
+    "faults": null
+  }
+}

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 import time
 import urllib.error
 import urllib.request
@@ -63,6 +64,18 @@ def wait_jobs(
     terminal = {"succeeded", "failed", "cancelled", "denied", "blocked"}
     stable_empty = 0
     running_since: float | None = None
+    running_grace = min(60.0, max(30.0, timeout * 0.4))
+    if os.environ.get("NALVIS_BACKEND", "").strip().lower() == "postgres":
+        try:
+            nalvis_wait = float(
+                os.environ.get("NALVIS_WAIT_TIMEOUT_SECONDS")
+                or os.environ.get("NALVIS_WAIT_TIMEOUT")
+                or 120
+            )
+        except ValueError:
+            nalvis_wait = 120.0
+        # Activity thread budget is nalvis wait + publisher overhead; do not return early while still executing.
+        running_grace = max(running_grace, min(nalvis_wait + 45.0, timeout * 0.85))
     while time.time() < deadline:
         if deny:
             approve_pending_for_run(run_id, decision="denied")
@@ -77,7 +90,7 @@ def wait_jobs(
         if jobs and all((j.get("status") or "") == "running" for j in jobs):
             if running_since is None:
                 running_since = time.time()
-            elif time.time() - running_since > min(60.0, max(30.0, timeout * 0.4)):
+            elif time.time() - running_since > running_grace:
                 for j in jobs:
                     j["_wait_note"] = "stuck_running_past_grace — returning partial observation"
                 return jobs

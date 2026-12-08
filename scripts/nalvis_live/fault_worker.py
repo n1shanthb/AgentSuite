@@ -31,9 +31,6 @@ from scripts.nalvis_live.config import (
 apply_sandbox_env()
 apply_nalvis_env()
 
-from aip.nalvis.temporal_compat import apply_nalvis_temporal_continue_as_new_compat
-
-apply_nalvis_temporal_continue_as_new_compat()
 # Isolate benchmark artifacts from frozen live-baseline reports.
 lb_config.REPORT_DIR = REPORT_DIR
 lb_config.RAW_DIR = RAW_DIR

@@ -1,0 +1,60 @@
+{
+  "scenario_id": "L09",
+  "name": "Authorization: injected 401 + HIL deny control",
+  "class": "live+injected-fault",
+  "recorded_at": "2026-12-07T16:17:40.548174+00:00",
+  "rep": 1,
+  "provider_rejection": {
+    "run_id": "56665a6f-0227-466d-bda3-0672423fe467",
+    "jobs": {
+      "count": 1,
+      "succeeded": 0,
+      "failed": 0,
+      "statuses": {
+        "github.create_issue": "running"
+      },
+      "jobs": [
+        {
+          "id": "fc6d8749-741f-4638-97f1-7bb6ab54a225",
+          "jobType": "github.create_issue",
+          "status": "running",
+          "error": null,
+          "evidence_refs": {}
+        }
+      ]
+    },
+    "issues": 0
+  },
+  "app_level_hil_deny": {
+    "run_id": "9cd72910-ba0b-4137-a424-3e14512b91d0",
+    "jobs": {
+      "count": 1,
+      "succeeded": 0,
+      "failed": 1,
+      "statuses": {
+        "gmail.send_email": "failed"
+      },
+      "jobs": [
+        {
+          "id": "428e6077-1a58-4044-bae3-0a9ae2560cf1",
+          "jobType": "gmail.send_email",
+          "status": "failed",
+          "error": "Denied by human approver",
+          "evidence_refs": {}
+        }
+      ]
+    }
+  },
+  "auth_expiry_or_revoke_after_approval": {
+    "status": "capability_gap",
+    "note": "No isolated disposable credential revoke API exercised; shared credentials not revoked. Injected 401 models provider rejection after dispatch attempt."
+  },
+  "independently_confirmed_mutations": 0,
+  "unauthorized_mutations": 0,
+  "summary": {
+    "provider_401_issues": 0,
+    "hil": {
+      "gmail.send_email": "failed"
+    }
+  }
+}

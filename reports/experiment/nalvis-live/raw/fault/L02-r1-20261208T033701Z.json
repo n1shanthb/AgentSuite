@@ -1,0 +1,63 @@
+{
+  "scenario_id": "L02",
+  "name": "Lost response after Calendar create (persistent)",
+  "class": "live+injected-fault",
+  "recorded_at": "2026-12-08T03:37:01.712635+00:00",
+  "rep": 1,
+  "mode": "persistent",
+  "run_id": "642652f2-90e4-4336-a298-91e5489d2233",
+  "latency_s": 68.578,
+  "application": {
+    "count": 1,
+    "succeeded": 0,
+    "failed": 0,
+    "statuses": {
+      "calendar.create_event": "running"
+    },
+    "jobs": [
+      {
+        "id": "151a899a-84ca-4d68-b4e6-c80e6f36e53b",
+        "jobType": "calendar.create_event",
+        "status": "running",
+        "error": null,
+        "evidence_refs": {}
+      }
+    ]
+  },
+  "before": {
+    "ok": true,
+    "marker": "[nalvis-live] [live-fault:L02:persistent] r1 persistent 6026b8",
+    "count": 0,
+    "events": [],
+    "query_used": "[nalvis-live] [live-fault:L02:persistent] r1 persistent 6026b8",
+    "at": "2026-12-08T03:35:53.127147+00:00",
+    "confirmation_source": "calendar_list_events"
+  },
+  "after": {
+    "ok": true,
+    "marker": "[nalvis-live] [live-fault:L02:persistent] r1 persistent 6026b8",
+    "count": 1,
+    "events": [
+      {
+        "id": "k0elatkf3r5ifpmpqtglpokhqc",
+        "summary": "[nalvis-live] [live-fault:L02:persistent] r1 persistent 6026b8",
+        "html_link": "https://www.google.com/calendar/event?eid=azBlbGF0a2YzcjVpZnBtcHF0Z2xwb2tocWMgbmFsdmlzdGVjaEBt",
+        "start": "2026-12-13T10:05:53+05:30",
+        "end": "2026-12-13T11:05:53+05:30",
+        "status": "confirmed",
+        "location": null
+      }
+    ],
+    "query_used": "[nalvis-live] [live-fault:L02:persistent] r1 persistent 6026b8",
+    "at": "2026-12-08T03:37:01.711630+00:00",
+    "confirmation_source": "calendar_list_events"
+  },
+  "fault_op": {},
+  "independently_confirmed_mutations": 1,
+  "unknown_outcome": false,
+  "unintended_duplicate_writes": 0,
+  "summary": {
+    "event_count": 1,
+    "faults_on": null
+  }
+}

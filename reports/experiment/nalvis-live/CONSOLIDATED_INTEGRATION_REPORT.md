@@ -3,14 +3,14 @@
 **Branch:** `experiment/nalvis-live-integration` (from tag `agentsuite-live-baseline-v1.2` @ `a4303551ee9a46922968978b92895de81a3f3319`)  
 **Baseline comparison anchor:** `agentsuite-live-baseline-v1.2` · app under test remains `8cc69cdf70d69c41b077345973144894a2d87e25` for product semantics  
 **Sandbox (binding):** GitHub **`n1shanthb/nalvis-landing` only** · Gmail **`bnishanthtpm06@gmail.com` only** · Calendar `primary`  
-**Nalvis runtime:** `0.1.0a9` RC wheel (unmodified vendor)  
+**Nalvis runtime:** `0.1.0a10` RC wheel (unmodified vendor)  
 **Nature:** Embedded reliability layer — Director, Temporal Product/Company workflows, HIL, policy, and Validation Agent unchanged as orchestration owners.
 
 ---
 
 ## Executive summary and assessment
 
-Nalvis **0.1.0a9** was integrated as an **embedded external-action reliability boundary** around AgentSuite’s existing mutation entry points (`execute_job_type` → Agents SDK tool and deterministic fallback → Temporal `execute_job_activity`). The application did **not** replace its workflow engine; Nalvis uses a **separate PostgreSQL ledger** and **scoped Temporal task queues** (`nalvis-actions-v1-*`) on the same Temporal host.
+Nalvis **0.1.0a10** was integrated as an **embedded external-action reliability boundary** around AgentSuite’s existing mutation entry points (`execute_job_type` → Temporal `execute_job_activity`). The application did **not** replace its workflow engine; Nalvis uses a **separate PostgreSQL ledger** and **scoped Temporal task queues** (`nalvis-actions-v1-*`) on the same Temporal host with **external `nalvis_worker`** polling contract queues (`agentsuite/*/v4` bindings).
 
 **Credential-free and Postgres characterization (this branch)** shows material improvement on the failure modes the frozen baseline documents:
 
@@ -21,9 +21,9 @@ Nalvis **0.1.0a9** was integrated as an **embedded external-action reliability b
 | Cross-run / same-op redelivery duplicates | L08 same-biz duplicates | I03/I05/D04: **1** authoritative mutation per durable `business_operation_id` |
 | Downstream without upstream evidence | W01/W08 Gmail still sent after middle failure | I10: downstream **held** (`pending`, 0 writes) until upstream PASS |
 
-**Live provider-bound benchmark (this session):** Docker, API, `nalvis_live/fault_worker`, and (when using Postgres scheduler) `nalvis_live/nalvis_worker` were brought up. A **quick** replay (`run_live_benchmark.py --quick`, 1 rep/scenario) against real GitHub/Gmail/Calendar is **in progress / partially complete**: scenarios **L01CTRL–L07** recorded under `reports/experiment/nalvis-live/raw/fault/` with **0** summed unintended duplicate writes in the partial aggregate (`METRICS_FAULT.json`, `partial: true`). **L08+** and W-series were **not fully finished** when L08 blocked (same `business_operation_id` cross-run hold / long `wait_jobs`); **L04** initially reported application **succeeded** on injected false success (regression — adapter fix applied, re-run required). **Postgres+Temporal** Nalvis path works in isolation (~7 s, PASS) after integration fixes; **Temporal `execute_job_activity` + Postgres handoff** still leaves jobs `running` until a dedicated non-blocking handoff is used — live fault harness therefore used **local SQLite ledger + live providers** (not harness-oracle characterization).
+**Live provider-bound benchmark (a10, Postgres+Temporal):** Docker, API, `nalvis_live/fault_worker`, and `nalvis_live/nalvis_worker` were run against real GitHub/Gmail/Calendar. **Ordinary control (L01CTRL)** succeeded with independent GitHub confirmation (~40 s). Full manifest replay (`run_live_benchmark.py`, 3 reps) produced **41** scenario artifacts dated `20261208` under `reports/experiment/nalvis-live/raw/fault/` (`METRICS_FAULT.json`, `partial: true`). **L01–L03** lost-response paths show **0** summed unintended duplicates in the aggregate; **L08** cross-run identity scenarios largely hold. **W01–W03** rows during a long campaign hit **Director backlog / DNS outages** (`getaddrinfo failed`) and recorded **zero jobs** — not scored as product regressions. **Integration fixes during a10:** removed `temporal_compat` shim; `asyncio.run` per postgres handoff (no daemon-loop bridge); `nalvis_worker` applies **`LIVE_FAULT_ENABLED` hooks** on `execute_raw_job_type`; postgres activities call **`execute_job_type` directly** (no LLM `ok` bypass); **v4 contracts** with **independent-only** GitHub observe (no tool-evidence fallback). Post-fix **L04** E2E: application **`failed`**, **0** provider mutations, **NO_EVIDENCE** verdicts.
 
-**Assessment:** Evidence supports duplicate control on lost-response paths (L01–L03) and incorrect-state rejection (L05) on live providers with Nalvis enabled. **False success (L04)** and **validation-unavailable (L06)** remain **open** on the integrated app path. Completing L08–W08 and NL Director runs is required before claiming parity with frozen baseline `METRICS_FAULT.json`.
+**Assessment:** a10 addresses a9 `continue_as_new` and Postgres advisory-lock contention. Duplicate control on L01–L03 and incorrect-state handling on L05 are supported on live providers under Postgres+Temporal. **False success (L04)** is **closed** after v4 observe + worker fault injection. **W04–W08 / NL** scenarios need a clean rerun with unstressed API/workers. Budget ledger in `raw/fault/budget.json` was **not** fully incremented for early unhooked `nalvis_worker` mutations — treat **independent provider reads** as authoritative for mutation counts.
 
 ---
 
@@ -31,10 +31,11 @@ Nalvis **0.1.0a9** was integrated as an **embedded external-action reliability b
 
 | Artifact | Value |
 |----------|--------|
-| Wheel | `vendor/nalvis/nalvis_runtime-0.1.0a9-py3-none-any.whl` |
-| SHA-256 | `3d6a69b36a0eee0706f4baa071f60789d8165a8b50eee13d22c0c7d925637a72` |
+| Wheel | `vendor/nalvis/nalvis_runtime-0.1.0a10-py3-none-any.whl` |
+| SHA-256 | `654dd77b64c62e451a137fe03596a41aa911512311dfb4098e434f073ae7ecfe` |
+| a9 archive SHA-256 | `c3f413bcc0f11d81836d41683431dfc1c53ce5fbab0f3acfdec089e231326b5b` |
 | Kit `source_commit` | `b8db9cdec75e9d0e33b3086cfd6d4433d02fa8af` |
-| Install | `python -m pip install ./vendor/nalvis/nalvis_runtime-0.1.0a9-py3-none-any.whl` |
+| Install | `python -m pip install ./vendor/nalvis/nalvis_runtime-0.1.0a10-py3-none-any.whl` |
 | Ledger migrate | `nalvis.postgres.migrate("postgresql://agentsuite:agentsuite@localhost:5432/nalvis")` |
 | AgentSuite integration | Cherry-pick from `experiment/nalvis-integration` + a9 upgrade + live adapters |
 
@@ -61,7 +62,7 @@ Director / ProductRunWorkflow (unchanged)
        → execute_job_via_agents_runtime
             → execute_job_type ──► execute_via_nalvis (if integrated type)
                   │ sqlite: synchronous Runtime
-                  │ postgres: TemporalHandoff + in-process Nalvis workers (live_cluster)
+                  │ postgres: TemporalHandoff + external nalvis_worker (live_cluster publisher)
                   └► adapter.execute → execute_raw_job_type (connectors)
                   └► adapter.observe → independent REST/list (observe_live)
   → validate_job_activity (application validation; distinct from Nalvis oracle)
@@ -225,7 +226,7 @@ Approximate scope vs `agentsuite-live-baseline-v1.2`: **~49 files**, **+7253 / �
 
 | Class | Examples |
 |-------|----------|
-| Runtime installation | a9 wheel in `vendor/nalvis/`, `pyproject.toml` extra `nalvis-runtime==0.1.0a9` |
+| Runtime installation | a10 wheel in `vendor/nalvis/`, `pyproject.toml` extra `nalvis-runtime==0.1.0a10` |
 | Effect Contract / adapters | `adapters.py`, `registry.py`, `observe_live.py` |
 | Provider observation | GitHub REST, Gmail sent search, Calendar list |
 | Business operation id | `operation_id.py`, stamp in `activities.py` |
@@ -241,7 +242,7 @@ Approximate scope vs `agentsuite-live-baseline-v1.2`: **~49 files**, **+7253 / �
 
 ## Limitations and coverage gaps
 
-1. **Live fault campaign incomplete** (L08–W08 / NL pending; L04/L06 regressions to re-run after adapter fix).
+1. **Live fault campaign incomplete** (W04–W08 / NL; early W01–W03 rows invalid due to infra stalls). **L04 re-validated** on v4 bindings.
 2. **Gmail recipient** mailbox not independently observed (sender-only).
 3. **Jira** not integrated under Nalvis; baseline soft-verify only.
 4. **GitHub observe** lists recent issues — high-volume repo could miss marker without pagination (sandbox eval volume is low).
@@ -257,7 +258,7 @@ cd e:\agentsuite
 git checkout experiment/nalvis-live-integration
 git rev-parse agentsuite-live-baseline-v1.2
 
-python -m pip install ./vendor/nalvis/nalvis_runtime-0.1.0a9-py3-none-any.whl
+python -m pip install ./vendor/nalvis/nalvis_runtime-0.1.0a10-py3-none-any.whl
 python -m pip install -e "./portable_core[dev]"
 
 docker compose up -d
@@ -277,8 +278,11 @@ $env:NALVIS_MODE='sandbox'
 # Terminal A: uvicorn apps.api.main:app --host 127.0.0.1 --port 8000
 # Terminal B: python -u scripts/nalvis_live/fault_worker.py
 # Terminal C (Postgres scheduler only): python -u scripts/nalvis_live/nalvis_worker.py
-$env:NALVIS_BACKEND='sqlite'   # live providers + local ledger for matched fault eval
-python -u scripts/nalvis_live/run_live_benchmark.py --quick
+$env:NALVIS_BACKEND='postgres'
+$env:NALVIS_EXTERNAL_WORKERS='true'
+$env:LIVE_FAULT_ENABLED='1'
+python -u scripts/nalvis_live/run_live_benchmark.py
+python -u scripts/nalvis_live/rerun_a10_remediate.py   # optional: L04+ / W tail after fixes
 python scripts/nalvis_live/aggregate_live_fault.py
 python scripts/nalvis_live/build_comparison.py
 ```
@@ -287,8 +291,8 @@ python scripts/nalvis_live/build_comparison.py
 
 ## Recommendations
 
-**For Nalvis runtime:** Continue a9 Postgres serialization/retry hardening; document supported pagination patterns for GitHub observe at scale; clarify hosted worker deployment vs in-process embedding.
+**For Nalvis runtime:** a10 native `continue_as_new` and session advisory locks validated in credential-free repro; monitor activity timeout vs observe latency under live GitHub list pagination.
 
-**For external evaluation:** Complete live+injected replay with frozen `benchmark/manifest-v1.2.json`, fresh `[nalvis-live]` markers, and `METRICS_COMPARISON.json` update. Treat ordinary-path latency and worker memory from in-process Temporal workers as adoption cost.
+**For external evaluation:** Re-run W04–W08 and NL Director scenarios after worker/API queue drain; keep **Postgres+Temporal** as the sole distributed architecture for final comparison (`METRICS_COMPARISON.json` updated).
 
 **No push / merge / deploy** from this branch unless separately approved.

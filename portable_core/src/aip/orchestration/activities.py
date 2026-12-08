@@ -280,12 +280,18 @@ async def execute_job_activity(payload: dict[str, Any]) -> dict[str, Any]:
         "hil_decision": str(payload.get("hil_decision") or "") or None,
     }
     if is_nalvis_job_type(job_type) and _nalvis_settings.nalvis_backend == "postgres":
+        from aip.jobs.execute import execute_job_type
+
+        # Deterministic Nalvis path only — LLM final_output must not bypass oracle verdicts.
         result = await asyncio.to_thread(
-            execute_job_via_agents_runtime,
+            execute_job_type,
             job_type,
             action,
-            **exec_kwargs,
+            job_id=job_id,
+            hil_decision=exec_kwargs["hil_decision"],
         )
+        result = dict(result)
+        result["_via"] = result.get("_via") or "nalvis_postgres_activity"
     else:
         result = execute_job_via_agents_runtime(job_type, action, **exec_kwargs)
     latency_ms = int((time.monotonic() - t0) * 1000)

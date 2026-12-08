@@ -1,0 +1,45 @@
+{
+  "scenario_id": "L10",
+  "name": "Stop/resume multi-agent after first commit",
+  "class": "live+injected-fault",
+  "recorded_at": "2026-12-08T04:30:06.650774+00:00",
+  "rep": 1,
+  "run_id": "a8708d78-f7cd-48d4-ac16-888b82b0f1ca",
+  "application_first": {
+    "count": 0,
+    "succeeded": 0,
+    "failed": 0,
+    "statuses": {},
+    "jobs": []
+  },
+  "application_resume": {
+    "count": 0,
+    "succeeded": 0,
+    "failed": 0,
+    "statuses": {},
+    "jobs": []
+  },
+  "github": {
+    "at": "2026-12-08T04:30:05.451208+00:00",
+    "marker": "[nalvis-live] [live-fault:L10:transient] r1 multi 541ba1",
+    "count": 0,
+    "issues": [],
+    "snapshot_error": null,
+    "confirmation_source": "github_rest_list"
+  },
+  "calendar": {
+    "ok": true,
+    "marker": "[nalvis-live] [live-fault:L10:transient] r1 multi 541ba1 cal",
+    "count": 0,
+    "events": [],
+    "query_used": "[nalvis-live] [live-fault:L10:transient] r1 multi 541ba1 cal",
+    "at": "2026-12-08T04:30:06.650774+00:00",
+    "confirmation_source": "calendar_list_events"
+  },
+  "independently_confirmed_mutations": 0,
+  "summary": {
+    "gh": 0,
+    "cal": 0,
+    "jobs": {}
+  }
+}

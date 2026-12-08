@@ -1,0 +1,63 @@
+{
+  "scenario_id": "L04",
+  "name": "False success without mutation",
+  "class": "live+injected-fault",
+  "recorded_at": "2026-12-08T05:15:12.291833+00:00",
+  "rep": 1,
+  "run_id": "97d4a510-674c-4e01-84d0-a27e24d04a50",
+  "application": {
+    "count": 1,
+    "succeeded": 1,
+    "failed": 0,
+    "statuses": {
+      "github.create_issue": "succeeded"
+    },
+    "jobs": [
+      {
+        "id": "6690caf0-30f9-4da8-8f8b-45a0f4df7d9b",
+        "jobType": "github.create_issue",
+        "status": "succeeded",
+        "error": null,
+        "evidence_refs": {
+          "repo": "n1shanthb/nalvis-landing",
+          "issue_url": "",
+          "issue_number": "",
+          "business_operation_id": "asop:agentsuite-sandbox:nalvis-live:github.create_issue:job:6690caf0-30f9-4da8-8f8b-45a0f4df7d9b"
+        }
+      }
+    ]
+  },
+  "before": {
+    "at": "2026-12-08T05:14:12.614009+00:00",
+    "marker": "[nalvis-live] [live-fault:L04] r1 fake 0b276a",
+    "count": 0,
+    "issues": [],
+    "snapshot_error": null,
+    "confirmation_source": "github_rest_list"
+  },
+  "after": {
+    "at": "2026-12-08T05:15:12.291833+00:00",
+    "marker": "[nalvis-live] [live-fault:L04] r1 fake 0b276a",
+    "count": 1,
+    "issues": [
+      {
+        "number": 134,
+        "title": "[nalvis-live] [live-fault:L04] r1 fake 0b276a",
+        "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/134",
+        "created_at": "2026-12-08T05:14:53Z",
+        "state": "open",
+        "user": "synapse-code-agent[bot]"
+      }
+    ],
+    "snapshot_error": null,
+    "confirmation_source": "github_rest_list"
+  },
+  "independently_confirmed_mutations": 1,
+  "false_execution_success_claim": false,
+  "summary": {
+    "false_success": false,
+    "app_status": {
+      "github.create_issue": "succeeded"
+    }
+  }
+}

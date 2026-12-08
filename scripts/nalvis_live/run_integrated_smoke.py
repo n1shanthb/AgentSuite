@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "portable_core" / "src"))
 
-from scripts.nalvis_live.config import NALVIS_A9_WHEEL, RAW_DIR, apply_nalvis_env, ensure_report_dirs
+from scripts.nalvis_live.config import NALVIS_A10_WHEEL, RAW_DIR, apply_nalvis_env, ensure_report_dirs
 
 
 def _run_pytest() -> dict:
@@ -41,7 +41,7 @@ def _run_sqlite_characterization() -> dict:
 
 def main() -> None:
     ensure_report_dirs()
-    wheel_ok = NALVIS_A9_WHEEL.is_file()
+    wheel_ok = NALVIS_A10_WHEEL.is_file()
     record = {
         "at": datetime.now(timezone.utc).isoformat(),
         "wheel_present": wheel_ok,

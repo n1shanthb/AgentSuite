@@ -13,7 +13,6 @@ from aip.nalvis.distributed import (
     DEFAULT_DSN,
     DEFAULT_TEMPORAL,
     DistributedCluster,
-    await_run_with_workers,
     connect_temporal,
     ensure_migrated,
     execute_distributed,
@@ -24,10 +23,8 @@ from aip.nalvis.registry import configured_job_types
 from aip.nalvis.settings import nalvis_settings
 
 _PUBLISHER_LOCK = threading.Lock()
-_PUBLISHER: dict[str, Any] | None = None
-_CLIENT: Client | None = None
-_LOOP: asyncio.AbstractEventLoop | None = None
-_THREAD: threading.Thread | None = None
+_EMBEDDED_LOCK = threading.Lock()
+_EMBEDDED: DistributedCluster | None = None
 
 
 def _use_external_workers() -> bool:
@@ -38,70 +35,25 @@ def _use_external_workers() -> bool:
     }
 
 
-def _loop_thread(loop: asyncio.AbstractEventLoop) -> None:
-    asyncio.set_event_loop(loop)
-    loop.run_forever()
-
-
-def _ensure_loop() -> asyncio.AbstractEventLoop:
-    global _LOOP, _THREAD
-    if _LOOP and _LOOP.is_running():
-        return _LOOP
-    with _PUBLISHER_LOCK:
-        if _LOOP and _LOOP.is_running():
-            return _LOOP
-        _LOOP = asyncio.new_event_loop()
-        _THREAD = threading.Thread(target=_loop_thread, args=(_LOOP,), daemon=True, name="nalvis-publisher-loop")
-        _THREAD.start()
-        return _LOOP
-
-
-async def _client_async() -> Client:
-    global _CLIENT
-    if _CLIENT is not None:
-        return _CLIENT
-    _CLIENT = await connect_temporal(nalvis_settings.nalvis_temporal_host or DEFAULT_TEMPORAL)
-    return _CLIENT
-
-
-def _publisher_cluster_dict() -> dict[str, Any]:
-    """Lightweight handle for submit/wait (no in-process Nalvis activity workers)."""
-    global _PUBLISHER
-    if _PUBLISHER is not None:
-        return _PUBLISHER
-    with _PUBLISHER_LOCK:
-        if _PUBLISHER is not None:
-            return _PUBLISHER
-        ensure_migrated(nalvis_settings.nalvis_pg_dsn or DEFAULT_DSN)
-        runtime = open_publisher(
-            dsn=nalvis_settings.nalvis_pg_dsn,
-            tenant=nalvis_settings.nalvis_tenant,
-            environment=nalvis_settings.nalvis_environment,
-            job_types=sorted(configured_job_types()),
-            reattach=True,
-        )
-        loop = _ensure_loop()
-        fut = asyncio.run_coroutine_threadsafe(_client_async(), loop)
-        client = fut.result(timeout=120)
-        _PUBLISHER = {
-            "client": client,
-            "publisher_runtime": runtime,
-            "dsn": nalvis_settings.nalvis_pg_dsn or DEFAULT_DSN,
-            "tenant": nalvis_settings.nalvis_tenant,
-            "environment": nalvis_settings.nalvis_environment,
-        }
-        return _PUBLISHER
-
-
-def get_publisher_cluster() -> DistributedCluster:
-    data = _publisher_cluster_dict()
+async def _publisher_cluster_once() -> DistributedCluster:
+    """One short-lived publisher + Temporal client on this event loop (a10 embedding pattern)."""
+    ensure_migrated(nalvis_settings.nalvis_pg_dsn or DEFAULT_DSN)
+    client = await connect_temporal(nalvis_settings.nalvis_temporal_host or DEFAULT_TEMPORAL)
+    runtime = open_publisher(
+        dsn=nalvis_settings.nalvis_pg_dsn,
+        tenant=nalvis_settings.nalvis_tenant,
+        environment=nalvis_settings.nalvis_environment,
+        job_types=sorted(configured_job_types()),
+        reattach=True,
+        migrate_schema=False,
+    )
     return DistributedCluster(
-        dsn=str(data["dsn"]),
+        dsn=nalvis_settings.nalvis_pg_dsn or DEFAULT_DSN,
         temporal_address=nalvis_settings.nalvis_temporal_host or DEFAULT_TEMPORAL,
-        tenant=str(data["tenant"]),
-        environment=str(data["environment"]),
-        client=data["client"],
-        publisher_runtime=data["publisher_runtime"],
+        tenant=runtime.scope[0],
+        environment=runtime.scope[1],
+        client=client,
+        publisher_runtime=runtime,
     )
 
 
@@ -135,15 +87,23 @@ def run_distributed_sync(
     job_id: str | None = None,
     timeout: float = 90,
 ) -> dict[str, Any]:
-    if not _use_external_workers():
-        # Legacy in-process cluster (characterization tests only).
-        cluster = get_live_cluster_embedded()
-    else:
-        cluster = get_publisher_cluster()
+    """Submit + wait off the application's asyncio loop (activity uses ``asyncio.to_thread``)."""
 
-    loop = _ensure_loop()
+    async def _run_external() -> dict[str, Any]:
+        cluster = await _publisher_cluster_once()
+        try:
+            return await execute_distributed(
+                job_type,
+                action,
+                cluster=cluster,
+                job_id=job_id,
+                timeout=timeout,
+            )
+        finally:
+            cluster.close()
 
-    async def _run() -> dict[str, Any]:
+    async def _run_embedded() -> dict[str, Any]:
+        cluster = await _get_cluster_embedded_async()
         return await execute_distributed(
             job_type,
             action,
@@ -152,58 +112,51 @@ def run_distributed_sync(
             timeout=timeout,
         )
 
-    fut = asyncio.run_coroutine_threadsafe(_run(), loop)
-    return fut.result(timeout=timeout + 60)
+    coro = _run_external() if _use_external_workers() else _run_embedded()
+    # Each call owns a fresh loop — avoids daemon-thread Future.result deadlocks.
+    return asyncio.run(asyncio.wait_for(coro, timeout=timeout + 90))
 
 
-# ---- embedded cluster (tests / sqlite path) ----
-
-_CLUSTER: DistributedCluster | None = None
+# ---- embedded cluster (tests / characterization only) ----
 
 
 async def _get_cluster_embedded_async() -> DistributedCluster:
-    global _CLUSTER
-    if _CLUSTER is not None:
-        return _CLUSTER
-    _CLUSTER = await start_cluster(
-        tenant=nalvis_settings.nalvis_tenant,
-        environment=nalvis_settings.nalvis_environment,
-        job_types=sorted(configured_job_types()),
-    )
-    asyncio.create_task(_hold_workers(_CLUSTER))
-    await asyncio.sleep(0.2)
-    return _CLUSTER
+    global _EMBEDDED
+    if _EMBEDDED is not None:
+        return _EMBEDDED
+    with _EMBEDDED_LOCK:
+        if _EMBEDDED is not None:
+            return _EMBEDDED
+        _EMBEDDED = await start_cluster(
+            tenant=nalvis_settings.nalvis_tenant,
+            environment=nalvis_settings.nalvis_environment,
+            job_types=sorted(configured_job_types()),
+        )
+        asyncio.create_task(_hold_workers(_EMBEDDED))
+        await asyncio.sleep(0.2)
+        return _EMBEDDED
+
+
+def get_publisher_cluster() -> DistributedCluster:
+    """Sync helper for tests; prefer ``run_distributed_sync`` in production paths."""
+    return asyncio.run(_publisher_cluster_once())
 
 
 def get_live_cluster_embedded() -> DistributedCluster:
-    loop = _ensure_loop()
-    fut = asyncio.run_coroutine_threadsafe(_get_cluster_embedded_async(), loop)
-    return fut.result(timeout=120)
+    return asyncio.run(_get_cluster_embedded_async())
 
 
 def get_live_cluster() -> DistributedCluster:
-    """Backward compatible name — publisher-only when external workers enabled."""
-    return get_publisher_cluster()
+    if _use_external_workers():
+        return get_publisher_cluster()
+    return get_live_cluster_embedded()
 
 
 def shutdown_live_cluster() -> None:
-    global _CLUSTER, _PUBLISHER, _CLIENT, _LOOP, _THREAD
-    if _CLUSTER is not None:
+    global _EMBEDDED
+    if _EMBEDDED is not None:
         try:
-            _CLUSTER.close()
+            _EMBEDDED.close()
         except Exception:  # noqa: BLE001
             pass
-        _CLUSTER = None
-    if _PUBLISHER is not None:
-        try:
-            pub = _PUBLISHER.get("publisher_runtime")
-            if pub is not None:
-                pub.close()
-        except Exception:  # noqa: BLE001
-            pass
-        _PUBLISHER = None
-    _CLIENT = None
-    if _LOOP and _LOOP.is_running():
-        _LOOP.call_soon_threadsafe(_LOOP.stop)
-    _LOOP = None
-    _THREAD = None
+        _EMBEDDED = None

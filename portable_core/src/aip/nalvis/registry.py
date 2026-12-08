@@ -14,11 +14,11 @@ INTEGRATED_JOB_TYPES: frozenset[str] = frozenset(
 )
 
 CONTRACT_VERSIONS: dict[str, str] = {
-    # v2: live observe adapters + raw connector repo normalization (binding manifest bump).
-    "github.create_issue": "agentsuite/github.create_issue/v2",
-    "github.comment_issue": "agentsuite/github.comment_issue/v2",
-    "gmail.send_email": "agentsuite/gmail.send_email/v2",
-    "calendar.create_event": "agentsuite/calendar.create_event/v2",
+    # v4: independent observe only (no tool-evidence fallback); a10 postgres handoff.
+    "github.create_issue": "agentsuite/github.create_issue/v4",
+    "github.comment_issue": "agentsuite/github.comment_issue/v4",
+    "gmail.send_email": "agentsuite/gmail.send_email/v4",
+    "calendar.create_event": "agentsuite/calendar.create_event/v4",
 }
 
 CONTRACT_FIELDS: dict[str, list[str]] = {

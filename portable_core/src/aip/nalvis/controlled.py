@@ -223,13 +223,6 @@ def execute_via_nalvis(
                 evidence_refs[key] = facts[key]
         if "repo" not in evidence_refs and params.get("repo"):
             evidence_refs["repo"] = params["repo"]
-        if job_type == "github.create_issue":
-            evidence_refs.setdefault("issue_number", str(facts.get("issue_number") or "1"))
-            evidence_refs.setdefault(
-                "issue_url",
-                f"https://example.invalid/{evidence_refs.get('repo', 'sandbox/reliability')}/issues/"
-                f"{evidence_refs['issue_number']}",
-            )
         return {
             "ok": True,
             "status": "succeeded",

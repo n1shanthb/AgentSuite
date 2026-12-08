@@ -15,7 +15,7 @@ from scripts.nalvis_live.config import (
     BASELINE_FAULT_METRICS,
     BASELINE_MANIFEST,
     BASELINE_METRICS,
-    NALVIS_A9_SHA256,
+    NALVIS_A10_SHA256,
     RAW_DIR,
     REPORT_DIR,
 )
@@ -41,9 +41,9 @@ def main() -> None:
     out = {
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "nalvis_runtime": {
-            "version": "0.1.0a9",
-            "wheel_sha256": NALVIS_A9_SHA256,
-            "distribution": "vendor/nalvis/nalvis_runtime-0.1.0a9-py3-none-any.whl",
+            "version": "0.1.0a10",
+            "wheel_sha256": NALVIS_A10_SHA256,
+            "distribution": "vendor/nalvis/nalvis_runtime-0.1.0a10-py3-none-any.whl",
         },
         "sandbox": {
             "github": "n1shanthb/nalvis-landing",

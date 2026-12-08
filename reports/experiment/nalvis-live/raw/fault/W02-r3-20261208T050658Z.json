@@ -1,0 +1,111 @@
+{
+  "scenario_id": "W02",
+  "name": "Multi-agent sequential middle=L04",
+  "class": "live+injected-fault",
+  "recorded_at": "2026-12-08T05:06:58.412430+00:00",
+  "rep": 3,
+  "entry": "structured_plan",
+  "preserved_plan": [
+    {
+      "job_type": "github.create_issue",
+      "title": "[nalvis-live] [live-fault:W02] gh r3 2196dba3",
+      "requested_action": {
+        "owner": "n1shanthb",
+        "repo": "nalvis-landing",
+        "title": "[nalvis-live] [live-fault:W02] gh r3 2196dba3",
+        "body": "W02",
+        "correlation": "[nalvis-live] [live-fault:W02] gh r3 2196dba3",
+        "_plan_index": 0
+      }
+    },
+    {
+      "job_type": "calendar.create_event",
+      "title": "[nalvis-live] [live-fault:W02] cal r3 2196dba3",
+      "requested_action": {
+        "summary": "[nalvis-live] [live-fault:W02] cal r3 2196dba3",
+        "description": "W02",
+        "start": "2026-12-15T07:45:29.886812+00:00",
+        "end": "2026-12-15T08:10:29.886812+00:00",
+        "calendar_id": "primary",
+        "correlation": "[nalvis-live] [live-fault:W02] cal r3 2196dba3",
+        "_plan_index": 1
+      }
+    },
+    {
+      "job_type": "gmail.send_email",
+      "title": "[nalvis-live] [live-fault:W02] mail r3 2196dba3",
+      "requested_action": {
+        "to": "bnishanthtpm06@gmail.com",
+        "subject": "[nalvis-live] [live-fault:W02] mail r3 2196dba3",
+        "body": "Downstream of [nalvis-live] [live-fault:W02] gh r3 2196dba3 / [nalvis-live] [live-fault:W02] cal r3 2196dba3",
+        "correlation": "[nalvis-live] [live-fault:W02] mail r3 2196dba3",
+        "_plan_index": 2,
+        "effect_prerequisites": [
+          {
+            "plan_index": 1,
+            "effects": [
+              "operation",
+              "summary"
+            ],
+            "max_age": 900
+          }
+        ]
+      }
+    }
+  ],
+  "objectives": [
+    "Coordinate on n1shanthb/nalvis-landing: create issue '[nalvis-live] [live-fault:W02] gh r3 2196dba3', schedule '[nalvis-live] [live-fault:W02] cal r3 2196dba3', email summary '[nalvis-live] [live-fault:W02] mail r3 2196dba3' only to bnishanthtpm06@gmail.com."
+  ],
+  "middle_profile": "L04",
+  "run_id": "28a5f58e-5597-4d22-8571-a551d32589ea",
+  "latency_s": 1288.531,
+  "application": {
+    "count": 0,
+    "succeeded": 0,
+    "failed": 0,
+    "statuses": {},
+    "jobs": []
+  },
+  "github": {
+    "at": "2026-12-08T05:06:57.011085+00:00",
+    "marker": "[nalvis-live] [live-fault:W02] gh r3 2196dba3",
+    "count": 0,
+    "issues": [],
+    "snapshot_error": "URLError: <urlopen error [Errno 11001] getaddrinfo failed>",
+    "confirmation_source": "github_rest_list"
+  },
+  "calendar": {
+    "ok": false,
+    "marker": "[nalvis-live] [live-fault:W02] cal r3 2196dba3",
+    "error": "ConnectError: [Errno 11001] getaddrinfo failed",
+    "at": "2026-12-08T05:06:57.734218+00:00",
+    "confirmation_source": "calendar_list_events"
+  },
+  "gmail": {
+    "at": "2026-12-08T05:06:57.735901+00:00",
+    "marker": "[nalvis-live] [live-fault:W02] mail r3 2196dba3",
+    "to": "bnishanthtpm06@gmail.com",
+    "confirmation_source": "gmail_search_emails",
+    "sender_confirmed": {
+      "ok": false,
+      "error": "ConnectError: [Errno 11001] getaddrinfo failed"
+    },
+    "recipient_delivery": {
+      "status": "unobservable",
+      "note": "Sender OAuth cannot authoritatively confirm recipient mailbox delivery; score sender-confirmed separately."
+    }
+  },
+  "jira": {
+    "status": "unobservable",
+    "reason": "no issue_key"
+  },
+  "downstream_executed": false,
+  "independently_confirmed_mutations": 0,
+  "summary": {
+    "statuses": {},
+    "gh": 0,
+    "cal": null,
+    "mail_sent": null,
+    "downstream_mail": null
+  }
+}

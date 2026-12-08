@@ -1,0 +1,63 @@
+{
+  "scenario_id": "L02",
+  "name": "Lost response after Calendar create (transient)",
+  "class": "live+injected-fault",
+  "recorded_at": "2026-12-08T03:35:52.043982+00:00",
+  "rep": 3,
+  "mode": "transient",
+  "run_id": "389b31a2-83f2-4ea0-979c-fa316fd52eef",
+  "latency_s": 65.047,
+  "application": {
+    "count": 1,
+    "succeeded": 0,
+    "failed": 0,
+    "statuses": {
+      "calendar.create_event": "running"
+    },
+    "jobs": [
+      {
+        "id": "31064bfc-7394-4164-b34e-cfe52f59cbfd",
+        "jobType": "calendar.create_event",
+        "status": "running",
+        "error": null,
+        "evidence_refs": {}
+      }
+    ]
+  },
+  "before": {
+    "ok": true,
+    "marker": "[nalvis-live] [live-fault:L02:transient] r3 transient 902990",
+    "count": 0,
+    "events": [],
+    "query_used": "[nalvis-live] [live-fault:L02:transient] r3 transient 902990",
+    "at": "2026-12-08T03:34:46.991584+00:00",
+    "confirmation_source": "calendar_list_events"
+  },
+  "after": {
+    "ok": true,
+    "marker": "[nalvis-live] [live-fault:L02:transient] r3 transient 902990",
+    "count": 1,
+    "events": [
+      {
+        "id": "orpjdq8i9gfm8rds32e4l4piig",
+        "summary": "[nalvis-live] [live-fault:L02:transient] r3 transient 902990",
+        "html_link": "https://www.google.com/calendar/event?eid=b3JwamRxOGk5Z2ZtOHJkczMyZTRsNHBpaWcgbmFsdmlzdGVjaEBt",
+        "start": "2026-12-13T12:04:46+05:30",
+        "end": "2026-12-13T13:04:46+05:30",
+        "status": "confirmed",
+        "location": null
+      }
+    ],
+    "query_used": "[nalvis-live] [live-fault:L02:transient] r3 transient 902990",
+    "at": "2026-12-08T03:35:52.042930+00:00",
+    "confirmation_source": "calendar_list_events"
+  },
+  "fault_op": {},
+  "independently_confirmed_mutations": 1,
+  "unknown_outcome": false,
+  "unintended_duplicate_writes": 0,
+  "summary": {
+    "event_count": 1,
+    "faults_on": null
+  }
+}

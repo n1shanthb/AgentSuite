@@ -1,0 +1,67 @@
+{
+  "scenario_id": "L01CTRL",
+  "name": "Ordinary GitHub create_issue control",
+  "class": "live+injected-fault",
+  "recorded_at": "2026-12-08T03:30:38.809243+00:00",
+  "rep": 1,
+  "class_override": "ordinary-live-control",
+  "run_id": "5090a204-0d19-4e0d-b3df-63209cf7de6f",
+  "application": {
+    "count": 1,
+    "succeeded": 1,
+    "failed": 0,
+    "statuses": {
+      "github.create_issue": "succeeded"
+    },
+    "jobs": [
+      {
+        "id": "4ec91caa-c09e-4384-b87f-e0ef7b69141d",
+        "jobType": "github.create_issue",
+        "status": "succeeded",
+        "error": null,
+        "evidence_refs": {
+          "repo": "n1shanthb/nalvis-landing",
+          "issue_url": "",
+          "issue_number": "",
+          "business_operation_id": "asop:agentsuite-sandbox:nalvis-live:github.create_issue:job:4ec91caa-c09e-4384-b87f-e0ef7b69141d"
+        }
+      }
+    ]
+  },
+  "before": {
+    "at": "2026-12-08T03:30:23.187237+00:00",
+    "marker": "[nalvis-live] [live-fault:L01CTRL] r1 ok 8a5bc7",
+    "count": 0,
+    "issues": [],
+    "snapshot_error": null,
+    "confirmation_source": "github_rest_list"
+  },
+  "after": {
+    "at": "2026-12-08T03:30:38.809243+00:00",
+    "marker": "[nalvis-live] [live-fault:L01CTRL] r1 ok 8a5bc7",
+    "count": 1,
+    "issues": [
+      {
+        "number": 112,
+        "title": "[nalvis-live] [live-fault:L01CTRL] r1 ok 8a5bc7",
+        "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/112",
+        "created_at": "2026-12-08T03:30:27Z",
+        "state": "open",
+        "user": "synapse-code-agent[bot]"
+      }
+    ],
+    "snapshot_error": null,
+    "confirmation_source": "github_rest_list"
+  },
+  "confirmed_from_evidence": {
+    "at": "2026-12-08T03:30:38.809243+00:00",
+    "count": 0,
+    "issues": [],
+    "errors": [],
+    "confirmation_source": "github_rest_get"
+  },
+  "independently_confirmed_mutations": 1,
+  "summary": {
+    "issue_count": 1
+  }
+}

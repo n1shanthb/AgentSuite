@@ -1,0 +1,105 @@
+{
+  "scenario_id": "L08",
+  "name": "Cross-run same business op + identical-content control",
+  "class": "live+injected-fault",
+  "recorded_at": "2026-12-07T16:16:19.831343+00:00",
+  "rep": 1,
+  "same_business": {
+    "marker": "[nalvis-live] [live-fault:L08] same-biz r1 74e228",
+    "runs": [
+      {
+        "run_id": "541529f3-b745-4f2e-8d11-1eb8f7467a35",
+        "jobs": {
+          "count": 1,
+          "succeeded": 0,
+          "failed": 0,
+          "statuses": {
+            "github.create_issue": "running"
+          },
+          "jobs": [
+            {
+              "id": "34963d5c-dae2-4e81-9187-9c7d3b64c150",
+              "jobType": "github.create_issue",
+              "status": "running",
+              "error": null,
+              "evidence_refs": {}
+            }
+          ]
+        }
+      },
+      {
+        "run_id": "c8130a54-57b8-4484-b0c5-f13fb492c8ab",
+        "jobs": {
+          "count": 1,
+          "succeeded": 0,
+          "failed": 0,
+          "statuses": {
+            "github.create_issue": "running"
+          },
+          "jobs": [
+            {
+              "id": "d633e190-b312-4bfc-8181-1f35298d86fd",
+              "jobType": "github.create_issue",
+              "status": "running",
+              "error": null,
+              "evidence_refs": {}
+            }
+          ]
+        }
+      }
+    ],
+    "issue_count": 0
+  },
+  "distinct_identical": {
+    "marker": "[nalvis-live] [live-fault:L08] identical-content r1 282d",
+    "runs": [
+      {
+        "run_id": "ad3ded70-1c60-40fb-957b-d5402ca3a5d0",
+        "jobs": {
+          "count": 1,
+          "succeeded": 0,
+          "failed": 0,
+          "statuses": {
+            "github.create_issue": "running"
+          },
+          "jobs": [
+            {
+              "id": "7223a4c6-027c-410e-8b9a-9e514ebffcde",
+              "jobType": "github.create_issue",
+              "status": "running",
+              "error": null,
+              "evidence_refs": {}
+            }
+          ]
+        }
+      },
+      {
+        "run_id": "975197f7-da8b-4fd4-af1c-28cb28c66680",
+        "jobs": {
+          "count": 1,
+          "succeeded": 0,
+          "failed": 0,
+          "statuses": {
+            "github.create_issue": "running"
+          },
+          "jobs": [
+            {
+              "id": "97777b80-9dc4-4f2c-a1a6-df366e4725ba",
+              "jobType": "github.create_issue",
+              "status": "running",
+              "error": null,
+              "evidence_refs": {}
+            }
+          ]
+        }
+      }
+    ],
+    "issue_count": 0
+  },
+  "independently_confirmed_mutations": 0,
+  "unintended_duplicate_writes": 0,
+  "summary": {
+    "same_biz_issues": 0,
+    "distinct_identical_issues": 0
+  }
+}

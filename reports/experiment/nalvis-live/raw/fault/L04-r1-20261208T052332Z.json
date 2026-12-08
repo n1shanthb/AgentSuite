@@ -1,0 +1,49 @@
+{
+  "scenario_id": "L04",
+  "name": "False success without mutation",
+  "class": "live+injected-fault",
+  "recorded_at": "2026-12-08T05:23:32.798433+00:00",
+  "rep": 1,
+  "run_id": "5c9c4fea-9075-4076-9825-757ee1c4a636",
+  "application": {
+    "count": 1,
+    "succeeded": 0,
+    "failed": 1,
+    "statuses": {
+      "github.create_issue": "failed"
+    },
+    "jobs": [
+      {
+        "id": "4dc86ed6-1e8e-47ef-bf4c-da79706a7c8f",
+        "jobType": "github.create_issue",
+        "status": "failed",
+        "error": "nalvis lifecycle failed status=uncertain",
+        "evidence_refs": {}
+      }
+    ]
+  },
+  "before": {
+    "at": "2026-12-08T05:21:20.644521+00:00",
+    "marker": "[nalvis-live] [live-fault:L04] r1 fake 5cd64a",
+    "count": 0,
+    "issues": [],
+    "snapshot_error": null,
+    "confirmation_source": "github_rest_list"
+  },
+  "after": {
+    "at": "2026-12-08T05:23:32.798433+00:00",
+    "marker": "[nalvis-live] [live-fault:L04] r1 fake 5cd64a",
+    "count": 0,
+    "issues": [],
+    "snapshot_error": null,
+    "confirmation_source": "github_rest_list"
+  },
+  "independently_confirmed_mutations": 0,
+  "false_execution_success_claim": false,
+  "summary": {
+    "false_success": false,
+    "app_status": {
+      "github.create_issue": "failed"
+    }
+  }
+}

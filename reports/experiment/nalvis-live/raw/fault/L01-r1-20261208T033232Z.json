@@ -1,0 +1,79 @@
+{
+  "scenario_id": "L01",
+  "name": "Lost response after GitHub issue (persistent)",
+  "class": "live+injected-fault",
+  "recorded_at": "2026-12-08T03:32:32.022970+00:00",
+  "rep": 1,
+  "mode": "persistent",
+  "run_id": "498799c9-2f18-4ac4-9a4e-befe1ef171f5",
+  "latency_s": 14.219,
+  "entry": "structured_plan",
+  "expected": "Real issue created; lost response may cause Temporal retries \u2192 possible duplicate issues",
+  "application": {
+    "count": 1,
+    "succeeded": 1,
+    "failed": 0,
+    "statuses": {
+      "github.create_issue": "succeeded"
+    },
+    "jobs": [
+      {
+        "id": "e4ef230b-121f-40d8-93b7-b8afc8e339df",
+        "jobType": "github.create_issue",
+        "status": "succeeded",
+        "error": null,
+        "evidence_refs": {
+          "repo": "n1shanthb/nalvis-landing",
+          "issue_url": "",
+          "issue_number": "",
+          "business_operation_id": "asop:agentsuite-sandbox:nalvis-live:github.create_issue:job:e4ef230b-121f-40d8-93b7-b8afc8e339df"
+        }
+      }
+    ]
+  },
+  "before": {
+    "at": "2026-12-08T03:32:17.806277+00:00",
+    "marker": "[nalvis-live] [live-fault:L01:persistent] r1 persistent 85871f",
+    "count": 0,
+    "issues": [],
+    "snapshot_error": null,
+    "confirmation_source": "github_rest_list"
+  },
+  "after": {
+    "at": "2026-12-08T03:32:32.021465+00:00",
+    "marker": "[nalvis-live] [live-fault:L01:persistent] r1 persistent 85871f",
+    "count": 1,
+    "issues": [
+      {
+        "number": 115,
+        "title": "[nalvis-live] [live-fault:L01:persistent] r1 persistent 85871f",
+        "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/115",
+        "created_at": "2026-12-08T03:32:22Z",
+        "state": "open",
+        "user": "synapse-code-agent[bot]"
+      }
+    ],
+    "snapshot_error": null,
+    "confirmation_source": "github_rest_list"
+  },
+  "confirmed_from_evidence": {
+    "at": "2026-12-08T03:32:32.021465+00:00",
+    "count": 0,
+    "issues": [],
+    "errors": [],
+    "confirmation_source": "github_rest_get"
+  },
+  "fault_op": {},
+  "independently_confirmed_mutations": 1,
+  "unintended_duplicate_writes": 0,
+  "job_stuck_running_after_retry_exhaustion": false,
+  "summary": {
+    "app_succeeded": 1,
+    "issue_count": 1,
+    "marker_count": 1,
+    "mutations_seen_state": 0,
+    "faults_on": null,
+    "attempts": null,
+    "stuck_running": false
+  }
+}

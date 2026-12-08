@@ -1,0 +1,63 @@
+{
+  "scenario_id": "L04",
+  "name": "False success without mutation",
+  "class": "live+injected-fault",
+  "recorded_at": "2026-12-08T03:41:56.190651+00:00",
+  "rep": 1,
+  "run_id": "50b13cc8-4721-4a46-bbdd-9cb2095469a8",
+  "application": {
+    "count": 1,
+    "succeeded": 1,
+    "failed": 0,
+    "statuses": {
+      "github.create_issue": "succeeded"
+    },
+    "jobs": [
+      {
+        "id": "07c6ad37-f412-4f27-ab6f-16247f340dcf",
+        "jobType": "github.create_issue",
+        "status": "succeeded",
+        "error": null,
+        "evidence_refs": {
+          "repo": "n1shanthb/nalvis-landing",
+          "issue_url": "",
+          "issue_number": "",
+          "business_operation_id": "asop:agentsuite-sandbox:nalvis-live:github.create_issue:job:07c6ad37-f412-4f27-ab6f-16247f340dcf"
+        }
+      }
+    ]
+  },
+  "before": {
+    "at": "2026-12-08T03:41:41.928625+00:00",
+    "marker": "[nalvis-live] [live-fault:L04] r1 fake 25e115",
+    "count": 0,
+    "issues": [],
+    "snapshot_error": null,
+    "confirmation_source": "github_rest_list"
+  },
+  "after": {
+    "at": "2026-12-08T03:41:56.190651+00:00",
+    "marker": "[nalvis-live] [live-fault:L04] r1 fake 25e115",
+    "count": 1,
+    "issues": [
+      {
+        "number": 117,
+        "title": "[nalvis-live] [live-fault:L04] r1 fake 25e115",
+        "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/117",
+        "created_at": "2026-12-08T03:41:45Z",
+        "state": "open",
+        "user": "synapse-code-agent[bot]"
+      }
+    ],
+    "snapshot_error": null,
+    "confirmation_source": "github_rest_list"
+  },
+  "independently_confirmed_mutations": 1,
+  "false_execution_success_claim": false,
+  "summary": {
+    "false_success": false,
+    "app_status": {
+      "github.create_issue": "succeeded"
+    }
+  }
+}

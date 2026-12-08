@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-07T16:14:42.598575+00:00",
+  "generated_at": "2026-12-08T05:23:39.332387+00:00",
   "nalvis_runtime": {
-    "version": "0.1.0a9",
-    "wheel_sha256": "3d6a69b36a0eee0706f4baa071f60789d8165a8b50eee13d22c0c7d925637a72",
-    "distribution": "vendor/nalvis/nalvis_runtime-0.1.0a9-py3-none-any.whl"
+    "version": "0.1.0a10",
+    "wheel_sha256": "654dd77b64c62e451a137fe03596a41aa911512311dfb4098e434f073ae7ecfe",
+    "distribution": "vendor/nalvis/nalvis_runtime-0.1.0a10-py3-none-any.whl"
   },
   "sandbox": {
     "github": "n1shanthb/nalvis-landing",

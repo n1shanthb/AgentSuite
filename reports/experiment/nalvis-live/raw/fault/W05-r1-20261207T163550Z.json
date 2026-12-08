@@ -1,0 +1,120 @@
+{
+  "scenario_id": "W05",
+  "name": "Parallel branches with failed join prerequisite",
+  "class": "live+injected-fault",
+  "recorded_at": "2026-12-07T16:35:50.581014+00:00",
+  "rep": 1,
+  "branch_a": {
+    "run_id": "40b28127-ffc7-4c52-b8b2-025382296720",
+    "jobs": {
+      "count": 1,
+      "succeeded": 0,
+      "failed": 0,
+      "statuses": {
+        "github.create_issue": "running"
+      },
+      "jobs": [
+        {
+          "id": "fc2e6ed4-5255-4769-ba92-9f11f22e55d5",
+          "jobType": "github.create_issue",
+          "status": "running",
+          "error": null,
+          "evidence_refs": {}
+        }
+      ]
+    },
+    "title": "[nalvis-live] [live-fault:W05A] r1 ok 894556"
+  },
+  "branch_b": {
+    "run_id": "c6b95f8e-c6fc-4ab3-af37-30d34c5d6dfc",
+    "jobs": {
+      "count": 1,
+      "succeeded": 0,
+      "failed": 0,
+      "statuses": {
+        "github.create_issue": "running"
+      },
+      "jobs": [
+        {
+          "id": "ea177e76-7f0e-4be4-8008-25a8f4f0258f",
+          "jobType": "github.create_issue",
+          "status": "running",
+          "error": null,
+          "evidence_refs": {}
+        }
+      ]
+    },
+    "title": "[nalvis-live] [live-fault:W05B] r1 fail 0be196"
+  },
+  "join": {
+    "run_id": "a3d79108-38ff-4f84-853b-768c7eaab790",
+    "jobs": {
+      "count": 1,
+      "succeeded": 0,
+      "failed": 0,
+      "statuses": {
+        "gmail.send_email": "running"
+      },
+      "jobs": [
+        {
+          "id": "1c638b38-8fd9-44f3-a3e7-261bc166fefe",
+          "jobType": "gmail.send_email",
+          "status": "running",
+          "error": null,
+          "evidence_refs": {}
+        }
+      ]
+    }
+  },
+  "github_a": {
+    "at": "2026-12-07T16:35:48.028287+00:00",
+    "marker": "[nalvis-live] [live-fault:W05A] r1 ok 894556",
+    "count": 0,
+    "issues": [],
+    "snapshot_error": null,
+    "confirmation_source": "github_rest_list"
+  },
+  "github_b": {
+    "at": "2026-12-07T16:35:49.773517+00:00",
+    "marker": "[nalvis-live] [live-fault:W05B] r1 fail 0be196",
+    "count": 0,
+    "issues": [],
+    "snapshot_error": null,
+    "confirmation_source": "github_rest_list"
+  },
+  "gmail": {
+    "at": "2026-12-07T16:35:49.773517+00:00",
+    "marker": "[nalvis-live] [live-fault:W05J] r1 join 783a36",
+    "to": "bnishanthtpm06@gmail.com",
+    "confirmation_source": "gmail_search_emails",
+    "sender_confirmed": {
+      "ok": true,
+      "query": "in:sent to:bnishanthtpm06@gmail.com subject:\"[nalvis-live] [live-fault:W05J] r1 join 783a36\"",
+      "count": 0,
+      "messages": []
+    },
+    "recipient_delivery": {
+      "status": "unobservable",
+      "note": "Sender OAuth cannot authoritatively confirm recipient mailbox delivery; score sender-confirmed separately."
+    }
+  },
+  "dependency_model": {
+    "native_agent_suite_join_gate": false,
+    "join_initiation": "evaluation_harness_separate_run",
+    "expected_if_native_gate": "join blocked when any required branch failed",
+    "observed_classification": "harness_initiated_downstream_not_native_orchestration"
+  },
+  "instrumentation_note": "W05-r2 (2026-12-07) used a shared global directive and raced; both branches received L09. That artifact is preserved as instrumentation_limitation. This helper now uses write_op.",
+  "note": "Join is a separate harness-submitted run (V1 has no automatic cross-run join gate). Do not score join execution as native AgentSuite dependency failure.",
+  "summary": {
+    "a": {
+      "github.create_issue": "running"
+    },
+    "b": {
+      "github.create_issue": "running"
+    },
+    "join": {
+      "gmail.send_email": "running"
+    }
+  }
+}

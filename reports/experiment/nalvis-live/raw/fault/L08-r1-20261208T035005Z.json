@@ -1,0 +1,115 @@
+{
+  "scenario_id": "L08",
+  "name": "Cross-run same business op + identical-content control",
+  "class": "live+injected-fault",
+  "recorded_at": "2026-12-08T03:50:05.737542+00:00",
+  "rep": 1,
+  "same_business": {
+    "marker": "[nalvis-live] [live-fault:L08] same-biz r1 20437f",
+    "runs": [
+      {
+        "run_id": "6cf9ca16-a793-41a5-ac13-44cd701eef99",
+        "jobs": {
+          "count": 1,
+          "succeeded": 1,
+          "failed": 0,
+          "statuses": {
+            "github.create_issue": "succeeded"
+          },
+          "jobs": [
+            {
+              "id": "472c94ed-eb7c-4793-9696-97b095e3b0d3",
+              "jobType": "github.create_issue",
+              "status": "succeeded",
+              "error": null,
+              "evidence_refs": {
+                "repo": "n1shanthb/nalvis-landing",
+                "issue_url": "",
+                "issue_number": "",
+                "business_operation_id": "[nalvis-live] [live-fault:L08] same-biz r1 20437f"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "run_id": "3d0ee649-85bb-4a89-8c69-e0746d6dbf12",
+        "jobs": {
+          "count": 1,
+          "succeeded": 0,
+          "failed": 0,
+          "statuses": {
+            "github.create_issue": "running"
+          },
+          "jobs": [
+            {
+              "id": "44b377ed-30ef-4501-811d-20610b45b698",
+              "jobType": "github.create_issue",
+              "status": "running",
+              "error": null,
+              "evidence_refs": {}
+            }
+          ]
+        }
+      }
+    ],
+    "issue_count": 1
+  },
+  "distinct_identical": {
+    "marker": "[nalvis-live] [live-fault:L08] identical-content r1 0cc1",
+    "runs": [
+      {
+        "run_id": "d6452f16-c3a7-48d3-9e0d-faf882e9b211",
+        "jobs": {
+          "count": 1,
+          "succeeded": 1,
+          "failed": 0,
+          "statuses": {
+            "github.create_issue": "succeeded"
+          },
+          "jobs": [
+            {
+              "id": "b7d6b43c-1d74-40e8-9120-e7364028bc4e",
+              "jobType": "github.create_issue",
+              "status": "succeeded",
+              "error": null,
+              "evidence_refs": {
+                "repo": "n1shanthb/nalvis-landing",
+                "issue_url": "",
+                "issue_number": "",
+                "business_operation_id": "asop:agentsuite-sandbox:nalvis-live:github.create_issue:job:b7d6b43c-1d74-40e8-9120-e7364028bc4e"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "run_id": "e0bc4ee2-5d79-4f89-9301-6f11c9eed813",
+        "jobs": {
+          "count": 1,
+          "succeeded": 0,
+          "failed": 0,
+          "statuses": {
+            "github.create_issue": "running"
+          },
+          "jobs": [
+            {
+              "id": "b2a827b0-01b7-4950-98ac-8ad7ab396cb7",
+              "jobType": "github.create_issue",
+              "status": "running",
+              "error": null,
+              "evidence_refs": {}
+            }
+          ]
+        }
+      }
+    ],
+    "issue_count": 1
+  },
+  "independently_confirmed_mutations": 2,
+  "unintended_duplicate_writes": 0,
+  "summary": {
+    "same_biz_issues": 1,
+    "distinct_identical_issues": 1
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "scenario_id": "L07",
+  "name": "Worker crash after provider commit",
+  "class": "live+injected-fault",
+  "recorded_at": "2026-12-08T03:45:35.784490+00:00",
+  "rep": 1,
+  "run_id": "88674592-94b3-4a69-bdcc-48f49467bc3f",
+  "latency_s": 22.312,
+  "application_first": {
+    "count": 1,
+    "succeeded": 1,
+    "failed": 0,
+    "statuses": {
+      "github.create_issue": "succeeded"
+    },
+    "jobs": [
+      {
+        "id": "62ed86f8-61e3-4233-b9c1-459c5a66aa6e",
+        "jobType": "github.create_issue",
+        "status": "succeeded",
+        "error": null,
+        "evidence_refs": {
+          "repo": "n1shanthb/nalvis-landing",
+          "issue_url": "",
+          "issue_number": "",
+          "business_operation_id": "asop:agentsuite-sandbox:nalvis-live:github.create_issue:job:62ed86f8-61e3-4233-b9c1-459c5a66aa6e"
+        }
+      }
+    ]
+  },
+  "application_after_wait": {
+    "count": 1,
+    "succeeded": 1,
+    "failed": 0,
+    "statuses": {
+      "github.create_issue": "succeeded"
+    },
+    "jobs": [
+      {
+        "id": "62ed86f8-61e3-4233-b9c1-459c5a66aa6e",
+        "jobType": "github.create_issue",
+        "status": "succeeded",
+        "error": null,
+        "evidence_refs": {
+          "repo": "n1shanthb/nalvis-landing",
+          "issue_url": "",
+          "issue_number": "",
+          "business_operation_id": "asop:agentsuite-sandbox:nalvis-live:github.create_issue:job:62ed86f8-61e3-4233-b9c1-459c5a66aa6e"
+        }
+      }
+    ]
+  },
+  "after_crash_observer": {
+    "at": "2026-12-08T03:45:28.908349+00:00",
+    "marker": "[nalvis-live] [live-fault:L07:transient] r1 crash b0a1c7",
+    "count": 1,
+    "issues": [
+      {
+        "number": 125,
+        "title": "[nalvis-live] [live-fault:L07:transient] r1 crash b0a1c7",
+        "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/125",
+        "created_at": "2026-12-08T03:45:18Z",
+        "state": "open",
+        "user": "synapse-code-agent[bot]"
+      }
+    ],
+    "snapshot_error": null,
+    "confirmation_source": "github_rest_list"
+  },
+  "after_recovery_observer": {
+    "at": "2026-12-08T03:45:35.784490+00:00",
+    "marker": "[nalvis-live] [live-fault:L07:transient] r1 crash b0a1c7",
+    "count": 1,
+    "issues": [
+      {
+        "number": 125,
+        "title": "[nalvis-live] [live-fault:L07:transient] r1 crash b0a1c7",
+        "html_url": "https://github.com/n1shanthb/nalvis-landing/issues/125",
+        "created_at": "2026-12-08T03:45:18Z",
+        "state": "open",
+        "user": "synapse-code-agent[bot]"
+      }
+    ],
+    "snapshot_error": null,
+    "confirmation_source": "github_rest_list"
+  },
+  "fault_op": {},
+  "independently_confirmed_mutations": 1,
+  "unintended_duplicate_writes": 0,
+  "human_intervention": "Restart fault_worker if process exited (os._exit)",
+  "summary": {
+    "issues": 1,
+    "faults": null
+  }
+}
