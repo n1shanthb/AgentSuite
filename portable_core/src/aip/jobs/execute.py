@@ -9,11 +9,39 @@ from aip.config import settings
 from aip.evidence.contracts import evidence_complete, missing_evidence_fields
 
 
-def execute_job_type(job_type: str, requested_action: dict[str, Any]) -> dict[str, Any]:
+def execute_job_type(
+    job_type: str,
+    requested_action: dict[str, Any],
+    *,
+    job_id: str | None = None,
+    hil_decision: str | None = None,
+) -> dict[str, Any]:
     """
     Dispatch by job_type registry. Returns:
       {ok, evidence: {job_type, refs, collected_at}, error?, raw?}
+
+    When Reliability is enabled for an integrated job type, every caller — including
+    the Agents SDK tool path and deterministic fallback — enters the controlled
+    claim-gated boundary. Raw connectors run only as Reliability execute callables.
     """
+    try:
+        from aip.reliability.controlled import execute_via_reliability, is_reliability_job_type
+
+        if is_reliability_job_type(job_type):
+            return execute_via_reliability(
+                job_type,
+                requested_action or {},
+                job_id=job_id,
+                hil_decision=hil_decision,
+            )
+    except ImportError:
+        pass
+
+    return execute_raw_job_type(job_type, requested_action or {})
+
+
+def execute_raw_job_type(job_type: str, requested_action: dict[str, Any]) -> dict[str, Any]:
+    """Direct connector/registry execution (used by Reliability adapters and non-integrated types)."""
     handler = _REGISTRY.get(job_type)
     if handler is None:
         return {"ok": False, "error": f"unsupported job_type for ExecuteJob: {job_type}"}

@@ -28,7 +28,14 @@ def _ensure_openai_env_for_agents_sdk() -> None:
         os.environ.setdefault("OPENAI_API_BASE", base)
 
 
-def _run_via_sdk_llm(job_type: str, requested_action: dict[str, Any], agent_role: str) -> dict[str, Any] | None:
+def _run_via_sdk_llm(
+    job_type: str,
+    requested_action: dict[str, Any],
+    agent_role: str,
+    *,
+    job_id: str | None = None,
+    hil_decision: str | None = None,
+) -> dict[str, Any] | None:
     """Optional LLM path — returns None to fall through to direct tool invoke."""
     if not llm_configured():
         return None
@@ -46,7 +53,13 @@ def _run_via_sdk_llm(job_type: str, requested_action: dict[str, Any], agent_role
             action = json.loads(action_json) if action_json else {}
         except json.JSONDecodeError:
             action = {"raw": action_json}
-        result = execute_job_type(job_type, action if isinstance(action, dict) else {})
+        # Integrated job types still enter execute_job_type → Reliability boundary.
+        result = execute_job_type(
+            job_type,
+            action if isinstance(action, dict) else {},
+            job_id=job_id,
+            hil_decision=hil_decision,
+        )
         return json.dumps(result, default=str)
 
     agent = Agent(
@@ -92,6 +105,8 @@ def execute_job_via_agents_runtime(
     requested_action: dict[str, Any],
     *,
     agent_role: str = "SpecialistAgent",
+    job_id: str | None = None,
+    hil_decision: str | None = None,
 ) -> dict[str, Any]:
     """
     Authority-aligned ExecuteJob entrypoint.
@@ -99,23 +114,38 @@ def execute_job_via_agents_runtime(
     1) Try OpenAI Agents SDK Runner when API key present (OpenAI or OpenRouter).
     2) Otherwise invoke the same connector path the SDK tool wraps (deterministic
        tool execution for auditor-approved structured actions).
+
+    Both paths call ``execute_job_type``, so Reliability-integrated types cannot bypass
+    the controlled claim boundary via tool invocation or fallback.
     """
-    llm_result = _run_via_sdk_llm(job_type, requested_action, agent_role)
+    llm_result = _run_via_sdk_llm(
+        job_type,
+        requested_action,
+        agent_role,
+        job_id=job_id,
+        hil_decision=hil_decision,
+    )
     if llm_result is not None:
         return llm_result
 
-    result = execute_job_type(job_type, requested_action or {})
-    result = dict(result)
-    result["_via"] = (
-        "openai_agents_sdk_tools_direct"
-        if _try_import_agents()
-        else "connector_direct_sdk_unavailable"
+    result = execute_job_type(
+        job_type,
+        requested_action or {},
+        job_id=job_id,
+        hil_decision=hil_decision,
     )
+    result = dict(result)
+    if result.get("_via") != "reliability_controlled":
+        result["_via"] = (
+            "openai_agents_sdk_tools_direct"
+            if _try_import_agents()
+            else "connector_direct_sdk_unavailable"
+        )
     result["_runtime"] = "openai-agents" if _try_import_agents() else "portable_core.connectors"
     result["_note"] = (
         "Structured ExecuteJob: SDK package present; tool invoked directly because "
         "LLM key unset or LLM path did not return parseable evidence. "
-        "Same portable_core connector + evidence contracts."
+        "Same portable_core connector + evidence contracts (Reliability when enabled)."
         if _try_import_agents()
         else "openai-agents not installed; connector path used. Install optional [agents] extra."
     )

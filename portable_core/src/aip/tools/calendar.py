@@ -130,6 +130,7 @@ def list_events(input: dict[str, Any]) -> dict[str, Any]:
                     "html_link": e.get("htmlLink"),
                     "start": start.get("dateTime") or start.get("date"),
                     "end": end.get("dateTime") or end.get("date"),
+                    "description": e.get("description"),
                     "status": e.get("status"),
                     "location": e.get("location"),
                 }

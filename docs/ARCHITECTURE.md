@@ -85,6 +85,12 @@ A job cannot succeed without satisfying its **evidence contract**. The Validatio
 
 Failed executes also produce validation rows where applicable, so the Validation page reflects reality.
 
+### Claim and observe boundary
+
+Selected external writes can pass through the reliability layer (`aip.reliability`) before the connector runs. It claims the business operation, then checks an independent readback. `pending` and `uncertain` return without raising, so Temporal does not send the write again. A job is not succeeded when the evidence contract is incomplete.
+
+This uses the existing Temporal server. Company and Product workflows stay on `agentsuite-main`. The reliability worker polls the engine's own queues on that same server. The ledger is a separate Postgres database named `reliability`. The layer is off unless `RELIABILITY_ENABLED=true`, and it stays sandbox-only until a later production approval.
+
 ### Fail-closed routing
 
 Director proposals pass through a **Routing Auditor**. Out-of-scope repos, unsupported agents, and job types without evidence contracts are rejected before job rows exist.

@@ -20,6 +20,7 @@ dependencies = [
 [project.optional-dependencies]
 dev = ["pytest>=8.0"]
 agents = ["openai-agents>=0.0.14"]
+reliability = ["nalvis-runtime==0.1.0a10"]
 
 [tool.setuptools.packages.find]
 include = ["apps*"]

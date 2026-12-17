@@ -79,12 +79,27 @@ async def director_route_activity(payload: dict[str, Any]) -> dict[str, Any]:
 
         materialized = []
         run_id = payload["run_id"]
-        for pj in audited.accepted:
+        materialized_ids: list[str] = []
+        accepted = list(audited.accepted)
+        for idx, pj in enumerate(accepted):
+            requested = dict(pj.requested_action or {})
+            try:
+                from aip.reliability.effect_prerequisites import enrich_effect_prerequisites
+
+                requested = enrich_effect_prerequisites(
+                    requested,
+                    job_type=pj.job_type,
+                    plan_index=idx,
+                    planned_jobs=accepted,
+                    materialized_job_ids=materialized_ids,
+                )
+            except ImportError:
+                pass
             key = make_idempotency_key(
                 run_id=run_id,
                 workspace_id=payload["workspace_id"],
                 job_type=pj.job_type,
-                requested_action=pj.requested_action,
+                requested_action=requested,
             )
             job = create_job(
                 session,
@@ -92,10 +107,11 @@ async def director_route_activity(payload: dict[str, Any]) -> dict[str, Any]:
                 workspace_id=payload["workspace_id"],
                 job_type=pj.job_type,
                 agent_id=pj.agent_id,
-                requested_action=pj.requested_action,
+                requested_action=requested,
                 idempotency_key=key,
                 title=pj.title or pj.job_type,
             )
+            materialized_ids.append(job.id)
             materialized.append(job_to_api(job))
 
         append_audit(
@@ -236,12 +252,116 @@ async def execute_job_activity(payload: dict[str, Any]) -> dict[str, Any]:
         return {"ok": False, "error": rl.get("error")}
 
     t0 = time.monotonic()
-    result = execute_job_via_agents_runtime(
-        job_type,
-        action,
-        agent_role=str(payload.get("agent_role") or "SpecialistAgent"),
-    )
+    # Stamp durable business operation id before dispatch (stable across Temporal retries).
+    try:
+        from aip.reliability.controlled import is_reliability_job_type
+        from aip.reliability.operation_id import ensure_business_operation_id
+        from aip.reliability.settings import reliability_settings
+
+        if is_reliability_job_type(job_type):
+            action, _op = ensure_business_operation_id(
+                action,
+                tenant=reliability_settings.reliability_tenant,
+                environment=reliability_settings.reliability_environment,
+                job_type=job_type,
+                job_id=job_id,
+            )
+    except ImportError:
+        pass
+
+    import asyncio
+
+    from aip.reliability.controlled import is_reliability_job_type
+    from aip.reliability.settings import reliability_settings as _reliability_settings
+
+    exec_kwargs = {
+        "agent_role": str(payload.get("agent_role") or "SpecialistAgent"),
+        "job_id": job_id,
+        "hil_decision": str(payload.get("hil_decision") or "") or None,
+    }
+    if is_reliability_job_type(job_type) and _reliability_settings.reliability_backend == "postgres":
+        from aip.jobs.execute import execute_job_type
+
+        # Deterministic Reliability path only — LLM final_output must not bypass oracle verdicts.
+        result = await asyncio.to_thread(
+            execute_job_type,
+            job_type,
+            action,
+            job_id=job_id,
+            hil_decision=exec_kwargs["hil_decision"],
+        )
+        result = dict(result)
+        result["_via"] = result.get("_via") or "reliability_postgres_activity"
+    else:
+        result = execute_job_via_agents_runtime(job_type, action, **exec_kwargs)
     latency_ms = int((time.monotonic() - t0) * 1000)
+
+    if is_reliability_job_type(job_type) and result.get("ok"):
+        from aip.evidence.contracts import missing_evidence_fields
+
+        refs = ((result.get("evidence") or {}).get("refs") or {})
+        verdicts = ((result.get("reliability") or {}).get("verdicts") or {})
+        missing = missing_evidence_fields(job_type, refs)
+        non_pass = sorted(name for name, verdict in verdicts.items() if verdict != "PASS")
+        if missing or non_pass:
+            detail = f"missing {missing}" if missing else f"verdicts {non_pass}"
+            result = {
+                **result,
+                "ok": False,
+                "status": "uncertain",
+                "error": f"reliability evidence incomplete: {detail}",
+            }
+
+    # Preserve pending/uncertain semantics for claim-gated jobs (do not raise → no blind retry).
+    if result.get("status") in {"pending", "uncertain"} and not result.get("ok"):
+        with session_scope() as session:
+            from aip.db.orm import JobRow
+            from aip.db.repo import record_integration_call
+
+            job_row = session.get(JobRow, job_id)
+            run_id = job_row.run_id if job_row else ""
+            if system != "unknown":
+                record_integration_call(
+                    session,
+                    system=system,
+                    ok=False,
+                    error=str(result.get("error"))[:500],
+                    latency_ms=latency_ms,
+                )
+            # pending = dependency held; uncertain = observed without blind redispatch.
+            state = "blocked_for_approval" if result.get("status") == "pending" else "failed"
+            transition_job(
+                session,
+                job_id,
+                state,
+                error=str(result.get("error"))[:500],
+                evidence={
+                    "reliability_status": result.get("status"),
+                    "business_operation_id": result.get("business_operation_id"),
+                    "reliability": result.get("reliability"),
+                },
+            )
+            if run_id:
+                append_audit(
+                    session,
+                    run_id=run_id,
+                    job_id=job_id,
+                    kind=f"reliability_{result.get('status')}",
+                    label=f"Reliability {result.get('status')}: {job_type}",
+                    meta={
+                        "status": result.get("status"),
+                        "error": result.get("error"),
+                        "business_operation_id": result.get("business_operation_id"),
+                    },
+                )
+        return {
+            "ok": False,
+            "status": result.get("status"),
+            "error": result.get("error"),
+            "job_id": job_id,
+            "reliability": result.get("reliability"),
+            "business_operation_id": result.get("business_operation_id"),
+        }
 
     with session_scope() as session:
         from datetime import datetime, timezone

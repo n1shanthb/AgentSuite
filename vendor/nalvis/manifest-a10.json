@@ -1,0 +1,13 @@
+{
+  "version": "0.1.0a10",
+  "source_commit": "b8db9cdec75e9d0e33b3086cfd6d4433d02fa8af",
+  "wheel": "dist/nalvis_runtime-0.1.0a10-py3-none-any.whl",
+  "source_worktree_has_changes": true,
+  "requires_python": ">=3.11",
+  "dependencies": [
+    "temporalio>=1.36,<2",
+    "psycopg[binary]>=3.3,<4"
+  ],
+  "a9_archive_sha256": "c3f413bcc0f11d81836d41683431dfc1c53ce5fbab0f3acfdec089e231326b5b",
+  "wheel_sha256": "654dd77b64c62e451a137fe03596a41aa911512311dfb4098e434f073ae7ecfe"
+}
