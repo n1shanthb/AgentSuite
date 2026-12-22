@@ -1,4 +1,6 @@
-# Nalvis
+# AgentSuite
+
+> **Naming & Disambiguation Notice:** This repository (**AgentSuite**, formerly named **Nalvis** at the legacy URL `github.com/n1shanthb/Nalvis`) is an independent, single-tenant agentic operations console for engineering and ops teams. It is **not** **Nalvis** (`https://nalvis.dev`), the separate commercial external action reliability infrastructure for AI agents. Links to `github.com/n1shanthb/Nalvis` redirect here for historical continuity.
 
 **Single-tenant, multi-product agentic automation** for engineering and ops teams.
 
